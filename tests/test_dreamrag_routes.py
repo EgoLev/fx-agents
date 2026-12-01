@@ -793,7 +793,7 @@ class HistoryNothingFoundTests(RecordMixin, unittest.TestCase):
         with Env(t.items) as env:
             record = env.ask("history", "bob", "worksAt", "")  # bob never said anything about worksAt
         self.assertNotIn("naming", record["answer"])
-        self.check_unknown(record, "The memory holds no works at history for Bob.")
+        self.check_unknown(record, "The memory holds no employer history for Bob.")
 
     def test_a_named_value_that_was_never_stated(self):
         t = Talk()
@@ -957,7 +957,7 @@ class NoAnswerTests(RecordMixin, unittest.TestCase):
             unknown = env.ask("fact", "carol", "livesIn", "bern")
         self.assertEqual((no["route"], no["status"], no["outcome"], no["values"], no["cites"]),
                          ("exact", "answered", "answered", ["no"], ["u1"]), no)
-        self.assertIn("No, Bob livesIn: basel (u1), not bern", no["answer"])
+        self.assertIn("No, Bob's home: basel (u1), not bern", no["answer"])
         self.assertEqual((yes["status"], yes["values"]), ("answered", ["Basel"]), yes)  # a held value is unchanged
         self.assertEqual((unknown["status"], unknown["outcome"]), ("unknown", "unknown"), unknown)  # nothing known
 
@@ -994,6 +994,31 @@ class DistinctUnknownTests(RecordMixin, unittest.TestCase):
         self.assertIn("do not cover this kind of question", unsupported["answer"])
         self.assertEqual(nothing["answer"], "The memory holds no steps for book a meeting room.")
         self.assertEqual(nothing["status"], "unknown")
+
+
+class ReadableSlotNameTests(RecordMixin, unittest.TestCase):
+    """Follow-up UX-3: answer texts say "home", not "livesIn" or "lives_in"; record["values"] is untouched."""
+
+    def test_texts_use_readable_names_and_values_stay_raw(self):
+        t = Talk()
+        t.lives("bob", day(1), "basel")
+        t.works("bob", day(2), "Migros")
+        t.like("carol", day(3), "I like opera.", "opera")
+        with Env(t.items) as env:
+            home = env.ask("fact", "bob", "livesIn")
+            job = env.ask("fact", "bob", "worksAt")
+            likes = env.ask("list", "carol", "likes")
+        self.assertEqual((home["answer"], home["values"]), ("Bob's home: basel (from the rules).", ["basel"]))
+        self.assertEqual((job["answer"], job["values"]), ("Bob's employer: Migros (from the rules).", ["Migros"]))
+        self.assertEqual((likes["answer"], likes["values"]), ("Carol's likes: opera (from the rules).", ["opera"]))
+        for record in (home, job, likes):
+            self.assertNotRegex(record["answer"], r"livesIn|worksAt|lives_in|works_at")
+
+    def test_an_underscore_slot_gets_the_same_words_and_phrases(self):
+        self.assertEqual((core._words("lives_in"), core._words("livesIn"), core._words("LIVES-IN")), ("home",) * 3)
+        self.assertEqual(core._words("petName"), "pet name")
+        self.assertEqual(core._words("pet_name"), "pet name")
+        self.assertIn(core._key("works_at"), core.PHRASES)
 
 
 if __name__ == "__main__":

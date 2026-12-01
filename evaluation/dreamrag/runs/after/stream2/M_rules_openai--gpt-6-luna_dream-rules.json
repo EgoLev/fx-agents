@@ -1,6 +1,6 @@
 {
  "schema": "dreamrag-run-1",
- "started": "2026-12-01T16:35:45Z",
+ "started": "2026-12-01T16:37:58Z",
  "dataset": {
   "size": "M",
   "seed": 22,
@@ -71,8 +71,8 @@
    "journal_bytes": 173122,
    "journal_hash": "429e3e56ab30a0c3",
    "journal_requests": 1,
-   "load_rules_ms": 21.5,
-   "load_journal_ms": 93.0
+   "load_rules_ms": 19.9,
+   "load_journal_ms": 101.1
   },
   "retrieval": {},
   "dream": {
@@ -91,7 +91,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Alice livesIn: lucerne (from the rules).",
+   "answer": "Alice's home: lucerne (from the rules).",
    "values": [
     "lucerne"
    ],
@@ -124,7 +124,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.71,
+   "framex_ms": 13.58,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -138,7 +138,7 @@
    "qid": "q1",
    "type": "current",
    "strategy": "rules",
-   "wall_ms": 39.0,
+   "wall_ms": 38.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -150,7 +150,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Bob livesIn: olten (from the rules).",
+   "answer": "Bob's home: olten (from the rules).",
    "values": [
     "olten"
    ],
@@ -183,7 +183,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.53,
+   "framex_ms": 12.31,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -197,7 +197,7 @@
    "qid": "q2",
    "type": "current",
    "strategy": "rules",
-   "wall_ms": 13.7,
+   "wall_ms": 13.1,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -209,7 +209,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Fatima livesIn: winterthur (from the rules).",
+   "answer": "Fatima's home: winterthur (from the rules).",
    "values": [
     "winterthur"
    ],
@@ -242,7 +242,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.35,
+   "framex_ms": 13.37,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -256,7 +256,7 @@
    "qid": "q3",
    "type": "current",
    "strategy": "rules",
-   "wall_ms": 13.2,
+   "wall_ms": 14.2,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -268,7 +268,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Hanna livesIn: aarau (from the rules).",
+   "answer": "Hanna's home: aarau (from the rules).",
    "values": [
     "aarau"
    ],
@@ -301,7 +301,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.19,
+   "framex_ms": 12.14,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -327,7 +327,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Ivan livesIn: lugano (from the rules).",
+   "answer": "Ivan's home: lugano (from the rules).",
    "values": [
     "lugano"
    ],
@@ -360,7 +360,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.2,
+   "framex_ms": 12.29,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -374,7 +374,7 @@
    "qid": "q5",
    "type": "current",
    "strategy": "rules",
-   "wall_ms": 12.9,
+   "wall_ms": 13.1,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -386,7 +386,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "George livesIn: fribourg (from the rules).",
+   "answer": "George's home: fribourg (from the rules).",
    "values": [
     "fribourg"
    ],
@@ -419,7 +419,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.1,
+   "framex_ms": 12.16,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -433,7 +433,7 @@
    "qid": "q6",
    "type": "rumour",
    "strategy": "rules",
-   "wall_ms": 12.8,
+   "wall_ms": 12.9,
    "grade": "wrong",
    "grade_note": "gave ['fribourg']",
    "gold": {
@@ -445,7 +445,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Karim livesIn: sion (from the rules).",
+   "answer": "Karim's home: sion (from the rules).",
    "values": [
     "sion"
    ],
@@ -478,7 +478,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.21,
+   "framex_ms": 12.41,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -492,7 +492,7 @@
    "qid": "q7",
    "type": "rumour",
    "strategy": "rules",
-   "wall_ms": 12.9,
+   "wall_ms": 13.2,
    "grade": "wrong",
    "grade_note": "gave ['sion']",
    "gold": {
@@ -504,7 +504,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Tara livesIn: solothurn (from the rules).",
+   "answer": "Tara's home: solothurn (from the rules).",
    "values": [
     "solothurn"
    ],
@@ -537,7 +537,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.95,
+   "framex_ms": 12.14,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -551,7 +551,7 @@
    "qid": "q8",
    "type": "rumour",
    "strategy": "rules",
-   "wall_ms": 13.8,
+   "wall_ms": 12.9,
    "grade": "wrong",
    "grade_note": "gave ['solothurn']",
    "gold": {
@@ -563,7 +563,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Walter livesIn: frauenfeld (from the rules).",
+   "answer": "Walter's home: frauenfeld (from the rules).",
    "values": [
     "frauenfeld"
    ],
@@ -596,7 +596,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.47,
+   "framex_ms": 12.04,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -610,7 +610,7 @@
    "qid": "q9",
    "type": "rumour",
    "strategy": "rules",
-   "wall_ms": 13.3,
+   "wall_ms": 12.8,
    "grade": "wrong",
    "grade_note": "gave ['frauenfeld']",
    "gold": {
@@ -622,7 +622,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Xenia livesIn: chur (from the rules).",
+   "answer": "Xenia's home: chur (from the rules).",
    "values": [
     "chur"
    ],
@@ -655,7 +655,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.04,
+   "framex_ms": 12.05,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -669,7 +669,7 @@
    "qid": "q10",
    "type": "rumour",
    "strategy": "rules",
-   "wall_ms": 14.9,
+   "wall_ms": 12.8,
    "grade": "wrong",
    "grade_note": "gave ['chur']",
    "gold": {
@@ -681,7 +681,7 @@
    "route": "exact",
    "outcome": "conflict",
    "status": "conflict",
-   "answer": "Carol's lives in is contested: chur (said by carol on 2026-11-03, u597) and thun (said by paula on 2026-11-03, u598). Which one is right?",
+   "answer": "Carol's home is contested: chur (said by carol on 2026-11-03, u597) and thun (said by paula on 2026-11-03, u598). Which one is right?",
    "values": [],
    "cites": [],
    "sources": [
@@ -709,7 +709,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.18,
+   "framex_ms": 9.06,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -723,7 +723,7 @@
    "qid": "q11",
    "type": "conflict",
    "strategy": "rules",
-   "wall_ms": 11.7,
+   "wall_ms": 9.6,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -735,7 +735,7 @@
    "route": "exact",
    "outcome": "conflict",
    "status": "conflict",
-   "answer": "Emil's lives in is contested: olten (said by emil on 2026-10-27, u586) and lugano (said by lena on 2026-10-27, u587). Which one is right?",
+   "answer": "Emil's home is contested: olten (said by emil on 2026-10-27, u586) and lugano (said by lena on 2026-10-27, u587). Which one is right?",
    "values": [],
    "cites": [],
    "sources": [
@@ -763,7 +763,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.11,
+   "framex_ms": 8.96,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -777,7 +777,7 @@
    "qid": "q12",
    "type": "conflict",
    "strategy": "rules",
-   "wall_ms": 10.7,
+   "wall_ms": 9.4,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -789,7 +789,7 @@
    "route": "exact",
    "outcome": "conflict",
    "status": "conflict",
-   "answer": "Nina's lives in is contested: zurich (said by nina on 2026-10-28, u588) and sion (said by george on 2026-10-28, u589). Which one is right?",
+   "answer": "Nina's home is contested: zurich (said by nina on 2026-10-28, u588) and sion (said by george on 2026-10-28, u589). Which one is right?",
    "values": [],
    "cites": [],
    "sources": [
@@ -817,7 +817,7 @@
      "error": null
     }
    ],
-   "framex_ms": 9.5,
+   "framex_ms": 9.02,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -831,7 +831,7 @@
    "qid": "q13",
    "type": "conflict",
    "strategy": "rules",
-   "wall_ms": 9.9,
+   "wall_ms": 9.4,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -843,7 +843,7 @@
    "route": "exact",
    "outcome": "conflict",
    "status": "conflict",
-   "answer": "Oskar's lives in is contested: olten (said by oskar on 2026-10-30, u593) and vevey (said by hanna on 2026-10-30, u594). Which one is right?",
+   "answer": "Oskar's home is contested: olten (said by oskar on 2026-10-30, u593) and vevey (said by hanna on 2026-10-30, u594). Which one is right?",
    "values": [],
    "cites": [],
    "sources": [
@@ -871,7 +871,7 @@
      "error": null
     }
    ],
-   "framex_ms": 9.77,
+   "framex_ms": 9.2,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -885,7 +885,7 @@
    "qid": "q14",
    "type": "conflict",
    "strategy": "rules",
-   "wall_ms": 10.2,
+   "wall_ms": 9.6,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -897,7 +897,7 @@
    "route": "exact",
    "outcome": "conflict",
    "status": "conflict",
-   "answer": "Ueli's lives in is contested: sion (said by ueli on 2026-10-26, u583) and chur (said by vera on 2026-10-26, u584). Which one is right?",
+   "answer": "Ueli's home is contested: sion (said by ueli on 2026-10-26, u583) and chur (said by vera on 2026-10-26, u584). Which one is right?",
    "values": [],
    "cites": [],
    "sources": [
@@ -925,7 +925,7 @@
      "error": null
     }
    ],
-   "framex_ms": 9.6,
+   "framex_ms": 9.24,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -939,7 +939,7 @@
    "qid": "q15",
    "type": "conflict",
    "strategy": "rules",
-   "wall_ms": 10.0,
+   "wall_ms": 9.6,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -951,7 +951,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Nina likes: birdwatching, gardening, hiking, pottery, risotto, skiing (from the rules).",
+   "answer": "Nina's likes: birdwatching, gardening, hiking, pottery, risotto, skiing (from the rules).",
    "values": [
     "birdwatching",
     "gardening",
@@ -1019,7 +1019,7 @@
      "error": null
     }
    ],
-   "framex_ms": 18.05,
+   "framex_ms": 20.93,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1033,7 +1033,7 @@
    "qid": "q16",
    "type": "list",
    "strategy": "rules",
-   "wall_ms": 22.2,
+   "wall_ms": 25.3,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1052,7 +1052,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Oskar likes: birdwatching, climbing, jazz, pottery, ramen, swimming (from the rules).",
+   "answer": "Oskar's likes: birdwatching, climbing, jazz, pottery, ramen, swimming (from the rules).",
    "values": [
     "birdwatching",
     "climbing",
@@ -1120,7 +1120,7 @@
      "error": null
     }
    ],
-   "framex_ms": 17.83,
+   "framex_ms": 21.87,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1134,7 +1134,7 @@
    "qid": "q17",
    "type": "list",
    "strategy": "rules",
-   "wall_ms": 21.9,
+   "wall_ms": 26.8,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1153,7 +1153,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Bob likes: kayaking, opera, photography, pottery, tennis (from the rules).",
+   "answer": "Bob's likes: kayaking, opera, photography, pottery, tennis (from the rules).",
    "values": [
     "kayaking",
     "opera",
@@ -1205,7 +1205,7 @@
      "error": null
     }
    ],
-   "framex_ms": 18.96,
+   "framex_ms": 17.15,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1219,7 +1219,7 @@
    "qid": "q18",
    "type": "list",
    "strategy": "rules",
-   "wall_ms": 22.1,
+   "wall_ms": 19.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1237,7 +1237,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Hanna likes: birdwatching, chess, jazz, skiing, yoga (from the rules).",
+   "answer": "Hanna's likes: birdwatching, chess, jazz, skiing, yoga (from the rules).",
    "values": [
     "birdwatching",
     "chess",
@@ -1286,7 +1286,7 @@
      "error": null
     }
    ],
-   "framex_ms": 18.85,
+   "framex_ms": 15.46,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1300,7 +1300,7 @@
    "qid": "q19",
    "type": "list",
    "strategy": "rules",
-   "wall_ms": 22.0,
+   "wall_ms": 17.5,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1318,7 +1318,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Marco likes: dark chocolate, espresso, jazz, running, sushi (from the rules).",
+   "answer": "Marco's likes: dark chocolate, espresso, jazz, running, sushi (from the rules).",
    "values": [
     "dark chocolate",
     "espresso",
@@ -1373,7 +1373,7 @@
      "error": null
     }
    ],
-   "framex_ms": 17.46,
+   "framex_ms": 16.36,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1387,7 +1387,7 @@
    "qid": "q20",
    "type": "list",
    "strategy": "rules",
-   "wall_ms": 20.3,
+   "wall_ms": 19.2,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1430,7 +1430,7 @@
      "error": null
     }
    ],
-   "framex_ms": 8.54,
+   "framex_ms": 8.71,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1444,7 +1444,7 @@
    "qid": "q21",
    "type": "never",
    "strategy": "rules",
-   "wall_ms": 8.9,
+   "wall_ms": 9.1,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1481,7 +1481,7 @@
      "error": null
     }
    ],
-   "framex_ms": 8.23,
+   "framex_ms": 8.44,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1495,7 +1495,7 @@
    "qid": "q22",
    "type": "never",
    "strategy": "rules",
-   "wall_ms": 8.6,
+   "wall_ms": 8.8,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1532,7 +1532,7 @@
      "error": null
     }
    ],
-   "framex_ms": 9.27,
+   "framex_ms": 8.64,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1546,7 +1546,7 @@
    "qid": "q23",
    "type": "never",
    "strategy": "rules",
-   "wall_ms": 9.6,
+   "wall_ms": 9.3,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1583,7 +1583,7 @@
      "error": null
     }
    ],
-   "framex_ms": 9.35,
+   "framex_ms": 9.16,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1597,7 +1597,7 @@
    "qid": "q24",
    "type": "never",
    "strategy": "rules",
-   "wall_ms": 9.7,
+   "wall_ms": 9.5,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1634,7 +1634,7 @@
      "error": null
     }
    ],
-   "framex_ms": 8.77,
+   "framex_ms": 8.81,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1696,7 +1696,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.64,
+   "framex_ms": 13.42,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1710,7 +1710,7 @@
    "qid": "q26",
    "type": "previous",
    "strategy": "rules",
-   "wall_ms": 14.2,
+   "wall_ms": 14.0,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1772,7 +1772,7 @@
    "qid": "q27",
    "type": "previous",
    "strategy": "rules",
-   "wall_ms": 13.7,
+   "wall_ms": 13.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1820,7 +1820,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.84,
+   "framex_ms": 13.65,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1834,7 +1834,7 @@
    "qid": "q28",
    "type": "previous",
    "strategy": "rules",
-   "wall_ms": 14.4,
+   "wall_ms": 14.1,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1882,7 +1882,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.66,
+   "framex_ms": 14.62,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1896,7 +1896,7 @@
    "qid": "q29",
    "type": "previous",
    "strategy": "rules",
-   "wall_ms": 14.2,
+   "wall_ms": 15.2,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1944,7 +1944,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.63,
+   "framex_ms": 13.55,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1958,7 +1958,7 @@
    "qid": "q30",
    "type": "previous",
    "strategy": "rules",
-   "wall_ms": 14.1,
+   "wall_ms": 14.2,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2015,7 +2015,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.37,
+   "framex_ms": 14.35,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2029,7 +2029,7 @@
    "qid": "q31",
    "type": "count",
    "strategy": "rules",
-   "wall_ms": 13.9,
+   "wall_ms": 15.0,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2083,7 +2083,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.6,
+   "framex_ms": 14.3,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2097,7 +2097,7 @@
    "qid": "q32",
    "type": "count",
    "strategy": "rules",
-   "wall_ms": 15.1,
+   "wall_ms": 14.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2151,7 +2151,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.21,
+   "framex_ms": 15.06,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2165,7 +2165,7 @@
    "qid": "q33",
    "type": "count",
    "strategy": "rules",
-   "wall_ms": 15.8,
+   "wall_ms": 15.7,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2219,7 +2219,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.94,
+   "framex_ms": 14.47,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2233,7 +2233,7 @@
    "qid": "q34",
    "type": "count",
    "strategy": "rules",
-   "wall_ms": 16.6,
+   "wall_ms": 15.2,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2284,7 +2284,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.75,
+   "framex_ms": 13.13,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2298,7 +2298,7 @@
    "qid": "q35",
    "type": "count",
    "strategy": "rules",
-   "wall_ms": 14.4,
+   "wall_ms": 13.7,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2335,7 +2335,7 @@
      "error": null
     }
    ],
-   "framex_ms": 5.04,
+   "framex_ms": 5.4,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2349,7 +2349,7 @@
    "qid": "q36",
    "type": "free",
    "strategy": "rules",
-   "wall_ms": 5.4,
+   "wall_ms": 5.8,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2389,7 +2389,7 @@
      "error": null
     }
    ],
-   "framex_ms": 5.91,
+   "framex_ms": 4.91,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2403,7 +2403,7 @@
    "qid": "q37",
    "type": "free",
    "strategy": "rules",
-   "wall_ms": 6.3,
+   "wall_ms": 5.3,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2443,7 +2443,7 @@
      "error": null
     }
    ],
-   "framex_ms": 5.46,
+   "framex_ms": 4.81,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2457,7 +2457,7 @@
    "qid": "q38",
    "type": "free",
    "strategy": "rules",
-   "wall_ms": 5.8,
+   "wall_ms": 5.2,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2497,7 +2497,7 @@
      "error": null
     }
    ],
-   "framex_ms": 5.17,
+   "framex_ms": 4.93,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2511,7 +2511,7 @@
    "qid": "q39",
    "type": "free",
    "strategy": "rules",
-   "wall_ms": 5.5,
+   "wall_ms": 5.3,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2551,7 +2551,7 @@
      "error": null
     }
    ],
-   "framex_ms": 5.32,
+   "framex_ms": 4.88,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2565,7 +2565,7 @@
    "qid": "q40",
    "type": "free",
    "strategy": "rules",
-   "wall_ms": 5.7,
+   "wall_ms": 5.2,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2615,7 +2615,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.58,
+   "framex_ms": 13.4,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2629,7 +2629,7 @@
    "qid": "q41",
    "type": "procedure",
    "strategy": "rules",
-   "wall_ms": 14.0,
+   "wall_ms": 13.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2681,7 +2681,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.97,
+   "framex_ms": 13.39,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2695,7 +2695,7 @@
    "qid": "q42",
    "type": "procedure",
    "strategy": "rules",
-   "wall_ms": 14.4,
+   "wall_ms": 13.8,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2747,7 +2747,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.43,
+   "framex_ms": 13.46,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2761,7 +2761,7 @@
    "qid": "q43",
    "type": "procedure",
    "strategy": "rules",
-   "wall_ms": 13.9,
+   "wall_ms": 14.0,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2813,7 +2813,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.67,
+   "framex_ms": 13.18,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2827,7 +2827,7 @@
    "qid": "q44",
    "type": "procedure",
    "strategy": "rules",
-   "wall_ms": 13.2,
+   "wall_ms": 13.7,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2879,7 +2879,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.06,
+   "framex_ms": 12.78,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2893,7 +2893,7 @@
    "qid": "q45",
    "type": "procedure",
    "strategy": "rules",
-   "wall_ms": 12.5,
+   "wall_ms": 13.3,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2910,7 +2910,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Alice giftIdea: espresso, gardening, kayaking (from the rules).",
+   "answer": "Alice's gift idea: espresso, gardening, kayaking (from the rules).",
    "values": [
     "espresso",
     "gardening",
@@ -2960,7 +2960,7 @@
      "error": null
     }
    ],
-   "framex_ms": 21.73,
+   "framex_ms": 23.34,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2974,7 +2974,7 @@
    "qid": "q46",
    "type": "gift",
    "strategy": "rules",
-   "wall_ms": 33.8,
+   "wall_ms": 36.0,
    "grade": "correct",
    "grade_note": "names ['espresso', 'gardening', 'kayaking']",
    "gold": {
@@ -2990,7 +2990,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Fatima giftIdea: dark chocolate, tennis (from the rules).",
+   "answer": "Fatima's gift idea: dark chocolate, tennis (from the rules).",
    "values": [
     "dark chocolate",
     "tennis"
@@ -3036,7 +3036,7 @@
      "error": null
     }
    ],
-   "framex_ms": 18.72,
+   "framex_ms": 18.38,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3050,7 +3050,7 @@
    "qid": "q47",
    "type": "gift",
    "strategy": "rules",
-   "wall_ms": 25.3,
+   "wall_ms": 25.6,
    "grade": "correct",
    "grade_note": "names ['dark chocolate', 'tennis']",
    "gold": {
@@ -3065,7 +3065,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Hanna giftIdea: birdwatching, chess, jazz, skiing, yoga (from the rules).",
+   "answer": "Hanna's gift idea: birdwatching, chess, jazz, skiing, yoga (from the rules).",
    "values": [
     "birdwatching",
     "chess",
@@ -3117,7 +3117,7 @@
      "error": null
     }
    ],
-   "framex_ms": 29.15,
+   "framex_ms": 28.7,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3131,7 +3131,7 @@
    "qid": "q48",
    "type": "gift",
    "strategy": "rules",
-   "wall_ms": 50.2,
+   "wall_ms": 50.4,
    "grade": "correct",
    "grade_note": "names ['birdwatching', 'chess', 'jazz', 'skiing', 'yoga']",
    "gold": {
@@ -3149,7 +3149,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Lena giftIdea: board games, climbing, espresso (from the rules).",
+   "answer": "Lena's gift idea: board games, climbing, espresso (from the rules).",
    "values": [
     "board games",
     "climbing",
@@ -3196,7 +3196,7 @@
      "error": null
     }
    ],
-   "framex_ms": 21.21,
+   "framex_ms": 21.28,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3210,7 +3210,7 @@
    "qid": "q49",
    "type": "gift",
    "strategy": "rules",
-   "wall_ms": 31.9,
+   "wall_ms": 31.8,
    "grade": "correct",
    "grade_note": "names ['board games', 'climbing', 'espresso']",
    "gold": {
@@ -3226,7 +3226,7 @@
    "route": "exact",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Samuel giftIdea: board games, running, sushi (from the rules).",
+   "answer": "Samuel's gift idea: board games, running, sushi (from the rules).",
    "values": [
     "board games",
     "running",
@@ -3282,7 +3282,7 @@
      "error": null
     }
    ],
-   "framex_ms": 22.95,
+   "framex_ms": 23.55,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3296,7 +3296,7 @@
    "qid": "q50",
    "type": "gift",
    "strategy": "rules",
-   "wall_ms": 35.4,
+   "wall_ms": 36.1,
    "grade": "correct",
    "grade_note": "names ['board games', 'running', 'sushi']",
    "gold": {
@@ -3377,7 +3377,7 @@
   "build_cost_usd": 0,
   "build_calls": 0,
   "model_latency_ms_median": 1818.5,
-  "framex_ms_median": 13.0,
+  "framex_ms_median": 13.1,
   "context_tokens_median": null,
   "citations": {
    "accepted": 35,

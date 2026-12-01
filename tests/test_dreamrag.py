@@ -774,7 +774,7 @@ class DiagramTests(unittest.TestCase):
         self.dana()
         trace = self.ask("Where does Dana live?", {"kind": "fact", "person": "dana", "slot": "lives_in"})
         self.assertEqual((trace["route"], trace["outcome"], trace["answer"], trace["sources"]),
-                         ("exact", "answered", "Dana lives_in: Bern (from the rules).", ["u2"]))
+                         ("exact", "answered", "Dana's home: Bern (from the rules).", ["u2"]))
         self.assertEqual([c["purpose"] for c in trace["model_calls"]], ["interpret"])  # no answer model
         self.assertIn('dr#route -> "exact"', trace["proof"])
         never = self.ask("What does Bob like?", {"kind": "list", "person": "bob", "slot": "likes"})

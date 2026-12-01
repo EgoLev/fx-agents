@@ -244,16 +244,16 @@ def _exact(memory, router, qid, it, derived, record, sensitive=()):
                             for p in (memory.explain(f"{person}[{slot} -> {r}]") for r in raw))
         if status == "no":
             record.update(status="answered", values=["no"], cites=_uids(proof), proof=proof[:PROOF_LIMIT],
-                          answer=f"No, {person.capitalize()} {slot}: {', '.join(values)} ({', '.join(_uids(proof))}), not {value}.")
+                          answer=f"No, {person.capitalize()}'s {_words(slot)}: {', '.join(values)} ({', '.join(_uids(proof))}), not {value}.")
         else:
             record.update(status="answered", values=values, cites=_uids(proof), proof=proof[:PROOF_LIMIT],
-                          answer=f"{person.capitalize()} {slot}: {', '.join(values)} (from the rules).")
+                          answer=f"{person.capitalize()}'s {_words(slot)}: {', '.join(values)} (from the rules).")
         record["shown"] = record["cites"]
     elif outcome == "conflict":
         found = memory.query(f"?M[dr#conflicted -> true; dr#about -> {person}; dr#slot -> slot#{slot}] AND "
                              "?M[dr#of -> ?U; dr#value -> ?V; dr#saidBy -> ?B; dr#validFrom -> ?T]").get("bindings", [])
         sources = sorted({decode(b["U"]) for b in found}, key=_uid_key)
-        answer = f"Statements about {person}'s {slot} contradict; the memory asks for clarification."
+        answer = f"Statements about {person}'s {_words(slot)} contradict; the memory asks for clarification."
         if found and not (slot in sensitive and memory.query(f"{person}[dr#inFocus -> true]")["status"] != "true"):
             said = sorted({(str(decode(b["T"])), _uid_key(decode(b["U"])), str(decode(b["U"])), str(decode(b["V"])),
                             str(decode(b["B"]))) for b in found})
@@ -276,9 +276,12 @@ def _exact(memory, router, qid, it, derived, record, sensitive=()):
 # ---- Routes 4 and 5 · count and history: what the memory already knows about what was said ----
 # Both read the statements themselves (accepted memories, live and archived by a dream), not the current view, so
 # they need no answer model. Wording per slot is data; a slot without an entry gets a text built from its name.
+# Keyed by the folded slot name (livesIn, lives_in and LIVES-IN are one key, see _key).
 PHRASES = {  # slot: (count: "<person> said N times that ...", history: "Before that, <person> ... <value>")
-    "livesIn": ("they live in {v}", "lived in {v}"), "worksAt": ("they work at {v}", "worked at {v}"),
+    "livesin": ("they live in {v}", "lived in {v}"), "worksat": ("they work at {v}", "worked at {v}"),
     "likes": ("they like {v}", "liked {v}"), "birthday": ("their birthday is {v}", "had the birthday {v}")}
+LABELS = {"livesin": "home", "worksat": "employer", "likes": "likes", "birthday": "birthday", "giftidea": "gift idea",
+          "reminder": "birthday reminder"}  # readable names for answer texts; record["values"] never uses them
 WITHHELD = "The memory does not say."
 CLIP = PROOF_LIMIT // 2  # answer_question joins the router's proofs with ours and clips at PROOF_LIMIT: stay well inside
 MARK = "\n[proof truncated]"
@@ -299,8 +302,13 @@ def _fold(text):
     return " ".join(re.sub(r"[\W_]+", " ", plain).split()) or text.strip()
 
 
+def _key(slot):
+    return re.sub(r"[\W_]+", "", slot).lower()
+
+
 def _words(slot):
-    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", slot).replace("_", " ").lower()
+    """A slot as people say it: a label for the known slots, else its name split into words (petName -> pet name)."""
+    return LABELS.get(_key(slot)) or re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", slot).replace("_", " ").lower()
 
 
 def _uid_key(uid):
@@ -366,7 +374,7 @@ def _count(memory, router, qid, it, derived, record, sensitive=()):
     if not uids:
         return _finish(router, qid, record, "none", f"The memory holds no statement by {person.capitalize()} about {value}.")
     n = len(uids)
-    phrase = PHRASES[slot][0].format(v=value) if slot in PHRASES else f"{_words(slot)} is {value}"
+    phrase = PHRASES[_key(slot)][0].format(v=value) if _key(slot) in PHRASES else f"{_words(slot)} is {value}"
     record["outcome"] = _outcome(router, qid, f"{qid}[dr#recallStatus -> \"found\"].")
     proof = [f"{person} said it in {n} message(s) ({', '.join(uids)}): " + "; ".join(
         f"{u} on {counted[u]['said'][:10]}{' (archived)' if counted[u]['archived'] else ''}" for u in uids)]
@@ -435,7 +443,7 @@ def _history(memory, router, qid, it, derived, record, sensitive=()):
     old = before["value"]
     if old == old.lower():  # capitalise a plain lowercase value ("biel" -> "Biel"); leave "eBay" and "ABB" alone
         old = old[:1].upper() + old[1:]
-    text = (f"{person.capitalize()} " + PHRASES[slot][1].format(v=old)) if slot in PHRASES \
+    text = (f"{person.capitalize()} " + PHRASES[_key(slot)][1].format(v=old)) if _key(slot) in PHRASES \
         else f"{person.capitalize()}'s {_words(slot)} was {old}"
     record["outcome"] = _outcome(router, qid, f"{qid}[dr#recallStatus -> \"found\"].")
     proof = [f"{before['uid']} ({before['said'][:10]}{', archived' if before['archived'] else ''}): {before['value']}; "
