@@ -189,5 +189,36 @@ fails: the bundled S runs in `runs/` record pre-gate grades and were not re-reco
 `SDKROOT=…/MacOSX26.5.sdk` (the 27.0 SDK fails to link); live calls need `SSL_CERT_FILE=/etc/ssl/cert.pem` with
 uv's Python on this Mac (otherwise `CERTIFICATE_VERIFY_FAILED`).
 
+**Tests.** `tests/test_dreamrag.py`: 63/63 pass (6 new: value not in quote → rejected; "I might move to Bern" →
+rejected with the hedge reason, also when the quote cuts the hedge off; "I can't stand cilantro" → no `likes` fact;
+a plain statement still accepted; empty subject rejected; helper checks). `tests/test_dreamrag_bench.py`: 13/14;
+the one failure is the bundled-runs replay above. Existing tests that changed, and why: two exact rejection-reason
+lists now include "value not in the quote" for rows that were already rejected; text ingest now rejects the
+inferred label "Partnerin"; the relation test uses the real sentence instead of a placeholder quote; the rules test
+expects S rumour and S q5 (a conflict that came only from hearsay) to be correct; hand-written proposals in
+`dreamrag-test.fx` and the dream test state `dr#valueInQuote`.
+
+**Status against the Stream 3 brief.** Tasks 1–4 and the deliverables are done; the optional output gate is not.
+Gold extraction on M is 36/50, not 31: the five protected types (current, list, never, procedure, gift) stay 5/5,
+and the rise comes from rejecting hearsay (`heard` is on the cue list).
+
+**Merging.** In `dreamrag.fx` only the accept rule changed, plus two `closed slot` declarations at the top; the
+supersede and conflict rules are untouched. Python changes are in `dreamrag.py` (helpers and `journal_source`)
+and one line in `dreamrag_pipeline.py`.
+
+**Known limits.** The cue list matches the dataset's trap templates ("I hate olives" would still pass); the value
+check is a substring check without word boundaries ("art" in "party"); a cue anywhere in the quote's sentence
+rejects every fact in it; only DreamRAG facts are gated (the key/value memory, episodes and procedure steps are not).
+
+**Reproduce.**
+```sh
+B="uv run python evaluation/dreamrag/bench.py"
+$B run --dataset M --strategy hybrid --out runs-stream3/after
+$B run --dataset M --strategy hybrid --extraction llm --extractor meta-llama/llama-3.1-8b-instruct --out runs-stream3/after
+$B run --dataset M --strategy hybrid --extraction noisy --out runs-stream3/after
+uv run python evaluation/dreamrag/stream3_traps.py --dataset M --json runs-stream3/after/traps.json
+uv run python tests/test_dreamrag.py && uv run python tests/test_dreamrag_bench.py
+```
+
 **Coding agent.** Claude Code (VS Code extension), model Claude Opus 5.5 (`claude-opus-5-5`); an earlier GitHub
 Copilot session left no changes in the repository.
