@@ -416,10 +416,18 @@ def _steps(memory, router, qid, it, record):
                          "?S[dr#stepNo -> ?K; dr#stepText -> ?T; dr#fromUtterance -> ?U]").get("bindings", [])
     steps = sorted({(int(decode(b["K"])), decode(b["T"]), decode(b["U"])) for b in found})
     unclear = memory.query(f"?R:dr#Procedure[dr#name -> {name}] AND ?R[dr#procedureUnclear -> true]")["status"] == "true"
+    missing = sorted({int(decode(b["J"])) for b in memory.query(
+        f"?R:dr#Procedure[dr#name -> {name}] AND ?R[dr#missingStep -> ?J]").get("bindings", [])})
     outcome = _outcome(router, qid, *([f"{qid}[dr#stepsFound -> true]."] if steps else []),
-                       *([f"{qid}[dr#procUnclear -> true]."] if unclear else []))
+                       *([f"{qid}[dr#procUnclear -> true]."] if unclear else []),
+                       *([f"{qid}[dr#stepsMissing -> true]."] if missing else []))
     record["outcome"] = outcome
-    if outcome == "answered":
+    if outcome == "unknown" and steps and missing and not unclear:  # a gap in the numbering: name it, do not skip it
+        which = ", ".join(str(j) for j in missing)
+        record.update(status="unknown", sources=sorted({u for _, _, u in steps}, key=_uid_key),
+                      answer=f"The memory holds {'steps' if len(missing) > 1 else 'a version'} of {it['procedure']} but "
+                             f"step {which} is missing, so I will not guess it.")
+    elif outcome == "answered":
         record.update(status="answered", values=[t for _, t, _ in steps],
                       answer=f"To {it['procedure']}: " + ", then ".join(t for _, t, _ in steps) + ".",
                       cites=sorted({u for _, _, u in steps}, key=lambda u: int(u[1:])))

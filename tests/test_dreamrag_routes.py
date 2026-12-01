@@ -154,8 +154,8 @@ class Env:
         self.memory.close()
         self.tmp.cleanup()
 
-    def ask(self, kind, person, slot, value="", *, text="Question?", call=no_call, search=None, **extra):
-        it = {"kind": kind, "person": person, "slot": slot, "value": value, "procedure": ""}
+    def ask(self, kind, person, slot, value="", *, text="Question?", call=no_call, search=None, procedure="", **extra):
+        it = {"kind": kind, "person": person, "slot": slot, "value": value, "procedure": procedure}
         return core.answer_question(self.mem, self.router, text, it, call, today=TODAY, derived=DERIVED, search=search,
                                     qid="q1", record=None, cite_always=True, **extra)
 
@@ -719,6 +719,34 @@ class ReviewFollowUpTests(RecordMixin, unittest.TestCase):
         with Env(Talk().items or [{"uid": "u1", "date": day(1), "speaker": "alice", "text": "Ok.", "gold_rows": [], "tags": []}]) as env:
             record = env.ask("count", "Alice", "likes", "tea", search=empty_search, call=allow_call)
         self.assertNotEqual(record["route"], "count")  # the router needs a lowercase known person: search takes it
+
+
+class StepsGateTests(RecordMixin, unittest.TestCase):
+    """Follow-up MQ-4: a procedure with a gap in its numbering is not answered; the missing step is named."""
+
+    NAME = "book a meeting room"
+
+    def talk(self, positions):
+        t = Talk()
+        texts = {1: "open the room planner", 2: "pick a free slot", 3: "confirm with your badge number"}
+        text = "To book a meeting room: " + ", then ".join(texts[k] for k in positions) + "."
+        t.say("alice", day(1), text, *[{"kind": "step", "procedure": self.NAME, "position": k, "text": texts[k], "quote": texts[k]}
+                                         for k in positions])
+        return t
+
+    def test_a_complete_procedure_is_answered(self):
+        with Env(self.talk([1, 2, 3]).items) as env:
+            record = env.ask("procedure", "", "", procedure=self.NAME)
+        self.assertEqual((record["route"], record["status"], record["outcome"]), ("steps", "answered", "answered"), record)
+        self.assertEqual(len(record["values"]), 3)
+
+    def test_a_gap_is_named_not_skipped(self):
+        with Env(self.talk([1, 3]).items) as env:
+            record = env.ask("procedure", "", "", procedure=self.NAME)
+        self.assertEqual((record["route"], record["status"], record["outcome"]), ("steps", "unknown", "unknown"), record)
+        self.assertIn("step 2 is missing", record["answer"])
+        self.assertEqual(record["values"], [])
+        self.assertEqual(record["model_calls"], [])
 
 
 if __name__ == "__main__":

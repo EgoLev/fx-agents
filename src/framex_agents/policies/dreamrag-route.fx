@@ -9,7 +9,7 @@
 // accepted episode, all stated by Python from the memory session. Then one question at a time.
 world open.
 closed class dr#ViewSlot. closed class dr#FunctionalSlot.
-closed slot dr#episodic. closed slot dr#hasPrimary. closed slot dr#clarify. closed slot dr#stepsFound.
+closed slot dr#episodic. closed slot dr#hasPrimary. closed slot dr#clarify. closed slot dr#stepsFound. closed slot dr#stepsMissing.
 closed slot dr#procUnclear. closed slot dr#episodesFound. closed slot dr#hasEpisode.
 closed slot dr#shown. closed slot dr#citesSome. closed slot dr#hasUncited.
 
@@ -47,7 +47,11 @@ closed slot dr#shown. closed slot dr#citesSome. closed slot dr#hasUncited.
 ?Q[dr#outcome -> "fallback"] <- ?Q[dr#route -> "exact"; dr#exactStatus -> "unknown"]
     AND NOT ?Q[dr#clarify -> true] AND dr#config[dr#fallback -> "contextual"] AND dr#config[dr#episodic -> true].
 // Steps.
-?Q[dr#outcome -> "answered"] <- ?Q[dr#route -> "steps"; dr#stepsFound -> true] AND NOT ?Q[dr#procUnclear -> true].
+// A gap in the numbering (step K exists, step K-1 does not) is not answered: the missing step is named instead.
+?Q[dr#outcome -> "answered"] <- ?Q[dr#route -> "steps"; dr#stepsFound -> true] AND NOT ?Q[dr#procUnclear -> true]
+    AND NOT ?Q[dr#stepsMissing -> true].
+?Q[dr#outcome -> "unknown"] <- ?Q[dr#route -> "steps"; dr#stepsFound -> true; dr#stepsMissing -> true]
+    AND NOT ?Q[dr#procUnclear -> true].
 ?Q[dr#outcome -> "conflict"] <- ?Q[dr#route -> "steps"; dr#procUnclear -> true].
 ?Q[dr#outcome -> "unknown"] <- ?Q[dr#route -> "steps"] AND NOT ?Q[dr#stepsFound -> true].
 // Count and history: Python adds dr#recallStatus (found, none, incomplete, conflict). Nothing found is unknown in every
