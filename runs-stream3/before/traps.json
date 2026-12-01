@@ -1,0 +1,46 @@
+[
+ {
+  "source": "gold",
+  "trap_messages": 33,
+  "trap_proposals": 0,
+  "trap_memories_accepted": 0,
+  "trap_messages_with_memory": 0,
+  "all_memories": 339,
+  "trap_rejection_reasons": {},
+  "accepted_examples": []
+ },
+ {
+  "source": "llm",
+  "trap_messages": 33,
+  "trap_proposals": 31,
+  "trap_memories_accepted": 23,
+  "trap_messages_with_memory": 23,
+  "all_memories": 437,
+  "trap_rejection_reasons": {
+   "person not in the memory profile": 3,
+   "slot not in the memory profile": 5
+  },
+  "accepted_examples": [
+   "u129_1: Maybe one day I'll live in Lucerne.",
+   "u142_1: I might move to Vevey next year.",
+   "u143_1: I really don't like karaoke.",
+   "u190_1: I really don't like olives.",
+   "u193_1: I can't stand cilantro."
+  ]
+ },
+ {
+  "source": "noisy",
+  "trap_messages": 33,
+  "trap_proposals": 4,
+  "trap_memories_accepted": 4,
+  "trap_messages_with_memory": 4,
+  "all_memories": 290,
+  "trap_rejection_reasons": {},
+  "accepted_examples": [
+   "u131_1: I might move to Rapperswil next year.",
+   "u255_1: I might move to Winterthur next year.",
+   "u446_1: Maybe one day I'll live in Zug.",
+   "u536_1: I can't stand cilantro."
+  ]
+ }
+]

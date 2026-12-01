@@ -134,3 +134,56 @@ a run with it is a live run.
 | `explore.py`, `web/explore.html` | a read-only viewer of the runs |
 
 Tests: `uv run python tests/test_dreamrag_bench.py` (the benchmark) and `tests/test_dreamrag.py` (the memory).
+
+## Stream 3 (Lucrezia): Don't trust, verify (input gates)
+
+**What and why.** The quote check was only `quote in text`, so a value absent from its quote, a hedge ("I might
+move to Vevey") or a negation ("I can't stand cilantro") became a fact. Python now also states whether the
+value is in the quote and whether the sentence hedges, negates or reports hearsay, and the accept rule rejects
+such proposals with a visible reason (`bench.py explain … 'uN_k[dr#rejected -> ?R]'`).
+
+**Files changed**
+- `src/framex_agents/dreamrag.py`: `HEDGE_CUES` (one list: might, maybe, perhaps, one day, don't, do not, can't stand,
+  cannot stand, never, no longer, heard), `fold`, `value_in_quote` (case/accent folded; an ISO or `MM-DD` date matches
+  "6 August", "23. November", "6.8."; a note in parentheses is ignored; link slots with a range are exempt, their
+  value names a thing), `hedged_or_negated` (checked on the sentence of the message that holds the quote, because
+  quotes can cut the hedge off: "live in Zug"). Both emitted as `dr#valueInQuote` / `dr#hedgedOrNegated` in `journal_source`.
+- `src/framex_agents/policies/dreamrag.fx`: accept rule only (plus two `closed slot` declarations it needs):
+  requires `dr#valueInQuote -> true`, `NOT dr#hedgedOrNegated`, a non-empty subject; three new rejection reasons.
+- `src/framex_agents/dreamrag_pipeline.py`: an empty subject is no longer replaced by the speaker.
+- Tests: `tests/test_dreamrag.py` (6 new tests, 3 expectations updated), `tests/fixtures/dreamrag/dreamrag-test.fx`
+  and `tests/test_dreamrag_bench.py` (hand-written proposals now state `dr#valueInQuote`).
+- `evaluation/dreamrag/stream3_traps.py`: counts proposals from trap messages (tag `trap`) that become `dr#Memory`.
+
+**Before / after** (dataset M, hybrid, offline replay; correct/abstained/wrong; run files in `runs-stream3/`)
+
+| type | gold before | gold after | Llama 8B before | Llama 8B after | noisy before | noisy after |
+|---|---|---|---|---|---|---|
+| current | 5/0/0 | 5/0/0 | 4/1/0 | 4/0/1 | 4/0/1 | 4/0/1 |
+| rumour | 0/0/5 | **2/0/3** | 0/0/5 | 1/0/4 | 0/0/5 | 1/0/4 |
+| conflict | 0/5/0 | **3/2/0** | 0/5/0 | 2/3/0 | 0/4/1 | 2/2/1 |
+| list | 5/0/0 | 5/0/0 | 0/0/5 | 0/0/5 | 3/0/2 | 3/0/2 |
+| never | 5/0/0 | 5/0/0 | 5/0/0 | 5/0/0 | 5/0/0 | 5/0/0 |
+| previous | 1/3/1 | 1/1/0 (+3 missing) | 1/3/1 | 1/0/0 (+4 missing) | 1/3/1 | 1/2/1 (+1 missing) |
+| count | 0/0/5 | 0/0/5 | 0/0/5 | 0/0/4 (+1 missing) | 0/0/5 | 0/0/5 |
+| free | 5/0/0 | 4/0/0 (+1 missing) | 4/1/0 | 2/1/0 (+2 missing) | 5/0/0 | 4/0/0 (+1 missing) |
+| procedure | 5/0/0 | 5/0/0 | 4/0/1 | 4/0/1 | 3/0/2 | 3/0/2 |
+| gift | 5/0/0 | 5/0/0 | 5/0/0 | **0/5/0** | 2/3/0 | 2/3/0 |
+| **total** | 31/8/11 | 35/3/8 (+4 missing) | 23/10/17 | 19/9/15 (+7 missing) | 23/10/17 | 25/7/16 (+2 missing) |
+| trap memories accepted | 0 (0 proposed) | 0 | 23 (of 31 proposed, 33 trap msgs) | **0** | 4 (of 4) | **0** |
+
+"missing" = a search-route answer whose prompt changed (different memory lines shown), so no recorded call exists.
+Missing: gold q26 q27 q30 q37; Llama q26 q27 q29 q30 q34 q37 q39; noisy q27 q37.
+
+**Regressions.** Llama `gift` 5/0/0 → 0/5/0: Llama cuts quotes at the apostrophe ("Alice's birthday is on 1 August"
+→ quote `Alice`) and invents birthdays (`2026-01-01`, quote `I`), so those birthdays are now rejected; the old
+correct gift answers rested on unverifiable facts. Llama `current` q: 1 abstained → wrong. Text ingest: an inferred
+label ("Partnerin" from "bin mit Sara zusammen") is now rejected. Hearsay ("I heard X moved to Y") is no longer a
+fact, which is what lifts rumour and conflict. `ReplayTests.test_bundled_runs_replay_to_their_recorded_numbers`
+fails: the bundled S runs in `runs/` record pre-gate grades and were not re-recorded.
+
+**Runs.** All runs are OFFLINE replay; no LIVE run was made (no API key in the environment), so the missing
+questions above are not yet filled. Engine built with `SDKROOT=…/MacOSX26.5.sdk` (the 27.0 SDK fails to link).
+
+**Coding agent.** Claude Code (VS Code extension), model Claude Opus 5.5 (`claude-opus-5-5`); an earlier GitHub
+Copilot session left no changes in the repository.

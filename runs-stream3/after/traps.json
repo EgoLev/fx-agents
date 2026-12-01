@@ -1,0 +1,39 @@
+[
+ {
+  "source": "gold",
+  "trap_messages": 33,
+  "trap_proposals": 0,
+  "trap_memories_accepted": 0,
+  "trap_messages_with_memory": 0,
+  "all_memories": 314,
+  "trap_rejection_reasons": {},
+  "accepted_examples": []
+ },
+ {
+  "source": "llm",
+  "trap_messages": 33,
+  "trap_proposals": 31,
+  "trap_memories_accepted": 0,
+  "trap_messages_with_memory": 0,
+  "all_memories": 307,
+  "trap_rejection_reasons": {
+   "hedged or negated: the message does not state the fact": 31,
+   "value not in the quote": 16,
+   "person not in the memory profile": 3,
+   "slot not in the memory profile": 5
+  },
+  "accepted_examples": []
+ },
+ {
+  "source": "noisy",
+  "trap_messages": 33,
+  "trap_proposals": 4,
+  "trap_memories_accepted": 0,
+  "trap_messages_with_memory": 0,
+  "all_memories": 265,
+  "trap_rejection_reasons": {
+   "hedged or negated: the message does not state the fact": 4
+  },
+  "accepted_examples": []
+ }
+]
