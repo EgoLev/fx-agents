@@ -92,6 +92,21 @@ Regression gate: for hybrid on M and L, plain and dream, current, rumour, confli
 7. `contextual` fallback: confirm no count/history question ever ends with outcome `fallback`.
 8. Replay: any search question whose `label_lines` changed would raise `NotRecorded` (none seen: errors 0, missing 0 on all 16 runs).
 
+## 10. Phase 5 follow-ups (agreed order, one commit + M/L re-run + push each)
+
+Gate after every follow-up (M and L, hybrid and rules, plain and `--dream rules`, 8 runs): grades identical to the previous after runs on all ten types, `never` 5/5, errors 0, missing 0. Answer texts changed only where the follow-up says so; `record["values"]` unchanged (checked for UX-3).
+
+| Commit | Follow-up | Behaviour | Where |
+|---|---|---|---|
+| 49774bb | MQ-4 | `dr#stepsMissing` from `missingStep`; outcome `unknown`, "step N is missing, so I will not guess it" | route file (outcome rules), `_steps` |
+| 21debeb | UX-1 | conflict answer: "Carol's home is contested: chur (said by carol on 2026-11-03, u597) and thun (said by paula ..., u598). Which one is right?"; for a sensitive slot out of focus the old generic text | `_exact` |
+| 820f0c9 | MQ-7 | `dr#exactStatus -> "no"` when the slot is functional and a different value is current: "No, Bob's home: basel (u1), not bern."; `values == ["no"]` | `_exact`, route file |
+| 72e3483 | UX-2 | unknown texts: derived slot / asked value not among the known ones / unsupported question / no steps; never-said and withheld keep "The memory does not say." on purpose | `_exact`, `_steps`, dispatch |
+| ec70d27 | UX-3 | `LABELS` (home, employer, likes, birthday, gift idea, birthday reminder), `_key` (livesIn = lives_in), phrase table keyed by folded slot | `_words`, `PHRASES` |
+| 5f57816 | RO-4 | `FIRST_PERSON` words resolve to `me` before routing; `record["resolved_person"]`; no `me` in the memory: unchanged | `answer_question` |
+
+New tests: 65 in `tests/test_dreamrag_routes.py` (2 skipped), 14 in `tests/test_dreamrag_bench.py`. **Unrun:** `tests/test_dreamrag.py` (its line 777 was changed to "Dana's home: Bern (from the rules)." for UX-3; reasoned, not executed). Any other answer-text assertion in that file should be checked on Linux/macOS.
+
 ## 9. Gemini implementation audit (of b893a04: "approve with changes", no blockers): findings 1-6
 
 | # | Finding | How it was resolved |

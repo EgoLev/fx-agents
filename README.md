@@ -123,6 +123,19 @@ The `rules` strategy (reported separately) goes from 25/20/5 to 35/10/5 on M and
 
 **Regressions.** None found. Regression gate: for hybrid on M and L, plain and `--dream rules`, the grades **and answers** of current, rumour, conflict, list, never, free, procedure and gift are identical to the before runs (checked per question); the before runs are identical to the bundled runs. Rumour (0/5) and conflict (0/5 correct) are not touched by this stream (Stream 1).
 
+**Follow-ups (one commit each; after every one the M and L hybrid/rules runs, plain and `--dream rules`, were re-run and the gate held: grades identical on all ten types, `never` 5/5, so the table above is unchanged).**
+
+| Follow-up | What changed | Visible in the runs |
+|---|---|---|
+| MQ-4 | the steps route names a missing step ("step 2 is missing") instead of answering with the gap | nothing (the datasets have no gaps); unit tests |
+| UX-1 | the exact route's conflict answer names each value with speaker, date and message (withheld for a sensitive slot out of focus) | `conflict` answer texts (still abstained) |
+| MQ-7 | a one-value slot with a different known value answers "No, <value> (uN)"; several-value slots stay unknown | nothing (no benchmark question asks it); unit tests |
+| UX-2 | distinct unknown texts: never said (plain text), asked value not among the known ones, derived slot, unsupported question, procedure without steps | `never` and `free` answer texts (grades unchanged, `never` 5/5) |
+| UX-3 | readable slot names in answer texts ("Alice's home: baden"), values unchanged | `current`/`gift` answer texts; `record["values"]` identical (checked) |
+| RO-4 | an interpreted person I/my/me/ich is `me` before routing | nothing (the datasets have no `me`); unit tests |
+
+`tests/test_dreamrag.py` line 777 was edited by hand to the new exact-answer text and **has not been run** (Windows, `fcntl`); run it, and `scripts/verify-agents.sh`, on Linux/macOS before the final merge.
+
 **For Stream 4 (merge note).** `answer()` in `src/framex_agents/dreamrag_pipeline.py` got a one-argument change: `sensitive=set(stored.get("sensitive", []))` is passed to `answer_question`, so count and history withhold a sensitive slot of a person who is not in focus. Expect it when merging; it is the only change inside a Stream 4 function. History is routed for one-value slots only (multi-valued questions still go to search).
 
 **Notes.** The deltas use the original `grade.py`, which is lenient (for example the gold word anywhere in the answer text counts); the new answers return exactly one value and one city, so they do not depend on that leniency. Windows: set `PYTHONUTF8=1` (otherwise a recorded prompt hash of a search question no longer matches) and pass an absolute `--binary .../framex.exe`. Coding agent: Claude Code (Sonnet 5.5); the route tests were written from the plan by a separate Claude Code subagent, and the diff was reviewed by another fresh read-only subagent (its findings are fixed or documented in `audit_reports/stream2-handoff.md`).
