@@ -21,6 +21,8 @@ closed slot dr#knownSlot.
 closed slot dr#knownSubject.
 closed slot dr#knownProcedure.
 closed slot dr#detailInQuote.
+closed slot dr#valueInQuote.
+closed slot dr#hedgedOrNegated.
 closed slot dr#ownStory.
 closed slot dr#activeSource.
 closed slot dr#superseded.
@@ -37,11 +39,18 @@ closed slot dr#holdsMemory.
 ?P[dr#activeSource -> true] <- ?P:dr#Proposal[dr#of -> ?U] AND ?U:dr#Utterance[dr#active -> true].
 ?P:dr#Memory[dr#about -> ?X; dr#slot -> ?S; dr#value -> ?V; dr#saidBy -> ?Sp; dr#validFrom -> ?T]
     <- ?P:dr#Proposal[dr#of -> ?U; dr#subjectText -> ?N; dr#slotText -> ?SN; dr#valueText -> ?V;
-                        dr#quote -> ?Q; dr#quoteFound -> true; dr#activeSource -> true]
-       AND ?Q != "" AND ?X:dr#Person[dr#name -> ?N] AND ?S:dr#Slot[dr#name -> ?SN]
+                        dr#quote -> ?Q; dr#quoteFound -> true; dr#activeSource -> true;
+                        dr#valueInQuote -> true]
+       AND ?Q != "" AND ?N != "" AND NOT ?P[dr#hedgedOrNegated -> true]
+       AND ?X:dr#Person[dr#name -> ?N] AND ?S:dr#Slot[dr#name -> ?SN]
        AND ?U:dr#Utterance[dr#speaker -> ?Sp; dr#saidAt -> ?T].
 // Rejection reasons stay visible.
 ?P[dr#rejected -> "quote not found in the message"] <- ?P:dr#Proposal AND NOT ?P[dr#quoteFound -> true].
+// Stream 3 input gate: the value must be in the quote, the sentence must not hedge, negate or report
+// hearsay, and the proposal must name its person (no default to the speaker).
+?P[dr#rejected -> "value not in the quote"] <- ?P:dr#Proposal AND NOT ?P[dr#valueInQuote -> true].
+?P[dr#rejected -> "hedged or negated: the message does not state the fact"] <- ?P:dr#Proposal[dr#hedgedOrNegated -> true].
+?P[dr#rejected -> "no subject: the proposal names no person"] <- ?P:dr#Proposal[dr#subjectText -> ""].
 ?P[dr#rejected -> "slot not in the memory profile"] <- ?P:dr#Proposal AND NOT ?P[dr#knownSlot -> true].
 ?P[dr#rejected -> "person not in the memory profile"] <- ?P:dr#Proposal AND NOT ?P[dr#knownSubject -> true].
 ?P[dr#rejected -> "the message was forgotten"] <- ?P:dr#Proposal AND NOT ?P[dr#activeSource -> true].

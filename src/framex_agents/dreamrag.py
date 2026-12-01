@@ -52,7 +52,55 @@ def is_thing(name):
     """A name a thing can carry: a lowercase identifier that is neither reserved nor generated."""
     return isinstance(name, str) and bool(re.fullmatch(SLOT, name)) and name not in RESERVED \
         and not GENERATED.match(name)
-NOTE = "accepted under the DreamRAG rules; not independently verified truth"
+
+
+# ---- Stream 3 input gate: facts Python states next to quoteFound; the accept rule decides ----
+# Hedges, negations and hearsay: a sentence with one of these cues does not state the fact. One list, here.
+HEDGE_CUES = ("might", "maybe", "perhaps", "one day", "don't", "do not", "can't stand", "cannot stand",
+              "never", "no longer", "heard")
+_CUES = re.compile(r"\b(" + "|".join(re.escape(c) for c in HEDGE_CUES) + r")\b")
+_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+           "november", "december")
+
+
+def fold(text):
+    """Case- and accent-folded text with plain apostrophes, for comparing a value with its quote."""
+    import unicodedata
+    text = unicodedata.normalize("NFKD", str(text)).replace("’", "'").replace("‘", "'")
+    return "".join(c for c in text if not unicodedata.combining(c)).casefold()
+
+
+def value_in_quote(value, quote):
+    """Does the quote contain the value? Case- and accent-folded; an ISO date matches its spoken form
+    ("2026-08-06" or "08-06" in "birthday is on 6 August", or "6.8.", "08-06"). A note in parentheses is not
+    part of the value ("braucht Therapie (laut Ärztin)" is checked as "braucht Therapie")."""
+    v, q = re.sub(r"\s*\([^)]*\)", "", fold(value)).strip(), fold(quote)
+    if not v or not q:
+        return False
+    if v in q:
+        return True
+    date = re.fullmatch(r"(?:\d{4}-)?(\d{2})-(\d{2})", v)
+    if date and 1 <= int(date[1]) <= 12:
+        d, m, month = int(date[2]), int(date[1]), _MONTHS[int(date[1]) - 1]
+        forms = (rf"\b0?{d}\.?(st|nd|rd|th)?( of)? {month}\b", rf"\b{month} 0?{d}(st|nd|rd|th)?\b",
+                 rf"\b0?{d}\.0?{m}\.", rf"\b0?{d}/0?{m}\b", rf"\b{date[1]}-{date[2]}\b")
+        return any(re.search(f, q) for f in forms)
+    return False
+
+
+def hedged_or_negated(quote, text=""):
+    """A hedge or negation cue in the sentence of the message that holds the quote (a quote can cut the
+    hedge off: "live in Zug" from "Maybe one day I'll live in Zug.")."""
+    q, t = fold(quote), fold(text)
+    at = t.find(q) if q else -1
+    if at >= 0:
+        start = max(t.rfind(".", 0, at), t.rfind("!", 0, at), t.rfind("?", 0, at)) + 1
+        ends = [e for e in (t.find(".", at + len(q)), t.find("!", at + len(q)), t.find("?", at + len(q))) if e >= 0]
+        q = t[start:min(ends) if ends else len(t)]
+    return bool(_CUES.search(q))
+
+
+NOTE ="accepted under the DreamRAG rules; not independently verified truth"
 # The basis of a proposal: what kind of statement it is.
 BASES = {"stated": "a fact the user states", "observation": "what the user or others observed",
          "assessment": "a professional's judgement (name who in the value)", "assumption": "a guess or suspicion"}
@@ -386,6 +434,7 @@ def journal_source(claims, open_people=False, day=None, focus=None, relations=No
             lines += ["", "// The people the current request names (sensitive slots are shown only for them).",
                       *[f"dr#request[dr#names -> {p}]." for p in focus]]
     uid = {u["source"]: u["uid"] for u in spoken}
+    links = {k for k, spec in (relations or {}).items() if spec.get("range")}  # a link's value names a thing, not text
     by_source = {}
     for row in claims:
         by_source.setdefault(row["source"], []).append(row)
@@ -415,7 +464,9 @@ def journal_source(claims, open_people=False, day=None, focus=None, relations=No
             else:
                 lines.append(f"{row['id']}:dr#Proposal[dr#of -> {u}; dr#subjectText -> {literal(row['about'] or '')}; "
                              f"dr#slotText -> {literal(row['key'])}; dr#valueText -> {literal(row['value'])}; "
-                             f"dr#quote -> {literal(row['quote'])}; dr#quoteFound -> {literal(bool(row['quote_found']))}"
+                             f"dr#quote -> {literal(row['quote'])}; dr#quoteFound -> {literal(bool(row['quote_found']))}; "
+                             f"dr#valueInQuote -> {literal(row['key'] in links or value_in_quote(row['value'], row['quote']))}; "
+                             f"dr#hedgedOrNegated -> {literal(hedged_or_negated(row['quote'], message['source_text']))}"
                              + (f"; dr#valueNumber -> {int(row['value'])}" if day and re.fullmatch(r"-?[0-9]{1,6}", row["value"]) else "")
                              + (f"; dr#basis -> {literal(row['basis'])}" if row.get("basis") else "")
                              + "].")

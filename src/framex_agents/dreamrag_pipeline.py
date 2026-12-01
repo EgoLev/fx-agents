@@ -400,7 +400,7 @@ def remember_message(db, profile, text, binary, provider, *, speaker="me", said=
             else:
                 result, _ = memory.remember(db, message, f"row{n}", binding, {
                     "key": str(row.get("slot", "")), "value": str(row.get("value", "")), "quote": quote}, binary,
-                    about=str(row.get("subject", "")).lower() or speaker)
+                    about=str(row.get("subject", "")).lower())  # Stream 3: no default to the speaker
             decided.append(row | {"quoteFound": bool(quote) and quote in text, "accepted": result["accepted"],
                                   "reason": result["reason"]})
         except Refused as exc:
