@@ -25,6 +25,7 @@ import json
 from pathlib import Path
 import re
 import time
+import unicodedata
 import uuid
 
 from framex import Client
@@ -149,11 +150,13 @@ def new_record(question):
 
 
 def answer_question(memory, router, question, it, call, *, today, derived=(), search=None, qid="q", record=None,
-                    cite_always=True):
+                    cite_always=True, sensitive=()):
     """Router and routes for one interpreted question (it). memory and router are Timed FrameX sessions; search
     is ① ② ④ of route 3: search(question) -> ([(uN, score)] in the order to show, {uN: message}, ms).
     Returns the answer with its trace (record, updated in place when given). cite_always: run the citation check
-    also for an answer that cites nothing (the benchmark's rules strategy checks only answers with citations)."""
+    also for an answer that cites nothing (the benchmark's rules strategy checks only answers with citations).
+    sensitive: the slots the profile marks sensitive; count and history read raw memories, so they withhold these
+    for a person who is not in focus (dr#inFocus), as the exact route does through the view."""
     record = record if record is not None else new_record(question)
     record["interpretation"] = record.get("interpretation") or it
     before = memory.ms + router.ms
@@ -169,6 +172,10 @@ def answer_question(memory, router, question, it, call, *, today, derived=(), se
             _exact(memory, router, qid, it, derived, record)
         elif route == "steps":
             _steps(memory, router, qid, it, record)
+        elif route == "count":
+            _count(memory, router, qid, it, derived, record, sensitive)
+        elif route == "history":
+            _history(memory, router, qid, it, derived, record, sensitive)
         elif route == "episodes":
             _episodes(memory, router, qid, it, question, call, record)
         elif route == "search":
@@ -235,6 +242,168 @@ def _exact(memory, router, qid, it, derived, record):
                       answer=f"Statements about {person}'s {slot} contradict; the memory asks for clarification.")
     elif outcome == "unknown":
         record.update(status="unknown", answer="The memory does not say.")
+
+
+# ---- Routes 4 and 5 · count and history: what the memory already knows about what was said ----
+# Both read the statements themselves (accepted memories, live and archived by a dream), not the current view, so
+# they need no answer model. Wording per slot is data; a slot without an entry gets a text built from its name.
+PHRASES = {  # slot: (count: "<person> said N times that ...", history: "Before that, <person> ... <value>")
+    "livesIn": ("they live in {v}", "lived in {v}"), "worksAt": ("they work at {v}", "worked at {v}"),
+    "likes": ("they like {v}", "liked {v}"), "birthday": ("their birthday is {v}", "had the birthday {v}")}
+WITHHELD = "The memory does not say."
+
+
+def _fold(text):
+    """Case and accents folded, so Opera, opera and Zürich, zurich compare equal."""
+    text = unicodedata.normalize("NFKD", str(text)).encode("ascii", "ignore").decode().lower()
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", text).split())
+
+
+def _words(slot):
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", slot).replace("_", " ").lower()
+
+
+def _uid_key(uid):
+    return int(uid[1:]) if re.fullmatch(r"u\d+", uid) else 0
+
+
+def _is_evidence(row, purpose):
+    """The one place that decides which statements count as evidence for count and history. Today every accepted
+    statement does. TODO(Stream 1): skip statements the authority rules outrank (dr#outranked, not dr#selfSaid), so a
+    rumour can never become "the previous city". Archived rows would need that verdict kept in archive.fx."""
+    return True
+
+
+def _statements(memory, person, slot):
+    """Every statement of person about slot that still counts: accepted memories and the outdated ones a dream
+    archived (their source must still be active), oldest first: [{id, uid, value, by, said, archived}]."""
+    found, base = {}, f"dr#about -> {person}; dr#slot -> slot#{slot}; dr#value -> ?V; dr#of -> ?U; dr#saidBy -> ?B; dr#validFrom -> ?T"
+    for goal, archived in ((f"?M:dr#Memory[{base}]", False),
+                           (f'?M:dr#Archived[dr#archive -> "outdated"; {base}] AND ?U[dr#active -> true]', True)):
+        for b in memory.query(goal).get("bindings", []):
+            found[str(decode(b["M"]))] = {"id": str(decode(b["M"])), "uid": str(decode(b["U"])), "value": str(decode(b["V"])),
+                                         "by": str(decode(b["B"])), "said": str(decode(b["T"])), "archived": archived}
+    return sorted(found.values(), key=lambda r: (r["said"], _uid_key(r["uid"]), r["id"]))
+
+
+def _recall_context(memory, it, derived, sensitive):
+    """Shared checks of count and history: (status, message). status is "ok", "none" (withheld) or "incomplete"."""
+    person, slot = it["person"], it["slot"]
+    if not (NAME.fullmatch(person) and NAME.fullmatch(slot)) or slot in derived:
+        return "incomplete", "I can only count or look back at things people said themselves, not at derived values."
+    known = memory.query(f"?X:dr#Person[dr#name -> {literal(person)}]").get("bindings", [])
+    declared = memory.query(f"?S:dr#Slot[dr#name -> {literal(slot)}]").get("bindings", [])
+    if not known or not declared:
+        return "incomplete", "Tell me whom and which kind of statement you mean."
+    if slot in sensitive and memory.query(f"{person}[dr#inFocus -> true]")["status"] != "true":
+        return "none", WITHHELD  # the exact route withholds a sensitive slot of someone the request does not name
+    return "ok", ""
+
+
+def _finish(router, qid, record, status, message):
+    """No answer: the rules turn the status (none, incomplete) into the outcome unknown; the message says why."""
+    record["outcome"] = _outcome(router, qid, f"{qid}[dr#recallStatus -> {literal(status)}].")
+    record.update(status="unknown", answer=message)
+
+
+def _count(memory, router, qid, it, derived, record, sensitive=()):
+    """Route 4 · count: how many times did the person say it? The person's own statements (said by the person, also
+    in a single-user profile), distinct messages, folded spelling; every counted message is cited. Never said ->
+    unknown (open world), not "0"."""
+    person, slot, value = it["person"], it["slot"], it["value"].strip()
+    status, message = _recall_context(memory, it, derived, sensitive)
+    if status == "ok" and not value:
+        status, message = "incomplete", "Tell me what to count, for example: how many times did Carol say she likes opera?"
+    if status != "ok":
+        return _finish(router, qid, record, status, message)
+    wanted = _fold(value)
+    mine = [r for r in _statements(memory, person, slot) if _is_evidence(r, "count") and r["by"] == person
+            and _fold(r["value"]) == wanted]
+    counted = {}
+    for r in mine:
+        counted.setdefault(r["uid"], r)
+    uids = sorted(counted, key=_uid_key)
+    if not uids:
+        return _finish(router, qid, record, "none", f"The memory holds no statement by {person.capitalize()} about {value}.")
+    n = len(uids)
+    phrase = PHRASES[slot][0].format(v=value) if slot in PHRASES else f"{_words(slot)} is {value}"
+    record["outcome"] = _outcome(router, qid, f"{qid}[dr#recallStatus -> \"found\"].")
+    proof = [f"{person} said it in {n} message(s) ({', '.join(uids)}): " + "; ".join(
+        f"{u} on {counted[u]['said'][:10]}{' (archived)' if counted[u]['archived'] else ''}" for u in uids)]
+    for u in uids[:2]:
+        if not counted[u]["archived"]:
+            proof.append(memory.explain(f"{counted[u]['id']}:dr#Memory"))
+    record.update(status="answered", values=[str(n)], cites=uids, shown=uids, proof="\n\n".join(
+        p if isinstance(p, str) else json.dumps(p) for p in proof)[:PROOF_LIMIT],
+        answer=f"{person.capitalize()} said {n} time{'s' if n != 1 else ''} that {phrase} ({', '.join(uids)}).")
+
+
+def _runs(rows):
+    """Rows grouped by their date (a date with two different values is a tie), as [(said, {folded: rows})] in order."""
+    groups = []
+    for r in rows:
+        if not groups or groups[-1][0] != r["said"]:
+            groups.append((r["said"], {}))
+        groups[-1][1].setdefault(_fold(r["value"]), []).append(r)
+    return groups
+
+
+def _history(memory, router, qid, it, derived, record, sensitive=()):
+    """Route 5 · history: what the slot was before the named value (or, with none named, before the current one).
+    The person's own statements decide when there are any, otherwise all statements. Consecutive repeats of a value
+    are one run; a date with two different values never gets an order (conflict). The answer names the earlier value
+    only; both messages are cited."""
+    person, slot, value = it["person"], it["slot"], it["value"].strip()
+    status, message = _recall_context(memory, it, derived, sensitive)
+    if status == "ok" and memory.query(f"slot#{slot}[dr#functional -> true]")["status"] != "true":
+        status, message = "incomplete", "Only a slot with one current value has a before: ask about a place or an employer."
+    if status != "ok":
+        return _finish(router, qid, record, status, message)
+    rows = [r for r in _statements(memory, person, slot) if _is_evidence(r, "history")]
+    rows = [r for r in rows if r["by"] == person] or rows  # prefer what the person said about themselves
+    groups = _runs(rows)
+    if value:  # the latest date on which the named value was stated
+        target = max((i for i, (_, values) in enumerate(groups) if _fold(value) in values), default=None)
+    else:
+        target = len(groups) - 1 if groups else None
+    if target is None:
+        return _finish(router, qid, record, "none", f"The memory holds no statement by {person.capitalize()} naming {value}.")
+
+    def tie(index):
+        said, values = groups[index]
+        return {"said": said[:10], "values": {k: [r["value"] for r in rs][0] for k, rs in values.items()},
+                "uids": sorted({r["uid"] for rs in values.values() for r in rs}, key=_uid_key)}
+
+    def conflict(index):
+        t = tie(index)
+        parts = [f"{v} ({', '.join(sorted({r['uid'] for r in groups[index][1][k]}, key=_uid_key))})" for k, v in t["values"].items()]
+        record["outcome"] = _outcome(router, qid, f"{qid}[dr#recallStatus -> \"conflict\"].")
+        record.update(status="conflict", sources=t["uids"], cites=[], shown=[],
+                      answer=f"Statements about {person.capitalize()}'s {_words(slot)} on {t['said']} contradict: "
+                             + " and ".join(parts) + "; the memory asks for clarification.")
+
+    if len(groups[target][1]) > 1:
+        return conflict(target)
+    start = target
+    while start > 0 and len(groups[start - 1][1]) == 1 and next(iter(groups[start - 1][1])) == next(iter(groups[target][1])):
+        start -= 1
+    if start == 0:
+        return _finish(router, qid, record, "none", f"The memory holds no earlier {_words(slot)} of {person.capitalize()}.")
+    if len(groups[start - 1][1]) > 1:
+        return conflict(start - 1)
+    before = next(iter(groups[start - 1][1].values()))[-1]
+    moved = next(iter(groups[start][1].values()))[0]
+    shown = sorted({before["uid"], moved["uid"]}, key=_uid_key)
+    old = before["value"][:1].upper() + before["value"][1:]
+    text = (f"{person.capitalize()} " + PHRASES[slot][1].format(v=old)) if slot in PHRASES         else f"{person.capitalize()}'s {_words(slot)} was {old}"
+    record["outcome"] = _outcome(router, qid, f"{qid}[dr#recallStatus -> \"found\"].")
+    proof = [f"{before['uid']} ({before['said'][:10]}{', archived' if before['archived'] else ''}): {before['value']}; "
+             f"then {moved['uid']} ({moved['said'][:10]}{', archived' if moved['archived'] else ''}): {moved['value']}"]
+    if not before["archived"]:
+        proof.append(memory.explain(f"{before['id']}:dr#Memory"))
+    record.update(status="answered", values=[before["value"]], cites=shown, shown=shown, proof="\n\n".join(
+        p if isinstance(p, str) else json.dumps(p) for p in proof)[:PROOF_LIMIT],
+        answer=f"Before that, {text} ({before['uid']}).")
 
 
 def _steps(memory, router, qid, it, record):
@@ -446,6 +615,7 @@ def answer(db, profile, question, binary, provider, *, request=None, task=None, 
         mem = Timed(client)
         with open_router(binary, mem, fallback=stored.get("fallback", "strict")) as raw_router:
             answer_question(mem, Timed(raw_router), question, it, call, today=dreamrag.today(),
-                            derived=set(stored.get("derived", {})), search=search, record=record)
+                            derived=set(stored.get("derived", {})), search=search, record=record,
+                            sensitive=set(stored.get("sensitive", [])))
     record["version"] = VERSION
     return record

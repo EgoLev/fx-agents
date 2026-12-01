@@ -22,6 +22,12 @@ closed slot dr#shown. closed slot dr#citesSome. closed slot dr#hasUncited.
 // Episode route: an open question about a person who has episodes from dreaming.
 ?Q[dr#primary -> "episodes"] <- ?Q:dr#Question[dr#kind -> "open"; dr#personText -> ?N]
     AND ?X:dr#Person[dr#name -> ?N; dr#hasEpisode -> true].
+// Route 4 · count and Route 5 · history: how many times someone said something, and what a value was before another.
+// Same gate as the exact route (a known person and a known slot); anything else falls through as before.
+?Q[dr#primary -> "count"] <- ?Q:dr#Question[dr#kind -> "count"; dr#personText -> ?N; dr#slotText -> ?SN]
+    AND ?X:dr#Person[dr#name -> ?N] AND ?V:dr#ViewSlot[dr#name -> ?SN].
+?Q[dr#primary -> "history"] <- ?Q:dr#Question[dr#kind -> "history"; dr#personText -> ?N; dr#slotText -> ?SN]
+    AND ?X:dr#Person[dr#name -> ?N] AND ?V:dr#ViewSlot[dr#name -> ?SN].
 ?Q[dr#hasPrimary -> true] <- ?Q[dr#primary -> ?P].
 ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].
 // Route 3 · search: everything else, when the strategy has a search (dr#config[dr#episodic -> true]).
@@ -42,6 +48,12 @@ closed slot dr#shown. closed slot dr#citesSome. closed slot dr#hasUncited.
 ?Q[dr#outcome -> "answered"] <- ?Q[dr#route -> "steps"; dr#stepsFound -> true] AND NOT ?Q[dr#procUnclear -> true].
 ?Q[dr#outcome -> "conflict"] <- ?Q[dr#route -> "steps"; dr#procUnclear -> true].
 ?Q[dr#outcome -> "unknown"] <- ?Q[dr#route -> "steps"] AND NOT ?Q[dr#stepsFound -> true].
+// Count and history: Python adds dr#recallStatus (found, none, incomplete, conflict). Nothing found is unknown in every
+// mode: these routes never fall back to a model's guess.
+?Q[dr#outcome -> "answered"] <- ?Q[dr#route -> ?R; dr#recallStatus -> "found"] AND (?R = "count" OR ?R = "history").
+?Q[dr#outcome -> "conflict"] <- ?Q[dr#route -> ?R; dr#recallStatus -> "conflict"] AND (?R = "count" OR ?R = "history").
+?Q[dr#outcome -> "unknown"] <- ?Q[dr#route -> ?R; dr#recallStatus -> "none"] AND (?R = "count" OR ?R = "history").
+?Q[dr#outcome -> "unknown"] <- ?Q[dr#route -> ?R; dr#recallStatus -> "incomplete"] AND (?R = "count" OR ?R = "history").
 // Episodes: the model picked at least one of the person's episodes by id; otherwise search.
 ?Q[dr#outcome -> "answered"] <- ?Q[dr#route -> "episodes"; dr#episodesFound -> true].
 ?Q[dr#outcome -> "fallback"] <- ?Q[dr#route -> "episodes"] AND NOT ?Q[dr#episodesFound -> true] AND dr#config[dr#episodic -> true].
