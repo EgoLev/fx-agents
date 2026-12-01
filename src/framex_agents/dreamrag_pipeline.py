@@ -254,9 +254,12 @@ WITHHELD = "The memory does not say."
 
 
 def _fold(text):
-    """Case and accents folded, so Opera, opera and Zürich, zurich compare equal."""
-    text = unicodedata.normalize("NFKD", str(text)).encode("ascii", "ignore").decode().lower()
-    return " ".join(re.sub(r"[^a-z0-9]+", " ", text).split())
+    """Case and accents folded, so Opera, opera and Zürich, zurich compare equal. Letters of other scripts stay (they are
+    not accents), and a value that is nothing but punctuation compares as itself, so no two values fold to the same
+    empty text."""
+    text = unicodedata.normalize("NFKC", str(text)).casefold()
+    plain = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+    return " ".join(re.sub(r"[\W_]+", " ", plain).split()) or text.strip()
 
 
 def _words(slot):
@@ -290,7 +293,7 @@ def _recall_context(memory, it, derived, sensitive):
     """Shared checks of count and history: (status, message). status is "ok", "none" (withheld) or "incomplete"."""
     person, slot = it["person"], it["slot"]
     if not (NAME.fullmatch(person) and NAME.fullmatch(slot)) or slot in derived:
-        return "incomplete", "I can only count or look back at things people said themselves, not at derived values."
+        return "incomplete", "I can only count or look back at what a person said about a stored slot, not at a derived value."
     known = memory.query(f"?X:dr#Person[dr#name -> {literal(person)}]").get("bindings", [])
     declared = memory.query(f"?S:dr#Slot[dr#name -> {literal(slot)}]").get("bindings", [])
     if not known or not declared:
@@ -356,7 +359,7 @@ def _history(memory, router, qid, it, derived, record, sensitive=()):
     person, slot, value = it["person"], it["slot"], it["value"].strip()
     status, message = _recall_context(memory, it, derived, sensitive)
     if status == "ok" and memory.query(f"slot#{slot}[dr#functional -> true]")["status"] != "true":
-        status, message = "incomplete", "Only a slot with one current value has a before: ask about a place or an employer."
+        status, message = "incomplete", "Only a slot that holds one value at a time has a before; this one holds several."
     if status != "ok":
         return _finish(router, qid, record, status, message)
     rows = [r for r in _statements(memory, person, slot) if _is_evidence(r, "history")]
@@ -388,7 +391,7 @@ def _history(memory, router, qid, it, derived, record, sensitive=()):
     while start > 0 and len(groups[start - 1][1]) == 1 and next(iter(groups[start - 1][1])) == next(iter(groups[target][1])):
         start -= 1
     if start == 0:
-        return _finish(router, qid, record, "none", f"The memory holds no earlier {_words(slot)} of {person.capitalize()}.")
+        return _finish(router, qid, record, "none", f"The memory holds no value of {_words(slot)} before that for {person.capitalize()}.")
     if len(groups[start - 1][1]) > 1:
         return conflict(start - 1)
     before = next(iter(groups[start - 1][1].values()))[-1]

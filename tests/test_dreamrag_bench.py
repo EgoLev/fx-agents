@@ -254,6 +254,7 @@ class ReplayTests(unittest.TestCase):
         runs = sorted((BENCH / "runs").glob("S_*.json"))
         self.assertTrue(runs, "no bundled runs")
         questions = {q["qid"]: q for q in datamemory.load_dataset(BENCH / "datasets" / "S")[1]}
+        asserted = 0  # count/previous answers checked against the new routes: at least one, or the branch is vacuous
         for path in runs:
             recorded = json.loads(path.read_text(encoding="utf-8"))
             c = recorded["config"]
@@ -279,7 +280,9 @@ class ReplayTests(unittest.TestCase):
                     self.assertEqual(r["grade"], "correct", (path.name, r["qid"], r["answer"]))
                     self.assertEqual(r["route"], "count" if r["type"] == "count" else "history")
                     self.assertEqual(len(r["model_calls"]), 1, "only the interpretation call remains")
+                    asserted += 1
             self.assertLessEqual(again["summary"]["cost_usd"], recorded["summary"]["cost_usd"] + 1e-9, path.name)
+        self.assertGreater(asserted, 0, "no count/previous question was checked")
 
 
 if __name__ == "__main__":

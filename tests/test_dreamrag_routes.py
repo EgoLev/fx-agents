@@ -664,5 +664,55 @@ class DatasetRegressionTests(unittest.TestCase):
         self.check("L", False, max_matches=50_000_000)
 
 
+class ReviewFollowUpTests(RecordMixin, unittest.TestCase):
+    """Gaps a reviewer found after the first version: values in other scripts or punctuation, history on a slot with
+    several values, forgetting together with a dream."""
+
+    def test_values_in_other_scripts_and_punctuation_are_not_merged(self):
+        t = Talk()
+        t.like("carol", day(1), "I like Москва.", "Москва")
+        t.like("carol", day(2), "I like Париж.", "Париж")
+        t.like("carol", day(3), "I like !!!.", "!!!")
+        t.like("carol", day(4), "I like Москва.", "Москва")
+        with Env(t.items) as env:
+            counts = {v: env.ask("count", "carol", "likes", v)["values"] for v in ("Москва", "Париж", "!!!", "???")}
+            unknown = env.ask("count", "carol", "likes", "???")
+        self.assertEqual({v: c for v, c in counts.items() if v != "???"}, {"Москва": ["2"], "Париж": ["1"], "!!!": ["1"]})
+        self.assertUnknown(unknown)  # "???" was never said; it is not "!!!"
+
+    def test_history_over_employers_in_other_scripts(self):
+        t = Talk()
+        for n, employer in enumerate(("Яндекс", "Сбер", "Озон")):
+            t.works("bob", day(n + 1), employer)
+        with Env(t.items) as env:
+            self.assertEqual(env.ask("history", "bob", "worksAt", "Озон")["values"], ["Сбер"])
+            self.assertEqual(env.ask("history", "bob", "worksAt", "Сбер")["values"], ["Яндекс"])
+
+    def test_history_of_a_slot_with_several_values_is_refused_not_guessed(self):
+        t = Talk()
+        t.like("carol", day(1), "I like opera.", "opera")
+        t.like("carol", day(2), "I like jazz.", "jazz")
+        with Env(t.items) as env:
+            record = env.ask("history", "carol", "likes", "jazz")
+        self.assertUnknown(record, route="history")
+        self.assertIn("several", record["answer"])
+        self.assertEqual((record["values"], record["cites"]), ([], []))
+
+    def test_a_forgotten_source_is_excluded_after_a_dream(self):
+        t = Talk()
+        t.works("bob", day(1), "Migros")
+        t.works("bob", day(2), "Coop", "I just joined Coop.")
+        t.works("bob", day(3), "Emmi", "I just joined Emmi.")
+        t.filler(50, day(10))
+        with Env(t.items, dream_it=True, forget=["u2"]) as env:
+            self.assertEqual(env.ask("history", "bob", "worksAt", "Emmi")["values"], ["Migros"])  # Coop is gone
+            self.assertUnknown(env.ask("count", "bob", "worksAt", "Coop"))
+
+    def test_a_person_or_slot_that_is_not_an_identifier_is_not_looked_up(self):
+        with Env(Talk().items or [{"uid": "u1", "date": day(1), "speaker": "alice", "text": "Ok.", "gold_rows": [], "tags": []}]) as env:
+            record = env.ask("count", "Alice", "likes", "tea", search=empty_search, call=allow_call)
+        self.assertNotEqual(record["route"], "count")  # the router needs a lowercase known person: search takes it
+
+
 if __name__ == "__main__":
     unittest.main()
