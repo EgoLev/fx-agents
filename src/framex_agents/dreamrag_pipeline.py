@@ -39,6 +39,7 @@ PROMPT_DIR = Path(__file__).parent / "prompts/dreamrag"
 PROMPTS = {"answer": "answer-1", "interpret": "interpret-1", "summarize": "summarize-1", "extract": "extract-1",
            "dream": "dream-1", "select": "select-1"}
 PROOF_LIMIT = 8192
+FIRST_PERSON = ("i", "me", "my", "myself", "mine", "ich", "mir", "mich", "mein")  # an interpreted person that means the speaker
 KINDS = ("fact", "list", "history", "count", "procedure", "open")
 NAME = re.compile(r"[a-z][A-Za-z0-9_]{0,47}")  # a person or slot as an identifier (alice, livesIn, lives_in)
 # The slots the original prompts name (the benchmark's datasets); other profiles get theirs instead.
@@ -161,6 +162,9 @@ def answer_question(memory, router, question, it, call, *, today, derived=(), se
     for a person who is not in focus (dr#inFocus), as the exact route does through the view."""
     record = record if record is not None else new_record(question)
     record["interpretation"] = record.get("interpretation") or it
+    if str(it.get("person", "")).strip().lower() in FIRST_PERSON:  # "Where do I live?": the speaker is `me` (the agent's own requests are `me`)
+        record["resolved_person"] = "me"
+        it = dict(it, person="me")
     before = memory.ms + router.ms
     router.request("add", file=qid, source=(
         f"{qid}:dr#Question[dr#kind -> {literal(it['kind'])}; dr#personText -> {literal(it['person'])}; "

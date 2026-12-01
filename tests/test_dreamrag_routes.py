@@ -1021,5 +1021,31 @@ class ReadableSlotNameTests(RecordMixin, unittest.TestCase):
         self.assertIn(core._key("works_at"), core.PHRASES)
 
 
+class FirstPersonTests(RecordMixin, unittest.TestCase):
+    """Follow-up RO-4: an interpreted person "I", "my" or "me" is the speaker, `me`, before routing."""
+
+    ME = 'me:dr#Person[dr#name -> "me"].\n'
+
+    def test_i_my_me_are_resolved_to_me(self):
+        t = Talk()
+        t.like("me", day(1), "I like opera.", "opera")
+        t.like("me", day(2), "I really enjoy opera.", "opera")
+        t.lives("me", day(3), "basel")
+        with Env(t.items, extra_rules=self.ME) as env:
+            for word in ("I", "i", "me", "my", "myself", "ich"):
+                record = env.ask("count", word, "likes", "opera")
+                self.assertEqual((record["route"], record["values"], record["resolved_person"]), ("count", ["2"], "me"), (word, record))
+            home = env.ask("fact", "I", "livesIn")
+        self.assertEqual((home["route"], home["values"]), ("exact", ["basel"]), home)
+        self.assertEqual(home["interpretation"]["person"], "I")  # the record still shows what the model said
+
+    def test_without_a_me_in_the_memory_nothing_changes(self):
+        t = Talk()
+        t.like("carol", day(1), "I like opera.", "opera")
+        with Env(t.items) as env:
+            record = env.ask("count", "I", "likes", "opera", call=allow_call, search=empty_search)
+        self.assertEqual(record["route"], "search", record)  # an unknown person falls through, as before
+
+
 if __name__ == "__main__":
     unittest.main()
