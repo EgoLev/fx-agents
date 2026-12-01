@@ -579,7 +579,7 @@ class RouterTests(unittest.TestCase):
 
 # ---- sensitive slots ------------------------------------------------------------------------------------------------------
 @contextlib.contextmanager
-def sensitive_env(focus):
+def sensitive_env(focus, contested=False):
     """A profile with the sensitive slot health (open people), journal and memory rules in one session; focus names
     the people the current request is about ("all" and [] are the other two cases of journal_source). health is a
     one-value slot: history is routed only for a one-value slot."""
@@ -590,6 +590,9 @@ def sensitive_env(focus):
     t.say("alice", day(4), "I live in Zurich.", row("alice", "lives_in", "zurich", "live in Zurich"))
     t.say("alice", day(5), "I live in Zurich.", row("alice", "lives_in", "zurich", "live in Zurich"))
     t.say("bob", day(6), "I have asthma.", row("bob", "health", "asthma", "have asthma"))
+    if contested:  # two people say different things about alice's health on the same day
+        t.say("alice", day(8), "I have gout.", row("alice", "health", "gout", "have gout"))
+        t.say("bob", day(8), "Alice has shingles.", row("alice", "health", "shingles", "has shingles"))
     rows = datamemory.extraction(t.items, "gold")
     spoken = [datamemory.message(u, n) for n, u in enumerate(t.items, 1)]
     claims = [c for u in t.items for c in datamemory.proposals(u, rows[u["uid"]])[0]]
@@ -629,6 +632,31 @@ class SensitiveSlotTests(RecordMixin, unittest.TestCase):
                                  ("count", "answered", ["2"], ["u1", "u2"]), record)
                 record = ask("history", "alice", "health", "migraine")
                 self.assertEqual((record["status"], record["values"]), ("answered", ["flu"]), record)
+
+
+class ConflictAnswerTests(RecordMixin, unittest.TestCase):
+    """Follow-up UX-1: a conflict names each competing value with who said it, when, and in which message."""
+
+    def test_the_conflict_answer_names_values_speakers_and_dates(self):
+        t = Talk()
+        t.lives("carol", day(1), "zurich")
+        t.report("hanna", "carol", day(1), "bern")
+        with Env(t.items) as env:
+            record = env.ask("fact", "carol", "livesIn", call=no_call)
+        self.assertEqual((record["route"], record["status"], record["outcome"]), ("exact", "conflict", "conflict"), record)
+        for part in ("zurich (said by carol on 2026-01-02, u1)", "bern (said by hanna on 2026-01-02, u2)", "Which one is right?"):
+            self.assertIn(part, record["answer"])
+        self.assertEqual(record["sources"], ["u1", "u2"])
+        self.assertEqual(record["values"], [])
+
+    def test_a_contested_sensitive_slot_names_nothing_for_a_person_out_of_focus(self):
+        with sensitive_env(focus=["bob"], contested=True) as ask:
+            out = ask("fact", "alice", "health")
+        self.assertEqual(out["status"], "conflict", out)
+        for secret in ("gout", "shingles", "flu", "migraine"):
+            self.assertNotIn(secret, out["answer"])
+        with sensitive_env(focus=["alice"], contested=True) as ask:
+            self.assertIn("gout", ask("fact", "alice", "health")["answer"])
 
 
 # ---- the bundled datasets ------------------------------------------------------------------------------------------------

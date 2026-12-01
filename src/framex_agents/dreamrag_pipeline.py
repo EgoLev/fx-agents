@@ -171,7 +171,7 @@ def answer_question(memory, router, question, it, call, *, today, derived=(), se
         route = routes[0] if routes else "none"
         record["route"] = route
         if route == "exact":
-            _exact(memory, router, qid, it, derived, record)
+            _exact(memory, router, qid, it, derived, record, sensitive)
         elif route == "steps":
             _steps(memory, router, qid, it, record)
         elif route == "count":
@@ -216,7 +216,7 @@ def _uids(text):
     return sorted(set(re.findall(r"\b(u\d+)\b", text)), key=lambda u: int(u[1:]))
 
 
-def _exact(memory, router, qid, it, derived, record):
+def _exact(memory, router, qid, it, derived, record, sensitive=()):
     """Route 1 · exact: FrameX queries the current view; Python writes the answer. Never said -> unknown;
     conflict -> please clarify; sources from the proof."""
     person, slot, value = it["person"], it["slot"], it["value"].strip()
@@ -239,9 +239,16 @@ def _exact(memory, router, qid, it, derived, record):
         record["shown"] = record["cites"]
     elif outcome == "conflict":
         found = memory.query(f"?M[dr#conflicted -> true; dr#about -> {person}; dr#slot -> slot#{slot}] AND "
-                             "?M[dr#of -> ?U]").get("bindings", [])
-        record.update(status="conflict", sources=sorted({decode(b["U"]) for b in found}, key=lambda u: int(u[1:])),
-                      answer=f"Statements about {person}'s {slot} contradict; the memory asks for clarification.")
+                             "?M[dr#of -> ?U; dr#value -> ?V; dr#saidBy -> ?B; dr#validFrom -> ?T]").get("bindings", [])
+        sources = sorted({decode(b["U"]) for b in found}, key=_uid_key)
+        answer = f"Statements about {person}'s {slot} contradict; the memory asks for clarification."
+        if found and not (slot in sensitive and memory.query(f"{person}[dr#inFocus -> true]")["status"] != "true"):
+            said = sorted({(str(decode(b["T"])), _uid_key(decode(b["U"])), str(decode(b["U"])), str(decode(b["V"])),
+                            str(decode(b["B"]))) for b in found})
+            parts = [f"{value} (said by {by} on {when[:10]}, {uid})" for when, _, uid, value, by in said]
+            answer = (f"{person.capitalize()}'s {_words(slot)} is contested: " + " and ".join(parts)
+                      + ". Which one is right?")
+        record.update(status="conflict", sources=sources, answer=answer)
     elif outcome == "unknown":
         record.update(status="unknown", answer="The memory does not say.")
 
