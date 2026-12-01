@@ -137,6 +137,70 @@ The after runs replay offline, because their new calls are recorded in `evaluati
 - **Windows note:** run the benchmark on Linux, WSL or Docker. On Windows, Python reads files as cp1252, which garbles
   non-ASCII prompts («Zürich»), so recorded calls don't match, and the agent itself doesn't start.
 
+## Part B · Stream 4: "Forget means forget": privacy and control
+
+**Owner:** Wee Siang · **Developed on branch:** [`stream4-privacy`](https://github.com/EgoLev/fx-agents/tree/stream4-privacy) · **Categories:** 5 Privacy & control, 2 Trust & explainability, 6 UX / UI
+
+### The problem (Part A findings PR-1 to PR-6, RO-3)
+
+Forgetting only marked a message inactive. Its text, quotes and embedding stayed in SQLite, `journal.fx`,
+`report.md` and the vector table (confirmed live), and it needed an internal `source_<id>`: the `u1` an answer cites
+was refused with «unknown memory source». Withdrawn requests could still reach the model through session search
+and conversation history. The forget request itself («Forget that my therapist is Dr Meier») stayed searchable.
+Sensitive messages were hidden only while the person had a *current* sensitive value. Our audit showed that
+forgetting one sensitive fact exposed another, a rejected one. `/forget` and `/reset` skipped the write-permission check.
+
+### What we changed
+
+| Feature | Where | What it does |
+|---|---|---|
+| **Forget by what the user sees** (PR-4) | `memory.py` | `forget` accepts `u3` (as answers cite it), `claim_…` or `source_…`. `--dry-run` lists the facts, steps and episodes that would go with it (PR-8). |
+| **Purge** (PR-2) | `memory.py`, `service.py`, `static/memory.js` | `--purge` / «Delete permanently» / Start over with purge: text, quotes and values become `[purged DATE: sha256 …]`, the embedding is deleted, view snapshots and change payloads are redacted, the mirrors are rewritten and the database is `VACUUM`ed. Ids, `uN`, speaker and date stay, so numbering and the journal order are unchanged. A value another live message holds is kept. It returns a receipt that also names what the memory doesn't own (agent task transcripts). Soft forget stays the default. |
+| **No re-reading forgotten text** (PR-3) | `session_retrieval.py`, `conversation_context.py`, `memory_actions.py` | Withdrawn requests are redacted in session search and conversation history. The agent's forget also withdraws its own forget request. |
+| **Sensitive sources** (PR-1) | `dreamrag.py`, `dreamrag_pipeline.py` (`answer()` hidden set only) | Messages of *every* sensitive proposal (current, outdated, in conflict, rejected) are withheld for people the request doesn't name. A first name two people share («Anna») names neither. |
+| **Permissions** (PR-5) | `service.py` | `/forget` and `/reset` need `allow_memory_write`. |
+| **Scoped archive reset** (PR-6) | `memory.py` | A forget resets only the dream archive of the same person and slot, not the whole archive. |
+| **Settings kept** (RO-3) | `memory.py`, `memory_rules.py` | `fallback`, `embedder`, `forgetting_days` and `procedures` survive init and rule edits. |
+| **Tests and audit** | `tests/test_privacy.py`, `reports/live/privacy_audit.py` | 10 new tests. One assertion in `test_dreamrag.py` was changed on purpose (forget no longer wipes the whole archive). |
+
+### Results (privacy audit: the real pipeline with a scripted model, offline, no key)
+
+| Check | Before | After: forget | After: `--purge` |
+|---|---|---|---|
+| Forget by the `u1` an answer cites | ❌ refused | ✅ | ✅ |
+| Places still holding a forgotten sentence (all SQLite columns, raw db + WAL, mirror files) | 6 | 6 (audit kept, by design) | **0** |
+| Embeddings of forgotten messages | 2 | 2 | **0** |
+| Rejected sensitive statement sent to the model for an unnamed person, after forgetting | ❌ sent | ✅ withheld | ✅ withheld |
+| M · hybrid benchmark | 31 / 8 / 11 | 31 / 8 / 11 | 31 / 8 / 11 (privacy changes no answer) |
+
+### Known limits and hand-offs
+
+- Purge doesn't delete the agent's own task transcripts (`tasks`, `events`, `calls`). The receipt names them.
+- A message with sensitive text but **no** extracted proposal isn't recognised as sensitive.
+- Part A's «sensitive slot unreachable via ask» (SA 5.9) was a misdiagnosis: focus works. `_exact()` treats an
+  interpreted value («surgery planned») as an exact yes/no match. Handed to Stream 2.
+- Stream 4 also edits `dreamrag.py` and `dreamrag_pipeline.py` (different functions from Stream 1), so merge after Stream 1.
+
+### Reproduce
+
+```sh
+git checkout stream4-privacy        # after uv sync and sh scripts/install-engine.sh
+uv run python reports/live/privacy_audit.py --out /tmp/after.json --purge   # 0 residual, vectors 0
+uv run python tests/test_privacy.py
+bin/framex-agents memory forget PROFILE u3 --reason "..." --dry-run | --purge
+```
+
+Full write-up: [`reports/stream4-privacy.md`](https://github.com/EgoLev/fx-agents/blob/stream4-privacy/reports/stream4-privacy.md).
+Full suite: 48 of 62 files plus `test_rule_editor`, `test_schedules` and `test_service` pass. The run was stopped
+before the last 11 files (none of them touch memory), so run `sh scripts/verify-agents.sh` before merging.
+
+### Coding agents and models used
+
+- **Coding agent:** Claude Code (Claude Opus 5.5) for the plan, the code, the tests, the privacy audit and this section.
+  Every number comes from a run we made.
+- **Model inside the system:** the audit and tests use a scripted model (no key). Earlier live checks used only
+  `openai/gpt-6-luna`.
+
 ## Documentation
 
 | Document | Content |
