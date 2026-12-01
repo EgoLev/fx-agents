@@ -260,6 +260,14 @@ PHRASES = {  # slot: (count: "<person> said N times that ...", history: "Before 
     "livesIn": ("they live in {v}", "lived in {v}"), "worksAt": ("they work at {v}", "worked at {v}"),
     "likes": ("they like {v}", "liked {v}"), "birthday": ("their birthday is {v}", "had the birthday {v}")}
 WITHHELD = "The memory does not say."
+CLIP = PROOF_LIMIT // 2  # answer_question joins the router's proofs with ours and clips at PROOF_LIMIT: stay well inside
+MARK = "\n[proof truncated]"
+
+
+def _clip(parts):
+    """The proof of a count or history answer, with an explicit marker when it had to be cut."""
+    text = "\n\n".join(p if isinstance(p, str) else json.dumps(p) for p in parts)
+    return text if len(text) <= CLIP else text[:CLIP - len(MARK)] + MARK
 
 
 def _fold(text):
@@ -342,11 +350,10 @@ def _count(memory, router, qid, it, derived, record, sensitive=()):
     record["outcome"] = _outcome(router, qid, f"{qid}[dr#recallStatus -> \"found\"].")
     proof = [f"{person} said it in {n} message(s) ({', '.join(uids)}): " + "; ".join(
         f"{u} on {counted[u]['said'][:10]}{' (archived)' if counted[u]['archived'] else ''}" for u in uids)]
-    for u in uids[:2]:
-        if not counted[u]["archived"]:
-            proof.append(memory.explain(f"{counted[u]['id']}:dr#Memory"))
-    record.update(status="answered", values=[str(n)], cites=uids, shown=uids, proof="\n\n".join(
-        p if isinstance(p, str) else json.dumps(p) for p in proof)[:PROOF_LIMIT],
+    live = next((u for u in uids if not counted[u]["archived"]), None)  # one representative memory; the header lists all
+    if live:
+        proof.append(memory.explain(f"{counted[live]['id']}:dr#Memory"))
+    record.update(status="answered", values=[str(n)], cites=uids, shown=uids, proof=_clip(proof),
         answer=f"{person.capitalize()} said {n} time{'s' if n != 1 else ''} that {phrase} ({', '.join(uids)}).")
 
 
@@ -377,7 +384,8 @@ def _history(memory, router, qid, it, derived, record, sensitive=()):
     else:
         target = len(groups) - 1 if groups else None
     if target is None:
-        return _finish(router, qid, record, "none", f"The memory holds no statement by {person.capitalize()} naming {value}.")
+        return _finish(router, qid, record, "none", f"The memory holds no statement for {person.capitalize()} naming {value}."
+                       if value else f"The memory holds no {_words(slot)} history for {person.capitalize()}.")
 
     def tie(index):
         said, values = groups[index]
@@ -404,15 +412,17 @@ def _history(memory, router, qid, it, derived, record, sensitive=()):
     before = next(iter(groups[start - 1][1].values()))[-1]
     moved = next(iter(groups[start][1].values()))[0]
     shown = sorted({before["uid"], moved["uid"]}, key=_uid_key)
-    old = before["value"][:1].upper() + before["value"][1:]
-    text = (f"{person.capitalize()} " + PHRASES[slot][1].format(v=old)) if slot in PHRASES         else f"{person.capitalize()}'s {_words(slot)} was {old}"
+    old = before["value"]
+    if old == old.lower():  # capitalise a plain lowercase value ("biel" -> "Biel"); leave "eBay" and "ABB" alone
+        old = old[:1].upper() + old[1:]
+    text = (f"{person.capitalize()} " + PHRASES[slot][1].format(v=old)) if slot in PHRASES \
+        else f"{person.capitalize()}'s {_words(slot)} was {old}"
     record["outcome"] = _outcome(router, qid, f"{qid}[dr#recallStatus -> \"found\"].")
     proof = [f"{before['uid']} ({before['said'][:10]}{', archived' if before['archived'] else ''}): {before['value']}; "
              f"then {moved['uid']} ({moved['said'][:10]}{', archived' if moved['archived'] else ''}): {moved['value']}"]
     if not before["archived"]:
         proof.append(memory.explain(f"{before['id']}:dr#Memory"))
-    record.update(status="answered", values=[before["value"]], cites=shown, shown=shown, proof="\n\n".join(
-        p if isinstance(p, str) else json.dumps(p) for p in proof)[:PROOF_LIMIT],
+    record.update(status="answered", values=[before["value"]], cites=shown, shown=shown, proof=_clip(proof),
         answer=f"Before that, {text} ({before['uid']}).")
 
 

@@ -91,3 +91,18 @@ Regression gate: for hybrid on M and L, plain and dream, current, rumour, confli
 6. History on a person with moves A, B, A (latest-run rule) and with the same date twice.
 7. `contextual` fallback: confirm no count/history question ever ends with outcome `fallback`.
 8. Replay: any search question whose `label_lines` changed would raise `NotRecorded` (none seen: errors 0, missing 0 on all 16 runs).
+
+## 9. Gemini implementation audit (of b893a04: "approve with changes", no blockers): findings 1-6
+
+| # | Finding | How it was resolved |
+|---|---|---|
+| 1 | History on multi-valued slots | Done in 44207dd, before the audit arrived: `router_facts()` states one `dr#FunctionalSlot` fact per functional slot and `dr#primary -> "history"` requires it, so `likes` history falls through to search in hybrid and to `none` in rules. Test: `test_history_of_a_slot_with_several_values_falls_through_to_search` covers both strategies; router outcome tests use a functional slot for history. After runs identical in grades and answers. |
+| 2 | Message for "nothing found" | Empty value: "The memory holds no <slot words> history for <Person>."; value named: "The memory holds no statement for <Person> naming <value>." (no "by <Person>": third-party rows can be the fallback). `HistoryNothingFoundTests`. |
+| 3 | Direct test of the `dr#active` guard on archived rows | `ArchivedGuardTests`: a hand-written journal with `u1` inactive and `u1_1:dr#Archived[...]`, plus an active archived row and a live memory; `_count` and `_history` exclude the inactive one. |
+| 4 | Capitalisation | The history answer capitalises the earlier value only when it is all lowercase ("biel" → "Biel", "eBay" stays). `HistoryCapitalisationTests`. |
+| 5 | Count proofs | The proof explains one representative live memory (the header line lists every counted uid); both routes clip at `CLIP = PROOF_LIMIT // 2` with an explicit `[proof truncated]` marker, so the shared clip in `answer_question` (Stream 3's area, untouched) never cuts our marker. The router's own derivation comes first in the final proof, then our header line. `ProofTests` (12 statements, 300 statements). |
+| 6 | Non-identifier slot | `NonIdentifierSlotTests` call `_recall_context` and `_count` directly with "has space", "Likes", "9lives", "a-b", "": status `incomplete` / record `unknown`, no exception. |
+
+Re-run after the fixes (M and L, hybrid and rules, plain and `--dream rules`): grades and answers identical to the previous after runs on all 8 runs (only proof text can differ).
+
+**`tests/test_dreamrag.py` was not run** (it imports `fcntl`; Windows, no WSL). It should be run on Linux or macOS before the final merge, together with `scripts/verify-agents.sh`. The route and bench tests (57 + 14) were run here with the engine 0.4.4.

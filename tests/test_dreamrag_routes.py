@@ -777,5 +777,172 @@ class StepsGateTests(RecordMixin, unittest.TestCase):
         self.assertEqual(record["model_calls"], [])
 
 
+# ---- Gemini audit findings 2-6 for the history and count routes ----------------------------------------------------------
+class HistoryNothingFoundTests(RecordMixin, unittest.TestCase):
+    """Finding 2: the answer of a history question with nothing found says what is missing, never "naming" an empty value."""
+
+    def check_unknown(self, record, answer):
+        self.assertEqual((record["route"], record["status"], record["outcome"]), ("history", "unknown", "unknown"), record)
+        self.assertEqual((record["values"], record["cites"]), ([], []), record)
+        self.assertEqual(record["answer"], answer)
+
+    def test_no_value_and_no_rows_for_the_person_and_slot(self):
+        t = Talk()
+        t.like("carol", day(1), "I like opera.", "opera")
+        t.works("alice", day(2), "Migros")
+        with Env(t.items) as env:
+            record = env.ask("history", "bob", "worksAt", "")  # bob never said anything about worksAt
+        self.assertNotIn("naming", record["answer"])
+        self.check_unknown(record, "The memory holds no works at history for Bob.")
+
+    def test_a_named_value_that_was_never_stated(self):
+        t = Talk()
+        t.works("bob", day(1), "Migros")
+        t.works("bob", day(2), "Coop", "I just joined Coop.")
+        with Env(t.items) as env:
+            record = env.ask("history", "bob", "worksAt", "Nowhere")
+        self.assertNotIn(" by ", record["answer"])
+        self.check_unknown(record, "The memory holds no statement for Bob naming Nowhere.")
+
+
+class ArchivedGuardTests(RecordMixin, unittest.TestCase):
+    """Finding 3: an archived row counts only while the message it came from is active (dr#active guard)."""
+
+    def build(self):
+        spoken = [
+            {"source": "u0", "uid": "u0", "task": "u0", "source_text": "I work at ABB.", "source_order": 0, "active": True,
+             "said": "2025-12-01", "speaker": "bob", "source_created": None},
+            {"source": "u1", "uid": "u1", "task": "u1", "source_text": "I work at Migros.", "source_order": 1, "active": False,
+             "said": "2026-01-01", "speaker": "bob", "source_created": None},
+            {"source": "u2", "uid": "u2", "task": "u2", "source_text": "I just joined Coop.", "source_order": 2, "active": True,
+             "said": "2026-02-01", "speaker": "bob", "source_created": None},
+        ]
+        claims = [{"id": "u2_1", "source": "u2", "about": "bob", "key": "worksAt", "value": "Coop", "quote": "joined Coop",
+                   "quote_found": True}]
+        journal = dreamrag.journal_source(claims, day=TODAY, spoken=spoken)
+        archive = "\n".join([
+            "world open.",
+            'u0_1:dr#Archived[dr#archive -> "outdated"; dr#of -> u0; dr#about -> bob; dr#slot -> slot#worksAt; '
+            'dr#value -> "ABB"; dr#validFrom -> "2025-12-01"; dr#saidBy -> bob; dr#superseded -> true].',
+            'u1_1:dr#Archived[dr#archive -> "outdated"; dr#of -> u1; dr#about -> bob; dr#slot -> slot#worksAt; '
+            'dr#value -> "Migros"; dr#validFrom -> "2026-01-01"; dr#saidBy -> bob; dr#superseded -> true].', ""])
+        return (datamemory.MEMORY_RULES.read_text(encoding="utf-8") + "\n" + datamemory.PROFILE.read_text(encoding="utf-8")
+                + "\n" + dataset.vocabulary(PEOPLE) + "\n" + journal + "\n" + archive)
+
+    @contextlib.contextmanager
+    def asking(self):
+        client = datamemory.EngineClient(BINARY)
+        mem = core.Timed(client)
+        client.load(self.build())
+        router = core.Timed(core.open_router(BINARY, mem, fallback="strict", episodic=True, client=datamemory.EngineClient))
+        try:
+            def ask(kind, value):
+                it = {"kind": kind, "person": "bob", "slot": "worksAt", "value": value, "procedure": ""}
+                return core.answer_question(mem, router, "Question?", it, no_call, today=TODAY, derived=set(), search=None,
+                                            qid="q1", record=None, cite_always=True)
+            yield ask
+        finally:
+            router.client.close()
+            client.close()
+
+    def test_an_archived_row_of_an_inactive_source_is_not_counted(self):
+        with self.asking() as ask:
+            self.assertUnknown(ask("count", "Migros"))  # u1 was forgotten
+            record = ask("count", "ABB")
+        self.assertEqual((record["status"], record["values"], record["cites"]), ("answered", ["1"], ["u0"]), record)
+
+    def test_history_skips_the_archived_row_of_an_inactive_source(self):
+        with self.asking() as ask:
+            record = ask("history", "Coop")
+        self.assertEqual((record["route"], record["status"], record["values"]), ("history", "answered", ["ABB"]), record)
+        self.assertIn("u0", record["cites"])
+        self.assertIn("u2", record["cites"])
+        self.assertNotIn("u1", record["cites"])
+
+
+class HistoryCapitalisationTests(RecordMixin, unittest.TestCase):
+    """Finding 4: the earlier value is capitalised in the sentence only when it is all lowercase."""
+
+    def test_a_mixed_case_value_keeps_its_case(self):
+        t = Talk()
+        t.works("bob", day(1), "eBay")
+        t.works("bob", day(2), "Coop", "I just joined Coop.")
+        with Env(t.items) as env:
+            record = env.ask("history", "bob", "worksAt", "Coop")
+        self.assertEqual((record["status"], record["values"]), ("answered", ["eBay"]), record)
+        self.assertIn("eBay", record["answer"])
+        self.assertNotIn("EBay", record["answer"])
+
+    def test_an_all_lowercase_value_is_capitalised_in_the_sentence_only(self):
+        t = Talk()
+        t.lives("carol", day(1), "zurich")
+        t.moved("carol", day(2), "biel")
+        t.moved("carol", day(3), "bern")
+        with Env(t.items) as env:
+            record = env.ask("history", "carol", "livesIn", "bern")
+        self.assertEqual((record["status"], record["values"]), ("answered", ["biel"]), record)
+        self.assertIn("Biel", record["answer"])
+
+
+class ProofTests(RecordMixin, unittest.TestCase):
+    """Finding 5: the proof of a count lists the counted messages and carries a FrameX derivation, within a size cap."""
+
+    def test_the_proof_lists_every_counted_uid_and_a_derivation(self):
+        t = Talk()
+        for n in range(12):
+            t.like("carol", day(n), "I like opera.", "opera")
+        with Env(t.items) as env:
+            record = env.ask("count", "carol", "likes", "opera")
+        self.assertEqual(record["values"], ["12"])
+        proof = record["proof"]
+        self.assertTrue(proof)
+        # answer_question puts the router's own derivation first; our header line follows it and lists every counted uid
+        header = next(line for line in proof.splitlines() if "said it in 12 message(s)" in line)
+        for n in range(1, 13):
+            self.assertRegex(header, rf"\bu{n}\b")
+        self.assertIn(":dr#Memory", proof)
+
+    def check_cap(self, n):
+        t = Talk()
+        for k in range(n):
+            t.like("carol", day(k % 300), "I like opera.", "opera")
+        with Env(t.items) as env:
+            record = env.ask("count", "carol", "likes", "opera")
+        self.assertEqual(record["values"], [str(n)])
+        proof = record["proof"]
+        self.assertLessEqual(len(proof), 8192)
+        if "[proof truncated]" in proof:  # clipped: the marker is explicit and at the end
+            self.assertTrue(proof.rstrip().endswith("[proof truncated]"), proof[-200:])
+
+    def test_a_proof_over_300_statements_is_capped(self):
+        self.check_cap(300)
+
+
+class NonIdentifierSlotTests(RecordMixin, unittest.TestCase):
+    """Finding 6: a slot or person that is not a FrameX identifier is never spliced into a query."""
+
+    def test_recall_context_is_incomplete_for_non_identifiers(self):
+        t = Talk()
+        t.like("bob", day(1), "I like tea.", "tea")
+        with Env(t.items) as env:
+            for slot in ("has space", "Likes", "9lives", "a-b", ""):
+                with self.subTest(slot=slot):
+                    result = core._recall_context(env.mem, {"person": "bob", "slot": slot, "kind": "fact", "value": ""}, set(), ())
+                    self.assertEqual(result[0], "incomplete", result)
+            result = core._recall_context(env.mem, {"person": "bob", "slot": "likes", "kind": "fact", "value": ""}, set(), ())
+            self.assertEqual(result[0], "ok", result)
+
+    def test_count_of_a_non_identifier_slot_is_unknown_without_an_exception(self):
+        t = Talk()
+        t.like("bob", day(1), "I like tea.", "tea")
+        with Env(t.items) as env:
+            record = core.new_record("q")
+            core._count(env.mem, env.router, "q1", {"kind": "count", "person": "bob", "slot": "has space", "value": "x",
+                                                    "procedure": ""}, set(), record, ())
+        self.assertEqual(record["status"], "unknown", record)
+        self.assertTrue(record["answer"])
+        self.assertEqual((record["values"], record["cites"]), ([], []), record)
+
+
 if __name__ == "__main__":
     unittest.main()

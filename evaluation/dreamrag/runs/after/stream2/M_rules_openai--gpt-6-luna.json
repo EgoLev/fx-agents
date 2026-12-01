@@ -1,6 +1,6 @@
 {
  "schema": "dreamrag-run-1",
- "started": "2026-12-01T16:27:46Z",
+ "started": "2026-12-01T16:30:22Z",
  "dataset": {
   "size": "M",
   "seed": 22,
@@ -66,8 +66,8 @@
    "journal_bytes": 169942,
    "journal_hash": "6c72ea53c02d689a",
    "journal_requests": 1,
-   "load_rules_ms": 18.8,
-   "load_journal_ms": 172.8
+   "load_rules_ms": 24.1,
+   "load_journal_ms": 168.2
   },
   "retrieval": {}
  },
@@ -110,7 +110,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.69,
+   "framex_ms": 13.21,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -124,7 +124,7 @@
    "qid": "q1",
    "type": "current",
    "strategy": "rules",
-   "wall_ms": 43.9,
+   "wall_ms": 39.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -169,7 +169,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.77,
+   "framex_ms": 12.77,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -183,7 +183,7 @@
    "qid": "q2",
    "type": "current",
    "strategy": "rules",
-   "wall_ms": 15.7,
+   "wall_ms": 13.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -228,7 +228,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.27,
+   "framex_ms": 12.01,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -242,7 +242,7 @@
    "qid": "q3",
    "type": "current",
    "strategy": "rules",
-   "wall_ms": 15.5,
+   "wall_ms": 12.8,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -287,7 +287,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.33,
+   "framex_ms": 12.11,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -301,7 +301,7 @@
    "qid": "q4",
    "type": "current",
    "strategy": "rules",
-   "wall_ms": 15.3,
+   "wall_ms": 12.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -346,7 +346,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.6,
+   "framex_ms": 12.13,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -360,7 +360,7 @@
    "qid": "q5",
    "type": "current",
    "strategy": "rules",
-   "wall_ms": 14.6,
+   "wall_ms": 12.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -405,7 +405,7 @@
      "error": null
     }
    ],
-   "framex_ms": 16.69,
+   "framex_ms": 12.45,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -419,7 +419,7 @@
    "qid": "q6",
    "type": "rumour",
    "strategy": "rules",
-   "wall_ms": 17.6,
+   "wall_ms": 13.2,
    "grade": "wrong",
    "grade_note": "gave ['fribourg']",
    "gold": {
@@ -464,7 +464,7 @@
      "error": null
     }
    ],
-   "framex_ms": 16.33,
+   "framex_ms": 11.9,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -478,7 +478,7 @@
    "qid": "q7",
    "type": "rumour",
    "strategy": "rules",
-   "wall_ms": 17.4,
+   "wall_ms": 12.7,
    "grade": "wrong",
    "grade_note": "gave ['sion']",
    "gold": {
@@ -523,7 +523,7 @@
      "error": null
     }
    ],
-   "framex_ms": 16.74,
+   "framex_ms": 12.01,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -537,7 +537,7 @@
    "qid": "q8",
    "type": "rumour",
    "strategy": "rules",
-   "wall_ms": 17.8,
+   "wall_ms": 12.7,
    "grade": "wrong",
    "grade_note": "gave ['solothurn']",
    "gold": {
@@ -582,7 +582,7 @@
      "error": null
     }
    ],
-   "framex_ms": 17.88,
+   "framex_ms": 12.22,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -596,7 +596,7 @@
    "qid": "q9",
    "type": "rumour",
    "strategy": "rules",
-   "wall_ms": 18.9,
+   "wall_ms": 13.0,
    "grade": "wrong",
    "grade_note": "gave ['frauenfeld']",
    "gold": {
@@ -641,7 +641,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.75,
+   "framex_ms": 12.35,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -655,7 +655,7 @@
    "qid": "q10",
    "type": "rumour",
    "strategy": "rules",
-   "wall_ms": 14.6,
+   "wall_ms": 13.2,
    "grade": "wrong",
    "grade_note": "gave ['chur']",
    "gold": {
@@ -695,7 +695,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.76,
+   "framex_ms": 9.63,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -709,7 +709,7 @@
    "qid": "q11",
    "type": "conflict",
    "strategy": "rules",
-   "wall_ms": 12.4,
+   "wall_ms": 10.2,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -749,7 +749,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.72,
+   "framex_ms": 8.85,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -763,7 +763,7 @@
    "qid": "q12",
    "type": "conflict",
    "strategy": "rules",
-   "wall_ms": 12.2,
+   "wall_ms": 9.3,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -803,7 +803,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.67,
+   "framex_ms": 9.07,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -817,7 +817,7 @@
    "qid": "q13",
    "type": "conflict",
    "strategy": "rules",
-   "wall_ms": 13.2,
+   "wall_ms": 9.5,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -857,7 +857,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.86,
+   "framex_ms": 10.27,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -871,7 +871,7 @@
    "qid": "q14",
    "type": "conflict",
    "strategy": "rules",
-   "wall_ms": 11.4,
+   "wall_ms": 10.9,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -911,7 +911,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.01,
+   "framex_ms": 11.97,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -925,7 +925,7 @@
    "qid": "q15",
    "type": "conflict",
    "strategy": "rules",
-   "wall_ms": 11.5,
+   "wall_ms": 12.7,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -1005,7 +1005,7 @@
      "error": null
     }
    ],
-   "framex_ms": 19.68,
+   "framex_ms": 20.1,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1019,7 +1019,7 @@
    "qid": "q16",
    "type": "list",
    "strategy": "rules",
-   "wall_ms": 24.4,
+   "wall_ms": 25.4,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1106,7 +1106,7 @@
      "error": null
     }
    ],
-   "framex_ms": 19.57,
+   "framex_ms": 17.05,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1120,7 +1120,7 @@
    "qid": "q17",
    "type": "list",
    "strategy": "rules",
-   "wall_ms": 23.9,
+   "wall_ms": 21.1,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1191,7 +1191,7 @@
      "error": null
     }
    ],
-   "framex_ms": 18.25,
+   "framex_ms": 15.47,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1205,7 +1205,7 @@
    "qid": "q18",
    "type": "list",
    "strategy": "rules",
-   "wall_ms": 20.7,
+   "wall_ms": 18.0,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1272,7 +1272,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.35,
+   "framex_ms": 15.94,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1286,7 +1286,7 @@
    "qid": "q19",
    "type": "list",
    "strategy": "rules",
-   "wall_ms": 17.5,
+   "wall_ms": 18.1,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1359,7 +1359,7 @@
      "error": null
     }
    ],
-   "framex_ms": 16.3,
+   "framex_ms": 16.09,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1373,7 +1373,7 @@
    "qid": "q20",
    "type": "list",
    "strategy": "rules",
-   "wall_ms": 19.4,
+   "wall_ms": 18.8,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1416,7 +1416,7 @@
      "error": null
     }
    ],
-   "framex_ms": 9.75,
+   "framex_ms": 8.4,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1430,7 +1430,7 @@
    "qid": "q21",
    "type": "never",
    "strategy": "rules",
-   "wall_ms": 10.1,
+   "wall_ms": 8.7,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1467,7 +1467,7 @@
      "error": null
     }
    ],
-   "framex_ms": 8.37,
+   "framex_ms": 8.42,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1481,7 +1481,7 @@
    "qid": "q22",
    "type": "never",
    "strategy": "rules",
-   "wall_ms": 8.8,
+   "wall_ms": 8.7,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1518,7 +1518,7 @@
      "error": null
     }
    ],
-   "framex_ms": 9.15,
+   "framex_ms": 8.43,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1532,7 +1532,7 @@
    "qid": "q23",
    "type": "never",
    "strategy": "rules",
-   "wall_ms": 9.6,
+   "wall_ms": 8.7,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1569,7 +1569,7 @@
      "error": null
     }
    ],
-   "framex_ms": 8.04,
+   "framex_ms": 8.5,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1583,7 +1583,7 @@
    "qid": "q24",
    "type": "never",
    "strategy": "rules",
-   "wall_ms": 8.4,
+   "wall_ms": 8.8,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1620,7 +1620,7 @@
      "error": null
     }
    ],
-   "framex_ms": 8.61,
+   "framex_ms": 8.48,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1634,7 +1634,7 @@
    "qid": "q25",
    "type": "never",
    "strategy": "rules",
-   "wall_ms": 9.0,
+   "wall_ms": 8.8,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1682,7 +1682,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.04,
+   "framex_ms": 13.71,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1696,7 +1696,7 @@
    "qid": "q26",
    "type": "previous",
    "strategy": "rules",
-   "wall_ms": 14.7,
+   "wall_ms": 14.3,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1744,7 +1744,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.67,
+   "framex_ms": 14.51,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1758,7 +1758,7 @@
    "qid": "q27",
    "type": "previous",
    "strategy": "rules",
-   "wall_ms": 15.3,
+   "wall_ms": 15.0,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1806,7 +1806,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.19,
+   "framex_ms": 14.03,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1820,7 +1820,7 @@
    "qid": "q28",
    "type": "previous",
    "strategy": "rules",
-   "wall_ms": 14.8,
+   "wall_ms": 14.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1868,7 +1868,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.53,
+   "framex_ms": 14.02,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1882,7 +1882,7 @@
    "qid": "q29",
    "type": "previous",
    "strategy": "rules",
-   "wall_ms": 15.1,
+   "wall_ms": 14.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1930,7 +1930,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.54,
+   "framex_ms": 13.04,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1944,7 +1944,7 @@
    "qid": "q30",
    "type": "previous",
    "strategy": "rules",
-   "wall_ms": 16.2,
+   "wall_ms": 13.7,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1983,7 +1983,7 @@
    ],
    "citation": "accepted",
    "uncited": [],
-   "proof": "World assumption: open\nq31[dr#route -> \"count\"]\n  Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n  Bindings: P = \"count\", Q = q31\n  Because:\n    q31[dr#primary -> \"count\"]\n      Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n      Bindings: N = \"carol\", Q = q31, SN = \"likes\", V = view2, X = person2\n      Because:\n        q31:dr#Question\n          Asserted fact\n            Source: q31 | time: unspecified | weight: None | q31:1:1\n        q31[dr#kind -> \"count\"]\n          Asserted fact\n            Source: q31 | time: unspecified | weight: None | q31:1:1\n        q31[dr#personText -> \"carol\"]\n          Asserted fact\n            Source: q31 | time: unspecified | weight: None | q31:1:1\n        q31[dr#slotText -> \"likes\"]\n          Asserted fact\n            Source: q31 | time: unspecified | weight: None | q31:1:1\n        person2:dr#Person\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:79:1\n        person2[dr#name -> \"carol\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:79:1\n        view2:dr#ViewSlot\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n        view2[dr#name -> \"likes\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n\n\nWorld assumption: open\nq31[dr#outcome -> \"answered\"]\n  Derived by rule #19: ?Q[dr#outcome -> \"answered\"] <- ?Q[dr#route -> ?R] AND ?Q[dr#recallStatus -> \"found\"] AND ?R = \"count\".\n  Bindings: Q = q31, R = \"count\"\n  Condition: \"count\" = \"count\"\n  Because:\n    q31[dr#route -> \"count\"]\n      Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n      Bindings: P = \"count\", Q = q31\n      Because:\n        q31[dr#primary -> \"count\"]\n          Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n          Bindings: N = \"carol\", Q = q31, SN = \"likes\", V = view2, X = person2\n          Because:\n            q31:dr#Question\n              Asserted fact\n                Source: q31 | time: unspecified | weight: None | q31:1:1\n            q31[dr#kind -> \"count\"]\n              Asserted fact\n                Source: q31 | time: unspecified | weight: None | q31:1:1\n            q31[dr#personText -> \"carol\"]\n              Asserted fact\n                Source: q31 | time: unspecified | weight: None | q31:1:1\n            q31[dr#slotText -> \"likes\"]\n              Asserted fact\n                Source: q31 | time: unspecified | weight: None | q31:1:1\n            person2:dr#Person\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:79:1\n            person2[dr#name -> \"carol\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:79:1\n            view2:dr#ViewSlot\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n            view2[dr#name -> \"likes\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n    q31[dr#recallStatus -> \"found\"]\n      Asserted fact\n        Source: q31 | time: unspecified | weight: None | q31:1:1\n\n\ncarol said it in 5 message(s) (u40, u264, u503, u567, u591): u40 on 2026-01-25; u264 on 2026-05-11; u503 on 2026-09-10; u567 on 2026-10-14; u591 on 2026-10-28\n\nWorld assumption: open\nu40_1:dr#Memory\n  Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFound -> true] AND ?P[dr#activeSource -> true] AND ?Q != \"\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?S:dr#Slot AND ?S[dr#name -> ?SN] AND ?U:dr#Utterance AND ?U[dr#speaker -> ?Sp] AND ?U[dr#saidAt -> ?T].\n  Bindings: N = \"carol\", P = u40_1, Q = \"I love baking\", S = slot#likes, SN = \"likes\", Sp = carol, T = \"2026-01-25\", U = u40, V = \"baking\", X = carol\n  Condition: \"I love baking\" != \"\"\n  Because:\n    u40_1:dr#Proposal\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:163:1\n    u40_1[dr#of -> u40]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:163:1\n    u40_1[dr#subjectText -> \"carol\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:163:1\n    u40_1[dr#slotText -> \"likes\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:163:1\n    u40_1[dr#valueText -> \"baking\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:163:1\n    u40_1[dr#quote -> \"I love baking\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:163:1\n    u40_1[dr#quoteFound -> true]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:163:1\n    u40_1[dr#activeSource -> true]\n      Derived by rule #2: ?P[dr#activeSource -> true] <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?U:dr#Utterance AND ?U[dr#active -> true].\n      Bindings: P = u40_1, U = u40\n      Because:\n        u40_1:dr#Proposal\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:163:1\n        u40_1[dr#of -> u40]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:163:1\n        u40:dr#Utterance\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:162:1\n        u40[dr#active -> true]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:162:1\n    carol:dr#Person\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:161:1\n    carol[dr#name -> \"carol\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:161:1\n    slot#likes:dr#Slot\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    slot#likes[dr#name -> \"likes\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    u40:dr#Utterance\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:162:1\n    u40[dr#speaker -> carol]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:162:1\n    u40[dr#saidAt -> \"2026-01-25\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:162:1\n\n\nWorld assumption: open\nu264_1:dr#Memory\n  Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFound -> true] AND ?P[dr#activeSource -> true] AND ?Q != \"\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?S:dr#Slot AND ?S[dr#name -> ?SN] AND ?U:dr#Utterance AND ?U[dr#speaker -> ?Sp] AND ?U[dr#saidAt -> ?T].\n  Bindings: N = \"carol\", P = u264_1, Q = \"I love baking\", S = slot#likes, SN = \"likes\", Sp = carol, T = \"2026-05-11\", U = u264, V = \"baking\", X = carol\n  Condition: \"I love baking\" != \"\"\n  Because:\n    u264_1:dr#Proposal\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:978:1\n    u264_1[dr#of -> u264]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:978:1\n    u264_1[dr#subjectText -> \"carol\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:978:1\n    u264_1[dr#slotText -> \"likes\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:978:",
+   "proof": "World assumption: open\nq31[dr#route -> \"count\"]\n  Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n  Bindings: P = \"count\", Q = q31\n  Because:\n    q31[dr#primary -> \"count\"]\n      Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n      Bindings: N = \"carol\", Q = q31, SN = \"likes\", V = view2, X = person2\n      Because:\n        q31:dr#Question\n          Asserted fact\n            Source: q31 | time: unspecified | weight: None | q31:1:1\n        q31[dr#kind -> \"count\"]\n          Asserted fact\n            Source: q31 | time: unspecified | weight: None | q31:1:1\n        q31[dr#personText -> \"carol\"]\n          Asserted fact\n            Source: q31 | time: unspecified | weight: None | q31:1:1\n        q31[dr#slotText -> \"likes\"]\n          Asserted fact\n            Source: q31 | time: unspecified | weight: None | q31:1:1\n        person2:dr#Person\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:79:1\n        person2[dr#name -> \"carol\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:79:1\n        view2:dr#ViewSlot\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n        view2[dr#name -> \"likes\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n\n\nWorld assumption: open\nq31[dr#outcome -> \"answered\"]\n  Derived by rule #19: ?Q[dr#outcome -> \"answered\"] <- ?Q[dr#route -> ?R] AND ?Q[dr#recallStatus -> \"found\"] AND ?R = \"count\".\n  Bindings: Q = q31, R = \"count\"\n  Condition: \"count\" = \"count\"\n  Because:\n    q31[dr#route -> \"count\"]\n      Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n      Bindings: P = \"count\", Q = q31\n      Because:\n        q31[dr#primary -> \"count\"]\n          Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n          Bindings: N = \"carol\", Q = q31, SN = \"likes\", V = view2, X = person2\n          Because:\n            q31:dr#Question\n              Asserted fact\n                Source: q31 | time: unspecified | weight: None | q31:1:1\n            q31[dr#kind -> \"count\"]\n              Asserted fact\n                Source: q31 | time: unspecified | weight: None | q31:1:1\n            q31[dr#personText -> \"carol\"]\n              Asserted fact\n                Source: q31 | time: unspecified | weight: None | q31:1:1\n            q31[dr#slotText -> \"likes\"]\n              Asserted fact\n                Source: q31 | time: unspecified | weight: None | q31:1:1\n            person2:dr#Person\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:79:1\n            person2[dr#name -> \"carol\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:79:1\n            view2:dr#ViewSlot\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n            view2[dr#name -> \"likes\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n    q31[dr#recallStatus -> \"found\"]\n      Asserted fact\n        Source: q31 | time: unspecified | weight: None | q31:1:1\n\n\ncarol said it in 5 message(s) (u40, u264, u503, u567, u591): u40 on 2026-01-25; u264 on 2026-05-11; u503 on 2026-09-10; u567 on 2026-10-14; u591 on 2026-10-28\n\nWorld assumption: open\nu40_1:dr#Memory\n  Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFound -> true] AND ?P[dr#activeSource -> true] AND ?Q != \"\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?S:dr#Slot AND ?S[dr#name -> ?SN] AND ?U:dr#Utterance AND ?U[dr#speaker -> ?Sp] AND ?U[dr#saidAt -> ?T].\n  Bindings: N = \"carol\", P = u40_1, Q = \"I love baking\", S = slot#likes, SN = \"likes\", Sp = carol, T = \"2026-01-25\", U = u40, V = \"baking\", X = carol\n  Condition: \"I love baking\" != \"\"\n  Because:\n    u40_1:dr#Proposal\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:163:1\n    u40_1[dr#of -> u40]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:163:1\n    u40_1[dr#subjectText -> \"carol\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:163:1\n    u40_1[dr#slotText -> \"likes\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:163:1\n    u40_1[dr#valueText -> \"baking\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:163:1\n    u40_1[dr#quote -> \"I love baking\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:163:1\n    u40_1[dr#quoteFound -> true]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:163:1\n    u40_1[dr#activeSource -> true]\n      Derived by rule #2: ?P[dr#activeSource -> true] <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?U:dr#Utterance AND ?U[dr#active -> true].\n      Bindings: P = u40_1, U = u40\n      Because:\n        u40_1:dr#Proposal\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:163:1\n        u40_1[dr#of -> u40]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:163:1\n        u40:dr#Utterance\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:162:1\n        u40[dr#active -> true]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:162:1\n    carol:dr#Person\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:161:1\n    carol[dr#name -> \"carol\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:161:1\n    slot#likes:dr#Slot\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    slot#likes[dr#name -> \"likes\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    u40:dr#Utterance\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:162:1\n    u40[dr#speaker -> carol]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:162:1\n    u40[dr#saidAt -> \"2026-01-25\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:162:1\n",
    "model_calls": [
     {
      "purpose": "interpret",
@@ -2001,7 +2001,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.22,
+   "framex_ms": 13.71,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2015,7 +2015,7 @@
    "qid": "q31",
    "type": "count",
    "strategy": "rules",
-   "wall_ms": 15.9,
+   "wall_ms": 14.4,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2051,7 +2051,7 @@
    ],
    "citation": "accepted",
    "uncited": [],
-   "proof": "World assumption: open\nq32[dr#route -> \"count\"]\n  Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n  Bindings: P = \"count\", Q = q32\n  Because:\n    q32[dr#primary -> \"count\"]\n      Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n      Bindings: N = \"xenia\", Q = q32, SN = \"likes\", V = view2, X = person23\n      Because:\n        q32:dr#Question\n          Asserted fact\n            Source: q32 | time: unspecified | weight: None | q32:1:1\n        q32[dr#kind -> \"count\"]\n          Asserted fact\n            Source: q32 | time: unspecified | weight: None | q32:1:1\n        q32[dr#personText -> \"xenia\"]\n          Asserted fact\n            Source: q32 | time: unspecified | weight: None | q32:1:1\n        q32[dr#slotText -> \"likes\"]\n          Asserted fact\n            Source: q32 | time: unspecified | weight: None | q32:1:1\n        person23:dr#Person\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:100:1\n        person23[dr#name -> \"xenia\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:100:1\n        view2:dr#ViewSlot\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n        view2[dr#name -> \"likes\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n\n\nWorld assumption: open\nq32[dr#outcome -> \"answered\"]\n  Derived by rule #19: ?Q[dr#outcome -> \"answered\"] <- ?Q[dr#route -> ?R] AND ?Q[dr#recallStatus -> \"found\"] AND ?R = \"count\".\n  Bindings: Q = q32, R = \"count\"\n  Condition: \"count\" = \"count\"\n  Because:\n    q32[dr#route -> \"count\"]\n      Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n      Bindings: P = \"count\", Q = q32\n      Because:\n        q32[dr#primary -> \"count\"]\n          Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n          Bindings: N = \"xenia\", Q = q32, SN = \"likes\", V = view2, X = person23\n          Because:\n            q32:dr#Question\n              Asserted fact\n                Source: q32 | time: unspecified | weight: None | q32:1:1\n            q32[dr#kind -> \"count\"]\n              Asserted fact\n                Source: q32 | time: unspecified | weight: None | q32:1:1\n            q32[dr#personText -> \"xenia\"]\n              Asserted fact\n                Source: q32 | time: unspecified | weight: None | q32:1:1\n            q32[dr#slotText -> \"likes\"]\n              Asserted fact\n                Source: q32 | time: unspecified | weight: None | q32:1:1\n            person23:dr#Person\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:100:1\n            person23[dr#name -> \"xenia\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:100:1\n            view2:dr#ViewSlot\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n            view2[dr#name -> \"likes\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n    q32[dr#recallStatus -> \"found\"]\n      Asserted fact\n        Source: q32 | time: unspecified | weight: None | q32:1:1\n\n\nxenia said it in 4 message(s) (u42, u170, u473, u553): u42 on 2026-01-26; u170 on 2026-03-31; u473 on 2026-08-30; u553 on 2026-10-08\n\nWorld assumption: open\nu42_1:dr#Memory\n  Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFound -> true] AND ?P[dr#activeSource -> true] AND ?Q != \"\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?S:dr#Slot AND ?S[dr#name -> ?SN] AND ?U:dr#Utterance AND ?U[dr#speaker -> ?Sp] AND ?U[dr#saidAt -> ?T].\n  Bindings: N = \"xenia\", P = u42_1, Q = \"I like fondue\", S = slot#likes, SN = \"likes\", Sp = xenia, T = \"2026-01-26\", U = u42, V = \"fondue\", X = xenia\n  Condition: \"I like fondue\" != \"\"\n  Because:\n    u42_1:dr#Proposal\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:171:1\n    u42_1[dr#of -> u42]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:171:1\n    u42_1[dr#subjectText -> \"xenia\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:171:1\n    u42_1[dr#slotText -> \"likes\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:171:1\n    u42_1[dr#valueText -> \"fondue\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:171:1\n    u42_1[dr#quote -> \"I like fondue\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:171:1\n    u42_1[dr#quoteFound -> true]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:171:1\n    u42_1[dr#activeSource -> true]\n      Derived by rule #2: ?P[dr#activeSource -> true] <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?U:dr#Utterance AND ?U[dr#active -> true].\n      Bindings: P = u42_1, U = u42\n      Because:\n        u42_1:dr#Proposal\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:171:1\n        u42_1[dr#of -> u42]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:171:1\n        u42:dr#Utterance\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:170:1\n        u42[dr#active -> true]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:170:1\n    xenia:dr#Person\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:182:1\n    xenia[dr#name -> \"xenia\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:182:1\n    slot#likes:dr#Slot\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    slot#likes[dr#name -> \"likes\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    u42:dr#Utterance\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:170:1\n    u42[dr#speaker -> xenia]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:170:1\n    u42[dr#saidAt -> \"2026-01-26\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:170:1\n\n\nWorld assumption: open\nu170_1:dr#Memory\n  Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFound -> true] AND ?P[dr#activeSource -> true] AND ?Q != \"\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?S:dr#Slot AND ?S[dr#name -> ?SN] AND ?U:dr#Utterance AND ?U[dr#speaker -> ?Sp] AND ?U[dr#saidAt -> ?T].\n  Bindings: N = \"xenia\", P = u170_1, Q = \"I like fondue\", S = slot#likes, SN = \"likes\", Sp = xenia, T = \"2026-03-31\", U = u170, V = \"fondue\", X = xenia\n  Condition: \"I like fondue\" != \"\"\n  Because:\n    u170_1:dr#Proposal\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:648:1\n    u170_1[dr#of -> u170]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:648:1\n    u170_1[dr#subjectText -> \"xenia\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:648:1\n    u170_1[dr#slotText -> \"likes\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:648:1\n    u170_1[dr#",
+   "proof": "World assumption: open\nq32[dr#route -> \"count\"]\n  Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n  Bindings: P = \"count\", Q = q32\n  Because:\n    q32[dr#primary -> \"count\"]\n      Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n      Bindings: N = \"xenia\", Q = q32, SN = \"likes\", V = view2, X = person23\n      Because:\n        q32:dr#Question\n          Asserted fact\n            Source: q32 | time: unspecified | weight: None | q32:1:1\n        q32[dr#kind -> \"count\"]\n          Asserted fact\n            Source: q32 | time: unspecified | weight: None | q32:1:1\n        q32[dr#personText -> \"xenia\"]\n          Asserted fact\n            Source: q32 | time: unspecified | weight: None | q32:1:1\n        q32[dr#slotText -> \"likes\"]\n          Asserted fact\n            Source: q32 | time: unspecified | weight: None | q32:1:1\n        person23:dr#Person\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:100:1\n        person23[dr#name -> \"xenia\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:100:1\n        view2:dr#ViewSlot\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n        view2[dr#name -> \"likes\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n\n\nWorld assumption: open\nq32[dr#outcome -> \"answered\"]\n  Derived by rule #19: ?Q[dr#outcome -> \"answered\"] <- ?Q[dr#route -> ?R] AND ?Q[dr#recallStatus -> \"found\"] AND ?R = \"count\".\n  Bindings: Q = q32, R = \"count\"\n  Condition: \"count\" = \"count\"\n  Because:\n    q32[dr#route -> \"count\"]\n      Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n      Bindings: P = \"count\", Q = q32\n      Because:\n        q32[dr#primary -> \"count\"]\n          Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n          Bindings: N = \"xenia\", Q = q32, SN = \"likes\", V = view2, X = person23\n          Because:\n            q32:dr#Question\n              Asserted fact\n                Source: q32 | time: unspecified | weight: None | q32:1:1\n            q32[dr#kind -> \"count\"]\n              Asserted fact\n                Source: q32 | time: unspecified | weight: None | q32:1:1\n            q32[dr#personText -> \"xenia\"]\n              Asserted fact\n                Source: q32 | time: unspecified | weight: None | q32:1:1\n            q32[dr#slotText -> \"likes\"]\n              Asserted fact\n                Source: q32 | time: unspecified | weight: None | q32:1:1\n            person23:dr#Person\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:100:1\n            person23[dr#name -> \"xenia\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:100:1\n            view2:dr#ViewSlot\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n            view2[dr#name -> \"likes\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n    q32[dr#recallStatus -> \"found\"]\n      Asserted fact\n        Source: q32 | time: unspecified | weight: None | q32:1:1\n\n\nxenia said it in 4 message(s) (u42, u170, u473, u553): u42 on 2026-01-26; u170 on 2026-03-31; u473 on 2026-08-30; u553 on 2026-10-08\n\nWorld assumption: open\nu42_1:dr#Memory\n  Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFound -> true] AND ?P[dr#activeSource -> true] AND ?Q != \"\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?S:dr#Slot AND ?S[dr#name -> ?SN] AND ?U:dr#Utterance AND ?U[dr#speaker -> ?Sp] AND ?U[dr#saidAt -> ?T].\n  Bindings: N = \"xenia\", P = u42_1, Q = \"I like fondue\", S = slot#likes, SN = \"likes\", Sp = xenia, T = \"2026-01-26\", U = u42, V = \"fondue\", X = xenia\n  Condition: \"I like fondue\" != \"\"\n  Because:\n    u42_1:dr#Proposal\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:171:1\n    u42_1[dr#of -> u42]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:171:1\n    u42_1[dr#subjectText -> \"xenia\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:171:1\n    u42_1[dr#slotText -> \"likes\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:171:1\n    u42_1[dr#valueText -> \"fondue\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:171:1\n    u42_1[dr#quote -> \"I like fondue\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:171:1\n    u42_1[dr#quoteFound -> true]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:171:1\n    u42_1[dr#activeSource -> true]\n      Derived by rule #2: ?P[dr#activeSource -> true] <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?U:dr#Utterance AND ?U[dr#active -> true].\n      Bindings: P = u42_1, U = u42\n      Because:\n        u42_1:dr#Proposal\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:171:1\n        u42_1[dr#of -> u42]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:171:1\n        u42:dr#Utterance\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:170:1\n        u42[dr#active -> true]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:170:1\n    xenia:dr#Person\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:182:1\n    xenia[dr#name -> \"xenia\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:182:1\n    slot#likes:dr#Slot\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    slot#likes[dr#name -> \"likes\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    u42:dr#Utterance\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:170:1\n    u42[dr#speaker -> xenia]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:170:1\n    u42[dr#saidAt -> \"2026-01-26\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:170:1\n",
    "model_calls": [
     {
      "purpose": "interpret",
@@ -2069,7 +2069,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.56,
+   "framex_ms": 13.17,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2083,7 +2083,7 @@
    "qid": "q32",
    "type": "count",
    "strategy": "rules",
-   "wall_ms": 16.3,
+   "wall_ms": 13.8,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2119,7 +2119,7 @@
    ],
    "citation": "accepted",
    "uncited": [],
-   "proof": "World assumption: open\nq33[dr#route -> \"count\"]\n  Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n  Bindings: P = \"count\", Q = q33\n  Because:\n    q33[dr#primary -> \"count\"]\n      Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n      Bindings: N = \"rosa\", Q = q33, SN = \"likes\", V = view2, X = person17\n      Because:\n        q33:dr#Question\n          Asserted fact\n            Source: q33 | time: unspecified | weight: None | q33:1:1\n        q33[dr#kind -> \"count\"]\n          Asserted fact\n            Source: q33 | time: unspecified | weight: None | q33:1:1\n        q33[dr#personText -> \"rosa\"]\n          Asserted fact\n            Source: q33 | time: unspecified | weight: None | q33:1:1\n        q33[dr#slotText -> \"likes\"]\n          Asserted fact\n            Source: q33 | time: unspecified | weight: None | q33:1:1\n        person17:dr#Person\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n        person17[dr#name -> \"rosa\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n        view2:dr#ViewSlot\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n        view2[dr#name -> \"likes\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n\n\nWorld assumption: open\nq33[dr#outcome -> \"answered\"]\n  Derived by rule #19: ?Q[dr#outcome -> \"answered\"] <- ?Q[dr#route -> ?R] AND ?Q[dr#recallStatus -> \"found\"] AND ?R = \"count\".\n  Bindings: Q = q33, R = \"count\"\n  Condition: \"count\" = \"count\"\n  Because:\n    q33[dr#route -> \"count\"]\n      Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n      Bindings: P = \"count\", Q = q33\n      Because:\n        q33[dr#primary -> \"count\"]\n          Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n          Bindings: N = \"rosa\", Q = q33, SN = \"likes\", V = view2, X = person17\n          Because:\n            q33:dr#Question\n              Asserted fact\n                Source: q33 | time: unspecified | weight: None | q33:1:1\n            q33[dr#kind -> \"count\"]\n              Asserted fact\n                Source: q33 | time: unspecified | weight: None | q33:1:1\n            q33[dr#personText -> \"rosa\"]\n              Asserted fact\n                Source: q33 | time: unspecified | weight: None | q33:1:1\n            q33[dr#slotText -> \"likes\"]\n              Asserted fact\n                Source: q33 | time: unspecified | weight: None | q33:1:1\n            person17:dr#Person\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n            person17[dr#name -> \"rosa\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n            view2:dr#ViewSlot\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n            view2[dr#name -> \"likes\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n    q33[dr#recallStatus -> \"found\"]\n      Asserted fact\n        Source: q33 | time: unspecified | weight: None | q33:1:1\n\n\nrosa said it in 4 message(s) (u3, u478, u515, u566): u3 on 2026-01-06; u478 on 2026-09-01; u515 on 2026-09-19; u566 on 2026-10-14\n\nWorld assumption: open\nu3_1:dr#Memory\n  Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFound -> true] AND ?P[dr#activeSource -> true] AND ?Q != \"\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?S:dr#Slot AND ?S[dr#name -> ?SN] AND ?U:dr#Utterance AND ?U[dr#speaker -> ?Sp] AND ?U[dr#saidAt -> ?T].\n  Bindings: N = \"rosa\", P = u3_1, Q = \"I really enjoy photography\", S = slot#likes, SN = \"likes\", Sp = rosa, T = \"2026-01-06\", U = u3, V = \"photography\", X = rosa\n  Condition: \"I really enjoy photography\" != \"\"\n  Because:\n    u3_1:dr#Proposal\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:15:1\n    u3_1[dr#of -> u3]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:15:1\n    u3_1[dr#subjectText -> \"rosa\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:15:1\n    u3_1[dr#slotText -> \"likes\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:15:1\n    u3_1[dr#valueText -> \"photography\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:15:1\n    u3_1[dr#quote -> \"I really enjoy photography\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:15:1\n    u3_1[dr#quoteFound -> true]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:15:1\n    u3_1[dr#activeSource -> true]\n      Derived by rule #2: ?P[dr#activeSource -> true] <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?U:dr#Utterance AND ?U[dr#active -> true].\n      Bindings: P = u3_1, U = u3\n      Because:\n        u3_1:dr#Proposal\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:15:1\n        u3_1[dr#of -> u3]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:15:1\n        u3:dr#Utterance\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:14:1\n        u3[dr#active -> true]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:14:1\n    rosa:dr#Person\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:176:1\n    rosa[dr#name -> \"rosa\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:176:1\n    slot#likes:dr#Slot\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    slot#likes[dr#name -> \"likes\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    u3:dr#Utterance\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:14:1\n    u3[dr#speaker -> rosa]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:14:1\n    u3[dr#saidAt -> \"2026-01-06\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:14:1\n\n\nWorld assumption: open\nu478_1:dr#Memory\n  Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFound -> true] AND ?P[dr#activeSource -> true] AND ?Q != \"\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?S:dr#Slot AND ?S[dr#name -> ?SN] AND ?U:dr#Utterance AND ?U[dr#speaker -> ?Sp] AND ?U[dr#saidAt -> ?T].\n  Bindings: N = \"rosa\", P = u478_1, Q = \"I love photography\", S = slot#likes, SN = \"likes\", Sp = rosa, T = \"2026-09-01\", U = u478, V = \"photography\", X = rosa\n  Condition: \"I love photography\" != \"\"\n  Because:\n    u478_1:dr#Proposal\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:1741:1\n    u478_1[dr#of -> u478]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:1741:1\n    u478_1[dr#subjectText -> \"rosa\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:1741:1\n    u478_1[dr#slotText -> \"likes\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:1741:1\n    u47",
+   "proof": "World assumption: open\nq33[dr#route -> \"count\"]\n  Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n  Bindings: P = \"count\", Q = q33\n  Because:\n    q33[dr#primary -> \"count\"]\n      Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n      Bindings: N = \"rosa\", Q = q33, SN = \"likes\", V = view2, X = person17\n      Because:\n        q33:dr#Question\n          Asserted fact\n            Source: q33 | time: unspecified | weight: None | q33:1:1\n        q33[dr#kind -> \"count\"]\n          Asserted fact\n            Source: q33 | time: unspecified | weight: None | q33:1:1\n        q33[dr#personText -> \"rosa\"]\n          Asserted fact\n            Source: q33 | time: unspecified | weight: None | q33:1:1\n        q33[dr#slotText -> \"likes\"]\n          Asserted fact\n            Source: q33 | time: unspecified | weight: None | q33:1:1\n        person17:dr#Person\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n        person17[dr#name -> \"rosa\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n        view2:dr#ViewSlot\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n        view2[dr#name -> \"likes\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n\n\nWorld assumption: open\nq33[dr#outcome -> \"answered\"]\n  Derived by rule #19: ?Q[dr#outcome -> \"answered\"] <- ?Q[dr#route -> ?R] AND ?Q[dr#recallStatus -> \"found\"] AND ?R = \"count\".\n  Bindings: Q = q33, R = \"count\"\n  Condition: \"count\" = \"count\"\n  Because:\n    q33[dr#route -> \"count\"]\n      Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n      Bindings: P = \"count\", Q = q33\n      Because:\n        q33[dr#primary -> \"count\"]\n          Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n          Bindings: N = \"rosa\", Q = q33, SN = \"likes\", V = view2, X = person17\n          Because:\n            q33:dr#Question\n              Asserted fact\n                Source: q33 | time: unspecified | weight: None | q33:1:1\n            q33[dr#kind -> \"count\"]\n              Asserted fact\n                Source: q33 | time: unspecified | weight: None | q33:1:1\n            q33[dr#personText -> \"rosa\"]\n              Asserted fact\n                Source: q33 | time: unspecified | weight: None | q33:1:1\n            q33[dr#slotText -> \"likes\"]\n              Asserted fact\n                Source: q33 | time: unspecified | weight: None | q33:1:1\n            person17:dr#Person\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n            person17[dr#name -> \"rosa\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n            view2:dr#ViewSlot\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n            view2[dr#name -> \"likes\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n    q33[dr#recallStatus -> \"found\"]\n      Asserted fact\n        Source: q33 | time: unspecified | weight: None | q33:1:1\n\n\nrosa said it in 4 message(s) (u3, u478, u515, u566): u3 on 2026-01-06; u478 on 2026-09-01; u515 on 2026-09-19; u566 on 2026-10-14\n\nWorld assumption: open\nu3_1:dr#Memory\n  Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFound -> true] AND ?P[dr#activeSource -> true] AND ?Q != \"\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?S:dr#Slot AND ?S[dr#name -> ?SN] AND ?U:dr#Utterance AND ?U[dr#speaker -> ?Sp] AND ?U[dr#saidAt -> ?T].\n  Bindings: N = \"rosa\", P = u3_1, Q = \"I really enjoy photography\", S = slot#likes, SN = \"likes\", Sp = rosa, T = \"2026-01-06\", U = u3, V = \"photography\", X = rosa\n  Condition: \"I really enjoy photography\" != \"\"\n  Because:\n    u3_1:dr#Proposal\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:15:1\n    u3_1[dr#of -> u3]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:15:1\n    u3_1[dr#subjectText -> \"rosa\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:15:1\n    u3_1[dr#slotText -> \"likes\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:15:1\n    u3_1[dr#valueText -> \"photography\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:15:1\n    u3_1[dr#quote -> \"I really enjoy photography\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:15:1\n    u3_1[dr#quoteFound -> true]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:15:1\n    u3_1[dr#activeSource -> true]\n      Derived by rule #2: ?P[dr#activeSource -> true] <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?U:dr#Utterance AND ?U[dr#active -> true].\n      Bindings: P = u3_1, U = u3\n      Because:\n        u3_1:dr#Proposal\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:15:1\n        u3_1[dr#of -> u3]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:15:1\n        u3:dr#Utterance\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:14:1\n        u3[dr#active -> true]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:14:1\n    rosa:dr#Person\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:176:1\n    rosa[dr#name -> \"rosa\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:176:1\n    slot#likes:dr#Slot\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    slot#likes[dr#name -> \"likes\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    u3:dr#Utterance\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:14:1\n    u3[dr#speaker -> rosa]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:14:1\n    u3[dr#saidAt -> \"2026-01-06\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:14:1\n",
    "model_calls": [
     {
      "purpose": "interpret",
@@ -2137,7 +2137,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.91,
+   "framex_ms": 13.72,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2151,7 +2151,7 @@
    "qid": "q33",
    "type": "count",
    "strategy": "rules",
-   "wall_ms": 14.5,
+   "wall_ms": 14.3,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2187,7 +2187,7 @@
    ],
    "citation": "accepted",
    "uncited": [],
-   "proof": "World assumption: open\nq34[dr#route -> \"count\"]\n  Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n  Bindings: P = \"count\", Q = q34\n  Because:\n    q34[dr#primary -> \"count\"]\n      Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n      Bindings: N = \"dana\", Q = q34, SN = \"likes\", V = view2, X = person3\n      Because:\n        q34:dr#Question\n          Asserted fact\n            Source: q34 | time: unspecified | weight: None | q34:1:1\n        q34[dr#kind -> \"count\"]\n          Asserted fact\n            Source: q34 | time: unspecified | weight: None | q34:1:1\n        q34[dr#personText -> \"dana\"]\n          Asserted fact\n            Source: q34 | time: unspecified | weight: None | q34:1:1\n        q34[dr#slotText -> \"likes\"]\n          Asserted fact\n            Source: q34 | time: unspecified | weight: None | q34:1:1\n        person3:dr#Person\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:80:1\n        person3[dr#name -> \"dana\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:80:1\n        view2:dr#ViewSlot\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n        view2[dr#name -> \"likes\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n\n\nWorld assumption: open\nq34[dr#outcome -> \"answered\"]\n  Derived by rule #19: ?Q[dr#outcome -> \"answered\"] <- ?Q[dr#route -> ?R] AND ?Q[dr#recallStatus -> \"found\"] AND ?R = \"count\".\n  Bindings: Q = q34, R = \"count\"\n  Condition: \"count\" = \"count\"\n  Because:\n    q34[dr#route -> \"count\"]\n      Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n      Bindings: P = \"count\", Q = q34\n      Because:\n        q34[dr#primary -> \"count\"]\n          Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n          Bindings: N = \"dana\", Q = q34, SN = \"likes\", V = view2, X = person3\n          Because:\n            q34:dr#Question\n              Asserted fact\n                Source: q34 | time: unspecified | weight: None | q34:1:1\n            q34[dr#kind -> \"count\"]\n              Asserted fact\n                Source: q34 | time: unspecified | weight: None | q34:1:1\n            q34[dr#personText -> \"dana\"]\n              Asserted fact\n                Source: q34 | time: unspecified | weight: None | q34:1:1\n            q34[dr#slotText -> \"likes\"]\n              Asserted fact\n                Source: q34 | time: unspecified | weight: None | q34:1:1\n            person3:dr#Person\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:80:1\n            person3[dr#name -> \"dana\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:80:1\n            view2:dr#ViewSlot\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n            view2[dr#name -> \"likes\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n    q34[dr#recallStatus -> \"found\"]\n      Asserted fact\n        Source: q34 | time: unspecified | weight: None | q34:1:1\n\n\ndana said it in 4 message(s) (u35, u96, u504, u546): u35 on 2026-01-22; u96 on 2026-02-27; u504 on 2026-09-11; u546 on 2026-10-05\n\nWorld assumption: open\nu35_1:dr#Memory\n  Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFound -> true] AND ?P[dr#activeSource -> true] AND ?Q != \"\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?S:dr#Slot AND ?S[dr#name -> ?SN] AND ?U:dr#Utterance AND ?U[dr#speaker -> ?Sp] AND ?U[dr#saidAt -> ?T].\n  Bindings: N = \"dana\", P = u35_1, Q = \"I really enjoy dark chocolate\", S = slot#likes, SN = \"likes\", Sp = dana, T = \"2026-01-22\", U = u35, V = \"dark chocolate\", X = dana\n  Condition: \"I really enjoy dark chocolate\" != \"\"\n  Because:\n    u35_1:dr#Proposal\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:143:1\n    u35_1[dr#of -> u35]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:143:1\n    u35_1[dr#subjectText -> \"dana\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:143:1\n    u35_1[dr#slotText -> \"likes\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:143:1\n    u35_1[dr#valueText -> \"dark chocolate\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:143:1\n    u35_1[dr#quote -> \"I really enjoy dark chocolate\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:143:1\n    u35_1[dr#quoteFound -> true]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:143:1\n    u35_1[dr#activeSource -> true]\n      Derived by rule #2: ?P[dr#activeSource -> true] <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?U:dr#Utterance AND ?U[dr#active -> true].\n      Bindings: P = u35_1, U = u35\n      Because:\n        u35_1:dr#Proposal\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:143:1\n        u35_1[dr#of -> u35]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:143:1\n        u35:dr#Utterance\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:142:1\n        u35[dr#active -> true]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:142:1\n    dana:dr#Person\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:162:1\n    dana[dr#name -> \"dana\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:162:1\n    slot#likes:dr#Slot\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    slot#likes[dr#name -> \"likes\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    u35:dr#Utterance\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:142:1\n    u35[dr#speaker -> dana]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:142:1\n    u35[dr#saidAt -> \"2026-01-22\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:142:1\n\n\nWorld assumption: open\nu96_1:dr#Memory\n  Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFound -> true] AND ?P[dr#activeSource -> true] AND ?Q != \"\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?S:dr#Slot AND ?S[dr#name -> ?SN] AND ?U:dr#Utterance AND ?U[dr#speaker -> ?Sp] AND ?U[dr#saidAt -> ?T].\n  Bindings: N = \"dana\", P = u96_1, Q = \"I like dark chocolate\", S = slot#likes, SN = \"likes\", Sp = dana, T = \"2026-02-27\", U = u96, V = \"dark chocolate\", X = dana\n  Condition: \"I like dark chocolate\" != \"\"\n  Because:\n    u96_1:dr#Proposal\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:376:1\n    u96_1[dr#of -> u96]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:376:1\n    u96_1[dr#subjectText -> \"dana\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:376:1\n    u96_1[dr#slotText -> \"likes\"]\n      Asserted fact\n        Source: journal0 | time: unspecifi",
+   "proof": "World assumption: open\nq34[dr#route -> \"count\"]\n  Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n  Bindings: P = \"count\", Q = q34\n  Because:\n    q34[dr#primary -> \"count\"]\n      Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n      Bindings: N = \"dana\", Q = q34, SN = \"likes\", V = view2, X = person3\n      Because:\n        q34:dr#Question\n          Asserted fact\n            Source: q34 | time: unspecified | weight: None | q34:1:1\n        q34[dr#kind -> \"count\"]\n          Asserted fact\n            Source: q34 | time: unspecified | weight: None | q34:1:1\n        q34[dr#personText -> \"dana\"]\n          Asserted fact\n            Source: q34 | time: unspecified | weight: None | q34:1:1\n        q34[dr#slotText -> \"likes\"]\n          Asserted fact\n            Source: q34 | time: unspecified | weight: None | q34:1:1\n        person3:dr#Person\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:80:1\n        person3[dr#name -> \"dana\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:80:1\n        view2:dr#ViewSlot\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n        view2[dr#name -> \"likes\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n\n\nWorld assumption: open\nq34[dr#outcome -> \"answered\"]\n  Derived by rule #19: ?Q[dr#outcome -> \"answered\"] <- ?Q[dr#route -> ?R] AND ?Q[dr#recallStatus -> \"found\"] AND ?R = \"count\".\n  Bindings: Q = q34, R = \"count\"\n  Condition: \"count\" = \"count\"\n  Because:\n    q34[dr#route -> \"count\"]\n      Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n      Bindings: P = \"count\", Q = q34\n      Because:\n        q34[dr#primary -> \"count\"]\n          Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n          Bindings: N = \"dana\", Q = q34, SN = \"likes\", V = view2, X = person3\n          Because:\n            q34:dr#Question\n              Asserted fact\n                Source: q34 | time: unspecified | weight: None | q34:1:1\n            q34[dr#kind -> \"count\"]\n              Asserted fact\n                Source: q34 | time: unspecified | weight: None | q34:1:1\n            q34[dr#personText -> \"dana\"]\n              Asserted fact\n                Source: q34 | time: unspecified | weight: None | q34:1:1\n            q34[dr#slotText -> \"likes\"]\n              Asserted fact\n                Source: q34 | time: unspecified | weight: None | q34:1:1\n            person3:dr#Person\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:80:1\n            person3[dr#name -> \"dana\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:80:1\n            view2:dr#ViewSlot\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n            view2[dr#name -> \"likes\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n    q34[dr#recallStatus -> \"found\"]\n      Asserted fact\n        Source: q34 | time: unspecified | weight: None | q34:1:1\n\n\ndana said it in 4 message(s) (u35, u96, u504, u546): u35 on 2026-01-22; u96 on 2026-02-27; u504 on 2026-09-11; u546 on 2026-10-05\n\nWorld assumption: open\nu35_1:dr#Memory\n  Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFound -> true] AND ?P[dr#activeSource -> true] AND ?Q != \"\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?S:dr#Slot AND ?S[dr#name -> ?SN] AND ?U:dr#Utterance AND ?U[dr#speaker -> ?Sp] AND ?U[dr#saidAt -> ?T].\n  Bindings: N = \"dana\", P = u35_1, Q = \"I really enjoy dark chocolate\", S = slot#likes, SN = \"likes\", Sp = dana, T = \"2026-01-22\", U = u35, V = \"dark chocolate\", X = dana\n  Condition: \"I really enjoy dark chocolate\" != \"\"\n  Because:\n    u35_1:dr#Proposal\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:143:1\n    u35_1[dr#of -> u35]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:143:1\n    u35_1[dr#subjectText -> \"dana\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:143:1\n    u35_1[dr#slotText -> \"likes\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:143:1\n    u35_1[dr#valueText -> \"dark chocolate\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:143:1\n    u35_1[dr#quote -> \"I really enjoy dark chocolate\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:143:1\n    u35_1[dr#quoteFound -> true]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:143:1\n    u35_1[dr#activeSource -> true]\n      Derived by rule #2: ?P[dr#activeSource -> true] <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?U:dr#Utterance AND ?U[dr#active -> true].\n      Bindings: P = u35_1, U = u35\n      Because:\n        u35_1:dr#Proposal\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:143:1\n        u35_1[dr#of -> u35]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:143:1\n        u35:dr#Utterance\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:142:1\n        u35[dr#active -> true]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:142:1\n    dana:dr#Person\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:162:1\n    dana[dr#name -> \"dana\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:162:1\n    slot#likes:dr#Slot\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    slot#likes[dr#name -> \"likes\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    u35:dr#Utterance\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:142:1\n    u35[dr#speaker -> dana]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:142:1\n    u35[dr#saidAt -> \"2026-01-22\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:142:1\n",
    "model_calls": [
     {
      "purpose": "interpret",
@@ -2205,7 +2205,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.13,
+   "framex_ms": 13.44,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2219,7 +2219,7 @@
    "qid": "q34",
    "type": "count",
    "strategy": "rules",
-   "wall_ms": 14.7,
+   "wall_ms": 14.0,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2252,7 +2252,7 @@
    ],
    "citation": "accepted",
    "uncited": [],
-   "proof": "World assumption: open\nq35[dr#route -> \"count\"]\n  Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n  Bindings: P = \"count\", Q = q35\n  Because:\n    q35[dr#primary -> \"count\"]\n      Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n      Bindings: N = \"vera\", Q = q35, SN = \"likes\", V = view2, X = person21\n      Because:\n        q35:dr#Question\n          Asserted fact\n            Source: q35 | time: unspecified | weight: None | q35:1:1\n        q35[dr#kind -> \"count\"]\n          Asserted fact\n            Source: q35 | time: unspecified | weight: None | q35:1:1\n        q35[dr#personText -> \"vera\"]\n          Asserted fact\n            Source: q35 | time: unspecified | weight: None | q35:1:1\n        q35[dr#slotText -> \"likes\"]\n          Asserted fact\n            Source: q35 | time: unspecified | weight: None | q35:1:1\n        person21:dr#Person\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:98:1\n        person21[dr#name -> \"vera\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:98:1\n        view2:dr#ViewSlot\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n        view2[dr#name -> \"likes\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n\n\nWorld assumption: open\nq35[dr#outcome -> \"answered\"]\n  Derived by rule #19: ?Q[dr#outcome -> \"answered\"] <- ?Q[dr#route -> ?R] AND ?Q[dr#recallStatus -> \"found\"] AND ?R = \"count\".\n  Bindings: Q = q35, R = \"count\"\n  Condition: \"count\" = \"count\"\n  Because:\n    q35[dr#route -> \"count\"]\n      Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n      Bindings: P = \"count\", Q = q35\n      Because:\n        q35[dr#primary -> \"count\"]\n          Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n          Bindings: N = \"vera\", Q = q35, SN = \"likes\", V = view2, X = person21\n          Because:\n            q35:dr#Question\n              Asserted fact\n                Source: q35 | time: unspecified | weight: None | q35:1:1\n            q35[dr#kind -> \"count\"]\n              Asserted fact\n                Source: q35 | time: unspecified | weight: None | q35:1:1\n            q35[dr#personText -> \"vera\"]\n              Asserted fact\n                Source: q35 | time: unspecified | weight: None | q35:1:1\n            q35[dr#slotText -> \"likes\"]\n              Asserted fact\n                Source: q35 | time: unspecified | weight: None | q35:1:1\n            person21:dr#Person\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:98:1\n            person21[dr#name -> \"vera\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:98:1\n            view2:dr#ViewSlot\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n            view2[dr#name -> \"likes\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n    q35[dr#recallStatus -> \"found\"]\n      Asserted fact\n        Source: q35 | time: unspecified | weight: None | q35:1:1\n\n\nvera said it in 3 message(s) (u46, u304, u439): u46 on 2026-01-27; u304 on 2026-05-30; u439 on 2026-08-07\n\nWorld assumption: open\nu46_1:dr#Memory\n  Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFound -> true] AND ?P[dr#activeSource -> true] AND ?Q != \"\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?S:dr#Slot AND ?S[dr#name -> ?SN] AND ?U:dr#Utterance AND ?U[dr#speaker -> ?Sp] AND ?U[dr#saidAt -> ?T].\n  Bindings: N = \"vera\", P = u46_1, Q = \"Risotto is still my favourite\", S = slot#likes, SN = \"likes\", Sp = vera, T = \"2026-01-27\", U = u46, V = \"risotto\", X = vera\n  Condition: \"Risotto is still my favourite\" != \"\"\n  Because:\n    u46_1:dr#Proposal\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:187:1\n    u46_1[dr#of -> u46]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:187:1\n    u46_1[dr#subjectText -> \"vera\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:187:1\n    u46_1[dr#slotText -> \"likes\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:187:1\n    u46_1[dr#valueText -> \"risotto\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:187:1\n    u46_1[dr#quote -> \"Risotto is still my favourite\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:187:1\n    u46_1[dr#quoteFound -> true]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:187:1\n    u46_1[dr#activeSource -> true]\n      Derived by rule #2: ?P[dr#activeSource -> true] <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?U:dr#Utterance AND ?U[dr#active -> true].\n      Bindings: P = u46_1, U = u46\n      Because:\n        u46_1:dr#Proposal\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:187:1\n        u46_1[dr#of -> u46]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:187:1\n        u46:dr#Utterance\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:186:1\n        u46[dr#active -> true]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:186:1\n    vera:dr#Person\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:180:1\n    vera[dr#name -> \"vera\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:180:1\n    slot#likes:dr#Slot\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    slot#likes[dr#name -> \"likes\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    u46:dr#Utterance\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:186:1\n    u46[dr#speaker -> vera]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:186:1\n    u46[dr#saidAt -> \"2026-01-27\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:186:1\n\n\nWorld assumption: open\nu304_1:dr#Memory\n  Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFound -> true] AND ?P[dr#activeSource -> true] AND ?Q != \"\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?S:dr#Slot AND ?S[dr#name -> ?SN] AND ?U:dr#Utterance AND ?U[dr#speaker -> ?Sp] AND ?U[dr#saidAt -> ?T].\n  Bindings: N = \"vera\", P = u304_1, Q = \"I like risotto\", S = slot#likes, SN = \"likes\", Sp = vera, T = \"2026-05-30\", U = u304, V = \"risotto\", X = vera\n  Condition: \"I like risotto\" != \"\"\n  Because:\n    u304_1:dr#Proposal\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:1120:1\n    u304_1[dr#of -> u304]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:1120:1\n    u304_1[dr#subjectText -> \"vera\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:1120:1\n    u304_1[dr#slotText -> \"likes\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:1120:1\n    u3",
+   "proof": "World assumption: open\nq35[dr#route -> \"count\"]\n  Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n  Bindings: P = \"count\", Q = q35\n  Because:\n    q35[dr#primary -> \"count\"]\n      Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n      Bindings: N = \"vera\", Q = q35, SN = \"likes\", V = view2, X = person21\n      Because:\n        q35:dr#Question\n          Asserted fact\n            Source: q35 | time: unspecified | weight: None | q35:1:1\n        q35[dr#kind -> \"count\"]\n          Asserted fact\n            Source: q35 | time: unspecified | weight: None | q35:1:1\n        q35[dr#personText -> \"vera\"]\n          Asserted fact\n            Source: q35 | time: unspecified | weight: None | q35:1:1\n        q35[dr#slotText -> \"likes\"]\n          Asserted fact\n            Source: q35 | time: unspecified | weight: None | q35:1:1\n        person21:dr#Person\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:98:1\n        person21[dr#name -> \"vera\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:98:1\n        view2:dr#ViewSlot\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n        view2[dr#name -> \"likes\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n\n\nWorld assumption: open\nq35[dr#outcome -> \"answered\"]\n  Derived by rule #19: ?Q[dr#outcome -> \"answered\"] <- ?Q[dr#route -> ?R] AND ?Q[dr#recallStatus -> \"found\"] AND ?R = \"count\".\n  Bindings: Q = q35, R = \"count\"\n  Condition: \"count\" = \"count\"\n  Because:\n    q35[dr#route -> \"count\"]\n      Derived by rule #7: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n      Bindings: P = \"count\", Q = q35\n      Because:\n        q35[dr#primary -> \"count\"]\n          Derived by rule #4: ?Q[dr#primary -> \"count\"] <- ?Q:dr#Question AND ?Q[dr#kind -> \"count\"] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n          Bindings: N = \"vera\", Q = q35, SN = \"likes\", V = view2, X = person21\n          Because:\n            q35:dr#Question\n              Asserted fact\n                Source: q35 | time: unspecified | weight: None | q35:1:1\n            q35[dr#kind -> \"count\"]\n              Asserted fact\n                Source: q35 | time: unspecified | weight: None | q35:1:1\n            q35[dr#personText -> \"vera\"]\n              Asserted fact\n                Source: q35 | time: unspecified | weight: None | q35:1:1\n            q35[dr#slotText -> \"likes\"]\n              Asserted fact\n                Source: q35 | time: unspecified | weight: None | q35:1:1\n            person21:dr#Person\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:98:1\n            person21[dr#name -> \"vera\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:98:1\n            view2:dr#ViewSlot\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n            view2[dr#name -> \"likes\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:103:1\n    q35[dr#recallStatus -> \"found\"]\n      Asserted fact\n        Source: q35 | time: unspecified | weight: None | q35:1:1\n\n\nvera said it in 3 message(s) (u46, u304, u439): u46 on 2026-01-27; u304 on 2026-05-30; u439 on 2026-08-07\n\nWorld assumption: open\nu46_1:dr#Memory\n  Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFound -> true] AND ?P[dr#activeSource -> true] AND ?Q != \"\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?S:dr#Slot AND ?S[dr#name -> ?SN] AND ?U:dr#Utterance AND ?U[dr#speaker -> ?Sp] AND ?U[dr#saidAt -> ?T].\n  Bindings: N = \"vera\", P = u46_1, Q = \"Risotto is still my favourite\", S = slot#likes, SN = \"likes\", Sp = vera, T = \"2026-01-27\", U = u46, V = \"risotto\", X = vera\n  Condition: \"Risotto is still my favourite\" != \"\"\n  Because:\n    u46_1:dr#Proposal\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:187:1\n    u46_1[dr#of -> u46]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:187:1\n    u46_1[dr#subjectText -> \"vera\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:187:1\n    u46_1[dr#slotText -> \"likes\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:187:1\n    u46_1[dr#valueText -> \"risotto\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:187:1\n    u46_1[dr#quote -> \"Risotto is still my favourite\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:187:1\n    u46_1[dr#quoteFound -> true]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:187:1\n    u46_1[dr#activeSource -> true]\n      Derived by rule #2: ?P[dr#activeSource -> true] <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?U:dr#Utterance AND ?U[dr#active -> true].\n      Bindings: P = u46_1, U = u46\n      Because:\n        u46_1:dr#Proposal\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:187:1\n        u46_1[dr#of -> u46]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:187:1\n        u46:dr#Utterance\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:186:1\n        u46[dr#active -> true]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:186:1\n    vera:dr#Person\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:180:1\n    vera[dr#name -> \"vera\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:180:1\n    slot#likes:dr#Slot\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    slot#likes[dr#name -> \"likes\"]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:137:1\n    u46:dr#Utterance\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:186:1\n    u46[dr#speaker -> vera]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:186:1\n    u46[dr#saidAt -> \"2026-01-27\"]\n      Asserted fact\n        Source: journal0 | time: unspecified | weight: None | journal0:186:1\n",
    "model_calls": [
     {
      "purpose": "interpret",
@@ -2270,7 +2270,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.06,
+   "framex_ms": 13.34,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2284,7 +2284,7 @@
    "qid": "q35",
    "type": "count",
    "strategy": "rules",
-   "wall_ms": 15.7,
+   "wall_ms": 13.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2321,7 +2321,7 @@
      "error": null
     }
    ],
-   "framex_ms": 5.29,
+   "framex_ms": 4.99,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2335,7 +2335,7 @@
    "qid": "q36",
    "type": "free",
    "strategy": "rules",
-   "wall_ms": 5.7,
+   "wall_ms": 5.4,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2375,7 +2375,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.59,
+   "framex_ms": 5.27,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2389,7 +2389,7 @@
    "qid": "q37",
    "type": "free",
    "strategy": "rules",
-   "wall_ms": 4.9,
+   "wall_ms": 5.8,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2429,7 +2429,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.72,
+   "framex_ms": 4.79,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2443,7 +2443,7 @@
    "qid": "q38",
    "type": "free",
    "strategy": "rules",
-   "wall_ms": 5.0,
+   "wall_ms": 5.1,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2483,7 +2483,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.74,
+   "framex_ms": 4.76,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2497,7 +2497,7 @@
    "qid": "q39",
    "type": "free",
    "strategy": "rules",
-   "wall_ms": 5.0,
+   "wall_ms": 5.1,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2537,7 +2537,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.82,
+   "framex_ms": 4.83,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2551,7 +2551,7 @@
    "qid": "q40",
    "type": "free",
    "strategy": "rules",
-   "wall_ms": 5.2,
+   "wall_ms": 5.1,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2601,7 +2601,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.93,
+   "framex_ms": 12.91,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2615,7 +2615,7 @@
    "qid": "q41",
    "type": "procedure",
    "strategy": "rules",
-   "wall_ms": 12.4,
+   "wall_ms": 13.4,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2667,7 +2667,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.48,
+   "framex_ms": 13.84,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2681,7 +2681,7 @@
    "qid": "q42",
    "type": "procedure",
    "strategy": "rules",
-   "wall_ms": 14.1,
+   "wall_ms": 14.3,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2733,7 +2733,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.41,
+   "framex_ms": 12.82,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2747,7 +2747,7 @@
    "qid": "q43",
    "type": "procedure",
    "strategy": "rules",
-   "wall_ms": 12.9,
+   "wall_ms": 13.4,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2799,7 +2799,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.22,
+   "framex_ms": 12.08,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2865,7 +2865,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.89,
+   "framex_ms": 12.25,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2879,7 +2879,7 @@
    "qid": "q45",
    "type": "procedure",
    "strategy": "rules",
-   "wall_ms": 12.4,
+   "wall_ms": 12.7,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2946,7 +2946,7 @@
      "error": null
     }
    ],
-   "framex_ms": 23.16,
+   "framex_ms": 20.82,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2960,7 +2960,7 @@
    "qid": "q46",
    "type": "gift",
    "strategy": "rules",
-   "wall_ms": 35.5,
+   "wall_ms": 33.1,
    "grade": "correct",
    "grade_note": "names ['espresso', 'gardening', 'kayaking']",
    "gold": {
@@ -3022,7 +3022,7 @@
      "error": null
     }
    ],
-   "framex_ms": 19.14,
+   "framex_ms": 17.23,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3036,7 +3036,7 @@
    "qid": "q47",
    "type": "gift",
    "strategy": "rules",
-   "wall_ms": 26.1,
+   "wall_ms": 23.9,
    "grade": "correct",
    "grade_note": "names ['dark chocolate', 'tennis']",
    "gold": {
@@ -3103,7 +3103,7 @@
      "error": null
     }
    ],
-   "framex_ms": 29.26,
+   "framex_ms": 26.36,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3117,7 +3117,7 @@
    "qid": "q48",
    "type": "gift",
    "strategy": "rules",
-   "wall_ms": 51.4,
+   "wall_ms": 46.8,
    "grade": "correct",
    "grade_note": "names ['birdwatching', 'chess', 'jazz', 'skiing', 'yoga']",
    "gold": {
@@ -3182,7 +3182,7 @@
      "error": null
     }
    ],
-   "framex_ms": 22.24,
+   "framex_ms": 22.39,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3196,7 +3196,7 @@
    "qid": "q49",
    "type": "gift",
    "strategy": "rules",
-   "wall_ms": 33.5,
+   "wall_ms": 33.4,
    "grade": "correct",
    "grade_note": "names ['board games', 'climbing', 'espresso']",
    "gold": {
@@ -3268,7 +3268,7 @@
      "error": null
     }
    ],
-   "framex_ms": 21.77,
+   "framex_ms": 23.08,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3282,7 +3282,7 @@
    "qid": "q50",
    "type": "gift",
    "strategy": "rules",
-   "wall_ms": 34.1,
+   "wall_ms": 36.0,
    "grade": "correct",
    "grade_note": "names ['board games', 'running', 'sushi']",
    "gold": {
@@ -3363,7 +3363,7 @@
   "build_cost_usd": 0,
   "build_calls": 0,
   "model_latency_ms_median": 1818.5,
-  "framex_ms_median": 14.16,
+  "framex_ms_median": 12.61,
   "context_tokens_median": null,
   "citations": {
    "accepted": 35,
