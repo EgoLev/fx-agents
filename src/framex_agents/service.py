@@ -591,25 +591,35 @@ class Service:
         raise ValueError("send {\"proposal\": ID, \"decision\": \"apply\" or \"reject\"} or {\"remove\": NAME}")
 
     def memory_forget(self, owner, profile, payload):
-        """Withdraw one utterance from a profile of the owner; its proposals stop counting, the record stays."""
+        """Withdraw one utterance from a profile of the owner; its proposals stop counting. The record stays, unless
+        purge is true: then the utterance's content is deleted too (memory.forget). source: uN, source_ or claim_ id."""
         from . import memory
-        if profile not in self.principals[owner]["memories"]:
+        scope = self.principals[owner]
+        if profile not in scope["memories"]:
             raise NotFound("unknown memory profile")
-        if (not isinstance(payload, dict) or set(payload) != {"source", "reason"}
-                or not all(isinstance(payload[k], str) for k in ("source", "reason"))):
-            raise ValueError("send {\"source\": ID, \"reason\": TEXT}")
+        if not scope.get("allow_memory_write"):
+            raise PermissionError("this account may not change memory")
+        if (not isinstance(payload, dict) or not {"source", "reason"} <= set(payload) <= {"source", "reason", "purge", "dry_run"}
+                or not all(isinstance(payload[k], str) for k in ("source", "reason"))
+                or not all(isinstance(payload.get(k, False), bool) for k in ("purge", "dry_run"))):
+            raise ValueError("send {\"source\": ID, \"reason\": TEXT, \"purge\": BOOL (optional), \"dry_run\": BOOL (optional)}")
         with self.connect() as db:
-            return memory.forget(db, profile, payload["source"], payload["reason"], self.binary)
+            return memory.forget(db, profile, payload["source"], payload["reason"], self.binary,
+                                 purge=payload.get("purge", False), dry_run=payload.get("dry_run", False))
 
     def memory_reset(self, owner, profile, payload):
         """Clean slate: withdraw every request of one of the owner's profiles (the record stays)."""
         from . import memory
-        if profile not in self.principals[owner]["memories"]:
+        scope = self.principals[owner]
+        if profile not in scope["memories"]:
             raise NotFound("unknown memory profile")
-        if not isinstance(payload, dict) or set(payload) != {"reason"} or not isinstance(payload["reason"], str):
-            raise ValueError("send {\"reason\": TEXT}")
+        if not scope.get("allow_memory_write"):
+            raise PermissionError("this account may not change memory")
+        if (not isinstance(payload, dict) or not {"reason"} <= set(payload) <= {"reason", "purge"}
+                or not isinstance(payload["reason"], str) or not isinstance(payload.get("purge", False), bool)):
+            raise ValueError("send {\"reason\": TEXT, \"purge\": BOOL (optional)}")
         with self.connect() as db:
-            return memory.forget_all(db, profile, payload["reason"], self.binary)
+            return memory.forget_all(db, profile, payload["reason"], self.binary, purge=payload.get("purge", False))
 
     def memory_ingest(self, owner, profile, payload):
         """Take a whole text into a DreamRAG profile: one model call proposes its facts, the rules decide each one.

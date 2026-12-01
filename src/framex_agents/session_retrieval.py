@@ -13,6 +13,7 @@ VERSION = "praxis-session-retrieval-1"
 MAX_MESSAGES = 200
 MAX_BYTES = 4 * 1024 * 1024
 MESSAGE_BYTES = 96 * 1024
+WITHDRAWN = "[withdrawn from memory]"
 SETTLED = {"finished", "stopped", "failed", "rejected", "expired"}
 SCOPE = ("Historical user requests and assistant answers only, frozen at task admission. "
          "Not current facts, accepted memory, action permissions, required-input reads or proof of external execution. "
@@ -142,11 +143,14 @@ def _search(db, task, binding, query, terms):
                 continue
             token = next(word for word in re.finditer(r"\w+", text) if word[0].casefold() in matched)
             start = max(0, token.start() - 120)
+            # Stream 4 (PR-3): a request withdrawn from memory is not quoted back to the model; the hashes and
+            # offsets stay, so the hit remains auditable.
+            quote = WITHDRAWN if withdrawn else text[start:start + 480]
             hits.append({"message": value["id"], "conversation": value["conversation"], "task": value["task"],
                          "created": value["created"], "seq": value["seq"], "role": role,
                          "execution_status": value["state"], "workflow_status": value["workflow_status"],
                          "source_sha256": entry["sha256"], "text_sha256": hashlib.sha256(text.encode()).hexdigest(),
-                         "offset": start, "quote": text[start:start + 480], "matched_terms": matched,
+                         "offset": start, "quote": quote, "matched_terms": matched,
                          "lexical_score": 100 * len(matched) + sum(min(counts[t], 8) for t in matched),
                          "memory_source_withdrawn": withdrawn, "current_validity": "not established"})
     hits.sort(key=lambda item: (-item["lexical_score"], -item["seq"], item["role"]))

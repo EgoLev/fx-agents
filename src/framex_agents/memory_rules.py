@@ -138,7 +138,10 @@ def with_block(stored, name, slots, rules):
     extension = (stored.get("extension", "").rstrip() + "\n\n" + block).strip() + "\n"
     derived = {**stored.get("derived", {}), **slots}
     return dreamrag.schema(stored["people"], stored["keys"], extension, derived, stored.get("descriptions"),
-                              stored.get("sensitive"), stored.get("relations"))
+                              stored.get("sensitive"), stored.get("relations"),
+                              # Stream 4 (RO-3): keep every profile setting through a rule edit.
+                              stored.get("procedures"), stored.get("fallback"), stored.get("embedder"),
+                              stored.get("forgetting_days"))
 
 
 def without_block(stored, name):
@@ -153,7 +156,10 @@ def without_block(stored, name):
     derived = {k: v for k, v in stored.get("derived", {}).items() if k not in gone}
     descriptions = {k: v for k, v in (stored.get("descriptions") or {}).items() if k not in gone}
     return dreamrag.schema(stored["people"], stored["keys"], extension, derived or None, descriptions or None,
-                              stored.get("sensitive"), stored.get("relations"))
+                              stored.get("sensitive"), stored.get("relations"),
+                              # Stream 4 (RO-3): keep every profile setting through a rule edit.
+                              stored.get("procedures"), stored.get("fallback"), stored.get("embedder"),
+                              stored.get("forgetting_days"))
 
 
 def approved(stored):

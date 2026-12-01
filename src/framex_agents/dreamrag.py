@@ -263,14 +263,21 @@ FIRST_PERSON = re.compile(r"\b(ich|mir|mich|mein\w*|i|me|my|mine)\b", re.IGNOREC
 
 
 def mentioned(text, people):
-    """The people a request names: an identifier's first part as a whole word (anna for anna_meier); me by
-    first-person words. A plain word test, stated in journal.fx; it decides only what the model is shown."""
+    """The people a request names: the whole identifier as words (anna meier for anna_meier), or its first part
+    (anna) when no other person shares that first part; me by first-person words. A plain word test, stated in
+    journal.fx; it decides only what the model is shown. Stream 4 (PR-1b): "Anna" no longer focuses both
+    anna_meier and anna_schmidt."""
+    def words(name):
+        return re.search(r"\b" + r"[\s_-]+".join(map(re.escape, name.split("_"))) + r"\b", text, re.IGNORECASE)
+    first = {}
+    for person in people:
+        first.setdefault(person.split("_")[0], []).append(person)
     found = []
     for person in people:
         if person == "me":
             hit = FIRST_PERSON.search(text)
         else:
-            hit = re.search(r"\b" + re.escape(person.split("_")[0]) + r"\b", text, re.IGNORECASE)
+            hit = words(person) or (len(first[person.split("_")[0]]) == 1 and words(person.split("_")[0]))
         if hit:
             found.append(person)
     return found
@@ -548,8 +555,12 @@ def project(db, binding, profile_row, binary, request=None, task=None, night=Non
     shown = {(person, key) for person, slots in people.items() for key in slots}
     withheld = {}
     for r in claims:
-        if r["id"] in current and r["key"] in sensitive and (r["about"], r["key"]) not in shown:
-            withheld[(r["about"], r["key"])] = withheld.get((r["about"], r["key"]), 0) + 1
+        # Stream 4 (PR-1a): every sensitive proposal (current, superseded, in conflict, rejected) about a person
+        # outside the request's focus is withheld, not only the current ones.
+        out_of_focus = focus != "all" and r["about"] not in (focus or [])
+        if r["key"] in sensitive and ((r["id"] in current and (r["about"], r["key"]) not in shown) or
+                                      (r["id"] not in current and out_of_focus)):
+            withheld[(r["about"], r["key"])] = withheld.get((r["about"], r["key"]), 0) + (r["id"] in current)
     def claim(row):
         return {"id": row["id"], "about": row["about"], "key": row["key"], "value": row["value"], "quote": row["quote"],
                 "basis": row.get("basis") or "stated",

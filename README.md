@@ -62,6 +62,33 @@ Live runs (a new prompt, new retrieval settings, your own data) need your team's
 `OPENAI_API_KEY` or `OPENROUTER_API_KEY`, and `--live`; only `openai/gpt-6-luna` is allowed. Label every
 live run as such.
 
+### Stream 4: privacy and control ("forget means forget")
+
+Forgetting used to hide a message but keep its text, quotes and embedding on disk, and it needed an internal
+`source_<id>` instead of the `u3` an answer cites. Stream 4 makes forgetting something a user can do from an answer,
+and makes it able to really delete. Details: [`reports/stream4-privacy.md`](reports/stream4-privacy.md).
+
+```sh
+bin/framex-agents memory forget PROFILE u3 --reason "..." --dry-run   # what would go with it
+bin/framex-agents memory forget PROFILE u3 --reason "..."             # withdraw (audit record kept)
+bin/framex-agents memory forget PROFILE u3 --reason "..." --purge     # withdraw and delete the content
+uv run python reports/live/privacy_audit.py --purge                   # before/after audit, offline, no key
+```
+
+| Check (privacy audit) | Before | After `--purge` |
+|---|---|---|
+| Forget by the `u1` an answer cites | fails | works |
+| Places still holding a forgotten sentence | 6 | **0** |
+| Embeddings of forgotten messages | 2 | **0** |
+| Rejected sensitive statement sent to the model for an unnamed person after forgetting | sent | withheld |
+| M hybrid benchmark | 31/50 | 31/50 (unchanged) |
+
+It also covers: purge in the memory panel ("Delete permanently") and for Start over; withdrawn requests redacted in
+session search and conversation history; the agent's forget request withdrawn too; sensitive sources withheld for
+every proposal state; a first name two people share names neither; write permission for `/forget` and `/reset`; a
+forget resets only the dream archive of the same person and slot; profile settings kept through init and rule edits.
+Tests: `uv run python tests/test_privacy.py`.
+
 ## Documentation
 
 | Document | Content |

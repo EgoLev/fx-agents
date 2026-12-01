@@ -33,11 +33,11 @@ window.PraxisMemory = ({api, node}) => {
       render();
     } catch (error) { say(error.message, 'error'); }
   }
-  async function forget(entry, reason, place) {
+  async function forget(entry, reason, place, purge) {
     if (state.busy) return;
     state.busy = true; place.replaceChildren(node('p', L('Wird zurückgenommen…'), 'hint'));
     try {
-      await api('/v1/memory/' + encodeURIComponent(state.selected.profile) + '/forget', {source: entry.source, reason});
+      await api('/v1/memory/' + encodeURIComponent(state.selected.profile) + '/forget', {source: entry.source, reason, purge: !!purge});
       await show();
     } catch (error) { place.replaceChildren(node('p', error.message, 'notice')); }
     finally { state.busy = false; }
@@ -49,9 +49,12 @@ window.PraxisMemory = ({api, node}) => {
       const form = node('form', undefined, 'rules-param'), input = node('input');
       input.value = L('im Gedächtnis-Bereich zurückgenommen'); input.required = true; input.setAttribute('aria-label', L('Grund'));
       const go = node('button', L('Diese Aussage vergessen'), 'primary'); go.type = 'submit';
-      form.append(input, go, button(L('Abbrechen'), () => render(), 'quiet'));
-      form.addEventListener('submit', event => { event.preventDefault(); forget(entry, input.value, place); });
-      place.replaceChildren(form, node('p', L('Was daraus folgte, zählt danach nicht mehr. Die Aufzeichnung bleibt in den lesbaren Dateien.'), 'hint'));
+      // Stream 4: a hard forget deletes the text, quotes, values and embedding instead of only withdrawing them.
+      const purge = node('input'); purge.type = 'checkbox'; purge.id = 'memory-purge-' + entry.source;
+      const purgeLabel = node('label', L('Endgültig löschen (Text, Zitate und Einbettung)')); purgeLabel.htmlFor = purge.id;
+      form.append(input, purge, purgeLabel, go, button(L('Abbrechen'), () => render(), 'quiet'));
+      form.addEventListener('submit', event => { event.preventDefault(); forget(entry, input.value, place, purge.checked); });
+      place.replaceChildren(form, node('p', L('Was daraus folgte, zählt danach nicht mehr. Ohne «Endgültig löschen» bleibt die Aufzeichnung in den lesbaren Dateien.'), 'hint'));
       input.focus();
     }, 'quiet'));
     return place;

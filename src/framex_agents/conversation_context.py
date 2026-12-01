@@ -56,7 +56,13 @@ def build(db, owner, conversation, before_seq, binary):
             entry = {key: value[key] for key in ("message", "task", "seq", "execution_status", "workflow_status")}
             entry.update(reference=f"history:{index + 1}", source_sha256=fingerprint(value), projection=mode, memory_source_withdrawn=withdrawn,
                          request_sha256=fingerprint(value["request"]), answer_sha256=fingerprint(value["answer"]))
-            if mode == "full":
+            if withdrawn:
+                # Stream 4 (PR-3): the user withdrew this request from memory; the model does not read it again.
+                history.append({"role": "user", "text": {"withdrawn_from_memory": True, "source_ref": entry["reference"]}})
+                history.append({"role": "assistant", "text": {"answer_omitted": "its request was withdrawn from memory",
+                                                              "source_ref": entry["reference"]}})
+                entry["omitted_bytes"] = len(value["request"].encode()) + len(value["answer"].encode())
+            elif mode == "full":
                 history.append({"role": "user", "text": value["request"]})
                 answer = {"answer": value["answer"], "status": value["workflow_status"], "execution_status": value["execution_status"]}
                 if value["contract"] is not None and value["workflow_status"] != "completed":

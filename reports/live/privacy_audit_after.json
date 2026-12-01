@@ -1,0 +1,76 @@
+{
+ "purge": true,
+ "egress_sensitive": {
+  "Who was diagnosed with a syndrome?": {
+   "rejected_sensitive_text_sent": false,
+   "current_sensitive_text_sent": false
+  },
+  "Any news from bob?": {
+   "rejected_sensitive_text_sent": false,
+   "current_sensitive_text_sent": false
+  }
+ },
+ "forget_by_uN": {
+  "ref": "u1",
+  "ok": true
+ },
+ "forget_receipts": [
+  {
+   "source": "source_8bb8b85c76eb45b9ac0bde9ed36d207e",
+   "revision": 10,
+   "scope": "withdrawn and purged: text, quotes, values and embeddings of this message are deleted; only its id, speaker, date and a hash remain",
+   "purged": {
+    "source": "source_8bb8b85c76eb45b9ac0bde9ed36d207e",
+    "tombstone": "[purged 2026-12-01: sha256 559b42d1511f]",
+    "facts": 1,
+    "steps": 0,
+    "episodes": 0,
+    "vectors_deleted": 1,
+    "views_redacted": 0,
+    "changes_redacted": 0,
+    "residual": []
+   }
+  },
+  {
+   "source": "source_6196d40ae3904d45b9d9710a9ef520b7",
+   "revision": 11,
+   "scope": "withdrawn and purged: text, quotes, values and embeddings of this message are deleted; only its id, speaker, date and a hash remain",
+   "purged": {
+    "source": "source_6196d40ae3904d45b9d9710a9ef520b7",
+    "tombstone": "[purged 2026-12-01: sha256 8cf4ff32963a]",
+    "facts": 1,
+    "steps": 0,
+    "episodes": 0,
+    "vectors_deleted": 1,
+    "views_redacted": 0,
+    "changes_redacted": 0,
+    "residual": []
+   }
+  }
+ ],
+ "answer_after": {
+  "route": "exact",
+  "status": "unknown",
+  "answer": "The memory does not say."
+ },
+ "egress_forgotten": {
+  "forgotten_text_sent": false
+ },
+ "egress_sensitive_after_forget": {
+  "Who was diagnosed with a syndrome?": {
+   "rejected_sensitive_text_sent": false
+  },
+  "Any news from bob?": {
+   "rejected_sensitive_text_sent": false
+  }
+ },
+ "residual": {
+  "home": {},
+  "health": {}
+ },
+ "residual_locations": {
+  "home": 0,
+  "health": 0
+ },
+ "vectors_of_forgotten_sources": 0
+}

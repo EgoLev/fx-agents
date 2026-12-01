@@ -47,7 +47,9 @@ bin/framex-agents ask "Remember: I prefer brief answers." --workspace ~/files \
 bin/framex-agents ask "Explain a receipt." --workspace ~/files \
   --memory personal --memory-key response_style
 bin/framex-agents memory show personal
-bin/framex-agents memory forget personal SOURCE_ID --reason "no longer true"
+bin/framex-agents memory forget personal u3 --reason "no longer true" --dry-run   # what would go
+bin/framex-agents memory forget personal u3 --reason "no longer true"             # withdraw (record kept)
+bin/framex-agents memory forget personal u3 --reason "delete it" --purge          # withdraw and delete
 ```
 
 A DreamRAG profile:
@@ -147,6 +149,23 @@ or why not) and forget on request (`forget`, with the quote of the request askin
 Forgetting withdraws the whole utterance; everything derived from it disappears, and the record
 stays.
 
+**Forget and purge.** A message is named the way answers cite it (`u3`), or by its `source_…` or
+`claim_…` id. There are two strengths:
+
+| | Forget (default) | Purge (`--purge`, "Delete permanently") |
+|---|---|---|
+| Counts for answers, search, conversation history | no | no |
+| Text, quotes, values in SQLite, `journal.fx`, `report.md`, view snapshots | kept (audit) | replaced by `[purged DATE: sha256 …]` |
+| Embedding | kept | deleted |
+| Id, number `uN`, speaker, date, reason | kept | kept |
+| Database file | unchanged | compacted (`VACUUM`), so freed pages hold no copy |
+
+A purge receipt lists what was deleted per store and names what the memory does not own (an agent
+task's own transcript). The agent's own forget also withdraws the forget request itself, so its words
+aren't searchable. Forgetting resets only the dream archive of the same person and slot.
+Messages of sensitive proposals (current, outdated, in conflict or rejected) stay hidden from search
+for people the request doesn't name. A first name that two people share names neither of them.
+
 **New rules.** Ask the agent "write a rule that reminds me of birthdays". It drafts F-Logic
 (`propose_rule`), FrameX checks it and previews what it would derive. It applies only when you
 click **Apply** in the memory panel.
@@ -175,7 +194,7 @@ For each profile the panel shows:
 - **Decisions of the rules:** every request, what the model wanted to remember, and what the
   rules made of it, with the reason.
 - **Forget** one statement, or **Start over**, which withdraws everything. The model then sees
-  an empty memory, and the record stays.
+  an empty memory, and the record stays, unless **Delete permanently** is ticked (purge).
 - **Take a text into memory:** paste a text. One model call proposes its facts, and the rules
   decide each one.
 - **Procedures** and **Episodes**, when there are any.

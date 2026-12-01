@@ -77,7 +77,9 @@ def initialize(db, profile, schema, binary):
 def _initialize_dreamrag(db, profile, schema, binary):
     stored = dreamrag.schema(schema.get("people"), schema.get("keys"), schema.get("extension", ""),
                                 schema.get("derived"), schema.get("descriptions"), schema.get("sensitive"),
-                                schema.get("relations"), schema.get("procedures"))
+                                schema.get("relations"), schema.get("procedures"),
+                                # Stream 4 (RO-3): these settings used to be dropped silently on init.
+                                schema.get("fallback"), schema.get("embedder"), schema.get("forgetting_days"))
     policy = dreamrag.POLICY.read_text()
     with Client(binary) as client:
         client.load(policy + "\n" + dreamrag.profile_source(stored))
@@ -400,8 +402,140 @@ def remember_step(db, task_row, call, binding, parameters, binary):
                     "program_sha256": evidence["program_sha256"], "scope": "quote presence and authority, not semantic entailment"}
 
 
-def forget(db, profile, source, reason, binary, *, expected_revision=None, task=None):
-    """task: the agent task whose request asked for it (memory_actions.forget); the owner's panel passes none."""
+SOFT_SCOPE = "withdrawn from future inference; audit data retained"
+PURGE_SCOPE = ("withdrawn and purged: text, quotes, values and embeddings of this message are deleted; "
+               "only its id, speaker, date and a hash remain")
+REF_FORMS = "uN as an answer cites it (u1), source_<id>, or claim_<id>"
+
+
+def resolve_source(db, profile, ref):
+    """The memory source a user names: uN (the number answers, the journal and the panel show), a source id, or
+    the id of a claim it holds. Withdrawn and purged messages keep their number, so uN stays stable."""
+    ref = str(ref or "").strip()
+    if re.fullmatch(r"source_[0-9a-f]{32}", ref):
+        found = db.execute("SELECT id FROM memory_sources WHERE profile=? AND id=?", (profile, ref)).fetchone()
+    elif re.fullmatch(r"u[1-9][0-9]{0,5}", ref):
+        number = int(ref[1:])
+        rows = db.execute("SELECT id FROM memory_sources WHERE profile=? ORDER BY source_order", (profile,)).fetchall()
+        found = rows[number - 1] if number <= len(rows) else None
+    elif re.fullmatch(r"claim_[0-9a-f]{32}", ref):
+        found = db.execute("SELECT c.source FROM memory_claims c JOIN memory_sources s ON s.id=c.source "
+                           "WHERE s.profile=? AND c.id=?", (profile, ref)).fetchone()
+    else:
+        raise ValueError(f"unknown memory source {ref!r}: use {REF_FORMS}")
+    if found is None:
+        raise ValueError(f"unknown memory source {ref!r} in profile {profile}: use {REF_FORMS}")
+    return found[0]
+
+
+def collateral(db, source):
+    """What a forget of this message takes with it: every fact, step and episode proposed from it (PR-8)."""
+    facts = [{"claim": r["id"], "about": r["about"] or "", "key": r["key"], "value": r["value"]} for r in db.execute(
+        "SELECT c.id, c.key, c.value, d.about FROM memory_claims c LEFT JOIN dreamrag_claims d ON d.id=c.id "
+        "WHERE c.source=? ORDER BY c.rowid", (source,))]
+    steps = [{"procedure": r[0], "step": r[1], "text": r[2]} for r in db.execute(
+        "SELECT procedure, step_no, text FROM dreamrag_steps WHERE source=? ORDER BY step_no", (source,))]
+    episodes = [{"about": r[0], "topic": r[1]} for r in db.execute(
+        "SELECT about, topic FROM dreamrag_episodes WHERE source=?", (source,))]
+    return {"facts": facts, "steps": steps, "episodes": episodes}
+
+
+def _unarchive(db, profile, source):
+    """Remove from the dream archive what may depend on this source: archived claims with the same (about, key) as
+    a claim of the source, archived steps of the same procedure, and the source's own archived proposals."""
+    pairs = {(r[0] or "", r[1]) for r in db.execute(
+        "SELECT d.about, c.key FROM memory_claims c LEFT JOIN dreamrag_claims d ON d.id=c.id WHERE c.source=?", (source,))}
+    procedures = {r[0] for r in db.execute("SELECT procedure FROM dreamrag_steps WHERE source=?", (source,))}
+    gone = set()
+    for (id_,) in db.execute("SELECT id FROM dreamrag_archive WHERE profile=?", (profile,)).fetchall():
+        claim = db.execute("SELECT c.source, c.key, d.about FROM memory_claims c LEFT JOIN dreamrag_claims d ON d.id=c.id "
+                           "WHERE c.id=?", (id_,)).fetchone()
+        step = db.execute("SELECT source, procedure FROM dreamrag_steps WHERE id=?", (id_,)).fetchone()
+        episode = db.execute("SELECT source FROM dreamrag_episodes WHERE id=?", (id_,)).fetchone()
+        if (claim and (claim["source"] == source or (claim["about"] or "", claim["key"]) in pairs)) or \
+                (step and (step["source"] == source or step["procedure"] in procedures)) or \
+                (episode and episode["source"] == source) or not (claim or step or episode):
+            gone.add(id_)
+    for id_ in gone:
+        db.execute("DELETE FROM dreamrag_archive WHERE profile=? AND id=?", (profile, id_))
+    return len(gone)
+
+
+def _tombstone(text):
+    return f"[purged {time.strftime('%Y-%m-%d', time.gmtime())}: sha256 {digest(text)[:12]}]"
+
+
+def _redact(value, secrets):
+    """value with every secret replaced, both as written and as it appears inside JSON."""
+    for secret, tomb in secrets:
+        value = value.replace(secret, tomb)
+        escaped = json.dumps(secret, ensure_ascii=False)[1:-1]
+        if escaped != secret:
+            value = value.replace(escaped, json.dumps(tomb, ensure_ascii=False)[1:-1])
+    return value
+
+
+def _purge_rows(db, profile, source):
+    """Delete the content of one message everywhere the memory keeps it (PR-2); its row, number, speaker and date
+    stay so that uN, the journal's order and the record of the withdrawal stay intact. Inside the caller's
+    transaction. Returns the receipt: what was purged per store, and where copies remain outside the memory."""
+    text = db.execute("SELECT text, task FROM memory_sources WHERE id=?", (source,)).fetchone()
+    tomb = _tombstone(text["text"])
+    secrets = [(text["text"], tomb)] if text["text"] and not text["text"].startswith("[purged ") else []
+    claims = db.execute("SELECT id, quote, value FROM memory_claims WHERE source=?", (source,)).fetchall()
+    steps = db.execute("SELECT id, text, quote FROM dreamrag_steps WHERE source=?", (source,)).fetchall()
+    episodes = db.execute("SELECT id, topic, detail, quote FROM dreamrag_episodes WHERE source=?", (source,)).fetchall()
+    # Quotes are words of this message; a value is redacted elsewhere only when no message that still counts
+    # holds the same value (another person may live in the same city).
+    kept_values = {r[0] for r in db.execute(
+        "SELECT c.value FROM memory_claims c JOIN memory_sources s ON s.id=c.source "
+        "WHERE s.profile=? AND s.active=1 AND c.source<>?", (profile, source))}
+    pieces = {q for r in claims for q in (r["quote"],)} | {r["quote"] for r in steps} | {r["quote"] for r in episodes}
+    pieces |= {r["value"] for r in claims if r["value"] not in kept_values}
+    pieces |= {r["text"] for r in steps} | {r["detail"] for r in episodes}
+    secrets += [(p, tomb) for p in sorted((p for p in pieces if p and len(p) >= 3 and not p.startswith("[purged ")),
+                                         key=len, reverse=True)]
+    db.execute("UPDATE memory_sources SET text=? WHERE id=?", (tomb, source))
+    db.execute("UPDATE memory_claims SET quote=?, value=? WHERE source=?", (tomb, tomb, source))
+    db.execute("UPDATE dreamrag_steps SET text=?, quote=? WHERE source=?", (tomb, tomb, source))
+    db.execute("UPDATE dreamrag_episodes SET topic=?, detail=?, quote=? WHERE source=?", (tomb, tomb, tomb, source))
+    vectors = db.execute("DELETE FROM dreamrag_vectors WHERE source=?", (source,)).rowcount
+    views = changes = 0
+    if secrets:
+        for row in db.execute("SELECT id, view, evidence FROM memory_views WHERE profile=?", (profile,)).fetchall():
+            view, evidence = _redact(row["view"], secrets), _redact(row["evidence"], secrets)
+            if (view, evidence) != (row["view"], row["evidence"]):
+                db.execute("UPDATE memory_views SET view=?, evidence=? WHERE id=?", (view, evidence, row["id"]))
+                views += 1
+        for row in db.execute("SELECT revision, payload FROM memory_changes WHERE profile=?", (profile,)).fetchall():
+            payload = _redact(row["payload"], secrets)
+            if payload != row["payload"]:
+                db.execute("UPDATE memory_changes SET payload=? WHERE profile=? AND revision=?",
+                           (payload, profile, row["revision"]))
+                changes += 1
+    # The memory does not own the agent's task transcripts; say so instead of leaving them silently.
+    residual = []
+    if db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='tasks'").fetchone() and \
+            db.execute("SELECT 1 FROM tasks WHERE id=?", (text["task"],)).fetchone():
+        residual.append(f"the agent task {text['task']} keeps its request and transcript (tasks, events, calls)")
+    return {"source": source, "tombstone": tomb, "facts": len(claims), "steps": len(steps), "episodes": len(episodes),
+            "vectors_deleted": vectors, "views_redacted": views, "changes_redacted": changes, "residual": residual}
+
+
+def compact(db):
+    """After a purge: rewrite the database file so freed pages and the write-ahead log keep no copy."""
+    if db.in_transaction:
+        return False
+    db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    db.execute("VACUUM")
+    db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    return True
+
+
+def forget(db, profile, source, reason, binary, *, expected_revision=None, task=None, purge=False, dry_run=False):
+    """task: the agent task whose request asked for it (memory_actions.forget); the owner's panel passes none.
+    source: uN, a source id or a claim id (resolve_source). purge: also delete the message's content (_purge_rows);
+    an already withdrawn message can still be purged. dry_run: only say what would go (collateral)."""
     if not reason.strip() or len(reason.encode()) > 4096:
         raise ValueError("a bounded withdrawal reason is required")
     own_transaction = not db.in_transaction
@@ -409,10 +543,14 @@ def forget(db, profile, source, reason, binary, *, expected_revision=None, task=
         db.execute("BEGIN IMMEDIATE")
     try:
         row = profile_row(db, profile, binary)
+        source = resolve_source(db, profile, source)
         old = db.execute("SELECT active FROM memory_sources WHERE profile=? AND id=?", (profile, source)).fetchone()
-        if old is None:
-            raise ValueError("unknown memory source")
-        if not old["active"]:
+        if dry_run:
+            if own_transaction:
+                db.commit()
+            return {"source": source, "active": bool(old["active"]), "would_forget": collateral(db, source),
+                    "scope": PURGE_SCOPE if purge else SOFT_SCOPE, "dry_run": True}
+        if not old["active"] and not purge:
             if own_transaction:
                 db.commit()
             return {"source": source, "revision": row["revision"], "already_withdrawn": True}
@@ -420,43 +558,53 @@ def forget(db, profile, source, reason, binary, *, expected_revision=None, task=
             raise ValueError("memory revision changed; inspect the current view before withdrawal")
         revision = row["revision"] + 1
         db.execute("UPDATE memory_sources SET active=0 WHERE id=?", (source,))
-        # The archive of dreams is derived from the requests that count; without this one an older value may be
-        # current again, so the archive starts over and the next dream decides anew.
-        db.execute("DELETE FROM dreamrag_archive WHERE profile=?", (profile,))
+        # The archive of dreams is derived from the requests that count; without this one an older value of the same
+        # person and slot may be current again, so those archive entries go and the next dream decides anew. Stream 4
+        # (PR-6): only those; the rest of the archive stays (it used to be wiped whole).
+        _unarchive(db, profile, source)
         db.execute("UPDATE memory_profiles SET revision=? WHERE name=?", (revision, profile))
         db.execute("INSERT INTO memory_changes VALUES(?,?,?,?,?,?)", (
-            profile, revision, task, "withdrawal", encode({"source": source, "reason": reason}), time.time()))
+            profile, revision, task, "purge" if purge else "withdrawal",
+            encode({"source": source, "reason": reason}), time.time()))
+        receipt = _purge_rows(db, profile, source) if purge else None
         if own_transaction:
             db.commit()
             if dreamrag.is_dreamrag(json.loads(row["schema_json"])):
                 dreamrag.export(db, profile, binary)
-        return {"source": source, "revision": revision, "scope": "withdrawn from future inference; audit data retained"}
+            if purge:
+                compact(db)
+        result = {"source": source, "revision": revision, "scope": PURGE_SCOPE if purge else SOFT_SCOPE}
+        if receipt:
+            result["purged"] = receipt
+        return result
     except BaseException:
         if own_transaction:
             db.rollback()
         raise
 
 
-def forget_all(db, profile, reason, binary):
-    """Clean slate: withdraw every active utterance of a profile in one
-    transaction. Nothing counts any more; the record stays (as for forget), so this is not secure deletion."""
+def forget_all(db, profile, reason, binary, *, purge=False):
+    """Clean slate: withdraw every active utterance of a profile in one transaction. Nothing counts any more. Without
+    purge the record stays (as for forget), so this is not secure deletion; with purge every message's content goes."""
     if not reason.strip() or len(reason.encode()) > 4096:
         raise ValueError("a bounded withdrawal reason is required")
     db.execute("BEGIN IMMEDIATE")
     try:
         row = profile_row(db, profile, binary)
-        sources = [r[0] for r in db.execute("SELECT id FROM memory_sources WHERE profile=? AND active=1 ORDER BY source_order",
-                                            (profile,))]
+        query = "SELECT id FROM memory_sources WHERE profile=?" + ("" if purge else " AND active=1") + " ORDER BY source_order"
+        sources = [r[0] for r in db.execute(query, (profile,))]
         for source in sources:
-            forget(db, profile, source, reason, binary)
+            forget(db, profile, source, reason, binary, purge=purge)
         db.commit()
     except BaseException:
         db.rollback()
         raise
     if dreamrag.is_dreamrag(json.loads(row["schema_json"])):
         dreamrag.export(db, profile, binary)
-    return {"profile": profile, "withdrawn": len(sources),
-            "scope": "every utterance withdrawn from future inference; audit data retained"}
+    if purge:
+        compact(db)
+    return {"profile": profile, ("purged" if purge else "withdrawn"): len(sources),
+            "scope": ("every utterance " + (PURGE_SCOPE if purge else SOFT_SCOPE))}
 
 
 def audit(db, task, binding, keys, binary):

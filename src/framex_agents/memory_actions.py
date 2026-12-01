@@ -108,6 +108,12 @@ def forget(db, task_row, binding, parameters, binary):
         memory.check_revision(db, task_row["id"], binding, binary)  # nothing changed since this task's view
         for source in sources:
             result = memory.forget(db, binding["profile"], source, reason, binary, task=task_row["id"])
+        # Stream 4 (PR-3): the forget request itself ("Forget that my therapist is Dr Meier") repeats what is to be
+        # forgotten; recall recorded it as an utterance, so it is withdrawn with the rest and is not searchable.
+        own = db.execute("SELECT id FROM memory_sources WHERE profile=? AND task=? AND active=1",
+                         (binding["profile"], task_row["id"])).fetchone()
+        if own:
+            result = memory.forget(db, binding["profile"], own[0], "the forget request itself", binary, task=task_row["id"])
         db.commit()
     except BaseException:
         db.rollback()

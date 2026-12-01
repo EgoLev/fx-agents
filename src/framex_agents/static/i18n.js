@@ -240,6 +240,8 @@
 "Die gewählten Rechte gelten für jeden Lauf. Jeder Lauf startet ein eigenes Gespräch. Der lokale Dienst muss laufen.": "The chosen permissions apply to every run. Each run starts its own conversation. The local service must be running.",
 "Dies ist die ursprüngliche Momentaufnahme. Eine spätere Klärung kann den verknüpften Lauf ändern.": "This is the original snapshot. A later resolution may change the linked run.",
 "Diese Aussage vergessen": "Forget this statement",
+"Endgültig löschen (Text, Zitate und Einbettung)": "Delete permanently (text, quotes and embedding)",
+"Was daraus folgte, zählt danach nicht mehr. Ohne «Endgültig löschen» bleibt die Aufzeichnung in den lesbaren Dateien.": "What followed from it no longer counts. Without «Delete permanently» the record stays in the readable files.",
 "Diesem Zugang ist kein Gedächtnisprofil zugeordnet.": "No memory profile is assigned to this account.",
 "E-Mail": "E-mail",
 "E-Mail oder Passwort falsch.": "Wrong e-mail address or password.",

@@ -869,8 +869,10 @@ class DiagramTests(unittest.TestCase):
         self.assertIn("dr#Archived[dr#archive -> \"outdated\"; dr#of -> u1", evidence["files"]["archive.fx"])
         self.assertEqual(dreamed["archived"], 2)
         bern = next(r["source"] for r in dreamrag.rows(self.db, "group") if r["value"] == "Bern")
-        memory.forget(self.db, "group", bern, "wrong", BINARY)  # forgetting resets the archive
-        self.assertEqual(self.view()[1]["archived"], {})
+        memory.forget(self.db, "group", bern, "wrong", BINARY)
+        # Stream 4 (PR-6): forgetting resets only the archive entries of the same person and slot (dana lives_in:
+        # the outdated Zurich comes back for the next dream to decide); carol's unrelated rejection stays archived.
+        self.assertEqual(sorted(self.view()[1]["archived"].values()), ["rejected"])
 
     def test_a_dream_that_would_change_the_memory_archives_nothing(self):
         memory.initialize(self.db, "history", {"kind": "dreamrag", "people": ["alice"], "keys": {"lives_in": "single"},

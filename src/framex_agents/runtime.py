@@ -890,8 +890,11 @@ def main():
     memory_show.add_argument("--key", action="append")
     memory_forget = memory_commands.add_parser("forget")
     memory_forget.add_argument("profile")
-    memory_forget.add_argument("source")
+    memory_forget.add_argument("source", help="uN as an answer cites it (u1), source_<id> or claim_<id>")
     memory_forget.add_argument("--reason", required=True)
+    memory_forget.add_argument("--purge", action="store_true",
+                               help="also delete the message's text, quotes, values and embedding (not only withdraw it)")
+    memory_forget.add_argument("--dry-run", action="store_true", help="only list what the forget would take with it")
     memory_remember = memory_commands.add_parser("remember", help="dreamrag, part 1: a message (date, speaker, text); "
                                                  "an extraction model proposes, the rules decide")
     memory_remember.add_argument("profile")
@@ -1128,7 +1131,8 @@ def main():
                             provider = provider_for(args.model)
                         print(encode(dreamrag.dream(db, args.profile, binary, provider=provider, force=args.force)))
                     else:
-                        print(encode(memory.forget(db, args.profile, args.source, args.reason, binary)))
+                        print(encode(memory.forget(db, args.profile, args.source, args.reason, binary,
+                                                   purge=args.purge, dry_run=args.dry_run)))
                 elif args.command == "show":
                     from .editing import summaries as checkpoints
                     from .research import summaries as captures

@@ -1,0 +1,69 @@
+{
+ "purge": false,
+ "egress_sensitive": {
+  "Who was diagnosed with a syndrome?": {
+   "rejected_sensitive_text_sent": false,
+   "current_sensitive_text_sent": false
+  },
+  "Any news from bob?": {
+   "rejected_sensitive_text_sent": false,
+   "current_sensitive_text_sent": false
+  }
+ },
+ "forget_by_uN": {
+  "ref": "u1",
+  "ok": false,
+  "error": "unknown memory source"
+ },
+ "forget_receipts": [
+  {
+   "source": "source_be12d64bd3c34203b4fa931e4e33011b",
+   "revision": 9,
+   "scope": "withdrawn from future inference; audit data retained"
+  },
+  {
+   "source": "source_7042d34b9b6e47ac99ec580367667138",
+   "revision": 10,
+   "scope": "withdrawn from future inference; audit data retained"
+  }
+ ],
+ "answer_after": {
+  "route": "exact",
+  "status": "unknown",
+  "answer": "The memory does not say."
+ },
+ "egress_forgotten": {
+  "forgotten_text_sent": false
+ },
+ "egress_sensitive_after_forget": {
+  "Who was diagnosed with a syndrome?": {
+   "rejected_sensitive_text_sent": true
+  },
+  "Any news from bob?": {
+   "rejected_sensitive_text_sent": true
+  }
+ },
+ "residual": {
+  "home": {
+   "sqlite:memory_sources.text": 1,
+   "sqlite:memory_claims.value": 1,
+   "sqlite:memory_claims.quote": 1,
+   "raw:state.sqlite": 3,
+   "file:journal.fx": 3,
+   "file:report.md": 3
+  },
+  "health": {
+   "sqlite:memory_sources.text": 1,
+   "sqlite:memory_claims.value": 1,
+   "sqlite:memory_claims.quote": 1,
+   "raw:state.sqlite": 3,
+   "file:journal.fx": 3,
+   "file:report.md": 3
+  }
+ },
+ "residual_locations": {
+  "home": 6,
+  "health": 6
+ },
+ "vectors_of_forgotten_sources": 2
+}

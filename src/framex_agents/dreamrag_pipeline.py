@@ -423,6 +423,12 @@ def answer(db, profile, question, binary, provider, *, request=None, task=None, 
     it, receipt = interpret(call, question, slots, _procedures(view, stored))
     claims = dreamrag.rows(db, profile)
     hidden = {r["source"] for r in claims if (r["about"], r["key"]) in {tuple(w) for w in evidence["withheld"]}}
+    # Stream 4 (PR-1c): the message of any sensitive proposal (rejected and superseded too) about a person the
+    # request does not name stays out of search, also when that person has no current sensitive value.
+    focus_text = request if request is not None else question
+    sensitive = set(stored.get("sensitive", []))
+    hidden |= {r["source"] for r in claims if r["key"] in sensitive and r["about"]
+               and not dreamrag.mentioned(focus_text, [r["about"]])}
     candidates = {u["uid"]: u for u in dreamrag.utterances(db, profile)
                   if u["active"] and u["task"] != task and u["source"] not in hidden and u["source_text"].strip()}
 
