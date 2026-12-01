@@ -1,6 +1,6 @@
 {
  "schema": "dreamrag-run-1",
- "started": "2026-12-01T15:44:10Z",
+ "started": "2026-12-01T16:36:47Z",
  "dataset": {
   "size": "S",
   "seed": 11,
@@ -43,35 +43,35 @@
  },
  "extractor": null,
  "engine": {
-  "binary_hash": "2be2f4411a6dd674",
-  "path": ".venv\\bin\\framex.exe"
+  "binary_hash": "d60119439e87f2d8",
+  "path": ".venv/bin/framex"
  },
  "prompts": {
-  "answer": "9d1581ea818fb30a",
-  "interpret": "c99d7bf7d8945473",
-  "summarize": "e8c4f49432b9c0ae",
-  "extract": "517508e6948636bd",
-  "dream": "0396eeb9c2df3588",
-  "select": "8cf20d0acdbaddbf"
+  "answer": "f79eb6c50cbe1b2e",
+  "interpret": "3fef602190abedc2",
+  "summarize": "11b68c5bd859580c",
+  "extract": "f0e5ac6543d60110",
+  "dream": "0065632f5f427ba6",
+  "select": "074ccbfc5340bd04"
  },
  "rules": {
   "dreamrag-original.fx (git show ec0168a:src/framex_agents/policies/dreamrag.fx)": "92bf8d70c87db59a",
-  "dataset-profile.fx": "67cfa5d46875b847",
-  "dreamrag-route.fx": "a60c1bacdcee3e32"
+  "dataset-profile.fx": "6d4c70a557bbceb3",
+  "dreamrag-route.fx": "40089237d3bcd656"
  },
  "build": {
   "model_calls": [],
   "framex": {
    "max_matches": "default",
-   "journal_bytes": 23452,
-   "journal_hash": "384a274a2a34cabb",
+   "journal_bytes": 23448,
+   "journal_hash": "85711221427222d2",
    "journal_requests": 1,
-   "load_rules_ms": 18.8,
-   "load_journal_ms": 31.5
+   "load_rules_ms": 9.9,
+   "load_journal_ms": 24.1
   },
   "retrieval": {
    "embedder": "hash",
-   "index_ms": 4.7,
+   "index_ms": 3.6,
    "embedding_usage": {
     "prompt_tokens": 0,
     "cost": 0.0,
@@ -118,7 +118,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.36,
+   "framex_ms": 10.01,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -132,7 +132,7 @@
    "qid": "q1",
    "type": "current",
    "strategy": "hybrid",
-   "wall_ms": 47.3,
+   "wall_ms": 33.3,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -177,7 +177,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.05,
+   "framex_ms": 9.29,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -191,7 +191,7 @@
    "qid": "q2",
    "type": "current",
    "strategy": "hybrid",
-   "wall_ms": 10.9,
+   "wall_ms": 9.8,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -236,7 +236,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.03,
+   "framex_ms": 9.59,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -250,7 +250,7 @@
    "qid": "q3",
    "type": "rumour",
    "strategy": "hybrid",
-   "wall_ms": 10.8,
+   "wall_ms": 10.1,
    "grade": "wrong",
    "grade_note": "gave ['frauenfeld']",
    "gold": {
@@ -295,7 +295,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.43,
+   "framex_ms": 9.45,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -309,7 +309,7 @@
    "qid": "q4",
    "type": "rumour",
    "strategy": "hybrid",
-   "wall_ms": 11.2,
+   "wall_ms": 10.0,
    "grade": "wrong",
    "grade_note": "gave ['biel']",
    "gold": {
@@ -349,7 +349,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.58,
+   "framex_ms": 11.29,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -363,7 +363,7 @@
    "qid": "q5",
    "type": "conflict",
    "strategy": "hybrid",
-   "wall_ms": 11.1,
+   "wall_ms": 11.7,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -417,7 +417,7 @@
    "qid": "q6",
    "type": "conflict",
    "strategy": "hybrid",
-   "wall_ms": 10.9,
+   "wall_ms": 10.8,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -479,7 +479,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.44,
+   "framex_ms": 12.19,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -493,7 +493,7 @@
    "qid": "q7",
    "type": "list",
    "strategy": "hybrid",
-   "wall_ms": 14.8,
+   "wall_ms": 13.4,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -546,7 +546,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.57,
+   "framex_ms": 11.28,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -560,7 +560,7 @@
    "qid": "q8",
    "type": "list",
    "strategy": "hybrid",
-   "wall_ms": 11.7,
+   "wall_ms": 12.0,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -600,7 +600,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.96,
+   "framex_ms": 8.98,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -614,7 +614,7 @@
    "qid": "q9",
    "type": "never",
    "strategy": "hybrid",
-   "wall_ms": 11.5,
+   "wall_ms": 9.4,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -651,7 +651,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.12,
+   "framex_ms": 9.11,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -665,7 +665,7 @@
    "qid": "q10",
    "type": "never",
    "strategy": "hybrid",
-   "wall_ms": 10.6,
+   "wall_ms": 9.6,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -673,15 +673,114 @@
    }
   },
   {
+   "question": "Where did George live before moving to Basel?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say where George lived before Basel.",
+   "values": [],
+   "cites": [
+    "u27"
+   ],
+   "sources": [
+    "u27"
+   ],
+   "shown": [
+    "u11",
+    "u12",
+    "u22",
+    "u25",
+    "u27",
+    "u45",
+    "u47",
+    "u54"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "World assumption: open\nq11[dr#route -> \"search\"]\n  Derived by rule #6: ?Q[dr#route -> \"search\"] <- ?Q:dr#Question AND NOT ?Q[dr#hasPrimary -> true] AND dr#config[dr#episodic -> true].\n  Bindings: Q = q11\n  Condition: NOT q11[dr#hasPrimary -> true] [closed slot dr#hasPrimary; no matching fact]\n  Because:\n    q11:dr#Question\n      Asserted fact\n        Source: q11 | time: unspecified | weight: None | q11:1:1\n    dr#config[dr#episodic -> true]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:78:1\n",
+   "model_calls": [
+    {
+     "purpose": "interpret",
+     "model": "openai/gpt-6-luna",
+     "prompt": "interpret-1",
+     "key": "74705915038c3ecb8b741c47",
+     "mode": "replay",
+     "input_tokens": 267,
+     "output_tokens": 116,
+     "cost_usd": 8.47e-05,
+     "provider_cost_usd": 8.47e-05,
+     "latency_ms": 2469.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:09:09Z",
+     "error": null
+    },
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "4972d8980f8ce7b8c7913714",
+     "mode": "replay",
+     "input_tokens": 472,
+     "output_tokens": 90,
+     "cost_usd": 9.22e-05,
+     "provider_cost_usd": 9.22e-05,
+     "latency_ms": 1972.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:09:31Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 29.61,
+   "retrieval_ms": 1.06,
+   "context_tokens": 154,
+   "interpretation": {
+    "kind": "history",
+    "person": "george",
+    "slot": "livesIn",
+    "value": "basel",
+    "procedure": "",
+    "source": "model"
+   },
    "qid": "q11",
    "type": "previous",
-   "question": "Where did George live before moving to Basel?",
    "strategy": "hybrid",
-   "status": "not recorded",
-   "answer": "answer call for openai/gpt-6-luna is not recorded (key c5b9c30ceef399330c4820ba); use --live",
-   "model_calls": [],
-   "grade": "missing",
-   "grade_note": "",
+   "retrieved": [
+    {
+     "uid": "u47",
+     "score": 0.502
+    },
+    {
+     "uid": "u54",
+     "score": 0.0698
+    },
+    {
+     "uid": "u25",
+     "score": 0.0564
+    },
+    {
+     "uid": "u22",
+     "score": 0.263
+    },
+    {
+     "uid": "u27",
+     "score": 0.4802
+    },
+    {
+     "uid": "u11",
+     "score": 0.2796
+    },
+    {
+     "uid": "u45",
+     "score": 0.1773
+    },
+    {
+     "uid": "u12",
+     "score": 0.1864
+    }
+   ],
+   "wall_ms": 38.3,
+   "grade": "abstained",
+   "grade_note": "unknown",
    "gold": {
     "value": "frauenfeld"
    }
@@ -748,8 +847,8 @@
      "error": null
     }
    ],
-   "framex_ms": 30.69,
-   "retrieval_ms": 1.67,
+   "framex_ms": 31.25,
+   "retrieval_ms": 0.91,
    "context_tokens": 162,
    "interpretation": {
     "kind": "history",
@@ -796,7 +895,7 @@
      "score": 0.0751
     }
    ],
-   "wall_ms": 41.6,
+   "wall_ms": 39.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -863,8 +962,8 @@
      "error": null
     }
    ],
-   "framex_ms": 31.08,
-   "retrieval_ms": 1.34,
+   "framex_ms": 30.57,
+   "retrieval_ms": 0.91,
    "context_tokens": 188,
    "interpretation": {
     "kind": "count",
@@ -911,7 +1010,7 @@
      "score": 0.2339
     }
    ],
-   "wall_ms": 42.1,
+   "wall_ms": 38.2,
    "grade": "wrong",
    "grade_note": "gave [1]",
    "gold": {
@@ -978,8 +1077,8 @@
      "error": null
     }
    ],
-   "framex_ms": 30.58,
-   "retrieval_ms": 1.65,
+   "framex_ms": 33.28,
+   "retrieval_ms": 0.92,
    "context_tokens": 149,
    "interpretation": {
     "kind": "count",
@@ -1026,7 +1125,7 @@
      "score": 0.1898
     }
    ],
-   "wall_ms": 42.2,
+   "wall_ms": 41.0,
    "grade": "wrong",
    "grade_note": "gave [1]",
    "gold": {
@@ -1093,8 +1192,8 @@
      "error": null
     }
    ],
-   "framex_ms": 31.1,
-   "retrieval_ms": 1.41,
+   "framex_ms": 30.74,
+   "retrieval_ms": 0.91,
    "context_tokens": 175,
    "interpretation": {
     "kind": "open",
@@ -1141,7 +1240,7 @@
      "score": 0.4919
     }
    ],
-   "wall_ms": 41.5,
+   "wall_ms": 38.1,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1212,8 +1311,8 @@
      "error": null
     }
    ],
-   "framex_ms": 31.89,
-   "retrieval_ms": 1.46,
+   "framex_ms": 37.31,
+   "retrieval_ms": 0.95,
    "context_tokens": 183,
    "interpretation": {
     "kind": "open",
@@ -1260,7 +1359,7 @@
      "score": 0.0463
     }
    ],
-   "wall_ms": 43.2,
+   "wall_ms": 45.8,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1310,7 +1409,7 @@
      "error": null
     }
    ],
-   "framex_ms": 9.05,
+   "framex_ms": 8.37,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1324,7 +1423,7 @@
    "qid": "q17",
    "type": "procedure",
    "strategy": "hybrid",
-   "wall_ms": 9.6,
+   "wall_ms": 8.7,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1376,7 +1475,7 @@
      "error": null
     }
    ],
-   "framex_ms": 9.99,
+   "framex_ms": 10.7,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1390,7 +1489,7 @@
    "qid": "q18",
    "type": "procedure",
    "strategy": "hybrid",
-   "wall_ms": 10.5,
+   "wall_ms": 11.1,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1446,7 +1545,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.59,
+   "framex_ms": 13.57,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1460,7 +1559,7 @@
    "qid": "q19",
    "type": "gift",
    "strategy": "hybrid",
-   "wall_ms": 14.0,
+   "wall_ms": 14.7,
    "grade": "correct",
    "grade_note": "names ['photography']",
    "gold": {
@@ -1514,7 +1613,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.6,
+   "framex_ms": 12.2,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1528,7 +1627,7 @@
    "qid": "q20",
    "type": "gift",
    "strategy": "hybrid",
-   "wall_ms": 18.1,
+   "wall_ms": 13.9,
    "grade": "correct",
    "grade_note": "names ['jazz', 'pottery']",
    "gold": {
@@ -1541,10 +1640,10 @@
  ],
  "summary": {
   "questions": 20,
-  "graded": 19,
-  "missing": 1,
+  "graded": 20,
+  "missing": 0,
   "correct": 13,
-  "abstained": 2,
+  "abstained": 3,
   "wrong": 4,
   "by_type": {
    "current": {
@@ -1574,7 +1673,7 @@
    },
    "previous": {
     "correct": 1,
-    "abstained": 0,
+    "abstained": 1,
     "wrong": 0
    },
    "count": {
@@ -1598,26 +1697,26 @@
     "wrong": 0
    }
   },
-  "model_calls": 24,
-  "input_tokens": 7485,
-  "output_tokens": 1392,
+  "model_calls": 26,
+  "input_tokens": 8224,
+  "output_tokens": 1598,
   "tokens_missing": 0,
-  "cost_usd": 0.001445,
+  "cost_usd": 0.001621,
   "cost_missing": 0,
-  "cost_per_question_usd": 7.6e-05,
+  "cost_per_question_usd": 8.1e-05,
   "build_cost_usd": 0,
   "build_calls": 0,
-  "model_latency_ms_median": 1918.2,
-  "framex_ms_median": 10.96,
-  "context_tokens_median": 175,
+  "model_latency_ms_median": 2020.8,
+  "framex_ms_median": 11.29,
+  "context_tokens_median": 168.5,
   "citations": {
-   "accepted": 15,
+   "accepted": 16,
    "rejected": 0,
    "none": 4
   },
   "routes": {
    "exact": 12,
-   "search": 5,
+   "search": 6,
    "steps": 2
   },
   "errors": 0

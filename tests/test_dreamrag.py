@@ -786,6 +786,58 @@ class DiagramTests(unittest.TestCase):
         self.say("Dana lives in Chur.", "alice", "2026-09-05", {"subject": "dana", "slot": "lives_in", "value": "Chur", "quote": "Dana lives in Chur"})
         self.assertEqual(self.view()[0]["clarify"], [{"about": "dana", "slot": "lives_in"}])  # equal authority, same day
 
+    def verdicts(self):
+        evidence = self.view()[1]
+        return {p["value"]: p["verdict"] for u in dreamrag.decisions(dreamrag.rows(self.db, "group"), evidence)
+                for p in u["proposals"]}
+
+    def test_overruled_hearsay_is_explained_as_overruled_not_as_replaced_by_a_later_message(self):
+        self.dana()
+        self.hearsay("2026-11-20", "Basel")
+        verdicts = self.verdicts()
+        self.assertEqual(verdicts["Basel"], "accepted, overruled by dana's own statement (u2)")
+        self.assertEqual(verdicts["Zurich"], "accepted, replaced by a later utterance")  # ordinary supersession
+        view, evidence = self.view()
+        self.assertIn("overruled by dana's own statement (u2)", dreamrag.report(dreamrag.rows(self.db, "group"), view, evidence))
+
+    def test_a_dream_archives_overruled_hearsay_with_its_reason_and_forgetting_brings_it_back(self):
+        self.dana()
+        self.hearsay("2026-11-20", "Basel")
+        before, _ = self.view()
+        dreamrag.dream(self.db, "group", BINARY, force=True)
+        after, evidence = self.view()
+        self.assertEqual(dreamrag.snapshot(after), dreamrag.snapshot(before))  # the memory holds the same
+        self.assertIn("overruled by dana's own statement (u2)", self.verdicts()["Basel"])
+        self.assertIn("archived when the memory dreamed", self.verdicts()["Basel"])
+        for source in {r["source"] for r in dreamrag.rows(self.db, "group") if r["value"] in ("Zurich", "Bern")}:
+            memory.forget(self.db, "group", source, "wrong", BINARY)  # forgetting resets the archive
+        self.assertEqual(self.view()[0]["people"]["dana"], {"lives_in": ["Basel"]})
+
+    def test_same_day_own_conflict_stays_a_conflict_and_hearsay_that_day_is_overruled(self):
+        self.dana()
+        self.say("Actually I live in Olten.", "dana", "2026-09-10", {"subject": "dana", "slot": "lives_in", "value": "Olten", "quote": "I live in Olten"})
+        self.hearsay("2026-09-10", "Basel")
+        view, _ = self.view()
+        self.assertEqual(view["clarify"], [{"about": "dana", "slot": "lives_in"}])
+        self.assertIn("overruled", self.verdicts()["Basel"])
+
+    def test_hearsay_still_adds_to_a_many_valued_slot(self):
+        self.say("I like tea.", "dana", "2026-09-01", {"subject": "dana", "slot": "likes", "value": "tea", "quote": "I like tea"})
+        self.say("Dana likes jazz.", "bob", "2026-09-02", {"subject": "dana", "slot": "likes", "value": "jazz", "quote": "Dana likes jazz"})
+        self.assertEqual(sorted(self.view()[0]["people"]["dana"]["likes"]), ["jazz", "tea"])  # authority: one-value slots only
+
+    def test_the_speaker_is_case_folded_so_an_own_statement_is_recognised(self):
+        self.say("I moved to Bern.", "Dana", "2026-09-10", {"subject": "dana", "slot": "lives_in", "value": "Bern", "quote": "I moved to Bern"})
+        self.hearsay("2026-11-20", "Basel")
+        self.assertEqual(self.view()[0]["people"]["dana"], {"lives_in": ["Bern"]})
+
+    def test_impossible_and_future_dates_are_refused(self):
+        for date in ("2026-13-45", "2026-02-30", "2099-01-01"):
+            with self.assertRaises(ValueError, msg=date):
+                self.say("Dana lives in Basel.", "bob", date, {"subject": "dana", "slot": "lives_in", "value": "Basel", "quote": "Dana lives in Basel"})
+            FakeModel.replies.clear()
+        self.assertEqual(dreamrag.rows(self.db, "group"), [])  # nothing entered the journal
+
     def test_forgetting_the_own_statement_lets_hearsay_count_again(self):
         self.dana()
         self.hearsay("2026-11-20", "Basel")

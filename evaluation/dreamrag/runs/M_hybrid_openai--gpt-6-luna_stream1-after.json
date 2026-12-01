@@ -1,6 +1,6 @@
 {
  "schema": "dreamrag-run-1",
- "started": "2026-12-01T15:41:40Z",
+ "started": "2026-12-01T16:36:59Z",
  "dataset": {
   "size": "M",
   "seed": 22,
@@ -43,35 +43,35 @@
  },
  "extractor": null,
  "engine": {
-  "binary_hash": "2be2f4411a6dd674",
-  "path": ".venv\\bin\\framex.exe"
+  "binary_hash": "d60119439e87f2d8",
+  "path": ".venv/bin/framex"
  },
  "prompts": {
-  "answer": "9d1581ea818fb30a",
-  "interpret": "c99d7bf7d8945473",
-  "summarize": "e8c4f49432b9c0ae",
-  "extract": "517508e6948636bd",
-  "dream": "0396eeb9c2df3588",
-  "select": "8cf20d0acdbaddbf"
+  "answer": "f79eb6c50cbe1b2e",
+  "interpret": "3fef602190abedc2",
+  "summarize": "11b68c5bd859580c",
+  "extract": "f0e5ac6543d60110",
+  "dream": "0065632f5f427ba6",
+  "select": "074ccbfc5340bd04"
  },
  "rules": {
-  "dreamrag.fx": "772f8e1583266678",
-  "dataset-profile.fx": "67cfa5d46875b847",
-  "dreamrag-route.fx": "a60c1bacdcee3e32"
+  "dreamrag.fx": "ae5b4eec9bfa8f57",
+  "dataset-profile.fx": "6d4c70a557bbceb3",
+  "dreamrag-route.fx": "40089237d3bcd656"
  },
  "build": {
   "model_calls": [],
   "framex": {
    "max_matches": "default",
-   "journal_bytes": 169950,
-   "journal_hash": "e60e7720d2146088",
+   "journal_bytes": 169942,
+   "journal_hash": "6c72ea53c02d689a",
    "journal_requests": 1,
-   "load_rules_ms": 28.0,
-   "load_journal_ms": 346.5
+   "load_rules_ms": 21.4,
+   "load_journal_ms": 233.2
   },
   "retrieval": {
    "embedder": "hash",
-   "index_ms": 42.4,
+   "index_ms": 32.3,
    "embedding_usage": {
     "prompt_tokens": 0,
     "cost": 0.0,
@@ -118,7 +118,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.24,
+   "framex_ms": 12.15,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -132,7 +132,7 @@
    "qid": "q1",
    "type": "current",
    "strategy": "hybrid",
-   "wall_ms": 48.2,
+   "wall_ms": 37.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -177,7 +177,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.66,
+   "framex_ms": 13.95,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -191,7 +191,7 @@
    "qid": "q2",
    "type": "current",
    "strategy": "hybrid",
-   "wall_ms": 12.5,
+   "wall_ms": 14.7,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -236,7 +236,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.99,
+   "framex_ms": 10.79,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -250,7 +250,7 @@
    "qid": "q3",
    "type": "current",
    "strategy": "hybrid",
-   "wall_ms": 13.8,
+   "wall_ms": 11.4,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -295,7 +295,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.61,
+   "framex_ms": 10.6,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -309,7 +309,7 @@
    "qid": "q4",
    "type": "current",
    "strategy": "hybrid",
-   "wall_ms": 17.3,
+   "wall_ms": 11.2,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -354,7 +354,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.64,
+   "framex_ms": 10.77,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -368,7 +368,7 @@
    "qid": "q5",
    "type": "current",
    "strategy": "hybrid",
-   "wall_ms": 12.4,
+   "wall_ms": 11.3,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -413,7 +413,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.16,
+   "framex_ms": 11.28,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -427,7 +427,7 @@
    "qid": "q6",
    "type": "rumour",
    "strategy": "hybrid",
-   "wall_ms": 12.9,
+   "wall_ms": 11.8,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -472,7 +472,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.21,
+   "framex_ms": 10.42,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -486,7 +486,7 @@
    "qid": "q7",
    "type": "rumour",
    "strategy": "hybrid",
-   "wall_ms": 12.0,
+   "wall_ms": 11.0,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -531,7 +531,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.56,
+   "framex_ms": 10.92,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -545,7 +545,7 @@
    "qid": "q8",
    "type": "rumour",
    "strategy": "hybrid",
-   "wall_ms": 15.6,
+   "wall_ms": 11.5,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -590,7 +590,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.72,
+   "framex_ms": 10.98,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -604,7 +604,7 @@
    "qid": "q9",
    "type": "rumour",
    "strategy": "hybrid",
-   "wall_ms": 11.7,
+   "wall_ms": 11.5,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -649,7 +649,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.54,
+   "framex_ms": 10.69,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -663,7 +663,7 @@
    "qid": "q10",
    "type": "rumour",
    "strategy": "hybrid",
-   "wall_ms": 12.3,
+   "wall_ms": 11.2,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -708,7 +708,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.74,
+   "framex_ms": 12.46,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -722,7 +722,7 @@
    "qid": "q11",
    "type": "conflict",
    "strategy": "hybrid",
-   "wall_ms": 12.6,
+   "wall_ms": 13.0,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -767,7 +767,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.06,
+   "framex_ms": 9.92,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -781,7 +781,7 @@
    "qid": "q12",
    "type": "conflict",
    "strategy": "hybrid",
-   "wall_ms": 12.9,
+   "wall_ms": 10.4,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -808,7 +808,7 @@
    ],
    "citation": "accepted",
    "uncited": [],
-   "proof": "World assumption: open\nq13[dr#route -> \"exact\"]\n  Derived by rule #5: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n  Bindings: P = \"exact\", Q = q13\n  Because:\n    q13[dr#primary -> \"exact\"]\n      Derived by rule #0: ?Q[dr#primary -> \"exact\"] <- ?Q:dr#Question AND ?Q[dr#kind -> ?K] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?K = \"fact\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n      Bindings: K = \"fact\", N = \"nina\", Q = q13, SN = \"livesIn\", V = view3, X = person13\n      Condition: \"fact\" = \"fact\"\n      Because:\n        q13:dr#Question\n          Asserted fact\n            Source: q13 | time: unspecified | weight: None | q13:1:1\n        q13[dr#kind -> \"fact\"]\n          Asserted fact\n            Source: q13 | time: unspecified | weight: None | q13:1:1\n        q13[dr#personText -> \"nina\"]\n          Asserted fact\n            Source: q13 | time: unspecified | weight: None | q13:1:1\n        q13[dr#slotText -> \"livesIn\"]\n          Asserted fact\n            Source: q13 | time: unspecified | weight: None | q13:1:1\n        person13:dr#Person\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:72:1\n        person13[dr#name -> \"nina\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:72:1\n        view3:dr#ViewSlot\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:86:1\n        view3[dr#name -> \"livesIn\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:86:1\n\n\nWorld assumption: open\nq13[dr#outcome -> \"answered\"]\n  Derived by rule #8: ?Q[dr#outcome -> \"answered\"] <- ?Q[dr#route -> \"exact\"] AND ?Q[dr#exactStatus -> \"bindings\"].\n  Bindings: Q = q13\n  Because:\n    q13[dr#route -> \"exact\"]\n      Derived by rule #5: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n      Bindings: P = \"exact\", Q = q13\n      Because:\n        q13[dr#primary -> \"exact\"]\n          Derived by rule #0: ?Q[dr#primary -> \"exact\"] <- ?Q:dr#Question AND ?Q[dr#kind -> ?K] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?K = \"fact\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n          Bindings: K = \"fact\", N = \"nina\", Q = q13, SN = \"livesIn\", V = view3, X = person13\n          Condition: \"fact\" = \"fact\"\n          Because:\n            q13:dr#Question\n              Asserted fact\n                Source: q13 | time: unspecified | weight: None | q13:1:1\n            q13[dr#kind -> \"fact\"]\n              Asserted fact\n                Source: q13 | time: unspecified | weight: None | q13:1:1\n            q13[dr#personText -> \"nina\"]\n              Asserted fact\n                Source: q13 | time: unspecified | weight: None | q13:1:1\n            q13[dr#slotText -> \"livesIn\"]\n              Asserted fact\n                Source: q13 | time: unspecified | weight: None | q13:1:1\n            person13:dr#Person\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:72:1\n            person13[dr#name -> \"nina\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:72:1\n            view3:dr#ViewSlot\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:86:1\n            view3[dr#name -> \"livesIn\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:86:1\n    q13[dr#exactStatus -> \"bindings\"]\n      Asserted fact\n        Source: q13 | time: unspecified | weight: None | q13:1:1\n\n\nWorld assumption: open\nnina[livesIn -> \"zurich\"]\n  Derived by rule #60: ?X[livesIn -> ?V] <- ?M:dr#Memory AND ?M[dr#current -> true] AND ?M[dr#about -> ?X] AND ?M[dr#slot -> slot#livesIn] AND ?M[dr#value -> ?V] AND ?P:dr#Place AND ?P[dr#name -> ?V].\n  Bindings: M = u588_1, P = zurich, V = \"zurich\", X = nina\n  Because:\n    u588_1:dr#Memory\n      Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFound -> true] AND ?P[dr#activeSource -> true] AND ?Q != \"\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?S:dr#Slot AND ?S[dr#name -> ?SN] AND ?U:dr#Utterance AND ?U[dr#speaker -> ?Sp] AND ?U[dr#saidAt -> ?T].\n      Bindings: N = \"nina\", P = u588_1, Q = \"I live in Zürich now\", S = slot#livesIn, SN = \"livesIn\", Sp = nina, T = \"2026-10-28\", U = u588, V = \"zurich\", X = nina\n      Condition: \"I live in Zürich now\" != \"\"\n      Because:\n        u588_1:dr#Proposal\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n        u588_1[dr#of -> u588]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n        u588_1[dr#subjectText -> \"nina\"]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n        u588_1[dr#slotText -> \"livesIn\"]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n        u588_1[dr#valueText -> \"zurich\"]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n        u588_1[dr#quote -> \"I live in Zürich now\"]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n        u588_1[dr#quoteFound -> true]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n        u588_1[dr#activeSource -> true]\n          Derived by rule #2: ?P[dr#activeSource -> true] <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?U:dr#Utterance AND ?U[dr#active -> true].\n          Bindings: P = u588_1, U = u588\n          Because:\n            u588_1:dr#Proposal\n              Asserted fact\n                Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n            u588_1[dr#of -> u588]\n              Asserted fact\n                Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n            u588:dr#Utterance\n              Asserted fact\n                Source: journal0 | time: unspecified | weight: None | journal0:2123:1\n            u588[dr#active -> true]\n              Asserted fact\n                Source: journal0 | time: unspecified | weight: None | journal0:2123:1\n        nina:dr#Person\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:195:1\n        nina[dr#name -> \"nina\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:195:1\n        slot#livesIn:dr#Slot\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:157:1\n        slot#livesIn[dr#name -> \"livesIn\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:157:1\n        u588:dr#Utterance\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2123:1\n        u588[dr#speaker -> nina]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2123:1\n        u588[dr#saidAt -> \"2026-10-28\"]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2123:1\n    u588_1[dr#current -> true]\n      Derived by rule #20: ?M[dr#current -> true] <- ?M:dr#Memory AND NOT ?M[dr#superseded -> true] AND NOT ?M[dr#conflicted -> true].\n      Bindings: M = u588_1\n      Condition: NOT u588_1[dr#superseded -> true] [closed slot dr#superseded; no matching fact]\n      Condition: NOT u588_1[dr#conflicted -> true] [closed slot dr#conflicted; no matching fact]\n      Because:\n        u588_1:dr#Memory\n          Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quot",
+   "proof": "World assumption: open\nq13[dr#route -> \"exact\"]\n  Derived by rule #5: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n  Bindings: P = \"exact\", Q = q13\n  Because:\n    q13[dr#primary -> \"exact\"]\n      Derived by rule #0: ?Q[dr#primary -> \"exact\"] <- ?Q:dr#Question AND ?Q[dr#kind -> ?K] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?K = \"fact\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n      Bindings: K = \"fact\", N = \"nina\", Q = q13, SN = \"livesIn\", V = view3, X = person13\n      Condition: \"fact\" = \"fact\"\n      Because:\n        q13:dr#Question\n          Asserted fact\n            Source: q13 | time: unspecified | weight: None | q13:1:1\n        q13[dr#kind -> \"fact\"]\n          Asserted fact\n            Source: q13 | time: unspecified | weight: None | q13:1:1\n        q13[dr#personText -> \"nina\"]\n          Asserted fact\n            Source: q13 | time: unspecified | weight: None | q13:1:1\n        q13[dr#slotText -> \"livesIn\"]\n          Asserted fact\n            Source: q13 | time: unspecified | weight: None | q13:1:1\n        person13:dr#Person\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:72:1\n        person13[dr#name -> \"nina\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:72:1\n        view3:dr#ViewSlot\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:86:1\n        view3[dr#name -> \"livesIn\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:86:1\n\n\nWorld assumption: open\nq13[dr#outcome -> \"answered\"]\n  Derived by rule #8: ?Q[dr#outcome -> \"answered\"] <- ?Q[dr#route -> \"exact\"] AND ?Q[dr#exactStatus -> \"bindings\"].\n  Bindings: Q = q13\n  Because:\n    q13[dr#route -> \"exact\"]\n      Derived by rule #5: ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].\n      Bindings: P = \"exact\", Q = q13\n      Because:\n        q13[dr#primary -> \"exact\"]\n          Derived by rule #0: ?Q[dr#primary -> \"exact\"] <- ?Q:dr#Question AND ?Q[dr#kind -> ?K] AND ?Q[dr#personText -> ?N] AND ?Q[dr#slotText -> ?SN] AND ?K = \"fact\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?V:dr#ViewSlot AND ?V[dr#name -> ?SN].\n          Bindings: K = \"fact\", N = \"nina\", Q = q13, SN = \"livesIn\", V = view3, X = person13\n          Condition: \"fact\" = \"fact\"\n          Because:\n            q13:dr#Question\n              Asserted fact\n                Source: q13 | time: unspecified | weight: None | q13:1:1\n            q13[dr#kind -> \"fact\"]\n              Asserted fact\n                Source: q13 | time: unspecified | weight: None | q13:1:1\n            q13[dr#personText -> \"nina\"]\n              Asserted fact\n                Source: q13 | time: unspecified | weight: None | q13:1:1\n            q13[dr#slotText -> \"livesIn\"]\n              Asserted fact\n                Source: q13 | time: unspecified | weight: None | q13:1:1\n            person13:dr#Person\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:72:1\n            person13[dr#name -> \"nina\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:72:1\n            view3:dr#ViewSlot\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:86:1\n            view3[dr#name -> \"livesIn\"]\n              Asserted fact\n                Source: <json-source> | time: unspecified | weight: None | <json-source>:86:1\n    q13[dr#exactStatus -> \"bindings\"]\n      Asserted fact\n        Source: q13 | time: unspecified | weight: None | q13:1:1\n\n\nWorld assumption: open\nnina[livesIn -> \"zurich\"]\n  Derived by rule #60: ?X[livesIn -> ?V] <- ?M:dr#Memory AND ?M[dr#current -> true] AND ?M[dr#about -> ?X] AND ?M[dr#slot -> slot#livesIn] AND ?M[dr#value -> ?V] AND ?P:dr#Place AND ?P[dr#name -> ?V].\n  Bindings: M = u588_1, P = zurich, V = \"zurich\", X = nina\n  Because:\n    u588_1:dr#Memory\n      Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFound -> true] AND ?P[dr#activeSource -> true] AND ?Q != \"\" AND ?X:dr#Person AND ?X[dr#name -> ?N] AND ?S:dr#Slot AND ?S[dr#name -> ?SN] AND ?U:dr#Utterance AND ?U[dr#speaker -> ?Sp] AND ?U[dr#saidAt -> ?T].\n      Bindings: N = \"nina\", P = u588_1, Q = \"I live in Zürich now\", S = slot#livesIn, SN = \"livesIn\", Sp = nina, T = \"2026-10-28\", U = u588, V = \"zurich\", X = nina\n      Condition: \"I live in Zürich now\" != \"\"\n      Because:\n        u588_1:dr#Proposal\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n        u588_1[dr#of -> u588]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n        u588_1[dr#subjectText -> \"nina\"]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n        u588_1[dr#slotText -> \"livesIn\"]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n        u588_1[dr#valueText -> \"zurich\"]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n        u588_1[dr#quote -> \"I live in Zürich now\"]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n        u588_1[dr#quoteFound -> true]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n        u588_1[dr#activeSource -> true]\n          Derived by rule #2: ?P[dr#activeSource -> true] <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?U:dr#Utterance AND ?U[dr#active -> true].\n          Bindings: P = u588_1, U = u588\n          Because:\n            u588_1:dr#Proposal\n              Asserted fact\n                Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n            u588_1[dr#of -> u588]\n              Asserted fact\n                Source: journal0 | time: unspecified | weight: None | journal0:2124:1\n            u588:dr#Utterance\n              Asserted fact\n                Source: journal0 | time: unspecified | weight: None | journal0:2123:1\n            u588[dr#active -> true]\n              Asserted fact\n                Source: journal0 | time: unspecified | weight: None | journal0:2123:1\n        nina:dr#Person\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:195:1\n        nina[dr#name -> \"nina\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:195:1\n        slot#livesIn:dr#Slot\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:157:1\n        slot#livesIn[dr#name -> \"livesIn\"]\n          Asserted fact\n            Source: <json-source> | time: unspecified | weight: None | <json-source>:157:1\n        u588:dr#Utterance\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2123:1\n        u588[dr#speaker -> nina]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2123:1\n        u588[dr#saidAt -> \"2026-10-28\"]\n          Asserted fact\n            Source: journal0 | time: unspecified | weight: None | journal0:2123:1\n    u588_1[dr#current -> true]\n      Derived by rule #20: ?M[dr#current -> true] <- ?M:dr#Memory AND NOT ?M[dr#superseded -> true] AND NOT ?M[dr#conflicted -> true].\n      Bindings: M = u588_1\n      Condition: NOT u588_1[dr#superseded -> true] [closed slot dr#superseded; no matching fact]\n      Condition: NOT u588_1[dr#conflicted -> true] [closed slot dr#conflicted; no matching fact]\n      Because:\n        u588_1:dr#Memory\n          Derived by rule #3: ?P:dr#Memory <- ?P:dr#Proposal AND ?P[dr#of -> ?U] AND ?P[dr#subjectText -> ?N] AND ?P[dr#slotText -> ?SN] AND ?P[dr#valueText -> ?V] AND ?P[dr#quote -> ?Q] AND ?P[dr#quoteFo",
    "model_calls": [
     {
      "purpose": "interpret",
@@ -826,7 +826,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.84,
+   "framex_ms": 10.67,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -840,7 +840,7 @@
    "qid": "q13",
    "type": "conflict",
    "strategy": "hybrid",
-   "wall_ms": 12.7,
+   "wall_ms": 11.2,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -885,7 +885,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.94,
+   "framex_ms": 10.56,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -899,7 +899,7 @@
    "qid": "q14",
    "type": "conflict",
    "strategy": "hybrid",
-   "wall_ms": 12.8,
+   "wall_ms": 11.2,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -944,7 +944,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.33,
+   "framex_ms": 11.07,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -958,7 +958,7 @@
    "qid": "q15",
    "type": "conflict",
    "strategy": "hybrid",
-   "wall_ms": 13.1,
+   "wall_ms": 11.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1038,7 +1038,7 @@
      "error": null
     }
    ],
-   "framex_ms": 16.63,
+   "framex_ms": 17.68,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1052,7 +1052,7 @@
    "qid": "q16",
    "type": "list",
    "strategy": "hybrid",
-   "wall_ms": 20.5,
+   "wall_ms": 19.5,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1139,7 +1139,7 @@
      "error": null
     }
    ],
-   "framex_ms": 18.53,
+   "framex_ms": 16.4,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1153,7 +1153,7 @@
    "qid": "q17",
    "type": "list",
    "strategy": "hybrid",
-   "wall_ms": 22.7,
+   "wall_ms": 18.1,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1224,7 +1224,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.96,
+   "framex_ms": 15.74,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1238,7 +1238,7 @@
    "qid": "q18",
    "type": "list",
    "strategy": "hybrid",
-   "wall_ms": 17.3,
+   "wall_ms": 17.2,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1305,7 +1305,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.73,
+   "framex_ms": 14.17,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1319,7 +1319,7 @@
    "qid": "q19",
    "type": "list",
    "strategy": "hybrid",
-   "wall_ms": 15.8,
+   "wall_ms": 15.3,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1392,7 +1392,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.41,
+   "framex_ms": 14.61,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1406,7 +1406,7 @@
    "qid": "q20",
    "type": "list",
    "strategy": "hybrid",
-   "wall_ms": 18.2,
+   "wall_ms": 16.1,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1449,7 +1449,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.54,
+   "framex_ms": 11.34,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1463,7 +1463,7 @@
    "qid": "q21",
    "type": "never",
    "strategy": "hybrid",
-   "wall_ms": 11.0,
+   "wall_ms": 11.8,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1500,7 +1500,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.58,
+   "framex_ms": 10.21,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1514,7 +1514,7 @@
    "qid": "q22",
    "type": "never",
    "strategy": "hybrid",
-   "wall_ms": 11.0,
+   "wall_ms": 10.6,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1551,7 +1551,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.42,
+   "framex_ms": 10.6,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1602,7 +1602,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.2,
+   "framex_ms": 9.92,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1616,7 +1616,7 @@
    "qid": "q24",
    "type": "never",
    "strategy": "hybrid",
-   "wall_ms": 10.6,
+   "wall_ms": 10.3,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1653,7 +1653,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.42,
+   "framex_ms": 10.29,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1667,7 +1667,7 @@
    "qid": "q25",
    "type": "never",
    "strategy": "hybrid",
-   "wall_ms": 11.8,
+   "wall_ms": 10.6,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1679,7 +1679,7 @@
    "route": "search",
    "outcome": "answered",
    "status": "answered",
-   "answer": "Alice lived in Winterthur.",
+   "answer": "Alice lived in Winterthur before moving to Lucerne.",
    "values": [
     "Winterthur"
    ],
@@ -1727,17 +1727,17 @@
      "key": "05016515c245b384ddb15ecf",
      "mode": "live",
      "input_tokens": 471,
-     "output_tokens": 86,
-     "cost_usd": 9.01e-05,
+     "output_tokens": 109,
+     "cost_usd": 0.0001016,
      "provider_cost_usd": null,
-     "latency_ms": 3520.9,
+     "latency_ms": 2039.1,
      "latency": "measured",
-     "recorded_at": "2026-12-01T15:41:44Z",
+     "recorded_at": "2026-12-01T16:37:01Z",
      "error": null
     }
    ],
-   "framex_ms": 37.77,
-   "retrieval_ms": 12.42,
+   "framex_ms": 33.74,
+   "retrieval_ms": 9.72,
    "context_tokens": 152,
    "interpretation": {
     "kind": "history",
@@ -1784,7 +1784,7 @@
      "score": 0.4113
     }
    ],
-   "wall_ms": 3581.2,
+   "wall_ms": 2089.5,
    "grade": "wrong",
    "grade_note": "gave ['winterthur']",
    "gold": {
@@ -1836,17 +1836,17 @@
      "key": "dcb920a3c0fe96ba3a46f983",
      "mode": "live",
      "input_tokens": 475,
-     "output_tokens": 92,
-     "cost_usd": 9.35e-05,
+     "output_tokens": 34,
+     "cost_usd": 6.45e-05,
      "provider_cost_usd": null,
-     "latency_ms": 2590.5,
+     "latency_ms": 1612.7,
      "latency": "measured",
-     "recorded_at": "2026-12-01T15:41:47Z",
+     "recorded_at": "2026-12-01T16:37:03Z",
      "error": null
     }
    ],
-   "framex_ms": 37.58,
-   "retrieval_ms": 17.64,
+   "framex_ms": 32.86,
+   "retrieval_ms": 8.38,
    "context_tokens": 143,
    "interpretation": {
     "kind": "history",
@@ -1893,7 +1893,7 @@
      "score": 0.1946
     }
    ],
-   "wall_ms": 2655.5,
+   "wall_ms": 1660.5,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -1962,8 +1962,8 @@
      "error": null
     }
    ],
-   "framex_ms": 36.81,
-   "retrieval_ms": 11.99,
+   "framex_ms": 31.02,
+   "retrieval_ms": 8.54,
    "context_tokens": 138,
    "interpretation": {
     "kind": "history",
@@ -2010,7 +2010,7 @@
      "score": 0.2415
     }
    ],
-   "wall_ms": 58.0,
+   "wall_ms": 45.4,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2075,8 +2075,8 @@
      "error": null
     }
    ],
-   "framex_ms": 36.91,
-   "retrieval_ms": 12.42,
+   "framex_ms": 33.76,
+   "retrieval_ms": 8.27,
    "context_tokens": 147,
    "interpretation": {
     "kind": "history",
@@ -2123,7 +2123,7 @@
      "score": 0.3785
     }
    ],
-   "wall_ms": 58.8,
+   "wall_ms": 48.4,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2135,7 +2135,7 @@
    "route": "search",
    "outcome": "unknown",
    "status": "unknown",
-   "answer": "The memory does not say.",
+   "answer": "The memory does not say where Ivan lived before Lugano.",
    "values": [],
    "cites": [
     "u415"
@@ -2179,17 +2179,17 @@
      "key": "6979cd8c9849b0ffc5af04ff",
      "mode": "live",
      "input_tokens": 457,
-     "output_tokens": 76,
-     "cost_usd": 8.37e-05,
+     "output_tokens": 100,
+     "cost_usd": 9.57e-05,
      "provider_cost_usd": null,
-     "latency_ms": 2414.2,
+     "latency_ms": 2188.1,
      "latency": "measured",
-     "recorded_at": "2026-12-01T15:41:50Z",
+     "recorded_at": "2026-12-01T16:37:05Z",
      "error": null
     }
    ],
-   "framex_ms": 42.4,
-   "retrieval_ms": 12.67,
+   "framex_ms": 31.79,
+   "retrieval_ms": 8.24,
    "context_tokens": 136,
    "interpretation": {
     "kind": "history",
@@ -2236,7 +2236,7 @@
      "score": 0.2254
     }
    ],
-   "wall_ms": 2479.8,
+   "wall_ms": 2234.6,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2305,8 +2305,8 @@
      "error": null
     }
    ],
-   "framex_ms": 38.16,
-   "retrieval_ms": 13.08,
+   "framex_ms": 32.87,
+   "retrieval_ms": 9.48,
    "context_tokens": 120,
    "interpretation": {
     "kind": "count",
@@ -2353,7 +2353,7 @@
      "score": 0.3536
     }
    ],
-   "wall_ms": 60.8,
+   "wall_ms": 49.7,
    "grade": "wrong",
    "grade_note": "gave [2]",
    "gold": {
@@ -2422,8 +2422,8 @@
      "error": null
     }
    ],
-   "framex_ms": 38.61,
-   "retrieval_ms": 12.6,
+   "framex_ms": 33.73,
+   "retrieval_ms": 10.36,
    "context_tokens": 124,
    "interpretation": {
     "kind": "count",
@@ -2470,7 +2470,7 @@
      "score": 0.2132
     }
    ],
-   "wall_ms": 61.1,
+   "wall_ms": 50.4,
    "grade": "wrong",
    "grade_note": "gave [2]",
    "gold": {
@@ -2539,8 +2539,8 @@
      "error": null
     }
    ],
-   "framex_ms": 37.36,
-   "retrieval_ms": 13.57,
+   "framex_ms": 32.86,
+   "retrieval_ms": 8.06,
    "context_tokens": 129,
    "interpretation": {
     "kind": "count",
@@ -2587,7 +2587,7 @@
      "score": 0.3112
     }
    ],
-   "wall_ms": 60.2,
+   "wall_ms": 48.0,
    "grade": "wrong",
    "grade_note": "gave [2]",
    "gold": {
@@ -2654,8 +2654,8 @@
      "error": null
     }
    ],
-   "framex_ms": 35.25,
-   "retrieval_ms": 12.06,
+   "framex_ms": 34.22,
+   "retrieval_ms": 8.36,
    "context_tokens": 140,
    "interpretation": {
     "kind": "count",
@@ -2702,7 +2702,7 @@
      "score": 0.2062
     }
    ],
-   "wall_ms": 56.1,
+   "wall_ms": 48.6,
    "grade": "wrong",
    "grade_note": "gave [1]",
    "gold": {
@@ -2771,8 +2771,8 @@
      "error": null
     }
    ],
-   "framex_ms": 35.26,
-   "retrieval_ms": 11.24,
+   "framex_ms": 32.15,
+   "retrieval_ms": 9.15,
    "context_tokens": 128,
    "interpretation": {
     "kind": "count",
@@ -2819,7 +2819,7 @@
      "score": 0.241
     }
    ],
-   "wall_ms": 54.9,
+   "wall_ms": 47.4,
    "grade": "wrong",
    "grade_note": "gave [2]",
    "gold": {
@@ -2886,8 +2886,8 @@
      "error": null
     }
    ],
-   "framex_ms": 38.26,
-   "retrieval_ms": 12.36,
+   "framex_ms": 29.97,
+   "retrieval_ms": 8.92,
    "context_tokens": 199,
    "interpretation": {
     "kind": "open",
@@ -2934,7 +2934,7 @@
      "score": 0.1873
     }
    ],
-   "wall_ms": 59.4,
+   "wall_ms": 44.8,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3004,8 +3004,8 @@
      "error": null
     }
    ],
-   "framex_ms": 36.38,
-   "retrieval_ms": 11.82,
+   "framex_ms": 32.35,
+   "retrieval_ms": 8.21,
    "context_tokens": 134,
    "interpretation": {
     "kind": "open",
@@ -3052,7 +3052,7 @@
      "score": 0.3392
     }
    ],
-   "wall_ms": 57.4,
+   "wall_ms": 46.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3122,8 +3122,8 @@
      "error": null
     }
    ],
-   "framex_ms": 35.48,
-   "retrieval_ms": 11.54,
+   "framex_ms": 31.01,
+   "retrieval_ms": 8.21,
    "context_tokens": 128,
    "interpretation": {
     "kind": "open",
@@ -3170,7 +3170,7 @@
      "score": 0.3542
     }
    ],
-   "wall_ms": 55.5,
+   "wall_ms": 45.2,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3240,8 +3240,8 @@
      "error": null
     }
    ],
-   "framex_ms": 40.33,
-   "retrieval_ms": 12.84,
+   "framex_ms": 31.27,
+   "retrieval_ms": 8.53,
    "context_tokens": 129,
    "interpretation": {
     "kind": "open",
@@ -3288,7 +3288,7 @@
      "score": 0.3851
     }
    ],
-   "wall_ms": 62.5,
+   "wall_ms": 45.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3349,17 +3349,17 @@
      "key": "a395c6157105b5549d7ff5fa",
      "mode": "live",
      "input_tokens": 438,
-     "output_tokens": 69,
-     "cost_usd": 7.83e-05,
+     "output_tokens": 85,
+     "cost_usd": 8.63e-05,
      "provider_cost_usd": null,
-     "latency_ms": 2129.8,
+     "latency_ms": 1950.9,
      "latency": "measured",
-     "recorded_at": "2026-12-01T15:41:52Z",
+     "recorded_at": "2026-12-01T16:37:08Z",
      "error": null
     }
    ],
-   "framex_ms": 41.96,
-   "retrieval_ms": 16.41,
+   "framex_ms": 30.58,
+   "retrieval_ms": 8.37,
    "context_tokens": 129,
    "interpretation": {
     "kind": "open",
@@ -3406,7 +3406,7 @@
      "score": 0.3805
     }
    ],
-   "wall_ms": 2198.3,
+   "wall_ms": 1996.3,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3470,7 +3470,7 @@
    "qid": "q41",
    "type": "procedure",
    "strategy": "hybrid",
-   "wall_ms": 14.2,
+   "wall_ms": 14.1,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3522,7 +3522,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.7,
+   "framex_ms": 10.2,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3536,7 +3536,7 @@
    "qid": "q42",
    "type": "procedure",
    "strategy": "hybrid",
-   "wall_ms": 12.2,
+   "wall_ms": 10.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3588,7 +3588,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.1,
+   "framex_ms": 9.5,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3602,7 +3602,7 @@
    "qid": "q43",
    "type": "procedure",
    "strategy": "hybrid",
-   "wall_ms": 11.6,
+   "wall_ms": 9.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3654,7 +3654,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.99,
+   "framex_ms": 9.0,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3668,7 +3668,7 @@
    "qid": "q44",
    "type": "procedure",
    "strategy": "hybrid",
-   "wall_ms": 11.6,
+   "wall_ms": 9.4,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3720,7 +3720,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.36,
+   "framex_ms": 9.46,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3734,7 +3734,7 @@
    "qid": "q45",
    "type": "procedure",
    "strategy": "hybrid",
-   "wall_ms": 11.0,
+   "wall_ms": 9.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3801,7 +3801,7 @@
      "error": null
     }
    ],
-   "framex_ms": 21.58,
+   "framex_ms": 18.22,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3815,7 +3815,7 @@
    "qid": "q46",
    "type": "gift",
    "strategy": "hybrid",
-   "wall_ms": 32.7,
+   "wall_ms": 22.5,
    "grade": "correct",
    "grade_note": "names ['espresso', 'gardening', 'kayaking']",
    "gold": {
@@ -3856,7 +3856,7 @@
      "error": null
     }
    ],
-   "framex_ms": 12.7,
+   "framex_ms": 8.53,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3870,7 +3870,7 @@
    "qid": "q47",
    "type": "gift",
    "strategy": "hybrid",
-   "wall_ms": 13.2,
+   "wall_ms": 8.8,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -3937,7 +3937,7 @@
      "error": null
     }
    ],
-   "framex_ms": 26.64,
+   "framex_ms": 22.66,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3951,7 +3951,7 @@
    "qid": "q48",
    "type": "gift",
    "strategy": "hybrid",
-   "wall_ms": 45.0,
+   "wall_ms": 29.5,
    "grade": "correct",
    "grade_note": "names ['birdwatching', 'chess', 'jazz', 'skiing', 'yoga']",
    "gold": {
@@ -4016,7 +4016,7 @@
      "error": null
     }
    ],
-   "framex_ms": 21.09,
+   "framex_ms": 15.41,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -4030,7 +4030,7 @@
    "qid": "q49",
    "type": "gift",
    "strategy": "hybrid",
-   "wall_ms": 31.1,
+   "wall_ms": 19.0,
    "grade": "correct",
    "grade_note": "names ['board games', 'climbing', 'espresso']",
    "gold": {
@@ -4102,7 +4102,7 @@
      "error": null
     }
    ],
-   "framex_ms": 21.01,
+   "framex_ms": 17.74,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -4116,7 +4116,7 @@
    "qid": "q50",
    "type": "gift",
    "strategy": "hybrid",
-   "wall_ms": 32.9,
+   "wall_ms": 22.1,
    "grade": "correct",
    "grade_note": "names ['board games', 'running', 'sushi']",
    "gold": {
@@ -4189,15 +4189,15 @@
   },
   "model_calls": 65,
   "input_tokens": 20128,
-  "output_tokens": 4184,
+  "output_tokens": 4189,
   "tokens_missing": 0,
-  "cost_usd": 0.004105,
+  "cost_usd": 0.004107,
   "cost_missing": 0,
   "cost_per_question_usd": 8.2e-05,
   "build_cost_usd": 0,
   "build_calls": 0,
   "model_latency_ms_median": 1940.3,
-  "framex_ms_median": 14.14,
+  "framex_ms_median": 13.78,
   "context_tokens_median": 134,
   "citations": {
    "accepted": 43,

@@ -1,6 +1,6 @@
 {
  "schema": "dreamrag-run-1",
- "started": "2026-12-01T15:44:35Z",
+ "started": "2026-12-01T16:37:20Z",
  "dataset": {
   "size": "L",
   "seed": 33,
@@ -43,35 +43,35 @@
  },
  "extractor": null,
  "engine": {
-  "binary_hash": "2be2f4411a6dd674",
-  "path": ".venv\\bin\\framex.exe"
+  "binary_hash": "d60119439e87f2d8",
+  "path": ".venv/bin/framex"
  },
  "prompts": {
-  "answer": "9d1581ea818fb30a",
-  "interpret": "c99d7bf7d8945473",
-  "summarize": "e8c4f49432b9c0ae",
-  "extract": "517508e6948636bd",
-  "dream": "0396eeb9c2df3588",
-  "select": "8cf20d0acdbaddbf"
+  "answer": "f79eb6c50cbe1b2e",
+  "interpret": "3fef602190abedc2",
+  "summarize": "11b68c5bd859580c",
+  "extract": "f0e5ac6543d60110",
+  "dream": "0065632f5f427ba6",
+  "select": "074ccbfc5340bd04"
  },
  "rules": {
-  "dreamrag.fx": "772f8e1583266678",
-  "dataset-profile.fx": "67cfa5d46875b847",
-  "dreamrag-route.fx": "a60c1bacdcee3e32"
+  "dreamrag.fx": "ae5b4eec9bfa8f57",
+  "dataset-profile.fx": "6d4c70a557bbceb3",
+  "dreamrag-route.fx": "40089237d3bcd656"
  },
  "build": {
   "model_calls": [],
   "framex": {
    "max_matches": 50000000,
-   "journal_bytes": 1551508,
-   "journal_hash": "07cbae38a81a9ccb",
+   "journal_bytes": 1551476,
+   "journal_hash": "efdb4fd660f59412",
    "journal_requests": 2,
-   "load_rules_ms": 81.0,
-   "load_journal_ms": 23596.1
+   "load_rules_ms": 63.8,
+   "load_journal_ms": 19317.7
   },
   "retrieval": {
    "embedder": "hash",
-   "index_ms": 448.8,
+   "index_ms": 314.6,
    "embedding_usage": {
     "prompt_tokens": 0,
     "cost": 0.0,
@@ -118,7 +118,7 @@
      "error": null
     }
    ],
-   "framex_ms": 16.87,
+   "framex_ms": 13.31,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -132,7 +132,7 @@
    "qid": "q1",
    "type": "current",
    "strategy": "hybrid",
-   "wall_ms": 50.2,
+   "wall_ms": 52.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -177,7 +177,7 @@
      "error": null
     }
    ],
-   "framex_ms": 16.16,
+   "framex_ms": 11.34,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -191,7 +191,7 @@
    "qid": "q2",
    "type": "current",
    "strategy": "hybrid",
-   "wall_ms": 17.1,
+   "wall_ms": 11.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -236,7 +236,7 @@
      "error": null
     }
    ],
-   "framex_ms": 18.67,
+   "framex_ms": 11.42,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -250,7 +250,7 @@
    "qid": "q3",
    "type": "current",
    "strategy": "hybrid",
-   "wall_ms": 19.6,
+   "wall_ms": 11.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -295,7 +295,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.19,
+   "framex_ms": 12.31,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -309,7 +309,7 @@
    "qid": "q4",
    "type": "current",
    "strategy": "hybrid",
-   "wall_ms": 16.1,
+   "wall_ms": 12.8,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -354,7 +354,7 @@
      "error": null
     }
    ],
-   "framex_ms": 18.07,
+   "framex_ms": 11.61,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -368,7 +368,7 @@
    "qid": "q5",
    "type": "current",
    "strategy": "hybrid",
-   "wall_ms": 19.0,
+   "wall_ms": 12.1,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -413,7 +413,7 @@
      "error": null
     }
    ],
-   "framex_ms": 18.68,
+   "framex_ms": 11.96,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -427,7 +427,7 @@
    "qid": "q6",
    "type": "rumour",
    "strategy": "hybrid",
-   "wall_ms": 19.7,
+   "wall_ms": 12.4,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -472,7 +472,7 @@
      "error": null
     }
    ],
-   "framex_ms": 19.27,
+   "framex_ms": 13.41,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -486,7 +486,7 @@
    "qid": "q7",
    "type": "rumour",
    "strategy": "hybrid",
-   "wall_ms": 20.2,
+   "wall_ms": 13.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -531,7 +531,7 @@
      "error": null
     }
    ],
-   "framex_ms": 17.21,
+   "framex_ms": 11.97,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -545,7 +545,7 @@
    "qid": "q8",
    "type": "rumour",
    "strategy": "hybrid",
-   "wall_ms": 18.3,
+   "wall_ms": 12.5,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -590,7 +590,7 @@
      "error": null
     }
    ],
-   "framex_ms": 17.63,
+   "framex_ms": 11.78,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -604,7 +604,7 @@
    "qid": "q9",
    "type": "rumour",
    "strategy": "hybrid",
-   "wall_ms": 18.7,
+   "wall_ms": 12.2,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -649,7 +649,7 @@
      "error": null
     }
    ],
-   "framex_ms": 17.19,
+   "framex_ms": 13.03,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -663,7 +663,7 @@
    "qid": "q10",
    "type": "rumour",
    "strategy": "hybrid",
-   "wall_ms": 18.2,
+   "wall_ms": 13.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -708,7 +708,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.71,
+   "framex_ms": 13.03,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -722,7 +722,7 @@
    "qid": "q11",
    "type": "conflict",
    "strategy": "hybrid",
-   "wall_ms": 16.6,
+   "wall_ms": 13.5,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -767,7 +767,7 @@
      "error": null
     }
    ],
-   "framex_ms": 16.71,
+   "framex_ms": 14.35,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -781,7 +781,7 @@
    "qid": "q12",
    "type": "conflict",
    "strategy": "hybrid",
-   "wall_ms": 17.6,
+   "wall_ms": 14.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -826,7 +826,7 @@
      "error": null
     }
    ],
-   "framex_ms": 21.06,
+   "framex_ms": 16.01,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -840,7 +840,7 @@
    "qid": "q13",
    "type": "conflict",
    "strategy": "hybrid",
-   "wall_ms": 22.4,
+   "wall_ms": 16.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -885,7 +885,7 @@
      "error": null
     }
    ],
-   "framex_ms": 20.82,
+   "framex_ms": 13.97,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -899,7 +899,7 @@
    "qid": "q14",
    "type": "conflict",
    "strategy": "hybrid",
-   "wall_ms": 21.7,
+   "wall_ms": 14.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -944,7 +944,7 @@
      "error": null
     }
    ],
-   "framex_ms": 19.0,
+   "framex_ms": 12.69,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -958,7 +958,7 @@
    "qid": "q15",
    "type": "conflict",
    "strategy": "hybrid",
-   "wall_ms": 20.0,
+   "wall_ms": 13.3,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1056,7 +1056,7 @@
      "error": null
     }
    ],
-   "framex_ms": 29.31,
+   "framex_ms": 26.49,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1070,7 +1070,7 @@
    "qid": "q16",
    "type": "list",
    "strategy": "hybrid",
-   "wall_ms": 35.8,
+   "wall_ms": 28.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1189,7 +1189,7 @@
      "error": null
     }
    ],
-   "framex_ms": 29.31,
+   "framex_ms": 26.83,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1203,7 +1203,7 @@
    "qid": "q17",
    "type": "list",
    "strategy": "hybrid",
-   "wall_ms": 36.6,
+   "wall_ms": 29.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1307,7 +1307,7 @@
      "error": null
     }
    ],
-   "framex_ms": 24.2,
+   "framex_ms": 22.79,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1321,7 +1321,7 @@
    "qid": "q18",
    "type": "list",
    "strategy": "hybrid",
-   "wall_ms": 29.9,
+   "wall_ms": 24.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1423,7 +1423,7 @@
      "error": null
     }
    ],
-   "framex_ms": 23.69,
+   "framex_ms": 27.81,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1437,7 +1437,7 @@
    "qid": "q19",
    "type": "list",
    "strategy": "hybrid",
-   "wall_ms": 28.8,
+   "wall_ms": 31.1,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1536,7 +1536,7 @@
      "error": null
     }
    ],
-   "framex_ms": 23.37,
+   "framex_ms": 26.11,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1550,7 +1550,7 @@
    "qid": "q20",
    "type": "list",
    "strategy": "hybrid",
-   "wall_ms": 29.1,
+   "wall_ms": 28.2,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1597,7 +1597,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.82,
+   "framex_ms": 14.32,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1611,7 +1611,7 @@
    "qid": "q21",
    "type": "never",
    "strategy": "hybrid",
-   "wall_ms": 14.4,
+   "wall_ms": 14.7,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1648,7 +1648,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.33,
+   "framex_ms": 12.65,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1662,7 +1662,7 @@
    "qid": "q22",
    "type": "never",
    "strategy": "hybrid",
-   "wall_ms": 14.8,
+   "wall_ms": 13.1,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1699,7 +1699,7 @@
      "error": null
     }
    ],
-   "framex_ms": 13.92,
+   "framex_ms": 17.72,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1713,7 +1713,7 @@
    "qid": "q23",
    "type": "never",
    "strategy": "hybrid",
-   "wall_ms": 14.4,
+   "wall_ms": 18.4,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1750,7 +1750,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.24,
+   "framex_ms": 14.72,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1764,7 +1764,7 @@
    "qid": "q24",
    "type": "never",
    "strategy": "hybrid",
-   "wall_ms": 14.8,
+   "wall_ms": 15.1,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1801,7 +1801,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.2,
+   "framex_ms": 17.72,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1815,7 +1815,7 @@
    "qid": "q25",
    "type": "never",
    "strategy": "hybrid",
-   "wall_ms": 14.8,
+   "wall_ms": 18.2,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1827,15 +1827,17 @@
    "route": "search",
    "outcome": "unknown",
    "status": "unknown",
-   "answer": "The memory does not say that Alice moved to Baden.",
+   "answer": "The memory doesn’t say that Alice moved to Baden.",
    "values": [],
    "cites": [
     "u2832",
-    "u2165"
+    "u2165",
+    "u4859"
    ],
    "sources": [
     "u2832",
-    "u2165"
+    "u2165",
+    "u4859"
    ],
    "shown": [
     "u116",
@@ -1873,17 +1875,17 @@
      "key": "a0106d679d9cafacba0f6a29",
      "mode": "live",
      "input_tokens": 482,
-     "output_tokens": 209,
-     "cost_usd": 0.0001527,
+     "output_tokens": 232,
+     "cost_usd": 0.0001642,
      "provider_cost_usd": null,
-     "latency_ms": 3363.4,
+     "latency_ms": 4071.7,
      "latency": "measured",
-     "recorded_at": "2026-12-01T15:45:03Z",
+     "recorded_at": "2026-12-01T16:37:44Z",
      "error": null
     }
    ],
-   "framex_ms": 43.88,
-   "retrieval_ms": 123.57,
+   "framex_ms": 54.1,
+   "retrieval_ms": 91.95,
    "context_tokens": 150,
    "interpretation": {
     "kind": "history",
@@ -1930,7 +1932,7 @@
      "score": 0.2925
     }
    ],
-   "wall_ms": 3541.0,
+   "wall_ms": 4225.2,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -1991,8 +1993,8 @@
      "error": null
     }
    ],
-   "framex_ms": 40.53,
-   "retrieval_ms": 122.74,
+   "framex_ms": 46.55,
+   "retrieval_ms": 82.99,
    "context_tokens": 156,
    "interpretation": {
     "kind": "history",
@@ -2039,7 +2041,7 @@
      "score": 0.2777
     }
    ],
-   "wall_ms": 173.0,
+   "wall_ms": 136.2,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2104,8 +2106,8 @@
      "error": null
     }
    ],
-   "framex_ms": 39.71,
-   "retrieval_ms": 116.4,
+   "framex_ms": 46.54,
+   "retrieval_ms": 79.44,
    "context_tokens": 146,
    "interpretation": {
     "kind": "history",
@@ -2152,7 +2154,7 @@
      "score": 0.2817
     }
    ],
-   "wall_ms": 166.0,
+   "wall_ms": 132.3,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2212,17 +2214,17 @@
      "key": "34ec23e0a8e5073df035e7e3",
      "mode": "live",
      "input_tokens": 499,
-     "output_tokens": 94,
-     "cost_usd": 9.69e-05,
+     "output_tokens": 95,
+     "cost_usd": 9.74e-05,
      "provider_cost_usd": null,
-     "latency_ms": 2959.2,
+     "latency_ms": 2080.7,
      "latency": "measured",
-     "recorded_at": "2026-12-01T15:45:07Z",
+     "recorded_at": "2026-12-01T16:37:47Z",
      "error": null
     }
    ],
-   "framex_ms": 40.53,
-   "retrieval_ms": 118.01,
+   "framex_ms": 57.86,
+   "retrieval_ms": 76.28,
    "context_tokens": 156,
    "interpretation": {
     "kind": "history",
@@ -2269,7 +2271,7 @@
      "score": 0.4206
     }
    ],
-   "wall_ms": 3127.9,
+   "wall_ms": 2222.6,
    "grade": "wrong",
    "grade_note": "gave ['thun']",
    "gold": {
@@ -2338,8 +2340,8 @@
      "error": null
     }
    ],
-   "framex_ms": 41.3,
-   "retrieval_ms": 117.35,
+   "framex_ms": 36.24,
+   "retrieval_ms": 79.28,
    "context_tokens": 145,
    "interpretation": {
     "kind": "history",
@@ -2386,7 +2388,7 @@
      "score": 0.3051
     }
    ],
-   "wall_ms": 167.6,
+   "wall_ms": 121.3,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2459,8 +2461,8 @@
      "error": null
     }
    ],
-   "framex_ms": 39.38,
-   "retrieval_ms": 126.93,
+   "framex_ms": 36.83,
+   "retrieval_ms": 80.24,
    "context_tokens": 130,
    "interpretation": {
     "kind": "count",
@@ -2507,7 +2509,7 @@
      "score": 0.3824
     }
    ],
-   "wall_ms": 175.5,
+   "wall_ms": 122.7,
    "grade": "wrong",
    "grade_note": "gave [4]",
    "gold": {
@@ -2576,8 +2578,8 @@
      "error": null
     }
    ],
-   "framex_ms": 40.46,
-   "retrieval_ms": 119.09,
+   "framex_ms": 36.96,
+   "retrieval_ms": 77.37,
    "context_tokens": 126,
    "interpretation": {
     "kind": "count",
@@ -2624,7 +2626,7 @@
      "score": 0.3266
     }
    ],
-   "wall_ms": 168.7,
+   "wall_ms": 120.0,
    "grade": "wrong",
    "grade_note": "gave [2]",
    "gold": {
@@ -2693,8 +2695,8 @@
      "error": null
     }
    ],
-   "framex_ms": 41.46,
-   "retrieval_ms": 140.93,
+   "framex_ms": 39.42,
+   "retrieval_ms": 79.19,
    "context_tokens": 137,
    "interpretation": {
     "kind": "count",
@@ -2741,7 +2743,7 @@
      "score": 0.5536
     }
    ],
-   "wall_ms": 191.7,
+   "wall_ms": 124.4,
    "grade": "wrong",
    "grade_note": "gave [2]",
    "gold": {
@@ -2814,8 +2816,8 @@
      "error": null
     }
    ],
-   "framex_ms": 40.99,
-   "retrieval_ms": 118.13,
+   "framex_ms": 36.75,
+   "retrieval_ms": 76.46,
    "context_tokens": 133,
    "interpretation": {
     "kind": "count",
@@ -2862,7 +2864,7 @@
      "score": 0.3523
     }
    ],
-   "wall_ms": 168.8,
+   "wall_ms": 119.2,
    "grade": "wrong",
    "grade_note": "gave [4]",
    "gold": {
@@ -2929,8 +2931,8 @@
      "error": null
     }
    ],
-   "framex_ms": 39.09,
-   "retrieval_ms": 115.7,
+   "framex_ms": 40.65,
+   "retrieval_ms": 79.59,
    "context_tokens": 129,
    "interpretation": {
     "kind": "count",
@@ -2977,7 +2979,7 @@
      "score": 0.3127
     }
    ],
-   "wall_ms": 163.9,
+   "wall_ms": 126.1,
    "grade": "wrong",
    "grade_note": "gave [1]",
    "gold": {
@@ -3038,8 +3040,8 @@
      "error": null
     }
    ],
-   "framex_ms": 38.21,
-   "retrieval_ms": 117.65,
+   "framex_ms": 34.76,
+   "retrieval_ms": 76.56,
    "context_tokens": 209,
    "interpretation": {
     "kind": "open",
@@ -3086,7 +3088,7 @@
      "score": 0.3721
     }
    ],
-   "wall_ms": 164.6,
+   "wall_ms": 117.1,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -3150,8 +3152,8 @@
      "error": null
     }
    ],
-   "framex_ms": 38.11,
-   "retrieval_ms": 117.92,
+   "framex_ms": 35.5,
+   "retrieval_ms": 78.02,
    "context_tokens": 156,
    "interpretation": {
     "kind": "open",
@@ -3198,7 +3200,7 @@
      "score": 0.4697
     }
    ],
-   "wall_ms": 164.9,
+   "wall_ms": 119.1,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -3270,8 +3272,8 @@
      "error": null
     }
    ],
-   "framex_ms": 44.31,
-   "retrieval_ms": 144.42,
+   "framex_ms": 39.71,
+   "retrieval_ms": 78.73,
    "context_tokens": 150,
    "interpretation": {
     "kind": "open",
@@ -3318,7 +3320,7 @@
      "score": 0.5202
     }
    ],
-   "wall_ms": 199.0,
+   "wall_ms": 124.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3389,8 +3391,8 @@
      "error": null
     }
    ],
-   "framex_ms": 41.02,
-   "retrieval_ms": 120.56,
+   "framex_ms": 41.68,
+   "retrieval_ms": 83.41,
    "context_tokens": 212,
    "interpretation": {
     "kind": "open",
@@ -3437,7 +3439,7 @@
      "score": 0.4237
     }
    ],
-   "wall_ms": 170.6,
+   "wall_ms": 130.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3507,8 +3509,8 @@
      "error": null
     }
    ],
-   "framex_ms": 40.75,
-   "retrieval_ms": 117.25,
+   "framex_ms": 45.0,
+   "retrieval_ms": 82.36,
    "context_tokens": 119,
    "interpretation": {
     "kind": "open",
@@ -3555,7 +3557,7 @@
      "score": 0.5292
     }
    ],
-   "wall_ms": 166.7,
+   "wall_ms": 133.1,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3605,7 +3607,7 @@
      "error": null
     }
    ],
-   "framex_ms": 19.07,
+   "framex_ms": 14.23,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3619,7 +3621,7 @@
    "qid": "q41",
    "type": "procedure",
    "strategy": "hybrid",
-   "wall_ms": 19.8,
+   "wall_ms": 14.7,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3671,7 +3673,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.26,
+   "framex_ms": 17.4,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3685,7 +3687,7 @@
    "qid": "q42",
    "type": "procedure",
    "strategy": "hybrid",
-   "wall_ms": 14.9,
+   "wall_ms": 17.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3737,7 +3739,7 @@
      "error": null
     }
    ],
-   "framex_ms": 19.04,
+   "framex_ms": 14.66,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3751,7 +3753,7 @@
    "qid": "q43",
    "type": "procedure",
    "strategy": "hybrid",
-   "wall_ms": 19.7,
+   "wall_ms": 15.1,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3803,7 +3805,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.95,
+   "framex_ms": 15.25,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3817,7 +3819,7 @@
    "qid": "q44",
    "type": "procedure",
    "strategy": "hybrid",
-   "wall_ms": 16.5,
+   "wall_ms": 15.8,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3869,7 +3871,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.99,
+   "framex_ms": 15.08,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3883,7 +3885,7 @@
    "qid": "q45",
    "type": "procedure",
    "strategy": "hybrid",
-   "wall_ms": 16.6,
+   "wall_ms": 15.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3955,7 +3957,7 @@
      "error": null
     }
    ],
-   "framex_ms": 35.64,
+   "framex_ms": 46.87,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3969,7 +3971,7 @@
    "qid": "q46",
    "type": "gift",
    "strategy": "hybrid",
-   "wall_ms": 54.7,
+   "wall_ms": 54.5,
    "grade": "correct",
    "grade_note": "names ['cycling', 'jazz', 'photography', 'ramen', 'tea']",
    "gold": {
@@ -4043,7 +4045,7 @@
      "error": null
     }
    ],
-   "framex_ms": 33.03,
+   "framex_ms": 45.81,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -4057,7 +4059,7 @@
    "qid": "q47",
    "type": "gift",
    "strategy": "hybrid",
-   "wall_ms": 54.6,
+   "wall_ms": 54.0,
    "grade": "correct",
    "grade_note": "names ['chess', 'crosswords', 'fondue', 'podcasts', 'tennis', 'yoga']",
    "gold": {
@@ -4133,7 +4135,7 @@
      "error": null
     }
    ],
-   "framex_ms": 28.15,
+   "framex_ms": 35.17,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -4147,7 +4149,7 @@
    "qid": "q48",
    "type": "gift",
    "strategy": "hybrid",
-   "wall_ms": 42.8,
+   "wall_ms": 41.2,
    "grade": "correct",
    "grade_note": "names ['crosswords', 'photography', 'pottery', 'skiing']",
    "gold": {
@@ -4220,7 +4222,7 @@
      "error": null
     }
    ],
-   "framex_ms": 34.09,
+   "framex_ms": 52.5,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -4234,7 +4236,7 @@
    "qid": "q49",
    "type": "gift",
    "strategy": "hybrid",
-   "wall_ms": 55.3,
+   "wall_ms": 62.0,
    "grade": "correct",
    "grade_note": "names ['birdwatching', 'chess', 'climbing', 'cycling', 'opera', 'yoga']",
    "gold": {
@@ -4309,7 +4311,7 @@
      "error": null
     }
    ],
-   "framex_ms": 24.04,
+   "framex_ms": 31.03,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -4323,7 +4325,7 @@
    "qid": "q50",
    "type": "gift",
    "strategy": "hybrid",
-   "wall_ms": 35.1,
+   "wall_ms": 35.6,
    "grade": "correct",
    "grade_note": "names ['fondue', 'pottery', 'skiing']",
    "gold": {
@@ -4396,15 +4398,15 @@
   },
   "model_calls": 65,
   "input_tokens": 20344,
-  "output_tokens": 4391,
+  "output_tokens": 4415,
   "tokens_missing": 0,
-  "cost_usd": 0.00423,
+  "cost_usd": 0.004242,
   "cost_missing": 0,
   "cost_per_question_usd": 8.5e-05,
   "build_cost_usd": 0,
   "build_calls": 0,
   "model_latency_ms_median": 1747.5,
-  "framex_ms_median": 22.21,
+  "framex_ms_median": 20.25,
   "context_tokens_median": 146,
   "citations": {
    "accepted": 42,

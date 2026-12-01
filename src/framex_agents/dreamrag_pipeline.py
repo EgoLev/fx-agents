@@ -21,6 +21,7 @@ data (SQLite and the files in memory/<profile>/, or a dataset in evaluation/drea
 The prompts are the original files of the DreamRAG system (prompts/dreamrag/), so the benchmark's recorded
 calls replay byte for byte; a profile with other slots gets its own slot names in the same text.
 """
+import datetime
 import json
 from pathlib import Path
 import re
@@ -366,10 +367,20 @@ def remember_message(db, profile, text, binary, provider, *, speaker="me", said=
     from .runtime import Refused
     if not isinstance(text, str) or not text.strip() or len(text.encode()) > 16000:
         raise ValueError("a message is text of at most 16000 bytes")
+    # Authority compares the speaker with the subject (dr#selfSaid), and subjects are lowercased, so the
+    # speaker is too: "Alice" and "alice" are one person.
+    speaker = speaker.strip().lower() if isinstance(speaker, str) else speaker
     if not dreamrag.is_thing(speaker):
         raise ValueError("the speaker is a lowercase identifier, such as me or alice")
     if said is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}([T ][0-9:.+-]{1,40})?", said):
         raise ValueError("the date is an ISO date such as 2026-09-10")
+    if said is not None:  # dates decide what supersedes what: a real calendar day, not in the future
+        try:
+            day = datetime.date.fromisoformat(said[:10])
+        except ValueError:
+            raise ValueError("the date is not a calendar day: " + said[:10]) from None
+        if day > datetime.date.today() + datetime.timedelta(days=1):
+            raise ValueError("the date lies in the future: " + said[:10])
     binding, stored = _profile(db, profile, binary)
     view, _ = memory.project(db, binding, binary)
     call = call or provider_caller(provider)

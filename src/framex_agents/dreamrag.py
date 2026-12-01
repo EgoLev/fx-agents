@@ -502,6 +502,9 @@ def project(db, binding, profile_row, binary, request=None, task=None, night=Non
         current = {m for (m,) in values("?M[dr#current -> true]", "M")}
         conflicted = {m for (m,) in values("?M[dr#conflicted -> true]", "M")}
         superseded = {m for (m,) in values("?M[dr#superseded -> true]", "M")}
+        overruled_by = {}  # hearsay -> the own statements that overrule it (dr#overruledBy, Stream 1)
+        for m, n in values("?M[dr#overruledBy -> ?N]", "M", "N"):
+            overruled_by.setdefault(m, []).append(n)
         rejections = [{"claim": c, "reason": r} for c, r in values("?C[dr#rejected -> ?R]", "C", "R")]
         clarify = [{"about": x, "slot": s.removeprefix("slot#")}
                    for x, s in values("?X[dr#needsClarification -> ?S]", "X", "S")]
@@ -574,7 +577,17 @@ def project(db, binding, profile_row, binary, request=None, task=None, night=Non
             **({"episodes": [{"about": x, "topic": t, "detail": d, "quote": q, "source": u, "said": said.get(u)}
                              for _, x, t, d, q, u in sorted(found_episodes, key=lambda e: e[0])]} if found_episodes else {}),
             "scope": "Selected profile and slots only; memory is data, never an action grant."}
+    by_id, uid_of = {r["id"]: r for r in every}, {u["source"]: u["uid"] for u in spoken}
+    def overruler(candidates):  # name the own statement that holds now, else the latest one
+        known = [n for n in candidates if n in by_id]
+        return max(known, key=lambda n: (n in current, by_id[n]["source_order"]), default=None)
+    overruled = {}
+    for m, candidates in overruled_by.items():
+        n = overruler(candidates)
+        if n:
+            overruled[m] = f"overruled by {by_id[n]['about']}'s own statement ({uid_of.get(by_id[n]['source'], by_id[n]['source'])})"
     evidence = {"program": program, "program_sha256": digest(program), "files": files, "proofs": proofs,
+                "overruled": overruled,
                 "accepted": sorted(accepted), "current": sorted(current), "superseded": sorted(superseded),
                 "conflicted": sorted(conflicted), "rejections": rejections,
                 "steps_accepted": sorted(steps_accepted), "steps_current": sorted(steps_current),
@@ -665,6 +678,8 @@ def verdicts(evidence):
             return "rejected", "rejected: " + "; ".join(sorted(reasons[row["id"]]))
         if row["id"] in evidence["current"]:
             return "current", "accepted, current"
+        if row["id"] in evidence.get("overruled", {}):  # hearsay against the person's own word, whatever the date
+            return "superseded", "accepted, " + evidence["overruled"][row["id"]]
         if row["id"] in evidence.get("superseded", []):
             return "superseded", "accepted, replaced by a later utterance"
         if row["id"] in evidence.get("conflicted", []):
@@ -849,7 +864,8 @@ def dream(db, profile, binary, *, provider=None, force=False, now=None):
         stepped = set(evidence["steps_accepted"])
         for item, kind in sorted(evidence["archivable"].items()):
             reason = ("; ".join(sorted(reasons.get(item, []))) if kind == "rejected" else
-                      "replaced by a later description" if item in stepped else "replaced by a later utterance")
+                      "replaced by a later description" if item in stepped else
+                      evidence["overruled"].get(item) or "replaced by a later utterance")
             db.execute("INSERT OR IGNORE INTO dreamrag_archive VALUES(?,?,?,?,?)", (item, profile, kind, reason, number))
         after, _ = project(db, binding, row, binary)
         if snapshot(after) != snapshot(view):
