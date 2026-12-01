@@ -119,7 +119,8 @@ $PY evaluation/dreamrag/bench.py run --dataset M --strategy hybrid --model opena
 #    I will use the smallest value that runs and record it)
 # rules strategy: --strategy rules (reported in its own table)
 # compare
-$PY evaluation/dreamrag/bench.py report evaluation/dreamrag/runs/before/stream2/*.json evaluation/dreamrag/runs/after/stream2/*.json
+# explicit file paths, no globs (PowerShell does not expand them)
+$PY evaluation/dreamrag/bench.py report <file1.json> <file2.json> ...
 ```
 Run files are named `<size>_<strategy>_<model>[_options].json` (e.g. `_dream-rules`), so before and after never collide when written to separate `--out` folders. `--only count previous` makes quick partial runs. No `--live` anywhere.
 
@@ -133,7 +134,9 @@ Run folders: `evaluation/dreamrag/runs/before/stream2/` and `evaluation/dreamrag
 
 ---
 
-## 3. Exact code and rule changes (Phase 3, not yet made)
+## 3. Exact code and rule changes (Phase 3)
+
+> **Revision 2 (after the Gemini audit) overrides this section where they differ: routing gate, sensitive slots, same-day ties, templates, no contextual fallback, slot validation. See section 9.**
 
 ### 3.1 `policies/dreamrag-route.fx`
 
@@ -267,3 +270,25 @@ Regression gate (requested): **current, list, never, procedure, gift and free mu
 3. **Implement** (small commits; tests first for the router change; push when green), update the three tests with explicit commit messages.
 4. **After runs** into `runs/after/stream2/`; `bench.py report` per type (correct / abstained / wrong) for M and L, plain and `--dream rules`, plus totals, USD per question and model calls; report anything that got worse; README "Part B: Stream 2 (...)" with files changed, table, regressions, coding agent (Claude Code, Sonnet 5.5) and the grader caveat; `audit_reports/stream2-handoff.md`.
 5. **Follow-ups** one commit each with an M re-run: steps gate on `missingStep`; conflict answer with value, speaker, date; "No, <value> (uN)" on functional slots; distinct unknown texts; readable slot names; map I/my/me to `me` before routing.
+
+---
+
+## 9. Revision 2: changes after the Gemini audit ("approve with changes")
+
+These supersede sections 3.1, 3.2, 4 and 6 where they differ. Phase 2 (before runs) uses the unchanged code; Phase 3 implements this revision.
+
+1. **Routing gate (blocker).** `dr#primary -> "count"` / `"history"` only when the interpreted person is a known `dr#Person` **and** the slot is a known `dr#ViewSlot`, the same gate as the exact route. Otherwise nothing changes: search in hybrid, `none` in rules (today's behaviour). `incomplete` -> unknown is kept only for a known person + slot with a missing value (count) or a derived slot (e.g. `giftIdea`, which is a `ViewSlot` but not a stored `dr#Slot`). Re-verified in Phase 3 by replaying the 22 count/previous questions of S, M and L through the real router: every one must take `count` / `history`.
+   ```
+   ?Q[dr#primary -> "count"]   <- ?Q:dr#Question[dr#kind -> "count";   dr#personText -> ?N; dr#slotText -> ?SN] AND ?X:dr#Person[dr#name -> ?N] AND ?V:dr#ViewSlot[dr#name -> ?SN].
+   ?Q[dr#primary -> "history"] <- ?Q:dr#Question[dr#kind -> "history"; dr#personText -> ?N; dr#slotText -> ?SN] AND ?X:dr#Person[dr#name -> ?N] AND ?V:dr#ViewSlot[dr#name -> ?SN].
+   ```
+2. **Sensitive slots (blocker).** `_count` / `_history` must not return rows of a sensitive slot for a person who is not in focus; same outcome as the exact route (status `unknown`, "The memory does not say.", no hint that rows exist). The view's `dr#inFocus` is read from the memory session (`person[dr#inFocus -> true]`). The sensitive slot *list* lives only in the stored schema; the memory session has no fact for it. I do not edit `dreamrag.py`. `answer_question` gets an optional keyword `sensitive=()` (mine), and `answer()` passes `sensitive=set(stored.get("sensitive", []))` (a one-argument change at the `answer_question(...)` call, `dreamrag_pipeline.py` ~448, inside Stream 4's `answer()`; flagged in the commit message). Benchmark datasets have no sensitive slots, so nothing changes there. Unit test with a sensitive slot and an out-of-focus person (and an in-focus control).
+3. **Same-day ties in `_history`.** Rows are grouped by their date string (`validFrom`) after the self-said filter. A group with more than one distinct folded value is a tie. If the target group (the latest group that contains the named value) or the predecessor group is a tie, the outcome is `conflict` (`recallStatus "conflict"`, outcome rule `conflict`), never an ordering by uid. Runs are formed only from consecutive single-value groups. Test added.
+4. **Templates parameterised by slot.** The history answer names only the predecessor value: "Before that, Alice lived in Biel (u476)."; cites still include both uids. Both templates take their wording from a small phrase table keyed by slot name (data, not logic) with a generic fallback built from the slot name ("worksAt" -> "works at"), so no slot gets "likes" or "lived in" by accident. Tests: `worksAt` history ("Before that, Bob worked at Migros"), an unlisted slot (generic wording).
+5. **No contextual fallback for count/history.** `recallStatus "none"` -> `unknown` in every mode. The `fallback` outcome rule from section 3.1 is dropped. Outcome rules: found -> answered; incomplete -> unknown; none -> unknown; conflict -> conflict.
+6. **Slot validation.** `NAME.fullmatch(slot)` and a declared non-derived `dr#Slot` (`?S:dr#Slot[dr#name -> "<slot>"]` in the memory session). No profile-specific slot names in the code. Caveat to document: for `livesIn` the *view* filters values through `dr#Place` (`dataset-profile.fx:22`), the raw `dr#Memory` rows I read do not, so a junk place value from a noisy extractor can appear as "the previous city". Not fixed (no profile-specific code); noted in the README section and the handoff.
+7. **Prefer self-said and rumours.** `_history` using only the person's own statements whenever at least one exists already keeps rumours out as long as the person has at least one own statement for that (person, slot). Filtering `dr#outranked` on *archived* rows would need Stream 1/4 to persist that flag in `archive_source` / `dream.py`; documented here and in the handoff. The `_is_evidence` hook stays.
+8. **ReplayTests and missing tests.** `full-history`, `last-k`, `summary`, `similarity` bundled S runs keep exact grade **and** `cost_usd` equality. For `hybrid` / `rules`: exact grades on the 8 unchanged question types, `cost_usd <=` recorded, and the new expectations for count / previous. Early in Phase 3, before fixing the proof format: check that `memory.explain("<id>:dr#Memory")` returns a non-empty proof. New tests: derived slot (`giftIdea`) -> unknown (incomplete), `worksAt`, same-day tie, sensitive slot, routing gate (unknown person / unknown slot falls through).
+9. **Reports and counting scope.** `bench.py report` is always called with explicit file paths. `_count` counts **only the person's own statements** (`by == person`), including for single-user profiles where the owner speaks as `me` and facts are `about` another name (those are not counted as "said by" that person): stated here and in the handoff; a question like "how many times did I say..." depends on follow-up RO-4 (map I/my/me to `me`).
+
+Every bench run: `PYTHONUTF8=1` and the absolute `--binary c:/_Programming/_GitHub/fx-agents/.venv/bin/framex.exe`. If L needs `--max-matches`, the smallest value that works is used and written down; the same value for before and after.
