@@ -121,3 +121,14 @@ New tests: 65 in `tests/test_dreamrag_routes.py` (2 skipped), 14 in `tests/test_
 Re-run after the fixes (M and L, hybrid and rules, plain and `--dream rules`): grades and answers identical to the previous after runs on all 8 runs (only proof text can differ).
 
 **`tests/test_dreamrag.py` was not run** (it imports `fcntl`; Windows, no WSL). It should be run on Linux or macOS before the final merge, together with `scripts/verify-agents.sh`. The route and bench tests (57 + 14) were run here with the engine 0.4.4.
+
+## 11. Known limitations from the read-only review of the Phase 5 follow-ups (b893a04..5b722bb), not fixed yet
+
+Ranked by the reviewer; none is a sensitive-slot leak (checked with out-of-focus and in-focus probes). All six are open.
+
+1. **`tests/test_dreamrag.py:785` breaks after UX-1** (reproduced with an `fcntl` stub): it asserts `assertIn("asks for clarification", conflict["answer"])`, but an exact conflict with known values now reads "Dana's home is contested: ... Which one is right?". Fix: assert "contested" or "Which one is right?". The line-777 and line-781 assertions are right. The file still must be run on Linux/macOS.
+2. **MQ-7 "No, X, not Y" can be wrong on a format mismatch** (`dreamrag_pipeline.py` ~238-241): held-value matching is `casefold()` only, while count/history use `_fold`. Examples: stored "Café Noir" vs asked "Cafe Noir", stored "zurich" vs asked "Zürich", stored birthday "2026-05-12" vs "12 May" all answer "No" (before this change they were a safe unknown). The `never` benchmark types are unaffected (no `never` grade changed). Fix: compare with `_fold`; consider limiting "no" to slots with guaranteed formats or wording it softer.
+3. **Pre-existing, makes the MQ-4 conflict branch dead** (`dreamrag_pipeline.py` ~467): `unclear` is computed from a query with a variable `?R`, whose status is `"bindings"`, never `"true"`, so `dr#procUnclear` is never stated. Probe: two same-day descriptions (steps 1,3 and steps 1,2,3) are answered with duplicate steps, status answered; "conflicting descriptions of ..." can never appear. The rules themselves are correct. Fix: check for non-empty bindings; add a test (none covers `unclear`).
+4. **RO-4 ignores whether the interpreted person is a known Person**: a real person named mir, mein, my or mine is rewritten to `me`. Fix: map only when the word is not itself a known `dr#Person`.
+5. **Wording**: after RO-4 texts read "Me's home: ...", "Me said 1 time ..."; special-case `me` ("Your home", "You said").
+6. **Minor**: the "do not cover this kind of question" text also appears for a plain route `none`; `LABELS` maps slots called `reminder`/`giftIdea`/`livesIn` to fixed names, wrong for a profile that uses them differently.
