@@ -749,12 +749,49 @@ class DiagramTests(unittest.TestCase):
     def test_supersede_by_date_and_a_same_date_conflict(self):
         self.dana()
         self.assertEqual(self.view()[0]["people"]["dana"], {"lives_in": ["Bern"]})
-        self.say("Dana lives in Basel.", "bob", "2026-09-10", {"subject": "dana", "slot": "lives_in", "value": "Basel", "quote": "Dana lives in Basel"})
+        self.say("Actually I live in Basel.", "dana", "2026-09-10", {"subject": "dana", "slot": "lives_in", "value": "Basel", "quote": "I live in Basel"})
         view, _ = self.view()
-        self.assertNotIn("dana", view["people"])
+        self.assertNotIn("dana", view["people"])  # two own statements on the same day: ask
         self.assertEqual(view["clarify"], [{"about": "dana", "slot": "lives_in"}])
         self.say("To be clear: I live in Bern.", "dana", "2026-09-12", {"subject": "dana", "slot": "lives_in", "value": "Bern", "quote": "I live in Bern"})
         self.assertEqual(self.view()[0]["people"]["dana"], {"lives_in": ["Bern"]})
+
+    # ---- authority: own statement beats hearsay (Stream 1, MQ-1) ----
+    def hearsay(self, date, value):
+        self.say(f"Dana lives in {value}.", "bob", date, {"subject": "dana", "slot": "lives_in", "value": value, "quote": f"Dana lives in {value}"})
+
+    def test_hearsay_on_the_same_day_does_not_conflict_with_an_own_statement(self):
+        self.dana()
+        self.hearsay("2026-09-10", "Basel")
+        view, _ = self.view()
+        self.assertEqual((view["people"]["dana"], view["clarify"]), ({"lives_in": ["Bern"]}, []))
+
+    def test_later_hearsay_does_not_override_an_own_statement(self):
+        self.dana()
+        self.hearsay("2026-11-20", "Basel")
+        self.assertEqual(self.view()[0]["people"]["dana"], {"lives_in": ["Bern"]})
+        trace = self.ask("Where does Dana live?", {"kind": "fact", "person": "dana", "slot": "lives_in"})
+        self.assertEqual((trace["outcome"], trace["sources"]), ("answered", ["u2"]))
+
+    def test_a_later_own_statement_overrides_earlier_hearsay(self):
+        self.hearsay("2026-08-01", "Basel")
+        self.say("I moved to Bern last week.", "dana", "2026-09-10", {"subject": "dana", "slot": "lives_in", "value": "Bern", "quote": "I moved to Bern"})
+        self.assertEqual(self.view()[0]["people"]["dana"], {"lives_in": ["Bern"]})
+
+    def test_hearsay_counts_while_the_person_said_nothing(self):
+        self.hearsay("2026-09-01", "Basel")
+        self.assertEqual(self.view()[0]["people"]["dana"], {"lives_in": ["Basel"]})
+        self.hearsay("2026-09-05", "Olten")  # later hearsay still supersedes earlier hearsay
+        self.assertEqual(self.view()[0]["people"]["dana"], {"lives_in": ["Olten"]})
+        self.say("Dana lives in Chur.", "alice", "2026-09-05", {"subject": "dana", "slot": "lives_in", "value": "Chur", "quote": "Dana lives in Chur"})
+        self.assertEqual(self.view()[0]["clarify"], [{"about": "dana", "slot": "lives_in"}])  # equal authority, same day
+
+    def test_forgetting_the_own_statement_lets_hearsay_count_again(self):
+        self.dana()
+        self.hearsay("2026-11-20", "Basel")
+        for source in {r["source"] for r in dreamrag.rows(self.db, "group") if r["value"] in ("Zurich", "Bern")}:
+            memory.forget(self.db, "group", source, "wrong", BINARY)
+        self.assertEqual(self.view()[0]["people"]["dana"], {"lives_in": ["Basel"]})
 
     def test_procedures_versions_unclear_and_gaps(self):
         step = lambda k, t, q: {"kind": "step", "procedure": "renew_permit", "position": k, "text": t, "quote": q}
@@ -779,7 +816,7 @@ class DiagramTests(unittest.TestCase):
         self.assertIn('dr#route -> "exact"', trace["proof"])
         never = self.ask("What does Bob like?", {"kind": "list", "person": "bob", "slot": "likes"})
         self.assertEqual((never["route"], never["outcome"], never["answer"]), ("exact", "unknown", "The memory does not say."))
-        self.say("Dana lives in Basel.", "bob", "2026-09-10", {"subject": "dana", "slot": "lives_in", "value": "Basel", "quote": "Dana lives in Basel"})
+        self.say("Actually I live in Basel.", "dana", "2026-09-10", {"subject": "dana", "slot": "lives_in", "value": "Basel", "quote": "I live in Basel"})
         conflict = self.ask("Where does Dana live?", {"kind": "fact", "person": "dana", "slot": "lives_in"})
         self.assertEqual((conflict["outcome"], conflict["sources"]), ("conflict", ["u2", "u3"]))
         self.assertIn("asks for clarification", conflict["answer"])
@@ -857,8 +894,8 @@ class DiagramTests(unittest.TestCase):
 
     def test_archive_outdated_and_rejected_keeps_a_same_day_contradiction(self):
         self.dana()  # Zurich is outdated
-        self.say("Dana lives in Basel. Carol likes tea.", "bob", "2026-09-10",
-                 {"subject": "dana", "slot": "lives_in", "value": "Basel", "quote": "Dana lives in Basel"},
+        self.say("Actually I live in Basel. Carol likes tea.", "dana", "2026-09-10",
+                 {"subject": "dana", "slot": "lives_in", "value": "Basel", "quote": "I live in Basel"},
                  {"subject": "carol", "slot": "likes", "value": "tea", "quote": "Carol likes tea"})  # rejected
         before, _ = self.view()
         dreamed = dreamrag.dream(self.db, "group", BINARY, force=True)

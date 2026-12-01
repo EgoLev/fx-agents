@@ -29,8 +29,13 @@ The rules in short:
 - **Accepting a proposal:** it needs a verbatim quote, a known person or slot, and a message
   that was not forgotten.
 - **Single slots:** on a `single` slot, the later date wins.
-- **Conflicts:** two different values with the same date are a conflict, and neither value
-  counts until a later message settles it. (Your own requests are dated to the moment, so two
+- **Own statement beats hearsay:** a memory a person stated about themselves (`dr#selfSaid`,
+  speaker = subject) is never superseded by what someone else says about them, earlier, on the
+  same day or later (`dr#overruledBy` names the statement that overrules it). Hearsay still counts
+  while the person has said nothing about that slot, and a later own statement replaces both.
+- **Conflicts:** two different values with the same date and the same authority (both own
+  statements, or both hearsay) are a conflict, and neither value counts until a later message
+  settles it. (Your own requests are dated to the moment, so two
   requests are two dates; messages entered with a day can share one.)
 - **Absence:** a missing fact is unknown, not false.
 

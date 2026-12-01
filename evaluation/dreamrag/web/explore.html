@@ -66,6 +66,9 @@ const label = r => {const c = r.config, t = [c.strategy, c.model.split("/").pop(
   if (c.fallback !== "strict" && c.strategy === "hybrid") t.push(c.fallback);
   if (c.forgetting) t.push("forgetting " + c.forgetting);
   if (c.dream) t.push("dream " + (c.dream === "rules" ? "rules" : c.dream.split("/").pop()));
+  const tag = r.file.match(/_(stream\d+-[A-Za-z0-9-]+)\.json$/);  // our before/after runs
+  if (tag) t.push("★ " + tag[1]);
+  else if (c.memory && c.memory !== "dreamrag.fx") t.push("memory " + c.memory.split("/").pop());
   return t.join(" · ");};
 const money = x => x == null ? "–" : x < 0.01 ? x.toFixed(5) : x.toFixed(3);
 async function init(){ all = await (await fetch("/api/runs")).json(); show(); }

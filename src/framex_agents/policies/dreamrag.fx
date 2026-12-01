@@ -23,6 +23,8 @@ closed slot dr#knownProcedure.
 closed slot dr#detailInQuote.
 closed slot dr#ownStory.
 closed slot dr#activeSource.
+closed slot dr#selfSaid.
+closed slot dr#overruledBy.
 closed slot dr#superseded.
 closed slot dr#conflicted.
 closed slot dr#current.
@@ -46,15 +48,36 @@ closed slot dr#holdsMemory.
 ?P[dr#rejected -> "person not in the memory profile"] <- ?P:dr#Proposal AND NOT ?P[dr#knownSubject -> true].
 ?P[dr#rejected -> "the message was forgotten"] <- ?P:dr#Proposal AND NOT ?P[dr#activeSource -> true].
 
+// ---- authority: a memory a person stated about themselves (speaker = subject) is self-said; any
+// other memory is hearsay. Hearsay never overrides or ties with a self-said memory of the same slot;
+// hearsay still counts while the person has said nothing about that slot ----
+?M[dr#selfSaid -> true] <- ?M:dr#Memory[dr#about -> ?X; dr#saidBy -> ?X].
 // ---- supersede: on a one-value slot the later date wins, also when it repeats the value, so a
-// clarification settles an earlier conflict ----
+// clarification settles an earlier conflict. Within one authority level only, plus: hearsay is
+// overruled by any self-said memory of the same person and slot, earlier, same day or later ----
+// A self-statement supersedes every earlier memory (self-said or hearsay).
+?M1[dr#superseded -> true] <- ?M1:dr#Memory[dr#about -> ?X; dr#slot -> ?S; dr#validFrom -> ?T1]
+    AND ?M2:dr#Memory[dr#about -> ?X; dr#slot -> ?S; dr#validFrom -> ?T2; dr#selfSaid -> true]
+    AND ?S[dr#functional -> true] AND ?T1 < ?T2.
+// Hearsay supersedes earlier hearsay.
 ?M1[dr#superseded -> true] <- ?M1:dr#Memory[dr#about -> ?X; dr#slot -> ?S; dr#validFrom -> ?T1]
     AND ?M2:dr#Memory[dr#about -> ?X; dr#slot -> ?S; dr#validFrom -> ?T2]
-    AND ?S[dr#functional -> true] AND ?T1 < ?T2.
-// ---- conflict: same date, two values -> ask. Neither is current until a later message settles it ----
+    AND ?S[dr#functional -> true] AND ?T1 < ?T2
+    AND NOT ?M1[dr#selfSaid -> true] AND NOT ?M2[dr#selfSaid -> true].
+// Hearsay is overruled by a self-statement of the same person and slot, whatever its date.
+?M1[dr#overruledBy -> ?M2] <- ?M1:dr#Memory[dr#about -> ?X; dr#slot -> ?S]
+    AND ?M2:dr#Memory[dr#about -> ?X; dr#slot -> ?S; dr#selfSaid -> true]
+    AND ?S[dr#functional -> true] AND NOT ?M1[dr#selfSaid -> true].
+?M1[dr#superseded -> true] <- ?M1[dr#overruledBy -> ?M2].
+// ---- conflict: same date, two values, same authority -> ask. Neither is current until a later
+// message settles it ----
+?M1[dr#conflicted -> true] <- ?M1:dr#Memory[dr#about -> ?X; dr#slot -> ?S; dr#value -> ?V1; dr#validFrom -> ?T; dr#selfSaid -> true]
+    AND ?M2:dr#Memory[dr#about -> ?X; dr#slot -> ?S; dr#value -> ?V2; dr#validFrom -> ?T; dr#selfSaid -> true]
+    AND ?S[dr#functional -> true] AND ?V1 != ?V2 AND ?M1 != ?M2.
 ?M1[dr#conflicted -> true] <- ?M1:dr#Memory[dr#about -> ?X; dr#slot -> ?S; dr#value -> ?V1; dr#validFrom -> ?T]
     AND ?M2:dr#Memory[dr#about -> ?X; dr#slot -> ?S; dr#value -> ?V2; dr#validFrom -> ?T]
-    AND ?S[dr#functional -> true] AND ?V1 != ?V2 AND ?M1 != ?M2.
+    AND ?S[dr#functional -> true] AND ?V1 != ?V2 AND ?M1 != ?M2
+    AND NOT ?M1[dr#selfSaid -> true] AND NOT ?M2[dr#selfSaid -> true].
 // ---- current view: one rule per slot in profile.fx reads the current memories ----
 ?M[dr#current -> true] <- ?M:dr#Memory AND NOT ?M[dr#superseded -> true] AND NOT ?M[dr#conflicted -> true].
 ?X[dr#needsClarification -> ?S] <- ?M:dr#Memory[dr#conflicted -> true; dr#about -> ?X; dr#slot -> ?S]

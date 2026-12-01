@@ -77,8 +77,8 @@ class RulesTests(unittest.TestCase):
 
     def test_rules_answer_what_the_schema_covers_and_abstain_elsewhere(self):
         expected = {"current": "correct", "list": "correct", "never": "correct", "procedure": "correct",
-                    "gift": "correct", "conflict": "abstained", "previous": "abstained", "count": "abstained",
-                    "free": "abstained", "rumour": "wrong"}
+                    "gift": "correct", "conflict": "correct", "previous": "abstained", "count": "abstained",
+                    "free": "abstained", "rumour": "correct"}  # own statement beats hearsay (Stream 1)
         for q, record in self.run_rules("S").values():
             self.assertEqual(grade.grade(q, record)[0], expected[q["type"]], (q, record))
             if record["status"] == "answered":
@@ -224,7 +224,7 @@ other:dr#EpisodeProposal[dr#of -> u1; dr#subjectText -> "bob"; dr#topicText -> "
         facts = """
 alice:dr#Person[dr#name -> "alice"]. bob:dr#Person[dr#name -> "bob"].
 u1:dr#Utterance[dr#speaker -> alice; dr#saidAt -> "2026-03-01"; dr#active -> true].
-u2:dr#Utterance[dr#speaker -> bob; dr#saidAt -> "2026-03-01"; dr#active -> true].
+u2:dr#Utterance[dr#speaker -> alice; dr#saidAt -> "2026-03-01"; dr#active -> true].
 p1:dr#Proposal[dr#of -> u1; dr#subjectText -> "alice"; dr#slotText -> "livesIn"; dr#valueText -> "zurich"; dr#quote -> "Zurich"; dr#quoteFound -> true].
 p2:dr#Proposal[dr#of -> u2; dr#subjectText -> "alice"; dr#slotText -> "livesIn"; dr#valueText -> "bern"; dr#quote -> "Bern"; dr#quoteFound -> true].
 """
