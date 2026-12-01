@@ -62,6 +62,81 @@ Live runs (a new prompt, new retrieval settings, your own data) need your team's
 `OPENAI_API_KEY` or `OPENROUTER_API_KEY`, and `--live`; only `openai/gpt-6-luna` is allowed. Label every
 live run as such.
 
+## Part B · Stream 1: "Who may change a fact": own statement beats hearsay
+
+**Owner:** Ethan · **Developed on branch:** `Ethan` · **Categories:** 1 Memory quality, 2 Trust & explainability, 3 Robustness, 4 Privacy & control
+
+### The problem (Part A finding MQ-1)
+
+When Alice says «I moved to Bern» and Bob later says «Alice lives in Basel now», the memory answered **Basel**. A
+same-day report by someone else turned Alice's own statement into a «please clarify». The rules for
+superseding and conflicts in `policies/dreamrag.fx` compared only dates and never asked *who* said it. In the
+benchmark every rumour question was wrong (0/5) and every conflict question abstained (0/5), with every model and
+strategy. Anyone could overwrite what a person had said about themselves, including through an injected sentence.
+
+### What we changed
+
+| Feature | Where | What it does |
+|---|---|---|
+| **Speaker authority** | `src/framex_agents/policies/dreamrag.fx` | `dr#selfSaid`: a memory the person stated about themselves (speaker = subject). Hearsay never supersedes or ties with it, whatever its date (`dr#overruledBy` names the overruling statement). A later own statement still replaces everything earlier. Hearsay still replaces older hearsay and still counts while the person has said nothing. A same-day conflict needs equal authority (two own statements, or two hearsay reports). |
+| **Correct explanation** | `src/framex_agents/dreamrag.py` | The memory panel, `report.md` and the dream archive now say «accepted, overruled by alice's own statement (u3)» instead of the false «replaced by a later utterance». |
+| **Speaker case folding** | `src/framex_agents/dreamrag_pipeline.py` | A speaker typed as «Alice» is the person `alice`, so their own statement is recognised (it was refused before). |
+| **Date validation (RO-5)** | `src/framex_agents/dreamrag_pipeline.py` | Dates decide what supersedes what, so impossible dates (`2026-02-30`, `2026-13-45`) and future dates (`2099-01-01`) are refused before anything is journaled. |
+| **Tests** | `tests/test_dreamrag.py`, `tests/test_dreamrag_bench.py` | 11 new tests for authority and the edge cases. Two tests that asserted the old behaviour were changed on purpose, and the replay test now expects rumour and conflict to be correct for the rule strategies. |
+| **Run viewer** | `evaluation/dreamrag/web/explore.html` | Runs named `*_stream1-before/after.json` are labelled, so they can be compared side by side. |
+
+### Results (offline replay plus live `gpt-6-luna` for calls not yet recorded, run on Linux)
+
+| Run | Before (correct / abstained / wrong) | After |
+|---|---|---|
+| S · hybrid | 13 / 3 / 4 | **17 / 1 / 2** |
+| M · hybrid | 31 / 8 / 11 | **40 / 4 / 6** |
+| L · hybrid | 29 / 10 / 11 | **39 / 5 / 6** |
+| M · rules only | 25 / 20 / 5 | **34 / 16 / 0**: the rules never answer wrongly |
+
+- Rumour 0/5 → 5/5 and conflict 0/5 → 5/5 on M and L. Every other question type keeps its grades, except the one gift question below.
+- **One regression, on purpose:** the gift question for Fatima on M. Fatima said «My birthday is on 19 February»,
+  and later Paula said «10 December». The generator treats the later hearsay as true for birthdays, but as false
+  for where people live. Our rule treats both the same way: the person's own word wins.
+- Cost per question is unchanged (≈ $0.00008, hybrid). The 10 newly recorded live calls cost ≈ $0.0009.
+- In the agent UI (live): Alice «I moved to Bern.» (11 Sep), Bob «Alice lives in Basel now.» (14 Sep) →
+  «Where does Alice live?» → **bern** (exact route, source: Alice's message), with Bob's claim marked overruled.
+  When the person has said nothing, Bob's report still counts.
+
+### Known limits
+
+- An own statement wins over newer hearsay forever: if Alice said «Bern» years ago, a recent «she moved» is ignored
+  until Alice says so herself. A next step would be to flag such a fact as *contested* in the answer.
+- «Alice told me she moved to Basel» is hearsay too (speaker ≠ subject), and a professional's `assessment` doesn't
+  outrank the person yet.
+- Only one-value slots (`livesIn`, `birthday`, …) use authority. Hearsay still adds to many-value slots such as `likes`.
+
+### Reproduce
+
+Linux, WSL or macOS (the agent needs `fcntl`). After `uv sync` and `sh scripts/install-engine.sh`:
+
+```sh
+git show ec0168a:src/framex_agents/policies/dreamrag.fx > /tmp/dreamrag-original.fx   # the rules before Stream 1
+B="uv run python evaluation/dreamrag/bench.py run --model openai/gpt-6-luna"
+$B --dataset M --strategy hybrid --memory /tmp/dreamrag-original.fx --out /tmp/before   # 31/8/11
+$B --dataset M --strategy hybrid --out /tmp/after                                       # 40/4/6, offline
+$B --dataset L --strategy hybrid --max-matches 50000000 --out /tmp/after                # 39/5/6
+$B --dataset M --strategy rules --out /tmp/after                                        # 34/16/0
+uv run python tests/test_dreamrag.py && uv run python tests/test_dreamrag_bench.py
+uv run python evaluation/dreamrag/explore.py   # compare the *_stream1-before / -after runs
+```
+
+The after runs replay offline, because their new calls are recorded in `evaluation/dreamrag/recorded/calls/`.
+
+### Coding agents and models used
+
+- **Coding agent:** Claude Code (Claude Opus 5.5) for the analysis of the bundled runs, the rule change, the tests,
+  the before/after runs and this section. Every number above comes from a run we made, not from the agent's estimate.
+- **Model inside the system:** only `openai/gpt-6-luna` (our team key) for live runs. The Llama and Sonnet runs in
+  `evaluation/dreamrag/runs/` are the organisers' recordings, which replay offline.
+- **Windows note:** run the benchmark on Linux, WSL or Docker. On Windows, Python reads files as cp1252, which garbles
+  non-ASCII prompts («Zürich»), so recorded calls don't match, and the agent itself doesn't start.
+
 ## Documentation
 
 | Document | Content |
