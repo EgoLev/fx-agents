@@ -76,8 +76,9 @@ class RulesTests(unittest.TestCase):
             return {q["qid"]: (q, system.ask(q)) for q in system.questions}
 
     def test_rules_answer_what_the_schema_covers_and_abstain_elsewhere(self):
+        # previous and count are answered by the history and count routes (Stream 2); they were "abstained" before
         expected = {"current": "correct", "list": "correct", "never": "correct", "procedure": "correct",
-                    "gift": "correct", "conflict": "abstained", "previous": "abstained", "count": "abstained",
+                    "gift": "correct", "conflict": "abstained", "previous": "correct", "count": "correct",
                     "free": "abstained", "rumour": "wrong"}
         for q, record in self.run_rules("S").values():
             self.assertEqual(grade.grade(q, record)[0], expected[q["type"]], (q, record))
@@ -102,9 +103,15 @@ class RulesTests(unittest.TestCase):
                                   'b:dr#Question[dr#kind -> "fact"; dr#personText -> "nobody"; dr#slotText -> "livesIn"].\n'
                                   'c:dr#Question[dr#kind -> "procedure"; dr#procedureText -> "renew the parking permit"].\n'
                                   'd:dr#Question[dr#kind -> "history"; dr#personText -> "alice"; dr#slotText -> "livesIn"].\n'
+                                  'e:dr#Question[dr#kind -> "history"; dr#personText -> "nobody"; dr#slotText -> "livesIn"].\n'
+                                  'f:dr#Question[dr#kind -> "count"; dr#personText -> "alice"; dr#slotText -> "likes"; dr#valueText -> "tea"].\n'
+                                  'g:dr#Question[dr#kind -> "count"; dr#personText -> "alice"; dr#slotText -> "nothing"].\n'
                                   'a[dr#exactStatus -> "unknown"].\n')
                 route = {b["Q"]: decode(b["R"]) for b in router.query("?Q[dr#route -> ?R]")["bindings"]}
-                self.assertEqual(route, {"a": "exact", "b": "search", "c": "steps", "d": "search"})
+                # Stream 2: history (d) used to be routed to search; history and count have their own routes for a
+                # known person and slot, and an unknown person (e) or slot (g) still falls through to search
+                self.assertEqual(route, {"a": "exact", "b": "search", "c": "steps", "d": "history", "e": "search",
+                                         "f": "count", "g": "search"})
                 # contextual mode: an unknown exact answer falls back to search
                 self.assertEqual(router.query('a[dr#outcome -> "fallback"]')["status"], "true")
                 router.add(source='x:dr#Answer[dr#cites -> "u1"; dr#cites -> "u9"; dr#shown -> "u1"].\n'
@@ -237,12 +244,18 @@ p2:dr#Proposal[dr#of -> u2; dr#subjectText -> "alice"; dr#slotText -> "livesIn";
 
 
 class ReplayTests(unittest.TestCase):
+    ROUTED = ("hybrid", "rules")  # the strategies whose questions the router (and so Stream 2's routes) decides
+    CHANGED = ("count", "previous")  # answered by the count and history routes since Stream 2
+
     def test_bundled_runs_replay_to_their_recorded_numbers(self):
-        """Every bundled run on S replays offline (no network) to the same grades and costs."""
+        """Every bundled run on S replays offline (no network). The baselines that never use the router keep their
+        grades and costs exactly. Hybrid and rules keep the grades of the 8 unchanged question types, cost no more,
+        and answer count and previous from the rules (Stream 2) whenever the recorded interpretation is the gold one."""
         runs = sorted((BENCH / "runs").glob("S_*.json"))
         self.assertTrue(runs, "no bundled runs")
+        questions = {q["qid"]: q for q in datamemory.load_dataset(BENCH / "datasets" / "S")[1]}
         for path in runs:
-            recorded = json.loads(path.read_text())
+            recorded = json.loads(path.read_text(encoding="utf-8"))
             c = recorded["config"]
             args = type("Args", (), dict(dataset="S", model=c["model"], interpret=c["interpret"], fallback=c["fallback"],
                                          embedder=c["embedder"], forgetting=c["forgetting"], extraction=c["extraction"],
@@ -251,9 +264,22 @@ class ReplayTests(unittest.TestCase):
                                          only=None, verbose=False, max_usd=0.0, memory=c["memory"], rules=c["rules"],
                                          route=c["route"], dream=c.get("dream")))()
             again = bench.run(args, c["strategy"])
-            self.assertEqual([r["grade"] for r in again["questions"]], [r["grade"] for r in recorded["questions"]], path.name)
-            self.assertEqual(again["summary"]["cost_usd"], recorded["summary"]["cost_usd"], path.name)
             self.assertTrue(all(call["mode"] == "replay" for r in again["questions"] for call in r["model_calls"]))
+            before = {r["qid"]: r["grade"] for r in recorded["questions"]}
+            if c["strategy"] not in self.ROUTED:
+                self.assertEqual({r["qid"]: r["grade"] for r in again["questions"]}, before, path.name)
+                self.assertEqual(again["summary"]["cost_usd"], recorded["summary"]["cost_usd"], path.name)
+                continue
+            for r in again["questions"]:
+                if r["type"] not in self.CHANGED:
+                    self.assertEqual(r["grade"], before[r["qid"]], (path.name, r["qid"]))
+                    continue
+                gold, it = questions[r["qid"]]["structured"], r["interpretation"]
+                if all((it.get(k) or "") == (gold.get(k) or "") for k in ("kind", "person", "slot", "value")):
+                    self.assertEqual(r["grade"], "correct", (path.name, r["qid"], r["answer"]))
+                    self.assertEqual(r["route"], "count" if r["type"] == "count" else "history")
+                    self.assertEqual(len(r["model_calls"]), 1, "only the interpretation call remains")
+            self.assertLessEqual(again["summary"]["cost_usd"], recorded["summary"]["cost_usd"] + 1e-9, path.name)
 
 
 if __name__ == "__main__":
