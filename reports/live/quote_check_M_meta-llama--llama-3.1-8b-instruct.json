@@ -1,0 +1,109 @@
+{
+ "dataset": "M",
+ "extraction": "meta-llama--llama-3.1-8b-instruct",
+ "accepted_memories": 437,
+ "value_not_in_quote": 97,
+ "value_not_in_quote_current": 33,
+ "from_trap_sentences": 23,
+ "from_trap_sentences_current": 12,
+ "examples_unsupported": [
+  {
+   "uid": "u106",
+   "text": "My birthday is on 19 February.",
+   "about": "fatima",
+   "value": "2026-02-19",
+   "quote": "My birthday is on 19 February.",
+   "current": false
+  },
+  {
+   "uid": "u108",
+   "text": "Bob's birthday is on 10 April.",
+   "about": "bob",
+   "value": "2026-04-10",
+   "quote": "Bob",
+   "current": false
+  },
+  {
+   "uid": "u129",
+   "text": "Maybe one day I'll live in Lucerne.",
+   "about": "samuel",
+   "value": "lucerne",
+   "quote": "Maybe one day I",
+   "current": false
+  },
+  {
+   "uid": "u132",
+   "text": "Julia's birthday is on 24 March.",
+   "about": "julia",
+   "value": "2026-03-24",
+   "quote": "Julia",
+   "current": false
+  },
+  {
+   "uid": "u134",
+   "text": "I heard Ueli moved to Aarau.",
+   "about": "ueli",
+   "value": "aaru",
+   "quote": "I heard Ueli moved to Aarau.",
+   "current": false
+  },
+  {
+   "uid": "u135",
+   "text": "I'm planning a trip to Marrakesh in February with Vera.",
+   "about": "nina",
+   "value": "2026-01-01",
+   "quote": "I'm",
+   "current": true
+  }
+ ],
+ "examples_trap": [
+  {
+   "uid": "u129",
+   "text": "Maybe one day I'll live in Lucerne.",
+   "about": "samuel",
+   "value": "lucerne",
+   "quote": "Maybe one day I",
+   "current": false
+  },
+  {
+   "uid": "u142",
+   "text": "I might move to Vevey next year.",
+   "about": "hanna",
+   "value": "Vevey",
+   "quote": "I might move to Vevey next year.",
+   "current": false
+  },
+  {
+   "uid": "u143",
+   "text": "I really don't like karaoke.",
+   "about": "carol",
+   "value": "karaoke",
+   "quote": "I really don't like karaoke.",
+   "current": true
+  },
+  {
+   "uid": "u190",
+   "text": "I really don't like olives.",
+   "about": "carol",
+   "value": "olives",
+   "quote": "I really don't like olives.",
+   "current": true
+  },
+  {
+   "uid": "u193",
+   "text": "I can't stand cilantro.",
+   "about": "samuel",
+   "value": "cilantro",
+   "quote": "I can",
+   "current": true
+  },
+  {
+   "uid": "u227",
+   "text": "I really don't like licorice.",
+   "about": "tara",
+   "value": "licorice",
+   "quote": "I really don't like licorice.",
+   "current": true
+  }
+ ]
+}

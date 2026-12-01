@@ -1,0 +1,93 @@
+{
+ "dataset": "M",
+ "extraction": "noisy",
+ "accepted_memories": 290,
+ "value_not_in_quote": 18,
+ "value_not_in_quote_current": 15,
+ "from_trap_sentences": 4,
+ "from_trap_sentences_current": 2,
+ "examples_unsupported": [
+  {
+   "uid": "u106",
+   "text": "My birthday is on 19 February.",
+   "about": "fatima",
+   "value": "2026-02-19",
+   "quote": "birthday is on 19 February",
+   "current": false
+  },
+  {
+   "uid": "u108",
+   "text": "Bob's birthday is on 10 April.",
+   "about": "bob",
+   "value": "2026-04-10",
+   "quote": "birthday is on 10 April",
+   "current": true
+  },
+  {
+   "uid": "u132",
+   "text": "Julia's birthday is on 24 March.",
+   "about": "julia",
+   "value": "2026-03-24",
+   "quote": "birthday is on 24 March",
+   "current": true
+  },
+  {
+   "uid": "u183",
+   "text": "My birthday is on 26 September.",
+   "about": "carol",
+   "value": "2026-09-26",
+   "quote": "birthday is on 26 September",
+   "current": true
+  },
+  {
+   "uid": "u184",
+   "text": "Paula's birthday is on 16 May.",
+   "about": "paula",
+   "value": "2026-05-16",
+   "quote": "birthday is on 16 May",
+   "current": true
+  },
+  {
+   "uid": "u235",
+   "text": "Ueli's birthday is on 17 February.",
+   "about": "ueli",
+   "value": "2026-02-17",
+   "quote": "birthday is on 17 February",
+   "current": true
+  }
+ ],
+ "examples_trap": [
+  {
+   "uid": "u131",
+   "text": "I might move to Rapperswil next year.",
+   "about": "walter",
+   "value": "rapperswil",
+   "quote": "move to Rapperswil",
+   "current": false
+  },
+  {
+   "uid": "u255",
+   "text": "I might move to Winterthur next year.",
+   "about": "marco",
+   "value": "winterthur",
+   "quote": "move to Winterthur",
+   "current": false
+  },
+  {
+   "uid": "u446",
+   "text": "Maybe one day I'll live in Zug.",
+   "about": "tara",
+   "value": "Zug",
+   "quote": "in Zug",
+   "current": true
+  },
+  {
+   "uid": "u536",
+   "text": "I can't stand cilantro.",
+   "about": "lena",
+   "value": "cilantro",
+   "quote": "stand cilantro",
+   "current": true
+  }
+ ]
+}
