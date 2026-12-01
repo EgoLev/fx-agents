@@ -944,5 +944,30 @@ class NonIdentifierSlotTests(RecordMixin, unittest.TestCase):
         self.assertEqual((record["values"], record["cites"]), ([], []), record)
 
 
+class NoAnswerTests(RecordMixin, unittest.TestCase):
+    """Follow-up MQ-7: a one-value slot with a different known value answers "No, <value> (uN)"; a slot with several
+    values stays unknown (the `never` questions)."""
+
+    def test_a_different_known_value_of_a_one_value_slot_is_a_no(self):
+        t = Talk()
+        t.lives("bob", day(1), "basel")
+        with Env(t.items) as env:
+            no = env.ask("fact", "bob", "livesIn", "bern")
+            yes = env.ask("fact", "bob", "livesIn", "Basel")
+            unknown = env.ask("fact", "carol", "livesIn", "bern")
+        self.assertEqual((no["route"], no["status"], no["outcome"], no["values"], no["cites"]),
+                         ("exact", "answered", "answered", ["no"], ["u1"]), no)
+        self.assertIn("No, Bob livesIn: basel (u1), not bern", no["answer"])
+        self.assertEqual((yes["status"], yes["values"]), ("answered", ["Basel"]), yes)  # a held value is unchanged
+        self.assertEqual((unknown["status"], unknown["outcome"]), ("unknown", "unknown"), unknown)  # nothing known
+
+    def test_a_slot_with_several_values_stays_unknown(self):
+        t = Talk()
+        t.like("carol", day(1), "I like opera.", "opera")
+        with Env(t.items) as env:
+            record = env.ask("fact", "carol", "likes", "tea")
+        self.assertEqual((record["status"], record["outcome"], record["answer"]), ("unknown", "unknown", UNKNOWN_TEXT))
+
+
 if __name__ == "__main__":
     unittest.main()

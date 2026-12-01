@@ -41,6 +41,8 @@ closed slot dr#shown. closed slot dr#citesSome. closed slot dr#hasUncited.
 // Exact: never said -> unknown; conflict -> please clarify. In contextual mode an unknown falls back to search.
 ?Q[dr#outcome -> "answered"] <- ?Q[dr#route -> "exact"; dr#exactStatus -> "bindings"].
 ?Q[dr#outcome -> "answered"] <- ?Q[dr#route -> "exact"; dr#exactStatus -> "true"].
+// A slot with one value and a different value is known: "Does Bob live in Zurich?" is a "no, Basel", not an "unknown".
+?Q[dr#outcome -> "answered"] <- ?Q[dr#route -> "exact"; dr#exactStatus -> "no"].
 ?Q[dr#outcome -> "conflict"] <- ?Q[dr#route -> "exact"; dr#exactStatus -> "unknown"; dr#clarify -> true].
 ?Q[dr#outcome -> "unknown"] <- ?Q[dr#route -> "exact"; dr#exactStatus -> "unknown"]
     AND NOT ?Q[dr#clarify -> true] AND dr#config[dr#fallback -> "strict"].

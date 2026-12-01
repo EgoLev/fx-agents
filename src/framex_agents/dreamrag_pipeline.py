@@ -224,7 +224,12 @@ def _exact(memory, router, qid, it, derived, record, sensitive=()):
     values = [str(decode(v)) for v in raw]
     if value and it["kind"] == "fact" and slot not in derived:  # "Does Bob like tea?": does it hold?
         held = [r for r, v in zip(raw, values) if v.casefold() == value.casefold()]
-        status, raw, values = ("true", held, [value]) if held else ("unknown", [], [])
+        if held:
+            status, raw, values = "true", held, [value]
+        elif values and memory.query(f"slot#{slot}[dr#functional -> true]")["status"] == "true":
+            status = "no"  # one value and a different one is known: that is a "no", not an "unknown"
+        else:
+            status, raw, values = "unknown", [], []
     else:
         status = "bindings" if values else "unknown"
     clarify = memory.query(f"{person}[dr#needsClarification -> slot#{slot}]")["status"] == "true"
@@ -234,8 +239,12 @@ def _exact(memory, router, qid, it, derived, record, sensitive=()):
     if outcome == "answered":
         proof = "\n\n".join(p if isinstance(p, str) else json.dumps(p)
                             for p in (memory.explain(f"{person}[{slot} -> {r}]") for r in raw))
-        record.update(status="answered", values=values, cites=_uids(proof), proof=proof[:PROOF_LIMIT],
-                      answer=f"{person.capitalize()} {slot}: {', '.join(values)} (from the rules).")
+        if status == "no":
+            record.update(status="answered", values=["no"], cites=_uids(proof), proof=proof[:PROOF_LIMIT],
+                          answer=f"No, {person.capitalize()} {slot}: {', '.join(values)} ({', '.join(_uids(proof))}), not {value}.")
+        else:
+            record.update(status="answered", values=values, cites=_uids(proof), proof=proof[:PROOF_LIMIT],
+                          answer=f"{person.capitalize()} {slot}: {', '.join(values)} (from the rules).")
         record["shown"] = record["cites"]
     elif outcome == "conflict":
         found = memory.query(f"?M[dr#conflicted -> true; dr#about -> {person}; dr#slot -> slot#{slot}] AND "
