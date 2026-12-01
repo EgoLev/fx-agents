@@ -78,9 +78,10 @@ class RulesTests(unittest.TestCase):
     def test_rules_answer_what_the_schema_covers_and_abstain_elsewhere(self):
         expected = {"current": "correct", "list": "correct", "never": "correct", "procedure": "correct",
                     "gift": "correct", "conflict": "abstained", "previous": "abstained", "count": "abstained",
-                    "free": "abstained", "rumour": "wrong"}
+                    "free": "abstained", "rumour": "correct"}  # Stream 3: hearsay ("I heard ...") is no longer a fact, so no false conflict either
         for q, record in self.run_rules("S").values():
-            self.assertEqual(grade.grade(q, record)[0], expected[q["type"]], (q, record))
+            # Stream 3: q5's conflict came from hearsay about Carol; without it the rules answer
+            self.assertEqual(grade.grade(q, record)[0], {"q5": "correct"}.get(q["qid"], expected[q["type"]]), (q, record))
             if record["status"] == "answered":
                 self.assertTrue(record["cites"])
                 self.assertEqual(record["citation"], "accepted")
@@ -225,8 +226,8 @@ other:dr#EpisodeProposal[dr#of -> u1; dr#subjectText -> "bob"; dr#topicText -> "
 alice:dr#Person[dr#name -> "alice"]. bob:dr#Person[dr#name -> "bob"].
 u1:dr#Utterance[dr#speaker -> alice; dr#saidAt -> "2026-03-01"; dr#active -> true].
 u2:dr#Utterance[dr#speaker -> bob; dr#saidAt -> "2026-03-01"; dr#active -> true].
-p1:dr#Proposal[dr#of -> u1; dr#subjectText -> "alice"; dr#slotText -> "livesIn"; dr#valueText -> "zurich"; dr#quote -> "Zurich"; dr#quoteFound -> true].
-p2:dr#Proposal[dr#of -> u2; dr#subjectText -> "alice"; dr#slotText -> "livesIn"; dr#valueText -> "bern"; dr#quote -> "Bern"; dr#quoteFound -> true].
+p1:dr#Proposal[dr#of -> u1; dr#subjectText -> "alice"; dr#slotText -> "livesIn"; dr#valueText -> "zurich"; dr#quote -> "Zurich"; dr#quoteFound -> true; dr#valueInQuote -> true].
+p2:dr#Proposal[dr#of -> u2; dr#subjectText -> "alice"; dr#slotText -> "livesIn"; dr#valueText -> "bern"; dr#quote -> "Bern"; dr#quoteFound -> true; dr#valueInQuote -> true].
 """
         client = session(facts)
         try:

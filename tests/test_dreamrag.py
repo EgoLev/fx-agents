@@ -72,8 +72,8 @@ class DreamRAGTests(unittest.TestCase):
         self.assertTrue(all(r["accepted"] for r in moved))
         rejected = self.say("Alice also likes hiking.", ("alice", "likes", "opera", "loves opera"),
                             ("carol", "likes", "tea", "likes hiking"))
-        self.assertEqual([r["reason"] for r in rejected],
-                         ["quote not found in the message", "person not in the memory profile"])
+        self.assertEqual([r["reason"] for r in rejected],  # Stream 3: "tea" is not in "likes hiking"
+                         ["quote not found in the message", "person not in the memory profile; value not in the quote"])
         view, evidence = self.view()
         self.assertEqual(view["people"]["alice"], {"lives_in": ["Bern"], "likes": ["jazz"]})
         self.assertEqual(view["clarify"], [{"about": "bob", "slot": "birthday"}])
@@ -480,7 +480,7 @@ class RelationTests(unittest.TestCase):
     def say(self, about, key, value):
         self.n += 1
         return memory.remember(self.db, {"id": "t1", "goal": self.text}, f"c{self.n}", memory.bind(self.db, "graph", None, BINARY),
-                               {"key": key, "value": value, "quote": "Max Muster"}, BINARY, about=about, basis="stated")[0]
+                               {"key": key, "value": value, "quote": self.text}, BINARY, about=about, basis="stated")[0]
 
     def test_links_types_and_derived_relations(self):
         for fact in [("me", "name", "Max Muster"), ("me", "leads", "lehrstuhl_ki"), ("lehrstuhl_ki", "part_of", "uni_bsp"),
@@ -674,11 +674,12 @@ class IngestTests(unittest.TestCase):
                     view = service.memories("me")["memories"][0]["view"]
                 finally:
                     service.close()
-        self.assertEqual((result["proposed"], result["accepted"], result["tokens"]), (5, 3, 123))
+        # Stream 3: "Partnerin" is not in the quote "bin mit Sara zusammen" (an inferred label), so it is rejected
+        self.assertEqual((result["proposed"], result["accepted"], result["tokens"]), (5, 2, 123))
         self.assertEqual([r["reason"] for r in result["facts"] if not r["accepted"]],
-                         ["quote not found in the message", "basis must be one of stated, observation, assessment, assumption"])
-        self.assertEqual(view["people"], {"me": {"lives_in": ["Wil"]}, "sara": {"relation": ["Partnerin"]},
-                                          "lina": {"relation": ["Tochter"]}})
+                         ["value not in the quote", "quote not found in the message; value not in the quote",
+                          "basis must be one of stated, observation, assessment, assumption"])
+        self.assertEqual(view["people"], {"me": {"lives_in": ["Wil"]}, "lina": {"relation": ["Tochter"]}})
 
 
 class FakeModel:
@@ -738,13 +739,58 @@ class DiagramTests(unittest.TestCase):
                           {"subject": "dana", "slot": "age", "value": "34", "quote": "last week"})
         self.assertEqual(result["message"], "u1")
         self.assertEqual([(r["quoteFound"], r["accepted"]) for r in result["rows"]], [(True, True), (False, False), (True, False)])
-        self.assertEqual([r["reason"] for r in result["rows"][1:]], ["quote not found in the message", "slot not in the memory profile"])
+        # Stream 3: "34" is not in the quote "last week", so the value check is a second reason
+        self.assertEqual([r["reason"] for r in result["rows"][1:]],
+                         ["quote not found in the message", "slot not in the memory profile; value not in the quote"])
         prompt, context = FakeModel.seen[0]
         self.assertIn("Resolve I, my and me to the speaker", prompt)
         self.assertEqual(context, "Speaker: dana\nUtterance: I moved to Bern last week.")
         journal = self.view()[1]["files"]["journal.fx"]
         self.assertIn('u1:dr#Utterance[dr#saidAt -> "2026-09-10"; dr#speaker -> dana;', journal)
         self.assertEqual(self.db.execute("SELECT embedder FROM dreamrag_vectors").fetchall()[0][0], "hash")  # embedded
+
+    # ---- Stream 3 · input gate: value in quote, hedges and negations, a named person ----
+    def test_a_value_not_in_its_quote_is_rejected(self):
+        rows = self.say("I'm working for UBS now.", "dana", "2026-09-01",
+                        {"subject": "dana", "slot": "lives_in", "value": "Zurich", "quote": "I"})["rows"]
+        self.assertEqual([(r["quoteFound"], r["accepted"], r["reason"]) for r in rows], [(True, False, "value not in the quote")])
+
+    def test_a_hedge_is_rejected_with_its_reason(self):
+        rows = self.say("I might move to Bern next year.", "dana", "2026-09-01",
+                        {"subject": "dana", "slot": "lives_in", "value": "Bern", "quote": "I might move to Bern"})["rows"]
+        self.assertEqual([(r["accepted"], r["reason"]) for r in rows],
+                         [(False, "hedged or negated: the message does not state the fact")])
+        # a quote that cuts the hedge off is still judged by its sentence
+        rows = self.say("Maybe one day I'll live in Bern.", "dana", "2026-09-02",
+                        {"subject": "dana", "slot": "lives_in", "value": "Bern", "quote": "live in Bern"})["rows"]
+        self.assertFalse(rows[0]["accepted"])
+        self.assertNotIn("dana", self.view()[0]["people"])
+
+    def test_a_negation_gives_no_likes_fact(self):
+        rows = self.say("I can't stand cilantro.", "dana", "2026-09-01",
+                        {"subject": "dana", "slot": "likes", "value": "cilantro", "quote": "I can't stand cilantro"})["rows"]
+        self.assertEqual(rows[0]["reason"], "hedged or negated: the message does not state the fact")
+        self.assertNotIn("dana", self.view()[0]["people"])
+
+    def test_a_plain_statement_is_still_accepted(self):
+        rows = self.say("I live in Zürich.", "dana", "2026-09-01",  # value folded: zurich matches Zürich
+                        {"subject": "dana", "slot": "lives_in", "value": "zurich", "quote": "I live in Zürich"})["rows"]
+        self.assertTrue(rows[0]["accepted"], rows)
+        self.assertEqual(self.view()[0]["people"]["dana"], {"lives_in": ["zurich"]})
+
+    def test_an_empty_subject_is_rejected_not_the_speaker(self):
+        rows = self.say("I live in Bern.", "dana", "2026-09-01",
+                        {"subject": "", "slot": "lives_in", "value": "Bern", "quote": "I live in Bern"})["rows"]
+        self.assertFalse(rows[0]["accepted"])
+        self.assertNotIn("dana", self.view()[0]["people"])
+
+    def test_gate_helpers(self):
+        self.assertTrue(dreamrag.value_in_quote("2026-08-06", "birthday is on 6 August"))
+        self.assertTrue(dreamrag.value_in_quote("11-23", "Geburtstag ist am 23. November"))
+        self.assertFalse(dreamrag.value_in_quote("2026-08-07", "birthday is on 6 August"))
+        self.assertFalse(dreamrag.value_in_quote("", "anything"))
+        self.assertTrue(dreamrag.hedged_or_negated("I heard Rosa moved to Basel"))
+        self.assertFalse(dreamrag.hedged_or_negated("I moved to Basel", "I moved to Basel. I never liked Bern."))
 
     def test_supersede_by_date_and_a_same_date_conflict(self):
         self.dana()
