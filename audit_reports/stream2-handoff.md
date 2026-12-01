@@ -26,7 +26,7 @@ Author: Claude Code (Sonnet 5.5) with two subagents (test-writer, reviewer). Pla
 - `src/framex_agents/dreamrag_pipeline.py`: `import unicodedata`; `answer_question(..., sensitive=())` and dispatch; new `PHRASES`, `_fold`, `_words`, `_is_evidence` (Stream 1 hook), `_statements`, `_recall_context`, `_finish`, `_count`, `_runs`, `_history`; **one argument added in `answer()`** (`sensitive=set(stored.get("sensitive", []))`), the only touch of a Stream 4 function. `_exact` and `_steps` are unchanged (they are listed in my scope for the follow-ups).
 - `tests/test_dreamrag_routes.py` (new, 43 tests, 2 skipped): written from the plan by a subagent that did not read the implementation, plus 5 tests added after the review.
 - `tests/test_dreamrag_bench.py`: router test (`d` history → `history`, new `e` unknown person → search, `f` count, `g` unknown slot → search); `rules` strategy on S now correct for previous and count; `ReplayTests` rewritten (non-router baselines keep exact grades and cost; hybrid/rules keep the 8 unchanged types, cost ≤ recorded, count/previous correct with one model call when the recorded interpretation is the gold one; guard that at least one such answer was checked).
-- `README.md`: "Part B: Stream 2" section. `.gitignore`: two lines.
+- `README.md`: "Part B: Stream 2" section (with the note for Stream 4 about `answer()`). `.gitignore`: two lines.
 - Not touched: `dreamrag.fx`, `dreamrag.py`, `memory*.py`, `service.py`, `grade.py`, `datamemory.py`, `llm.py`, citation code.
 
 ## 4. Design decisions and why
@@ -39,7 +39,8 @@ Author: Claude Code (Sonnet 5.5) with two subagents (test-writer, reviewer). Pla
 6. **Sensitive slots.** Withheld for a person who is not `dr#inFocus` with the same text and status as the exact route, before any row is read or any message is built. The sensitive list lives only in the stored schema, hence the keyword.
 7. **Wording is data.** `PHRASES` per slot (livesIn, worksAt, likes, birthday), generic text built from the slot name otherwise.
 8. **Added after the review:** `_fold` keeps letters of other scripts and compares punctuation-only values as themselves (first version collapsed Cyrillic/CJK/punctuation to the empty string, so `count("Москва")` also counted "Париж" and "!!!"); regression tests added.
-9. **Not in the plan, added by me:** history on a slot that holds several values (`likes`) answers `unknown` ("this one holds several"), because "before X" is ill-defined there. All gold previous questions are on `livesIn`. Behaviour change for real users: "what did Carol like before opera?" used to go to search and now gets `unknown`. Tested; revisit if undesired (the alternative is to let such a question fall through to search at the gate).
+9. **History is routed for functional slots only (decision after the review).** `dr#primary -> "history"` also requires `dr#FunctionalSlot` (the router's vocabulary gets one fact per functional slot from `router_facts`). "What did Carol like before opera?" (a multi-valued slot) falls through to search in hybrid and `none` in rules, exactly as before this stream. Re-run after the change: all 8 after runs identical to the previous ones in grades **and** answers. Tests: `test_history_of_a_slot_with_several_values_falls_through_to_search`.
+10. **Note for Stream 4 when merging:** `answer()` in `dreamrag_pipeline.py` got a one-argument change (`sensitive=set(stored.get("sensitive", []))` passed to `answer_question`); expect it in the merge. It is the only change inside a Stream 4 function.
 
 ## 5. Reproduce
 

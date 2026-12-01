@@ -8,7 +8,7 @@
 // vocabulary (people, view slots, procedures), dr#config and dr#hasEpisode for every person with an
 // accepted episode, all stated by Python from the memory session. Then one question at a time.
 world open.
-closed class dr#ViewSlot.
+closed class dr#ViewSlot. closed class dr#FunctionalSlot.
 closed slot dr#episodic. closed slot dr#hasPrimary. closed slot dr#clarify. closed slot dr#stepsFound.
 closed slot dr#procUnclear. closed slot dr#episodesFound. closed slot dr#hasEpisode.
 closed slot dr#shown. closed slot dr#citesSome. closed slot dr#hasUncited.
@@ -26,8 +26,10 @@ closed slot dr#shown. closed slot dr#citesSome. closed slot dr#hasUncited.
 // Same gate as the exact route (a known person and a known slot); anything else falls through as before.
 ?Q[dr#primary -> "count"] <- ?Q:dr#Question[dr#kind -> "count"; dr#personText -> ?N; dr#slotText -> ?SN]
     AND ?X:dr#Person[dr#name -> ?N] AND ?V:dr#ViewSlot[dr#name -> ?SN].
+// History needs a slot that holds one value at a time ("before" is ill-defined for likes); any other history
+// question falls through to search as before.
 ?Q[dr#primary -> "history"] <- ?Q:dr#Question[dr#kind -> "history"; dr#personText -> ?N; dr#slotText -> ?SN]
-    AND ?X:dr#Person[dr#name -> ?N] AND ?V:dr#ViewSlot[dr#name -> ?SN].
+    AND ?X:dr#Person[dr#name -> ?N] AND ?V:dr#ViewSlot[dr#name -> ?SN] AND ?F:dr#FunctionalSlot[dr#name -> ?SN].
 ?Q[dr#hasPrimary -> true] <- ?Q[dr#primary -> ?P].
 ?Q[dr#route -> ?P] <- ?Q[dr#primary -> ?P].
 // Route 3 · search: everything else, when the strategy has a search (dr#config[dr#episodic -> true]).

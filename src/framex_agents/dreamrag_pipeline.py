@@ -118,6 +118,8 @@ def router_facts(memory):
     lines += [f"procedure{n}:dr#Procedure[dr#name -> {literal(name)}]."
               for n, name in enumerate(names("?R:dr#Procedure[dr#name -> ?N]"))]
     lines += [f"person{n}[dr#hasEpisode -> true]." for n, name in enumerate(people) if name in with_episodes]
+    lines += [f"functional{n}:dr#FunctionalSlot[dr#name -> {literal(name)}]."
+              for n, name in enumerate(names("?S:dr#Slot[dr#name -> ?N; dr#functional -> true]"))]
     return "\n".join(lines) + "\n"
 
 
@@ -358,8 +360,6 @@ def _history(memory, router, qid, it, derived, record, sensitive=()):
     only; both messages are cited."""
     person, slot, value = it["person"], it["slot"], it["value"].strip()
     status, message = _recall_context(memory, it, derived, sensitive)
-    if status == "ok" and memory.query(f"slot#{slot}[dr#functional -> true]")["status"] != "true":
-        status, message = "incomplete", "Only a slot that holds one value at a time has a before; this one holds several."
     if status != "ok":
         return _finish(router, qid, record, status, message)
     rows = [r for r in _statements(memory, person, slot) if _is_evidence(r, "history")]

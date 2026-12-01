@@ -566,7 +566,8 @@ class RouterTests(unittest.TestCase):
                         for status in expected:
                             q = f"{kind}_{status}"
                             ids[q] = (status)
-                            text += (f'{q}:dr#Question[dr#kind -> "{kind}"; dr#personText -> "alice"; dr#slotText -> "likes"].\n'
+                            slot = "likes" if kind == "count" else "livesIn"  # history is routed for a one-value slot only
+                            text += (f'{q}:dr#Question[dr#kind -> "{kind}"; dr#personText -> "alice"; dr#slotText -> "{slot}"].\n'
                                      f'{q}[dr#recallStatus -> "{status}"].\n')
                     router.add(source=text)
                     outcome = {}
@@ -581,7 +582,7 @@ class RouterTests(unittest.TestCase):
 def sensitive_env(focus):
     """A profile with the sensitive slot health (open people), journal and memory rules in one session; focus names
     the people the current request is about ("all" and [] are the other two cases of journal_source). health is a
-    one-value slot: the history route refuses a many-valued slot ("only a slot with one current value has a before")."""
+    one-value slot: history is routed only for a one-value slot."""
     t = Talk()
     t.say("alice", day(1), "I had the flu.", row("alice", "health", "flu", "had the flu"))
     t.say("alice", day(2), "I still have the flu.", row("alice", "health", "flu", "still have the flu"))
@@ -688,15 +689,21 @@ class ReviewFollowUpTests(RecordMixin, unittest.TestCase):
             self.assertEqual(env.ask("history", "bob", "worksAt", "Озон")["values"], ["Сбер"])
             self.assertEqual(env.ask("history", "bob", "worksAt", "Сбер")["values"], ["Яндекс"])
 
-    def test_history_of_a_slot_with_several_values_is_refused_not_guessed(self):
+    def test_history_of_a_slot_with_several_values_falls_through_to_search(self):
+        """"Before X" is ill-defined for likes: the gate sends the question to search (hybrid) or none (rules), as before."""
         t = Talk()
         t.like("carol", day(1), "I like opera.", "opera")
         t.like("carol", day(2), "I like jazz.", "jazz")
         with Env(t.items) as env:
-            record = env.ask("history", "carol", "likes", "jazz")
-        self.assertUnknown(record, route="history")
-        self.assertIn("several", record["answer"])
-        self.assertEqual((record["values"], record["cites"]), ([], []))
+            record = env.ask("history", "carol", "likes", "jazz", call=allow_call, search=empty_search)
+        self.assertEqual(record["route"], "search", record)
+        with Env(t.items, episodic=False) as env:
+            self.assertEqual(env.ask("history", "carol", "likes", "jazz")["route"], "none")
+        t3 = Talk()
+        t3.works("bob", day(1), "Migros")
+        t3.works("bob", day(2), "Coop", "I just joined Coop.")
+        with Env(t3.items) as env:
+            self.assertEqual(env.ask("history", "bob", "worksAt", "Coop")["route"], "history")
 
     def test_a_forgotten_source_is_excluded_after_a_dream(self):
         t = Talk()
