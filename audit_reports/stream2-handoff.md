@@ -1,0 +1,92 @@
+# Stream 2 handoff: count and history routes
+
+Branch `egor-memory-analysis` · starting commit `ec0168a1a8d7dc77436e5d453a87b7c1afbeb274` · HEAD: see `git log` (this file is committed in the last commit of Phase 4; the commit list below is complete up to the commit before it).
+Author: Claude Code (Sonnet 5.5) with two subagents (test-writer, reviewer). Plan: `audit_reports/stream2-plan.md` (section 9 = Gemini changes).
+
+## 1. What was built
+
+`count` ("How many times has Carol said she likes baking?") and `history` ("Where did Alice live before Lucerne?") are now answered by FrameX + Python from the stored statements, live and archived by a dream. No answer-model call; the interpretation call is unchanged and its recorded outputs are reused, so everything replays offline.
+
+## 2. Commits (oldest first, since `ec0168a`)
+
+| Commit | What |
+|---|---|
+| 74ecbce | plan (Phase 1) |
+| 4671393, 7516aba | `.gitignore`: `*.key`, `*.pem` (both are required by `push.py`; the second was not in the approval text, same purpose) |
+| 32677d6 | plan rev 2 (Gemini changes) |
+| 23baf7c | BEFORE runs `runs/before/stream2/` |
+| 11697c1 | routes: `dreamrag-route.fx`, `dreamrag_pipeline.py` |
+| bd33350 | existing bench tests updated on purpose (history no longer routes to search, etc.) |
+| 73bddd0 | `tests/test_dreamrag_routes.py` + first AFTER runs |
+| next commits | reviewer follow-ups (`_fold`, tests), final AFTER runs, README section, this file |
+
+## 3. Diff summary per file
+
+- `src/framex_agents/policies/dreamrag-route.fx` (+12): primary `count` / `history` for a known `dr#Person` and a known `dr#ViewSlot` (same gate as `exact`); outcomes from `dr#recallStatus` (`found` → answered, `conflict` → conflict, `none` and `incomplete` → unknown). There is no `fallback` outcome for these routes in any mode.
+- `src/framex_agents/dreamrag_pipeline.py`: `import unicodedata`; `answer_question(..., sensitive=())` and dispatch; new `PHRASES`, `_fold`, `_words`, `_is_evidence` (Stream 1 hook), `_statements`, `_recall_context`, `_finish`, `_count`, `_runs`, `_history`; **one argument added in `answer()`** (`sensitive=set(stored.get("sensitive", []))`), the only touch of a Stream 4 function. `_exact` and `_steps` are unchanged (they are listed in my scope for the follow-ups).
+- `tests/test_dreamrag_routes.py` (new, 43 tests, 2 skipped): written from the plan by a subagent that did not read the implementation, plus 5 tests added after the review.
+- `tests/test_dreamrag_bench.py`: router test (`d` history → `history`, new `e` unknown person → search, `f` count, `g` unknown slot → search); `rules` strategy on S now correct for previous and count; `ReplayTests` rewritten (non-router baselines keep exact grades and cost; hybrid/rules keep the 8 unchanged types, cost ≤ recorded, count/previous correct with one model call when the recorded interpretation is the gold one; guard that at least one such answer was checked).
+- `README.md`: "Part B: Stream 2" section. `.gitignore`: two lines.
+- Not touched: `dreamrag.fx`, `dreamrag.py`, `memory*.py`, `service.py`, `grade.py`, `datamemory.py`, `llm.py`, citation code.
+
+## 4. Design decisions and why
+
+1. **Primary by kind, gated like `exact`.** A question with an unknown person or slot behaves exactly as before (search in hybrid, `none` in rules). Over all 280 recorded count/history interpretations in the bundled hybrid/rules runs there are no misroutes.
+2. **`_count` counts only the person's own statements** (`saidBy == person`), distinct messages, folded spelling. Matches the gold (`like()` is always self-said; recomputed from gold rows for S/M/L with zero mismatches). Consequence for single-user profiles: facts the owner (`me`) states about another name are not "said by" that name; "how many times did I say…" depends on follow-up RO-4. Zero matches is `unknown` (open world), never "0".
+3. **`_history` prefers the person's own statements**, falling back to all statements only when none exist. This already keeps rumours out whenever the person has at least one own statement for that (person, slot). Filtering `dr#outranked` on archived rows would need Stream 1/4 to persist that flag in `archive_source` / `dream.py`. The hook `_is_evidence(row, purpose)` is the single place to plug authority in; the skipped test `test_todo_stream1_a_rumour_never_becomes_the_previous_city` documents the case (a person with no own statement).
+4. **Runs and ties.** Statements are grouped by their date string; consecutive equal values form a run; the answer is the run before the latest run of the named value (no value named: before the last run). A date with two different values is a tie, never ordered by uid; if the target or predecessor group is a tie the outcome is `conflict`. Two moves to the same city: the latest run.
+5. **One value in the answer.** "Before that, Alice lived in Biel (u476)." names only the earlier value; `values` has one entry; `cites` has the predecessor and the first row of the named run. This avoids the grader's lenient "gold word anywhere in the text" path.
+6. **Sensitive slots.** Withheld for a person who is not `dr#inFocus` with the same text and status as the exact route, before any row is read or any message is built. The sensitive list lives only in the stored schema, hence the keyword.
+7. **Wording is data.** `PHRASES` per slot (livesIn, worksAt, likes, birthday), generic text built from the slot name otherwise.
+8. **Added after the review:** `_fold` keeps letters of other scripts and compares punctuation-only values as themselves (first version collapsed Cyrillic/CJK/punctuation to the empty string, so `count("Москва")` also counted "Париж" and "!!!"); regression tests added.
+9. **Not in the plan, added by me:** history on a slot that holds several values (`likes`) answers `unknown` ("this one holds several"), because "before X" is ill-defined there. All gold previous questions are on `livesIn`. Behaviour change for real users: "what did Carol like before opera?" used to go to search and now gets `unknown`. Tested; revisit if undesired (the alternative is to let such a question fall through to search at the gate).
+
+## 5. Reproduce
+
+```
+export PYTHONUTF8=1                       # without it recorded prompt hashes of search questions can miss (cp1252)
+B=c:/_Programming/_GitHub/fx-agents/.venv/bin/framex.exe      # absolute path; relative failed with WinError 2
+PY=.venv/Scripts/python.exe
+# before (code of 32677d6): git stash-free way: check out ec0168a's src in a worktree, or use the committed files in runs/before/stream2/
+# after (HEAD), same flags; L needs --max-matches 2000000 (1,000,000 and 1,500,000 fail)
+$PY evaluation/dreamrag/bench.py run --dataset M --strategy hybrid [--dream rules] --model openai/gpt-6-luna --binary $B --out evaluation/dreamrag/runs/after/stream2
+$PY evaluation/dreamrag/bench.py run --dataset L --strategy hybrid [--dream rules] --model openai/gpt-6-luna --binary $B --max-matches 2000000 --out evaluation/dreamrag/runs/after/stream2
+$PY evaluation/dreamrag/bench.py run --dataset M|L --strategy rules [--dream rules] ...   # reported separately
+$PY evaluation/dreamrag/bench.py report <explicit file paths>                                 # no globs (PowerShell)
+$PY tests/test_dreamrag_routes.py                                                              # 43 tests
+$PY <scratchpad>/run_tests.py tests/test_dreamrag_bench.py   # Windows: patches BINARY, the file looks for .venv/bin/framex without .exe
+```
+The before files in `runs/before/stream2/` are identical (grades and cost) to the bundled `runs/*.json` of the same name.
+
+## 6. Results (original `grade.py`; correct / abstained / wrong)
+
+| Run | before | after | previous before → after | count before → after | USD/question | model calls |
+|---|---|---|---|---|---|---|
+| M hybrid, plain and `--dream rules` | 31/8/11 | **40/5/5** | 1/3/1 → 5/0/0 | 0/0/5 → 5/0/0 | 0.000085 → 0.000064 | 65 → 55 |
+| L hybrid, plain and `--dream rules` | 29/10/11 | **38/7/5** | 1/3/1 → 5/0/0 | 0/0/5 → 5/0/0 | 0.000084 → 0.000063 | 65 → 55 |
+| M rules strategy (separate) | 25/20/5 | 35/10/5 | 0/5/0 → 5/0/0 | 0/5/0 → 5/0/0 | 0.000057 → 0.000057 | 50 → 50 |
+| L rules strategy (separate) | 25/20/5 | 35/10/5 | 0/5/0 → 5/0/0 | 0/5/0 → 5/0/0 | 0.000056 → 0.000056 | 50 → 50 |
+
+Regression gate: for hybrid on M and L, plain and dream, current, rumour, conflict, list, never, free, procedure and gift have identical grades **and** answers before and after (checked per question). Per count/previous question on M hybrid the cost falls from 0.000152 / 0.000187 to 0.000061 / 0.000067 USD. Rumour 0/5 and conflict 0/5 correct are untouched (Stream 1). FrameX timings in the run files are not comparable (the after runs ran four processes in parallel).
+
+## 7. Known limitations
+
+- Count/history read raw `dr#Memory` rows: for `livesIn` the view filters values through `dr#Place`, the raw rows do not, so a junk place value from a noisy extractor can become "the previous city" (not fixed: no profile-specific code).
+- Weaker extractors under-count (a dropped row is a missed statement); not measured.
+- `C++` and `C#` fold to the same text; ø/æ are kept distinct from o/ae (no false merges, some missed matches).
+- A 400-message count lists 400 uids in the answer and `cites`.
+- An open question mislabelled count/history by the interpreter (none in the recordings) gets unknown.
+- The agent SQLite path (`answer()` with real profiles) was not run: `tests/test_dreamrag.py` cannot import on Windows (`fcntl`), WSL is not installed. The routes use only generic frame attributes.
+- `grade.py` is lenient (free-text fallback); the deltas use it unchanged.
+- `tests/test_dreamrag_bench.py` and `bench.py` look for `.venv/bin/framex` without `.exe`; bench needs `--binary`, the test file needs the scratchpad runner.
+
+## 8. What a reviewer should try to break
+
+1. A same-day tie on the target or predecessor date for a person who has both a self-said and a third-party statement (self-said filter runs first).
+2. A rumour as the person's only evidence after Stream 1 lands (the hook is a no-op today).
+3. Sensitive slot, person out of focus: any text, sources or proof that leaks existence.
+4. Archived rows: a source forgotten after the dream (agent path resets the archive, benchmark path rebuilds; the `dr#active` join is the safety net but is only exercised with active sources).
+5. Question text that makes the interpreter emit person/slot with unusual characters; value that is empty, punctuation only, or in another script.
+6. History on a person with moves A, B, A (latest-run rule) and with the same date twice.
+7. `contextual` fallback: confirm no count/history question ever ends with outcome `fallback`.
+8. Replay: any search question whose `label_lines` changed would raise `NotRecorded` (none seen: errors 0, missing 0 on all 16 runs).

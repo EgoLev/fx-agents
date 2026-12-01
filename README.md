@@ -104,6 +104,27 @@ sh scripts/verify-agents.sh                    # all offline tests: scripted mod
 uv run python tests/test_dreamrag.py            # one file
 ```
 
+## Part B: Stream 2 (EgoLev)
+
+**What changed and why.** Questions of kind `count` ("How many times has Carol said she likes baking?") and `history` ("Where did Alice live before Lucerne?") used to fall through to search, where 8 MMR-diversified lines hide exactly the repeats and the earlier values; both are now answered by FrameX plus Python from the stored statements (live and dream-archived), with no answer-model call, a proof and citations. Only the interpretation call remains.
+
+**Files changed.** `src/framex_agents/policies/dreamrag-route.fx` (routes `count` and `history`, same gate as `exact`: a known person and a known slot; outcomes from `dr#recallStatus`, nothing found is `unknown` in every mode), `src/framex_agents/dreamrag_pipeline.py` (`_statements`, `_count`, `_history`, dispatch; `answer_question(sensitive=...)`, passed from `answer()`), tests: new `tests/test_dreamrag_routes.py`, deliberately updated `tests/test_dreamrag_bench.py` (history no longer routes to search; `rules` answers count/previous; `ReplayTests`), `.gitignore` (`*.key`, `*.pem`, needed by `push.py`). Plan and handoff: `audit_reports/stream2-plan.md`, `audit_reports/stream2-handoff.md`.
+
+**Results** (offline replay, gpt-6-luna, gold extraction, original `grade.py`; correct / abstained / wrong; before = `evaluation/dreamrag/runs/before/stream2/`, after = `runs/after/stream2/`, commands in `COMMANDS.md` there; L needs `--max-matches 2000000`, 1,500,000 fails):
+
+| Run (hybrid) | previous | count | total before | total after | USD/question | model calls |
+|---|---|---|---|---|---|---|
+| M plain | 1/3/1 -> 5/0/0 | 0/0/5 -> 5/0/0 | 31/8/11 | **40/5/5** | 0.000085 -> 0.000064 | 65 -> 55 |
+| M `--dream rules` | 1/3/1 -> 5/0/0 | 0/0/5 -> 5/0/0 | 31/8/11 | **40/5/5** | 0.000085 -> 0.000064 | 65 -> 55 |
+| L plain | 1/3/1 -> 5/0/0 | 0/0/5 -> 5/0/0 | 29/10/11 | **38/7/5** | 0.000084 -> 0.000063 | 65 -> 55 |
+| L `--dream rules` | 1/3/1 -> 5/0/0 | 0/0/5 -> 5/0/0 | 29/10/11 | **38/7/5** | 0.000084 -> 0.000063 | 65 -> 55 |
+
+The `rules` strategy (reported separately) goes from 25/20/5 to 35/10/5 on M and on L (plain and `--dream rules`), same cost (it already paid one interpretation call per question). Per count/previous question on M hybrid the cost falls from 0.000152 / 0.000187 to 0.000061 / 0.000067 USD.
+
+**Regressions.** None found. Regression gate: for hybrid on M and L, plain and `--dream rules`, the grades **and answers** of current, rumour, conflict, list, never, free, procedure and gift are identical to the before runs (checked per question); the before runs are identical to the bundled runs. Rumour (0/5) and conflict (0/5 correct) are not touched by this stream (Stream 1).
+
+**Notes.** The deltas use the original `grade.py`, which is lenient (for example the gold word anywhere in the answer text counts); the new answers return exactly one value and one city, so they do not depend on that leniency. Windows: set `PYTHONUTF8=1` (otherwise a recorded prompt hash of a search question no longer matches) and pass an absolute `--binary .../framex.exe`. Coding agent: Claude Code (Sonnet 5.5); the route tests were written from the plan by a separate Claude Code subagent, and the diff was reviewed by another fresh read-only subagent (its findings are fixed or documented in `audit_reports/stream2-handoff.md`).
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
