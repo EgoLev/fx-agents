@@ -104,41 +104,73 @@ sh scripts/verify-agents.sh                    # all offline tests: scripted mod
 uv run python tests/test_dreamrag.py            # one file
 ```
 
+## Part A: Analysis
+
+We tested the DreamRAG memory with coding agents (Claude Code, Codex, Antigravity/Gemini, plus one run live-checked with gpt-6-luna) and consolidated their findings into six categories: [audit_reports/part-a-consolidated-findings.md](audit_reports/part-a-consolidated-findings.md) (the individual reports are next to it in `audit_reports/`).
+
+**Category order we chose:** 1 Memory quality, 2 Trust & explainability, 3 Privacy & control, 4 Robustness, 5 UX/UI, 6 Performance & cost.
+
+**Top 5 findings**
+1. Hearsay beats an own statement: a later "I heard Bob moved to X" replaces Bob's own words (rumour 0/5 and conflict 0/5 correct in every recorded hybrid/rules run).
+2. No count route: "How many times did Carol say...?" goes to an LLM over 8 retrieved messages (count 0/5).
+3. No history route: "Where did Alice live before Lucerne?" goes to search (previous 1/5), although the earlier values are in the memory.
+4. The citation check is decorative: it only checks that a cited line was shown, not that it supports the answer, and it never blocks an answer.
+5. Forget does not erase: the text stays in the database, the readable files, the vectors and the episodes.
+
+[Team board photo]
+
+Feature per person:
+- EgoLev: Stream 2, symbolic count and history routes
+- [Team member 2: feature]
+- [Team member 3: feature]
+- [Team member 4: feature]
+
 ## Part B: Stream 2 (EgoLev)
 
-**What changed and why.** Questions of kind `count` ("How many times has Carol said she likes baking?") and `history` ("Where did Alice live before Lucerne?") used to fall through to search, where 8 MMR-diversified lines hide exactly the repeats and the earlier values; both are now answered by FrameX plus Python from the stored statements (live and dream-archived), with no answer-model call, a proof and citations. Only the interpretation call remains.
+**The feature.** Questions like "How many times did Carol say she likes baking?" and "Where did Alice live before Lucerne?" used to be answered by an LLM that read 8 retrieved messages. The search step drops exactly the repeats and earlier values these questions need, so the answers were wrong (count 0/5, previous 1/5 on M and L). Now FrameX rules plus Python answer them from the full memory (live statements and those a dream archived), with a proof, citations, and **no answer-model call**; only the interpretation call remains.
 
-**Files changed.** `src/framex_agents/policies/dreamrag-route.fx` (routes `count` and `history`, same gate as `exact`: a known person and a known slot; outcomes from `dr#recallStatus`, nothing found is `unknown` in every mode), `src/framex_agents/dreamrag_pipeline.py` (`_statements`, `_count`, `_history`, dispatch; `answer_question(sensitive=...)`, passed from `answer()`), tests: new `tests/test_dreamrag_routes.py`, deliberately updated `tests/test_dreamrag_bench.py` (history no longer routes to search; `rules` answers count/previous; `ReplayTests`), `.gitignore` (`*.key`, `*.pem`, needed by `push.py`). Plan and handoff: `audit_reports/stream2-plan.md`, `audit_reports/stream2-handoff.md`.
+**Files changed**
+- `src/framex_agents/policies/dreamrag-route.fx`: routes `count` and `history` (a known person and slot; history only for one-value slots), outcome rules, steps gate, "no" outcome.
+- `src/framex_agents/dreamrag_pipeline.py`: `_statements`, `_count`, `_history`, answer texts and the follow-ups below; `answer()` passes `sensitive=...` (the one touch of a Stream 4 function).
+- `tests/test_dreamrag_routes.py` (new): 65 tests, no model calls.
+- `tests/test_dreamrag_bench.py`: updated on purpose (history no longer routes to search, `rules` answers count/previous, `ReplayTests` rewritten).
+- `tests/test_dreamrag.py`: one assertion (line 777) changed to the new answer text; not run (see limitations).
+- `evaluation/dreamrag/runs/before/stream2/`, `runs/after/stream2/`: the runs, with `COMMANDS.md`.
+- `audit_reports/stream2-plan.md`, `audit_reports/stream2-handoff.md`: plan, design decisions, audit trail. `.gitignore`: `*.key`, `*.pem`.
 
-**Results** (offline replay, gpt-6-luna, gold extraction, original `grade.py`; correct / abstained / wrong; before = `evaluation/dreamrag/runs/before/stream2/`, after = `runs/after/stream2/`, commands in `COMMANDS.md` there; L needs `--max-matches 2000000`, 1,500,000 fails):
+**Results** (offline replay, gpt-6-luna, gold extraction, original `grade.py`; correct / abstained / wrong; produced by `bench.py run`, runs in `runs/before|after/stream2/`; L with `--max-matches 2000000`). `--dream rules` runs are identical to the plain ones.
 
-| Run (hybrid) | previous | count | total before | total after | USD/question | model calls |
-|---|---|---|---|---|---|---|
-| M plain | 1/3/1 -> 5/0/0 | 0/0/5 -> 5/0/0 | 31/8/11 | **40/5/5** | 0.000085 -> 0.000064 | 65 -> 55 |
-| M `--dream rules` | 1/3/1 -> 5/0/0 | 0/0/5 -> 5/0/0 | 31/8/11 | **40/5/5** | 0.000085 -> 0.000064 | 65 -> 55 |
-| L plain | 1/3/1 -> 5/0/0 | 0/0/5 -> 5/0/0 | 29/10/11 | **38/7/5** | 0.000084 -> 0.000063 | 65 -> 55 |
-| L `--dream rules` | 1/3/1 -> 5/0/0 | 0/0/5 -> 5/0/0 | 29/10/11 | **38/7/5** | 0.000084 -> 0.000063 | 65 -> 55 |
+| Run | previous | count | total | USD/question | model calls |
+|---|---|---|---|---|---|
+| M hybrid before | 1/3/1 | 0/0/5 | 31/8/11 | 0.000085 | 65 |
+| M hybrid after | **5/0/0** | **5/0/0** | **40/5/5** | 0.000064 | 55 |
+| L hybrid before | 1/3/1 | 0/0/5 | 29/10/11 | 0.000084 | 65 |
+| L hybrid after | **5/0/0** | **5/0/0** | **38/7/5** | 0.000063 | 55 |
+| M rules strategy before / after | 0/5/0 → 5/0/0 | 0/5/0 → 5/0/0 | 25/20/5 → 35/10/5 | 0.000057 (same) | 50 (same) |
+| L rules strategy before / after | 0/5/0 → 5/0/0 | 0/5/0 → 5/0/0 | 25/20/5 → 35/10/5 | 0.000056 (same) | 50 (same) |
 
-The `rules` strategy (reported separately) goes from 25/20/5 to 35/10/5 on M and on L (plain and `--dream rules`), same cost (it already paid one interpretation call per question). Per count/previous question on M hybrid the cost falls from 0.000152 / 0.000187 to 0.000061 / 0.000067 USD.
+**Regression gate.** After every change, for hybrid and rules on M and L (plain and `--dream rules`) the grades of current, rumour, conflict, list, never, free, procedure and gift are identical to the before runs (checked per question), and `never` stays 5/5. Nothing got worse. Answer *texts* changed on purpose for conflict, never, free, current and gift (follow-ups below); `record["values"]` did not. Rumour (0/5) and conflict (0/5 correct) are not touched by this stream.
 
-**Regressions.** None found. Regression gate: for hybrid on M and L, plain and `--dream rules`, the grades **and answers** of current, rumour, conflict, list, never, free, procedure and gift are identical to the before runs (checked per question); the before runs are identical to the bundled runs. Rumour (0/5) and conflict (0/5 correct) are not touched by this stream (Stream 1).
+**Follow-ups** (one commit each, M and L re-run each time)
+- MQ-4: the steps route names a missing step instead of answering with the gap.
+- UX-1: a conflict answer names each competing value with speaker, date and message (withheld for a sensitive slot out of focus).
+- MQ-7: a one-value slot with a different known value answers "No, <value> (uN)"; several-value slots stay unknown.
+- UX-2: distinct unknown texts (derived slot, value not among the known ones, unsupported question, no steps).
+- UX-3: readable slot names in answer texts ("Alice's home: baden"), values unchanged.
+- RO-4: an interpreted "I", "my", "me" is the speaker `me` before routing.
 
-**Follow-ups (one commit each; after every one the M and L hybrid/rules runs, plain and `--dream rules`, were re-run and the gate held: grades identical on all ten types, `never` 5/5, so the table above is unchanged).**
+**Tests.** 65 route tests (`tests/test_dreamrag_routes.py`, 2 skipped) and 14 bench tests (`tests/test_dreamrag_bench.py`) pass here. The first 38 route tests were written from the plan by a separate subagent that had not read the implementation; five more came from a read-only review, nine from the Gemini implementation audit, the rest with each follow-up. The diff was reviewed by fresh read-only subagents.
 
-| Follow-up | What changed | Visible in the runs |
-|---|---|---|
-| MQ-4 | the steps route names a missing step ("step 2 is missing") instead of answering with the gap | nothing (the datasets have no gaps); unit tests |
-| UX-1 | the exact route's conflict answer names each value with speaker, date and message (withheld for a sensitive slot out of focus) | `conflict` answer texts (still abstained) |
-| MQ-7 | a one-value slot with a different known value answers "No, <value> (uN)"; several-value slots stay unknown | nothing (no benchmark question asks it); unit tests |
-| UX-2 | distinct unknown texts: never said (plain text), asked value not among the known ones, derived slot, unsupported question, procedure without steps | `never` and `free` answer texts (grades unchanged, `never` 5/5) |
-| UX-3 | readable slot names in answer texts ("Alice's home: baden"), values unchanged | `current`/`gift` answer texts; `record["values"]` identical (checked) |
-| RO-4 | an interpreted person I/my/me/ich is `me` before routing | nothing (the datasets have no `me`); unit tests |
+**Reproduce.** The exact commands are in `evaluation/dreamrag/runs/before/stream2/COMMANDS.md` and `runs/after/stream2/COMMANDS.md`. On Windows set `PYTHONUTF8=1` (otherwise a recorded prompt hash of a search question misses) and pass the absolute `--binary c:/.../.venv/bin/framex.exe`; `bench.py report` needs explicit file paths, no globs. Tests: `PYTHONUTF8=1 .venv/Scripts/python.exe tests/test_dreamrag_routes.py`.
 
-`tests/test_dreamrag.py` line 777 was edited by hand to the new exact-answer text and **has not been run** (Windows, `fcntl`); run it, and `scripts/verify-agents.sh`, on Linux/macOS before the final merge.
+**Known limitations**
+- `tests/test_dreamrag.py` was **not run** (it imports `fcntl`; Windows, no WSL). Run it and `scripts/verify-agents.sh` on Linux/macOS before the final merge. `tests/test_dreamrag_bench.py` needs a runner that patches the `.venv/bin/framex` path on Windows.
+- For Stream 4 when merging: `answer()` got a one-argument change (`sensitive=set(stored.get("sensitive", []))` passed to `answer_question`); it is the only change inside a Stream 4 function.
+- Count and history read raw memories: a junk place value from a noisy extractor can become "the previous city"; weaker extractors under-count. Rumours stay out of history only while the person has an own statement (the `_is_evidence` hook is for Stream 1).
+- The deltas use the original `grade.py`, which is lenient (for example the gold word anywhere in the answer text); the new answers return exactly one value, so they do not depend on that.
+- The agent SQLite path was not run. Findings of the last read-only review will be added to `audit_reports/stream2-handoff.md`.
 
-**For Stream 4 (merge note).** `answer()` in `src/framex_agents/dreamrag_pipeline.py` got a one-argument change: `sensitive=set(stored.get("sensitive", []))` is passed to `answer_question`, so count and history withhold a sensitive slot of a person who is not in focus. Expect it when merging; it is the only change inside a Stream 4 function. History is routed for one-value slots only (multi-valued questions still go to search).
-
-**Notes.** The deltas use the original `grade.py`, which is lenient (for example the gold word anywhere in the answer text counts); the new answers return exactly one value and one city, so they do not depend on that leniency. Windows: set `PYTHONUTF8=1` (otherwise a recorded prompt hash of a search question no longer matches) and pass an absolute `--binary .../framex.exe`. Coding agent: Claude Code (Sonnet 5.5); the route tests were written from the plan by a separate Claude Code subagent, and the diff was reviewed by another fresh read-only subagent (its findings are fixed or documented in `audit_reports/stream2-handoff.md`).
+**Coding agent:** Claude Code (Sonnet 5.5) with subagents; audits: Gemini (Antigravity), read-only.
 
 ## License
 
