@@ -1,0 +1,12 @@
+{
+  "truth": {
+    "no_show_without_reminder": 0.3,
+    "no_show_with_reminder": 0.15
+  },
+  "sample": {
+    "rows": 120,
+    "no_show_rate": 0.25,
+    "no_show_rate_reminder": 0.2037037037037037,
+    "no_show_rate_no_reminder": 0.2878787878787879
+  }
+}

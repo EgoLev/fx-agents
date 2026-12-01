@@ -1,0 +1,9 @@
+{
+  "format": "praxis-skill-1",
+  "name": "meeting-brief",
+  "version": "1.0.0",
+  "description": "Turn supplied meeting notes into a briefing with decisions, actions and unresolved questions.",
+  "requires": ["workspace.read", "workspace.create"],
+  "completion_mode": "files",
+  "checks": ["source_read"]
+}

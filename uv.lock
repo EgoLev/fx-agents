@@ -1,0 +1,19 @@
+version = 1
+revision = 5
+requires-python = ">=3.11"
+
+[[package]]
+name = "framex"
+version = "0.5.0"
+source = { git = "https://gitlab.com/ds-unisg/framex-core?subdirectory=python&rev=5e737dc0a8cb252741f5fd6c648df5df909d72a0#5e737dc0a8cb252741f5fd6c648df5df909d72a0" }
+
+[[package]]
+name = "framex-agents"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "framex" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "framex", git = "https://gitlab.com/ds-unisg/framex-core?subdirectory=python&rev=5e737dc0a8cb252741f5fd6c648df5df909d72a0" }]

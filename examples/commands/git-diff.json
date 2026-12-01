@@ -1,0 +1,16 @@
+{
+  "version": "framex-agents-command-1",
+  "name": "git-diff",
+  "description": "Show the uncommitted changes of tracked files (git diff, no colour, no external diff tools).",
+  "program": "/opt/homebrew/bin/git",
+  "argv": [
+    "diff",
+    "--no-color",
+    "--no-ext-diff"
+  ],
+  "arguments": {},
+  "runs_workspace_code": false,
+  "timeout_seconds": 30,
+  "output_bytes": 65536,
+  "path": "/usr/bin:/bin:/opt/homebrew/bin"
+}

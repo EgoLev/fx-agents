@@ -1,0 +1,29 @@
+{
+  "version": "framex-agents-command-1",
+  "name": "api-test",
+  "description": "Send one HTTP GET with curl to the local server on 127.0.0.1 port 8765 and show the status line, headers and body.",
+  "program": "/usr/bin/curl",
+  "argv": [
+    "-q",
+    "--silent",
+    "--show-error",
+    "--include",
+    "--max-time",
+    "5",
+    "--noproxy",
+    "*",
+    "{url}"
+  ],
+  "arguments": {
+    "url": {
+      "kind": "pattern",
+      "pattern": "http://127\\.0\\.0\\.1:8765(/[A-Za-z0-9._~/?=&-]{0,200})?"
+    }
+  },
+  "runs_workspace_code": false,
+  "timeout_seconds": 30,
+  "output_bytes": 65536,
+  "connect_ports": [
+    8765
+  ]
+}

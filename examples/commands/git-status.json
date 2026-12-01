@@ -1,0 +1,15 @@
+{
+  "version": "framex-agents-command-1",
+  "name": "git-status",
+  "description": "Show the Git status of the workspace repository in short form.",
+  "program": "/opt/homebrew/bin/git",
+  "argv": [
+    "status",
+    "--short"
+  ],
+  "arguments": {},
+  "runs_workspace_code": false,
+  "timeout_seconds": 30,
+  "output_bytes": 65536,
+  "path": "/usr/bin:/bin:/opt/homebrew/bin"
+}

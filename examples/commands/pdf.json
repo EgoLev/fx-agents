@@ -1,0 +1,32 @@
+{
+  "version": "framex-agents-command-1",
+  "name": "pdf",
+  "description": "Convert a Markdown file to PDF with pandoc and pdflatex.",
+  "program": "/opt/homebrew/bin/pandoc",
+  "argv": [
+    "{input}",
+    "--pdf-engine=pdflatex",
+    "-o",
+    "{output}"
+  ],
+  "arguments": {
+    "input": {
+      "kind": "path",
+      "suffix": [
+        ".md"
+      ],
+      "exists": true
+    },
+    "output": {
+      "kind": "path",
+      "suffix": [
+        ".pdf"
+      ],
+      "exists": false
+    }
+  },
+  "runs_workspace_code": false,
+  "timeout_seconds": 120,
+  "output_bytes": 65536,
+  "path": "/Library/TeX/texbin:/usr/bin:/bin:/opt/homebrew/bin"
+}

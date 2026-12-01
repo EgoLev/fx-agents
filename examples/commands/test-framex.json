@@ -1,0 +1,22 @@
+{
+  "version": "framex-agents-command-1",
+  "name": "test-framex",
+  "description": "Run the expectations of one FrameX program (framex test).",
+  "program": "/usr/local/bin/framex",
+  "argv": [
+    "test",
+    "{file}"
+  ],
+  "arguments": {
+    "file": {
+      "kind": "path",
+      "suffix": [
+        ".fx"
+      ],
+      "exists": true
+    }
+  },
+  "runs_workspace_code": true,
+  "timeout_seconds": 60,
+  "output_bytes": 65536
+}

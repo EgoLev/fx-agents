@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DreamRAG runs</title>
+<style>
+:root{--bg:#f7f7f5;--panel:#fff;--ink:#1d1d1b;--muted:#6b6b66;--line:#e2e2dc;--accent:#00823d;
+--ok:#1f7a3a;--ok-bg:#e6f3ea;--abs:#8a6100;--abs-bg:#fbf1d9;--bad:#b42318;--bad-bg:#fbe7e5;--mark:#fff4c2}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--panel:#1f1f1d;--ink:#ecece8;--muted:#a3a39b;--line:#34342f;
+--accent:#46b97a;--ok:#7fd49c;--ok-bg:#1d3326;--abs:#e3bd62;--abs-bg:#3a3020;--bad:#f08b80;--bad-bg:#3d211f;--mark:#4a4320}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header{padding:20px 24px 8px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}h2{font-size:16px;margin:0 0 10px}
+.muted{color:var(--muted)}main{padding:0 24px 40px;display:grid;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:13px}td.num,th.num{text-align:right}
+tr.sel td{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.bar{display:flex;height:10px;width:140px;border-radius:5px;overflow:hidden;background:var(--line)}
+.bar i{display:block}.c{background:var(--ok)}.a{background:var(--abs)}.w{background:var(--bad)}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.b-correct{color:var(--ok);background:var(--ok-bg)}.b-abstained{color:var(--abs);background:var(--abs-bg)}
+.b-wrong,.b-missing{color:var(--bad);background:var(--bad-bg)}
+.split{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:18px}
+@media (max-width:820px){.split{grid-template-columns:1fr}main,header{padding-left:16px;padding-right:16px}}
+.qlist{max-height:70vh;overflow:auto;display:grid;gap:2px}
+.qlist button{all:unset;cursor:pointer;padding:6px 8px;border-radius:6px;display:block}
+.qlist button:hover{background:var(--line)}.qlist button[aria-current=true]{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.qlist small{color:var(--muted);display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel)}
+.card h3{font-size:14px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:2px 10px;font-size:13px;margin:8px 0}
+.kv span:nth-child(odd){color:var(--muted)}.kv span{min-width:0;overflow-wrap:anywhere}
+.card{min-width:0}.cards{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}
+.lines{font:12px/1.45 ui-monospace,Menlo,monospace;max-height:220px;overflow:auto;border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
+.lines div{white-space:pre-wrap}.lines .cited{background:var(--mark)}
+.calls td{font-size:12px;padding:3px 6px}
+select,button.tag{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+label.pick{display:inline-flex;gap:6px;align-items:center}
+.note{font-size:13px;color:var(--muted);max-width:75ch}
+</style>
+</head>
+<body>
+<header><h1>DreamRAG runs</h1><span class="muted">recorded answers, calls and timings · read-only</span>
+<label>Dataset <select id="size"><option>S</option><option selected>M</option><option>L</option></select></label></header>
+<main>
+<section class="panel"><h2>Runs</h2>
+<p class="note">Tick runs to compare them below. Correct, abstained (the system said unknown or conflict) and wrong are counted apart. Cost is per question from the dated price table; build cost (summaries) is paid once per dataset.</p>
+<table id="runs"></table></section>
+<section class="panel"><h2>By question type</h2><table id="types"></table></section>
+<section class="split">
+<div class="panel"><h2>Questions</h2><div class="qlist" id="qlist"></div></div>
+<div><div class="panel" id="gold"></div><div class="cards" id="cards" style="margin-top:12px"></div></div>
+</section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let all = [], data = null, chosen = new Set(), loaded = {}, qid = null;
+const label = r => {const c = r.config, t = [c.strategy, c.model.split("/").pop()];
+  if (c.interpret === "gold" && ["rules","hybrid"].includes(c.strategy)) t.push("gold question");
+  if (c.embedder !== "hash" && ["similarity","hybrid"].includes(c.strategy)) t.push(c.embedder.split("/").pop());
+  if (c.extraction !== "gold" && ["rules","hybrid"].includes(c.strategy)) t.push("extraction " + c.extraction + (r.extractor ? " " + r.extractor.split("/").pop() : ""));
+  if (c.fallback !== "strict" && c.strategy === "hybrid") t.push(c.fallback);
+  if (c.forgetting) t.push("forgetting " + c.forgetting);
+  if (c.dream) t.push("dream " + (c.dream === "rules" ? "rules" : c.dream.split("/").pop()));
+  return t.join(" · ");};
+const money = x => x == null ? "–" : x < 0.01 ? x.toFixed(5) : x.toFixed(3);
+async function init(){ all = await (await fetch("/api/runs")).json(); show(); }
+async function show(){
+  const size = $("#size").value; data = await (await fetch("/api/dataset/" + size)).json();
+  const rows = all.filter(r => r.size === size);
+  if (![...chosen].some(f => rows.find(r => r.file === f))) { chosen = new Set(rows.filter(r => r.config.model.includes("luna") && r.config.interpret==="model" && r.config.embedder==="hash" && r.config.extraction==="gold" && r.config.fallback==="strict" && !r.config.forgetting && !r.config.dream).map(r => r.file));
+    if (!chosen.size) chosen = new Set(rows.slice(0, 6).map(r => r.file)); }
+  $("#runs").innerHTML = "<tr><th></th><th>Run</th><th>Answers</th><th class=num>correct</th><th class=num>abst.</th><th class=num>wrong</th><th class=num>USD / question</th><th class=num>build USD</th><th class=num>model ms</th><th class=num>FrameX ms</th><th class=num>context tokens</th></tr>" +
+    rows.map(r => {const s = r.summary, n = s.graded || 1;
+      return `<tr class="${chosen.has(r.file) ? "sel" : ""}"><td><input type=checkbox data-f="${r.file}" ${chosen.has(r.file) ? "checked" : ""} aria-label="compare"></td><td>${esc(label(r))}</td>
+      <td><div class=bar title="${s.correct} correct, ${s.abstained} abstained, ${s.wrong} wrong"><i class=c style="width:${100*s.correct/n}%"></i><i class=a style="width:${100*s.abstained/n}%"></i><i class=w style="width:${100*s.wrong/n}%"></i></div></td>
+      <td class=num>${s.correct}</td><td class=num>${s.abstained}</td><td class=num>${s.wrong}${s.missing ? " (+" + s.missing + " missing)" : ""}</td>
+      <td class=num>${money(s.cost_per_question_usd)}</td><td class=num>${money(s.build_cost_usd)}</td><td class=num>${s.model_latency_ms_median ?? "–"}</td><td class=num>${s.framex_ms_median ?? "–"}</td><td class=num>${s.context_tokens_median ?? "–"}</td></tr>`;}).join("");
+  $("#runs").querySelectorAll("input").forEach(i => i.onchange = () => { i.checked ? chosen.add(i.dataset.f) : chosen.delete(i.dataset.f); show(); });
+  for (const f of chosen) if (!loaded[f]) loaded[f] = await (await fetch("/api/run/" + f)).json();
+  const sel = rows.filter(r => chosen.has(r.file));
+  const types = [...new Set(data.questions.map(q => q.type))];
+  $("#types").innerHTML = "<tr><th>Type</th>" + sel.map(r => `<th>${esc(label(r))}</th>`).join("") + "</tr>" +
+    types.map(t => "<tr><td>" + t + "</td>" + sel.map(r => {const b = r.summary.by_type[t] || {};
+      return `<td><span class="badge b-correct">${b.correct||0}</span> <span class="badge b-abstained">${b.abstained||0}</span> <span class="badge b-wrong">${b.wrong||0}</span></td>`;}).join("") + "</tr>").join("");
+  $("#qlist").innerHTML = data.questions.map(q => `<button data-q="${q.qid}" aria-current="${q.qid===qid}">${esc(q.text)}<small>${q.qid} · ${q.type}</small></button>`).join("");
+  $("#qlist").querySelectorAll("button").forEach(b => b.onclick = () => { qid = b.dataset.q; show(); });
+  if (!qid || !data.questions.find(q => q.qid === qid)) qid = data.questions[0]?.qid;
+  question(sel);
+}
+function question(sel){
+  const q = data.questions.find(x => x.qid === qid); if (!q) return;
+  $("#gold").innerHTML = `<h2>${esc(q.text)}</h2><div class=kv><span>type</span><span>${q.type}</span><span>gold answer</span><span>${esc(JSON.stringify(q.gold))}</span><span>structured</span><span>${esc(JSON.stringify(q.structured))}</span></div>`;
+  $("#cards").innerHTML = sel.map(r => { const rec = loaded[r.file]?.questions.find(x => x.qid === qid); if (!rec) return "";
+    const cited = new Set(rec.cites || []);
+    const sh = rec.shown || [], n = Array.isArray(sh) ? sh.length : sh.count;
+    let ids = Array.isArray(sh) ? sh : (r.config.strategy === "full-history"
+      ? Array.from({length: +sh.last.slice(1) - +sh.first.slice(1) + 1}, (_, i) => "u" + (+sh.first.slice(1) + i)) : [...cited]);
+    const lines = ids.slice(0, 400).map(u => { const t = data.utterances[u]; return t ? `<div class="${cited.has(u) ? "cited" : ""}">[${u}] ${t.date} ${esc(t.speaker)}: ${esc(t.text)}</div>` : ""; }).join("");
+    const calls = (rec.model_calls || []).map(c => `<tr><td>${c.purpose}</td><td>${esc(c.model.split("/").pop())}</td><td class=num>${c.input_tokens ?? "–"}</td><td class=num>${c.output_tokens ?? "–"}</td><td class=num>${money(c.cost_usd)}</td><td class=num>${c.latency_ms ?? "–"} ms</td><td>${c.mode}${c.error ? " · " + esc(c.error) : ""}</td></tr>`).join("");
+    return `<article class=card><h3><span>${esc(label(r))}</span><span class="badge b-${rec.grade}">${rec.grade}</span></h3>
+      <div>${esc(rec.answer)}</div>
+      <div class=kv><span>values</span><span>${esc((rec.values || []).join(" | ")) || "–"}</span>
+      <span>status</span><span>${esc(rec.status)}</span><span>route</span><span>${esc(rec.route ?? "–")}</span>
+      ${rec.interpretation ? `<span>interpretation</span><span>${esc(JSON.stringify(rec.interpretation))}</span>` : ""}
+      <span>citations</span><span>${esc(rec.citation ?? "–")} ${(rec.uncited || []).length ? "· not shown: " + esc(rec.uncited.join(", ")) : ""}</span>
+      <span>FrameX</span><span>${rec.framex_ms ?? 0} ms</span><span>retrieval</span><span>${rec.retrieval_ms ?? "–"} ms</span>
+      <span>context</span><span>${rec.context_tokens ?? "–"} tokens (estimate) · ${n} lines</span>
+      <span>grading</span><span>${esc(rec.grade_note || "")}</span></div>
+      ${calls ? `<table class=calls><tr><th>call</th><th>model</th><th class=num>in</th><th class=num>out</th><th class=num>USD</th><th class=num>latency</th><th>mode</th></tr>${calls}</table>` : ""}
+      ${lines ? `<details><summary class=muted>Memory lines shown (${n}${ids.length < n ? ", cited ones listed" : ""}), cited ones marked</summary><div class=lines>${lines}</div></details>` : ""}</article>`;}).join("");
+}
+$("#size").onchange = () => { qid = null; show(); };
+init();
+</script>
+</body>
+</html>

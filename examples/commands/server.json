@@ -1,0 +1,28 @@
+{
+  "version": "framex-agents-command-1",
+  "name": "server",
+  "description": "Start a Python web server script from the workspace in the background; it must listen on 127.0.0.1 port 8765.",
+  "program": "/opt/homebrew/bin/python3",
+  "argv": [
+    "-u",
+    "-B",
+    "{script}"
+  ],
+  "arguments": {
+    "script": {
+      "kind": "path",
+      "suffix": [
+        ".py"
+      ],
+      "exists": true
+    }
+  },
+  "runs_workspace_code": true,
+  "timeout_seconds": 60,
+  "output_bytes": 65536,
+  "background": true,
+  "max_seconds": 600,
+  "listen_ports": [
+    8765
+  ]
+}

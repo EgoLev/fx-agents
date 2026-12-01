@@ -1,0 +1,9 @@
+{
+  "format": "praxis-skill-1",
+  "name": "file-inspection",
+  "version": "1.0.0",
+  "description": "Report a file or directory's observed type and byte size without needing its contents.",
+  "requires": ["workspace.read"],
+  "completion_mode": "answer",
+  "checks": ["metadata_inspected"]
+}

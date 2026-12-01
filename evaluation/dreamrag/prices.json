@@ -1,0 +1,13 @@
+{
+ "schema": "dreamrag-prices-1",
+ "currency": "USD",
+ "as_of": "2026-11-20",
+ "source": "https://openrouter.ai/api/v1/models and /api/v1/embeddings/models, read on 20 November 2026",
+ "unit": "per million tokens",
+ "models": {
+  "meta-llama/llama-3.1-8b-instruct": {"input": 0.02, "output": 0.04, "context": 131072},
+  "openai/gpt-6-luna": {"input": 0.10, "output": 0.50, "context": 1050000},
+  "anthropic/claude-sonnet-5.5": {"input": 2.00, "output": 10.00, "context": 1000000},
+  "sentence-transformers/all-minilm-l6-v2": {"input": 0.005, "output": 0.0, "context": 512}
+ }
+}

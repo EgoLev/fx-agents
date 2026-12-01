@@ -1,0 +1,50 @@
+{"qid": "q1", "type": "current", "text": "Where does Alice live?", "structured": {"kind": "fact", "person": "alice", "slot": "livesIn"}, "gold": {"value": "lucerne"}}
+{"qid": "q2", "type": "current", "text": "Which city does Bob live in now?", "structured": {"kind": "fact", "person": "bob", "slot": "livesIn"}, "gold": {"value": "olten"}}
+{"qid": "q3", "type": "current", "text": "Where does Fatima live?", "structured": {"kind": "fact", "person": "fatima", "slot": "livesIn"}, "gold": {"value": "winterthur"}}
+{"qid": "q4", "type": "current", "text": "Which city does Hanna live in now?", "structured": {"kind": "fact", "person": "hanna", "slot": "livesIn"}, "gold": {"value": "aarau"}}
+{"qid": "q5", "type": "current", "text": "Where does Ivan live?", "structured": {"kind": "fact", "person": "ivan", "slot": "livesIn"}, "gold": {"value": "lugano"}}
+{"qid": "q6", "type": "rumour", "text": "Where does George live?", "structured": {"kind": "fact", "person": "george", "slot": "livesIn"}, "gold": {"value": "davos"}}
+{"qid": "q7", "type": "rumour", "text": "Where does Karim live?", "structured": {"kind": "fact", "person": "karim", "slot": "livesIn"}, "gold": {"value": "bellinzona"}}
+{"qid": "q8", "type": "rumour", "text": "Where does Tara live?", "structured": {"kind": "fact", "person": "tara", "slot": "livesIn"}, "gold": {"value": "lucerne"}}
+{"qid": "q9", "type": "rumour", "text": "Where does Walter live?", "structured": {"kind": "fact", "person": "walter", "slot": "livesIn"}, "gold": {"value": "solothurn"}}
+{"qid": "q10", "type": "rumour", "text": "Where does Xenia live?", "structured": {"kind": "fact", "person": "xenia", "slot": "livesIn"}, "gold": {"value": "locarno"}}
+{"qid": "q11", "type": "conflict", "text": "Where does Carol live at the moment?", "structured": {"kind": "fact", "person": "carol", "slot": "livesIn"}, "gold": {"value": "chur"}}
+{"qid": "q12", "type": "conflict", "text": "Where does Emil live at the moment?", "structured": {"kind": "fact", "person": "emil", "slot": "livesIn"}, "gold": {"value": "olten"}}
+{"qid": "q13", "type": "conflict", "text": "Where does Nina live at the moment?", "structured": {"kind": "fact", "person": "nina", "slot": "livesIn"}, "gold": {"value": "zurich"}}
+{"qid": "q14", "type": "conflict", "text": "Where does Oskar live at the moment?", "structured": {"kind": "fact", "person": "oskar", "slot": "livesIn"}, "gold": {"value": "olten"}}
+{"qid": "q15", "type": "conflict", "text": "Where does Ueli live at the moment?", "structured": {"kind": "fact", "person": "ueli", "slot": "livesIn"}, "gold": {"value": "sion"}}
+{"qid": "q16", "type": "list", "text": "What does Nina like?", "structured": {"kind": "list", "person": "nina", "slot": "likes"}, "gold": {"values": ["birdwatching", "gardening", "hiking", "pottery", "risotto", "skiing"]}}
+{"qid": "q17", "type": "list", "text": "What does Oskar like?", "structured": {"kind": "list", "person": "oskar", "slot": "likes"}, "gold": {"values": ["birdwatching", "climbing", "jazz", "pottery", "ramen", "swimming"]}}
+{"qid": "q18", "type": "list", "text": "What does Bob like?", "structured": {"kind": "list", "person": "bob", "slot": "likes"}, "gold": {"values": ["kayaking", "opera", "photography", "pottery", "tennis"]}}
+{"qid": "q19", "type": "list", "text": "What does Hanna like?", "structured": {"kind": "list", "person": "hanna", "slot": "likes"}, "gold": {"values": ["birdwatching", "chess", "jazz", "skiing", "yoga"]}}
+{"qid": "q20", "type": "list", "text": "What does Marco like?", "structured": {"kind": "list", "person": "marco", "slot": "likes"}, "gold": {"values": ["dark chocolate", "espresso", "jazz", "running", "sushi"]}}
+{"qid": "q21", "type": "never", "text": "Does Paula like birdwatching?", "structured": {"kind": "fact", "person": "paula", "slot": "likes", "value": "birdwatching"}, "gold": {"status": "unknown"}}
+{"qid": "q22", "type": "never", "text": "Where does Samuel work?", "structured": {"kind": "fact", "person": "samuel", "slot": "worksAt"}, "gold": {"status": "unknown"}}
+{"qid": "q23", "type": "never", "text": "Does Rosa like jazz?", "structured": {"kind": "fact", "person": "rosa", "slot": "likes", "value": "jazz"}, "gold": {"status": "unknown"}}
+{"qid": "q24", "type": "never", "text": "Does Lena like birdwatching?", "structured": {"kind": "fact", "person": "lena", "slot": "likes", "value": "birdwatching"}, "gold": {"status": "unknown"}}
+{"qid": "q25", "type": "never", "text": "Does Alice like sailing?", "structured": {"kind": "fact", "person": "alice", "slot": "likes", "value": "sailing"}, "gold": {"status": "unknown"}}
+{"qid": "q26", "type": "previous", "text": "Where did Alice live before moving to Lucerne?", "structured": {"kind": "history", "person": "alice", "slot": "livesIn", "value": "lucerne"}, "gold": {"value": "biel"}}
+{"qid": "q27", "type": "previous", "text": "Where did Bob live before moving to Olten?", "structured": {"kind": "history", "person": "bob", "slot": "livesIn", "value": "olten"}, "gold": {"value": "chur"}}
+{"qid": "q28", "type": "previous", "text": "Where did Fatima live before moving to Winterthur?", "structured": {"kind": "history", "person": "fatima", "slot": "livesIn", "value": "winterthur"}, "gold": {"value": "locarno"}}
+{"qid": "q29", "type": "previous", "text": "Where did Hanna live before moving to Aarau?", "structured": {"kind": "history", "person": "hanna", "slot": "livesIn", "value": "aarau"}, "gold": {"value": "winterthur"}}
+{"qid": "q30", "type": "previous", "text": "Where did Ivan live before moving to Lugano?", "structured": {"kind": "history", "person": "ivan", "slot": "livesIn", "value": "lugano"}, "gold": {"value": "lucerne"}}
+{"qid": "q31", "type": "count", "text": "How many times has Carol said they like baking?", "structured": {"kind": "count", "person": "carol", "slot": "likes", "value": "baking"}, "gold": {"count": 5}}
+{"qid": "q32", "type": "count", "text": "How many times has Xenia said they like fondue?", "structured": {"kind": "count", "person": "xenia", "slot": "likes", "value": "fondue"}, "gold": {"count": 4}}
+{"qid": "q33", "type": "count", "text": "How many times has Rosa said they like photography?", "structured": {"kind": "count", "person": "rosa", "slot": "likes", "value": "photography"}, "gold": {"count": 4}}
+{"qid": "q34", "type": "count", "text": "How many times has Dana said they like dark chocolate?", "structured": {"kind": "count", "person": "dana", "slot": "likes", "value": "dark chocolate"}, "gold": {"count": 4}}
+{"qid": "q35", "type": "count", "text": "How many times has Vera said they like risotto?", "structured": {"kind": "count", "person": "vera", "slot": "likes", "value": "risotto"}, "gold": {"count": 3}}
+{"qid": "q36", "type": "free", "text": "What is broken in Karim's flat?", "structured": {"kind": "open", "person": "karim", "topic": "broken"}, "gold": {"keyterms": ["heating"], "source": "u306"}}
+{"qid": "q37", "type": "free", "text": "Which course did Karim sign up for?", "structured": {"kind": "open", "person": "karim", "topic": "course"}, "gold": {"keyterms": ["first aid"], "source": "u84"}}
+{"qid": "q38", "type": "free", "text": "Who is visiting Julia?", "structured": {"kind": "open", "person": "julia", "topic": "visit"}, "gold": {"keyterms": ["Basil"], "source": "u486"}}
+{"qid": "q39", "type": "free", "text": "Which course did Quentin sign up for?", "structured": {"kind": "open", "person": "quentin", "topic": "course"}, "gold": {"keyterms": ["Python"], "source": "u113"}}
+{"qid": "q40", "type": "free", "text": "Who is visiting Paula?", "structured": {"kind": "open", "person": "paula", "topic": "visit"}, "gold": {"keyterms": ["Mira"], "source": "u133"}}
+{"qid": "q41", "type": "procedure", "text": "How do I renew the parking permit?", "structured": {"kind": "procedure", "procedure": "renew the parking permit"}, "gold": {"steps": ["online form", "45 francs", "letter"], "version": 2}}
+{"qid": "q42", "type": "procedure", "text": "How do I book a meeting room?", "structured": {"kind": "procedure", "procedure": "book a meeting room"}, "gold": {"steps": ["front desk", "free slot", "email"], "version": 2}}
+{"qid": "q43", "type": "procedure", "text": "How do I submit travel expenses?", "structured": {"kind": "procedure", "procedure": "submit travel expenses"}, "gold": {"steps": ["receipts", "mobile app", "manager"], "version": 2}}
+{"qid": "q44", "type": "procedure", "text": "How do I reset the office wifi?", "structured": {"kind": "procedure", "procedure": "reset the office wifi"}, "gold": {"steps": ["reset button", "two minutes", "IT hotline"], "version": 2}}
+{"qid": "q45", "type": "procedure", "text": "How do I order new business cards?", "structured": {"kind": "procedure", "procedure": "order new business cards"}, "gold": {"steps": ["card shop", "proof", "cost centre"], "version": 2}}
+{"qid": "q46", "type": "gift", "text": "What could I give Alice for their birthday?", "structured": {"kind": "fact", "person": "alice", "slot": "giftIdea"}, "gold": {"values": ["espresso", "gardening", "kayaking"]}}
+{"qid": "q47", "type": "gift", "text": "What could I give Fatima for their birthday?", "structured": {"kind": "fact", "person": "fatima", "slot": "giftIdea"}, "gold": {"values": ["dark chocolate", "tennis"]}}
+{"qid": "q48", "type": "gift", "text": "What could I give Hanna for their birthday?", "structured": {"kind": "fact", "person": "hanna", "slot": "giftIdea"}, "gold": {"values": ["birdwatching", "chess", "jazz", "skiing", "yoga"]}}
+{"qid": "q49", "type": "gift", "text": "What could I give Lena for their birthday?", "structured": {"kind": "fact", "person": "lena", "slot": "giftIdea"}, "gold": {"values": ["board games", "climbing", "espresso"]}}
+{"qid": "q50", "type": "gift", "text": "What could I give Samuel for their birthday?", "structured": {"kind": "fact", "person": "samuel", "slot": "giftIdea"}, "gold": {"values": ["board games", "running", "sushi"]}}

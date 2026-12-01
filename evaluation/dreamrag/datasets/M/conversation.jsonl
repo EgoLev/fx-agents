@@ -1,0 +1,605 @@
+{"uid": "u1", "date": "2026-01-05", "speaker": "hanna", "text": "I'm working for UBS now.", "gold_rows": [{"subject": "hanna", "slot": "worksAt", "value": "UBS", "quote": "I'm working for UBS now"}], "tags": []}
+{"uid": "u2", "date": "2026-01-05", "speaker": "ueli", "text": "I work at SBB.", "gold_rows": [{"subject": "ueli", "slot": "worksAt", "value": "SBB", "quote": "I work at SBB"}], "tags": []}
+{"uid": "u3", "date": "2026-01-06", "speaker": "rosa", "text": "I really enjoy photography.", "gold_rows": [{"subject": "rosa", "slot": "likes", "value": "photography", "quote": "I really enjoy photography"}], "tags": []}
+{"uid": "u4", "date": "2026-01-06", "speaker": "samuel", "text": "I like running.", "gold_rows": [{"subject": "samuel", "slot": "likes", "value": "running", "quote": "I like running"}], "tags": []}
+{"uid": "u5", "date": "2026-01-07", "speaker": "emil", "text": "I'm working for Raiffeisen now.", "gold_rows": [{"subject": "emil", "slot": "worksAt", "value": "Raiffeisen", "quote": "I'm working for Raiffeisen now"}], "tags": []}
+{"uid": "u6", "date": "2026-01-07", "speaker": "ivan", "text": "I really enjoy jazz.", "gold_rows": [{"subject": "ivan", "slot": "likes", "value": "jazz", "quote": "I really enjoy jazz"}], "tags": []}
+{"uid": "u7", "date": "2026-01-07", "speaker": "karim", "text": "I'm based in Geneva these days.", "gold_rows": [{"subject": "karim", "slot": "livesIn", "value": "geneva", "quote": "I'm based in Geneva these days"}], "tags": []}
+{"uid": "u8", "date": "2026-01-07", "speaker": "paula", "text": "I'm based in Winterthur these days.", "gold_rows": [{"subject": "paula", "slot": "livesIn", "value": "winterthur", "quote": "I'm based in Winterthur these days"}], "tags": []}
+{"uid": "u9", "date": "2026-01-07", "speaker": "paula", "text": "I really enjoy climbing.", "gold_rows": [{"subject": "paula", "slot": "likes", "value": "climbing", "quote": "I really enjoy climbing"}], "tags": []}
+{"uid": "u10", "date": "2026-01-08", "speaker": "bob", "text": "I like tennis.", "gold_rows": [{"subject": "bob", "slot": "likes", "value": "tennis", "quote": "I like tennis"}], "tags": []}
+{"uid": "u11", "date": "2026-01-08", "speaker": "hanna", "text": "Home is Lugano for me.", "gold_rows": [{"subject": "hanna", "slot": "livesIn", "value": "lugano", "quote": "Home is Lugano for me"}], "tags": []}
+{"uid": "u12", "date": "2026-01-12", "speaker": "lena", "text": "I work at Swisscom.", "gold_rows": [{"subject": "lena", "slot": "worksAt", "value": "Swisscom", "quote": "I work at Swisscom"}], "tags": []}
+{"uid": "u13", "date": "2026-01-12", "speaker": "oskar", "text": "I really enjoy pottery.", "gold_rows": [{"subject": "oskar", "slot": "likes", "value": "pottery", "quote": "I really enjoy pottery"}], "tags": []}
+{"uid": "u14", "date": "2026-01-13", "speaker": "alice", "text": "I live in Winterthur.", "gold_rows": [{"subject": "alice", "slot": "livesIn", "value": "winterthur", "quote": "I live in Winterthur"}], "tags": []}
+{"uid": "u15", "date": "2026-01-13", "speaker": "karim", "text": "I'm working for Victorinox now.", "gold_rows": [{"subject": "karim", "slot": "worksAt", "value": "Victorinox", "quote": "I'm working for Victorinox now"}], "tags": []}
+{"uid": "u16", "date": "2026-01-13", "speaker": "ueli", "text": "I'm based in Biel these days.", "gold_rows": [{"subject": "ueli", "slot": "livesIn", "value": "biel", "quote": "I'm based in Biel these days"}], "tags": []}
+{"uid": "u17", "date": "2026-01-14", "speaker": "julia", "text": "Tennis is still my favourite.", "gold_rows": [{"subject": "julia", "slot": "likes", "value": "tennis", "quote": "Tennis is still my favourite"}], "tags": []}
+{"uid": "u18", "date": "2026-01-15", "speaker": "xenia", "text": "I live in Basel.", "gold_rows": [{"subject": "xenia", "slot": "livesIn", "value": "basel", "quote": "I live in Basel"}], "tags": []}
+{"uid": "u19", "date": "2026-01-16", "speaker": "carol", "text": "I work at UBS.", "gold_rows": [{"subject": "carol", "slot": "worksAt", "value": "UBS", "quote": "I work at UBS"}], "tags": []}
+{"uid": "u20", "date": "2026-01-16", "speaker": "marco", "text": "I like espresso.", "gold_rows": [{"subject": "marco", "slot": "likes", "value": "espresso", "quote": "I like espresso"}], "tags": []}
+{"uid": "u21", "date": "2026-01-16", "speaker": "oskar", "text": "I live in Zurich.", "gold_rows": [{"subject": "oskar", "slot": "livesIn", "value": "zurich", "quote": "I live in Zurich"}], "tags": []}
+{"uid": "u22", "date": "2026-01-16", "speaker": "rosa", "text": "I work at Lindt.", "gold_rows": [{"subject": "rosa", "slot": "worksAt", "value": "Lindt", "quote": "I work at Lindt"}], "tags": []}
+{"uid": "u23", "date": "2026-01-16", "speaker": "ueli", "text": "I love birdwatching.", "gold_rows": [{"subject": "ueli", "slot": "likes", "value": "birdwatching", "quote": "I love birdwatching"}], "tags": []}
+{"uid": "u24", "date": "2026-01-17", "speaker": "hanna", "text": "I like chess.", "gold_rows": [{"subject": "hanna", "slot": "likes", "value": "chess", "quote": "I like chess"}], "tags": []}
+{"uid": "u25", "date": "2026-01-17", "speaker": "julia", "text": "Home is Solothurn for me.", "gold_rows": [{"subject": "julia", "slot": "livesIn", "value": "solothurn", "quote": "Home is Solothurn for me"}], "tags": []}
+{"uid": "u26", "date": "2026-01-17", "speaker": "julia", "text": "I work at Raiffeisen.", "gold_rows": [{"subject": "julia", "slot": "worksAt", "value": "Raiffeisen", "quote": "I work at Raiffeisen"}], "tags": []}
+{"uid": "u27", "date": "2026-01-17", "speaker": "nina", "text": "Home is Biel for me.", "gold_rows": [{"subject": "nina", "slot": "livesIn", "value": "biel", "quote": "Home is Biel for me"}], "tags": []}
+{"uid": "u28", "date": "2026-01-18", "speaker": "nina", "text": "I'm working for Kuoni now.", "gold_rows": [{"subject": "nina", "slot": "worksAt", "value": "Kuoni", "quote": "I'm working for Kuoni now"}], "tags": []}
+{"uid": "u29", "date": "2026-01-18", "speaker": "oskar", "text": "I'm working for SBB now.", "gold_rows": [{"subject": "oskar", "slot": "worksAt", "value": "SBB", "quote": "I'm working for SBB now"}], "tags": []}
+{"uid": "u30", "date": "2026-01-18", "speaker": "tara", "text": "I'm based in Solothurn these days.", "gold_rows": [{"subject": "tara", "slot": "livesIn", "value": "solothurn", "quote": "I'm based in Solothurn these days"}], "tags": []}
+{"uid": "u31", "date": "2026-01-19", "speaker": "bob", "text": "I live in Chur.", "gold_rows": [{"subject": "bob", "slot": "livesIn", "value": "chur", "quote": "I live in Chur"}], "tags": []}
+{"uid": "u32", "date": "2026-01-19", "speaker": "tara", "text": "Cycling is still my favourite.", "gold_rows": [{"subject": "tara", "slot": "likes", "value": "cycling", "quote": "Cycling is still my favourite"}], "tags": []}
+{"uid": "u33", "date": "2026-01-20", "speaker": "quentin", "text": "I like fondue.", "gold_rows": [{"subject": "quentin", "slot": "likes", "value": "fondue", "quote": "I like fondue"}], "tags": []}
+{"uid": "u34", "date": "2026-01-21", "speaker": "dana", "text": "I'm based in Lucerne these days.", "gold_rows": [{"subject": "dana", "slot": "livesIn", "value": "lucerne", "quote": "I'm based in Lucerne these days"}], "tags": []}
+{"uid": "u35", "date": "2026-01-22", "speaker": "dana", "text": "I really enjoy dark chocolate.", "gold_rows": [{"subject": "dana", "slot": "likes", "value": "dark chocolate", "quote": "I really enjoy dark chocolate"}], "tags": []}
+{"uid": "u36", "date": "2026-01-22", "speaker": "rosa", "text": "Home is Basel for me.", "gold_rows": [{"subject": "rosa", "slot": "livesIn", "value": "basel", "quote": "Home is Basel for me"}], "tags": []}
+{"uid": "u37", "date": "2026-01-22", "speaker": "vera", "text": "I'm based in Baden these days.", "gold_rows": [{"subject": "vera", "slot": "livesIn", "value": "baden", "quote": "I'm based in Baden these days"}], "tags": []}
+{"uid": "u38", "date": "2026-01-22", "speaker": "vera", "text": "I work at Sika.", "gold_rows": [{"subject": "vera", "slot": "worksAt", "value": "Sika", "quote": "I work at Sika"}], "tags": []}
+{"uid": "u39", "date": "2026-01-24", "speaker": "fatima", "text": "Tennis is still my favourite.", "gold_rows": [{"subject": "fatima", "slot": "likes", "value": "tennis", "quote": "Tennis is still my favourite"}], "tags": []}
+{"uid": "u40", "date": "2026-01-25", "speaker": "carol", "text": "I love baking.", "gold_rows": [{"subject": "carol", "slot": "likes", "value": "baking", "quote": "I love baking"}], "tags": []}
+{"uid": "u41", "date": "2026-01-26", "speaker": "marco", "text": "I live in Geneva.", "gold_rows": [{"subject": "marco", "slot": "livesIn", "value": "geneva", "quote": "I live in Geneva"}], "tags": []}
+{"uid": "u42", "date": "2026-01-26", "speaker": "xenia", "text": "I like fondue.", "gold_rows": [{"subject": "xenia", "slot": "likes", "value": "fondue", "quote": "I like fondue"}], "tags": []}
+{"uid": "u43", "date": "2026-01-27", "speaker": "alice", "text": "I like kayaking.", "gold_rows": [{"subject": "alice", "slot": "likes", "value": "kayaking", "quote": "I like kayaking"}], "tags": []}
+{"uid": "u44", "date": "2026-01-27", "speaker": "ivan", "text": "I'm working for ABB now.", "gold_rows": [{"subject": "ivan", "slot": "worksAt", "value": "ABB", "quote": "I'm working for ABB now"}], "tags": []}
+{"uid": "u45", "date": "2026-01-27", "speaker": "lena", "text": "Home is Geneva for me.", "gold_rows": [{"subject": "lena", "slot": "livesIn", "value": "geneva", "quote": "Home is Geneva for me"}], "tags": []}
+{"uid": "u46", "date": "2026-01-27", "speaker": "vera", "text": "Risotto is still my favourite.", "gold_rows": [{"subject": "vera", "slot": "likes", "value": "risotto", "quote": "Risotto is still my favourite"}], "tags": []}
+{"uid": "u47", "date": "2026-01-28", "speaker": "fatima", "text": "I work at SBB.", "gold_rows": [{"subject": "fatima", "slot": "worksAt", "value": "SBB", "quote": "I work at SBB"}], "tags": []}
+{"uid": "u48", "date": "2026-01-29", "speaker": "walter", "text": "I really enjoy dark chocolate.", "gold_rows": [{"subject": "walter", "slot": "likes", "value": "dark chocolate", "quote": "I really enjoy dark chocolate"}], "tags": []}
+{"uid": "u49", "date": "2026-01-30", "speaker": "fatima", "text": "I live in Rapperswil.", "gold_rows": [{"subject": "fatima", "slot": "livesIn", "value": "rapperswil", "quote": "I live in Rapperswil"}], "tags": []}
+{"uid": "u50", "date": "2026-01-30", "speaker": "walter", "text": "I work at Lindt.", "gold_rows": [{"subject": "walter", "slot": "worksAt", "value": "Lindt", "quote": "I work at Lindt"}], "tags": []}
+{"uid": "u51", "date": "2026-01-31", "speaker": "quentin", "text": "I'm working for Helvetia now.", "gold_rows": [{"subject": "quentin", "slot": "worksAt", "value": "Helvetia", "quote": "I'm working for Helvetia now"}], "tags": []}
+{"uid": "u52", "date": "2026-02-01", "speaker": "emil", "text": "I'm based in Bern these days.", "gold_rows": [{"subject": "emil", "slot": "livesIn", "value": "bern", "quote": "I'm based in Bern these days"}], "tags": []}
+{"uid": "u53", "date": "2026-02-01", "speaker": "george", "text": "Crosswords is still my favourite.", "gold_rows": [{"subject": "george", "slot": "likes", "value": "crosswords", "quote": "Crosswords is still my favourite"}], "tags": []}
+{"uid": "u54", "date": "2026-02-02", "speaker": "alice", "text": "I work at Novartis.", "gold_rows": [{"subject": "alice", "slot": "worksAt", "value": "Novartis", "quote": "I work at Novartis"}], "tags": []}
+{"uid": "u55", "date": "2026-02-02", "speaker": "george", "text": "I work at Ricola.", "gold_rows": [{"subject": "george", "slot": "worksAt", "value": "Ricola", "quote": "I work at Ricola"}], "tags": []}
+{"uid": "u56", "date": "2026-02-04", "speaker": "karim", "text": "I like photography.", "gold_rows": [{"subject": "karim", "slot": "likes", "value": "photography", "quote": "I like photography"}], "tags": []}
+{"uid": "u57", "date": "2026-02-05", "speaker": "nina", "text": "I like birdwatching.", "gold_rows": [{"subject": "nina", "slot": "likes", "value": "birdwatching", "quote": "I like birdwatching"}], "tags": []}
+{"uid": "u58", "date": "2026-02-05", "speaker": "quentin", "text": "I'm based in Solothurn these days.", "gold_rows": [{"subject": "quentin", "slot": "livesIn", "value": "solothurn", "quote": "I'm based in Solothurn these days"}], "tags": []}
+{"uid": "u59", "date": "2026-02-05", "speaker": "walter", "text": "Home is Lausanne for me.", "gold_rows": [{"subject": "walter", "slot": "livesIn", "value": "lausanne", "quote": "Home is Lausanne for me"}], "tags": []}
+{"uid": "u60", "date": "2026-02-06", "speaker": "dana", "text": "I'm working for Roche now.", "gold_rows": [{"subject": "dana", "slot": "worksAt", "value": "Roche", "quote": "I'm working for Roche now"}], "tags": []}
+{"uid": "u61", "date": "2026-02-06", "speaker": "emil", "text": "Sailing is still my favourite.", "gold_rows": [{"subject": "emil", "slot": "likes", "value": "sailing", "quote": "Sailing is still my favourite"}], "tags": []}
+{"uid": "u62", "date": "2026-02-06", "speaker": "lena", "text": "I like board games.", "gold_rows": [{"subject": "lena", "slot": "likes", "value": "board games", "quote": "I like board games"}], "tags": []}
+{"uid": "u63", "date": "2026-02-07", "speaker": "george", "text": "I live in Fribourg.", "gold_rows": [{"subject": "george", "slot": "livesIn", "value": "fribourg", "quote": "I live in Fribourg"}], "tags": []}
+{"uid": "u64", "date": "2026-02-08", "speaker": "ivan", "text": "I'm based in Aarau these days.", "gold_rows": [{"subject": "ivan", "slot": "livesIn", "value": "aarau", "quote": "I'm based in Aarau these days"}], "tags": []}
+{"uid": "u65", "date": "2026-02-11", "speaker": "carol", "text": "I'm based in Chur these days.", "gold_rows": [{"subject": "carol", "slot": "livesIn", "value": "chur", "quote": "I'm based in Chur these days"}], "tags": []}
+{"uid": "u66", "date": "2026-02-12", "speaker": "bob", "text": "I'm working for Novartis now.", "gold_rows": [{"subject": "bob", "slot": "worksAt", "value": "Novartis", "quote": "I'm working for Novartis now"}], "tags": []}
+{"uid": "u67", "date": "2026-02-12", "speaker": "marco", "text": "I'm working for Raiffeisen now.", "gold_rows": [{"subject": "marco", "slot": "worksAt", "value": "Raiffeisen", "quote": "I'm working for Raiffeisen now"}], "tags": []}
+{"uid": "u68", "date": "2026-02-12", "speaker": "samuel", "text": "I live in Chur.", "gold_rows": [{"subject": "samuel", "slot": "livesIn", "value": "chur", "quote": "I live in Chur"}], "tags": []}
+{"uid": "u69", "date": "2026-02-13", "speaker": "emil", "text": "Can you remind me later?", "gold_rows": [], "tags": []}
+{"uid": "u70", "date": "2026-02-13", "speaker": "bob", "text": "I signed up for a Italian course on Monday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u71", "date": "2026-02-15", "speaker": "nina", "text": "I moved to Zürich last week.", "gold_rows": [{"subject": "nina", "slot": "livesIn", "value": "zurich", "quote": "I moved to Zürich last week"}], "tags": []}
+{"uid": "u72", "date": "2026-02-15", "speaker": "vera", "text": "My sibling Basil is visiting from Reykjavik next week.", "gold_rows": [], "tags": []}
+{"uid": "u73", "date": "2026-02-15", "speaker": "quentin", "text": "The heating in my flat is broken; the landlord promised to fix it by Wednesday.", "gold_rows": [], "tags": []}
+{"uid": "u74", "date": "2026-02-15", "speaker": "ivan", "text": "I moved to Lucerne last week.", "gold_rows": [{"subject": "ivan", "slot": "livesIn", "value": "lucerne", "quote": "I moved to Lucerne last week"}], "tags": []}
+{"uid": "u75", "date": "2026-02-16", "speaker": "bob", "text": "My sibling Tomas is visiting from Montreal next week.", "gold_rows": [], "tags": []}
+{"uid": "u76", "date": "2026-02-16", "speaker": "quentin", "text": "Hanna works at UBS.", "gold_rows": [{"subject": "hanna", "slot": "worksAt", "value": "UBS", "quote": "Hanna works at UBS"}], "tags": []}
+{"uid": "u77", "date": "2026-02-17", "speaker": "ivan", "text": "I'm planning a trip to Montreal in February with Tara.", "gold_rows": [], "tags": []}
+{"uid": "u78", "date": "2026-02-18", "speaker": "vera", "text": "I relocated to Thun this month.", "gold_rows": [{"subject": "vera", "slot": "livesIn", "value": "thun", "quote": "I relocated to Thun this month"}], "tags": []}
+{"uid": "u79", "date": "2026-02-18", "speaker": "marco", "text": "I moved to Sion last week.", "gold_rows": [{"subject": "marco", "slot": "livesIn", "value": "sion", "quote": "I moved to Sion last week"}], "tags": []}
+{"uid": "u80", "date": "2026-02-19", "speaker": "lena", "text": "New address: I live in Baden now.", "gold_rows": [{"subject": "lena", "slot": "livesIn", "value": "baden", "quote": "I live in Baden now"}], "tags": []}
+{"uid": "u81", "date": "2026-02-19", "speaker": "marco", "text": "I like sushi.", "gold_rows": [{"subject": "marco", "slot": "likes", "value": "sushi", "quote": "I like sushi"}], "tags": []}
+{"uid": "u82", "date": "2026-02-20", "speaker": "julia", "text": "New address: I live in Aarau now.", "gold_rows": [{"subject": "julia", "slot": "livesIn", "value": "aarau", "quote": "I live in Aarau now"}], "tags": []}
+{"uid": "u83", "date": "2026-02-20", "speaker": "ivan", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u84", "date": "2026-02-20", "speaker": "karim", "text": "I signed up for a first aid course on Monday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u85", "date": "2026-02-23", "speaker": "ivan", "text": "I signed up for a sourdough course on Wednesday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u86", "date": "2026-02-23", "speaker": "nina", "text": "My birthday is on 6 August.", "gold_rows": [{"subject": "nina", "slot": "birthday", "value": "2026-08-06", "quote": "birthday is on 6 August"}], "tags": []}
+{"uid": "u87", "date": "2026-02-23", "speaker": "hanna", "text": "The balcony door in my flat is broken; the landlord promised to fix it by Thursday.", "gold_rows": [], "tags": []}
+{"uid": "u88", "date": "2026-02-24", "speaker": "ueli", "text": "I relocated to Aarau this month.", "gold_rows": [{"subject": "ueli", "slot": "livesIn", "value": "aarau", "quote": "I relocated to Aarau this month"}], "tags": []}
+{"uid": "u89", "date": "2026-02-24", "speaker": "ueli", "text": "Quentin works at Helvetia.", "gold_rows": [{"subject": "quentin", "slot": "worksAt", "value": "Helvetia", "quote": "Quentin works at Helvetia"}], "tags": []}
+{"uid": "u90", "date": "2026-02-24", "speaker": "oskar", "text": "I relocated to Aarau this month.", "gold_rows": [{"subject": "oskar", "slot": "livesIn", "value": "aarau", "quote": "I relocated to Aarau this month"}], "tags": []}
+{"uid": "u91", "date": "2026-02-25", "speaker": "dana", "text": "Walter lives in Lausanne now.", "gold_rows": [{"subject": "walter", "slot": "livesIn", "value": "lausanne", "quote": "Walter lives in Lausanne now"}], "tags": []}
+{"uid": "u92", "date": "2026-02-25", "speaker": "rosa", "text": "My sibling Sofia is visiting from Tbilisi next week.", "gold_rows": [], "tags": []}
+{"uid": "u93", "date": "2026-02-25", "speaker": "tara", "text": "To reset the office wifi: first unplug the router, then wait thirty seconds, then plug it back in.", "gold_rows": [{"kind": "step", "procedure": "reset the office wifi", "position": 1, "text": "unplug the router", "quote": "unplug the router"}, {"kind": "step", "procedure": "reset the office wifi", "position": 2, "text": "wait thirty seconds", "quote": "wait thirty seconds"}, {"kind": "step", "procedure": "reset the office wifi", "position": 3, "text": "plug it back in", "quote": "plug it back in"}], "tags": []}
+{"uid": "u94", "date": "2026-02-26", "speaker": "marco", "text": "Maybe one day I'll live in Baden.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u95", "date": "2026-02-26", "speaker": "dana", "text": "I signed up for a watercolour course on Friday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u96", "date": "2026-02-27", "speaker": "dana", "text": "I like dark chocolate.", "gold_rows": [{"subject": "dana", "slot": "likes", "value": "dark chocolate", "quote": "I like dark chocolate"}], "tags": []}
+{"uid": "u97", "date": "2026-03-01", "speaker": "paula", "text": "I signed up for a sourdough course on Thursday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u98", "date": "2026-03-01", "speaker": "alice", "text": "Update on how to reset the office wifi: first press the reset button, then wait two minutes, then call the IT hotline.", "gold_rows": [{"kind": "step", "procedure": "reset the office wifi", "position": 1, "text": "press the reset button", "quote": "press the reset button"}, {"kind": "step", "procedure": "reset the office wifi", "position": 2, "text": "wait two minutes", "quote": "wait two minutes"}, {"kind": "step", "procedure": "reset the office wifi", "position": 3, "text": "call the IT hotline", "quote": "call the IT hotline"}], "tags": []}
+{"uid": "u99", "date": "2026-03-02", "speaker": "lena", "text": "Bob lives in Chur now.", "gold_rows": [{"subject": "bob", "slot": "livesIn", "value": "chur", "quote": "Bob lives in Chur now"}], "tags": []}
+{"uid": "u100", "date": "2026-03-02", "speaker": "lena", "text": "I love espresso.", "gold_rows": [{"subject": "lena", "slot": "likes", "value": "espresso", "quote": "I love espresso"}], "tags": []}
+{"uid": "u101", "date": "2026-03-02", "speaker": "carol", "text": "We just moved to Sion.", "gold_rows": [{"subject": "carol", "slot": "livesIn", "value": "sion", "quote": "We just moved to Sion"}], "tags": []}
+{"uid": "u102", "date": "2026-03-02", "speaker": "samuel", "text": "The kitchen tap in my flat is broken; the landlord promised to fix it by Monday.", "gold_rows": [], "tags": []}
+{"uid": "u103", "date": "2026-03-03", "speaker": "samuel", "text": "I heard Rosa moved to Basel.", "gold_rows": [{"subject": "rosa", "slot": "livesIn", "value": "basel", "quote": "I heard Rosa moved to Basel"}], "tags": []}
+{"uid": "u104", "date": "2026-03-03", "speaker": "karim", "text": "I like photography.", "gold_rows": [{"subject": "karim", "slot": "likes", "value": "photography", "quote": "I like photography"}], "tags": []}
+{"uid": "u105", "date": "2026-03-04", "speaker": "walter", "text": "The kitchen tap in my flat is broken; the landlord promised to fix it by Friday.", "gold_rows": [], "tags": []}
+{"uid": "u106", "date": "2026-03-05", "speaker": "fatima", "text": "My birthday is on 19 February.", "gold_rows": [{"subject": "fatima", "slot": "birthday", "value": "2026-02-19", "quote": "birthday is on 19 February"}], "tags": []}
+{"uid": "u107", "date": "2026-03-05", "speaker": "fatima", "text": "I love tennis.", "gold_rows": [{"subject": "fatima", "slot": "likes", "value": "tennis", "quote": "I love tennis"}], "tags": []}
+{"uid": "u108", "date": "2026-03-05", "speaker": "marco", "text": "Bob's birthday is on 10 April.", "gold_rows": [{"subject": "bob", "slot": "birthday", "value": "2026-04-10", "quote": "birthday is on 10 April"}], "tags": []}
+{"uid": "u109", "date": "2026-03-06", "speaker": "lena", "text": "I signed up for a pottery course on Wednesday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u110", "date": "2026-03-08", "speaker": "hanna", "text": "I moved to Zug last week.", "gold_rows": [{"subject": "hanna", "slot": "livesIn", "value": "zug", "quote": "I moved to Zug last week"}], "tags": []}
+{"uid": "u111", "date": "2026-03-09", "speaker": "ueli", "text": "I work at Emmi now.", "gold_rows": [{"subject": "ueli", "slot": "worksAt", "value": "Emmi", "quote": "I work at Emmi now"}], "tags": []}
+{"uid": "u112", "date": "2026-03-09", "speaker": "emil", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u113", "date": "2026-03-10", "speaker": "quentin", "text": "I signed up for a Python course on Friday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u114", "date": "2026-03-10", "speaker": "carol", "text": "The balcony door in my flat is broken; the landlord promised to fix it by Friday.", "gold_rows": [], "tags": []}
+{"uid": "u115", "date": "2026-03-11", "speaker": "oskar", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u116", "date": "2026-03-11", "speaker": "bob", "text": "I started a new job at Swisscom.", "gold_rows": [{"subject": "bob", "slot": "worksAt", "value": "Swisscom", "quote": "I started a new job at Swisscom"}], "tags": []}
+{"uid": "u117", "date": "2026-03-12", "speaker": "samuel", "text": "Ueli works at Emmi.", "gold_rows": [{"subject": "ueli", "slot": "worksAt", "value": "Emmi", "quote": "Ueli works at Emmi"}], "tags": []}
+{"uid": "u118", "date": "2026-03-13", "speaker": "samuel", "text": "Running is still my favourite.", "gold_rows": [{"subject": "samuel", "slot": "likes", "value": "running", "quote": "Running is still my favourite"}], "tags": []}
+{"uid": "u119", "date": "2026-03-13", "speaker": "julia", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u120", "date": "2026-03-13", "speaker": "nina", "text": "New address: I live in Lugano now.", "gold_rows": [{"subject": "nina", "slot": "livesIn", "value": "lugano", "quote": "I live in Lugano now"}], "tags": []}
+{"uid": "u121", "date": "2026-03-13", "speaker": "oskar", "text": "I love jazz.", "gold_rows": [{"subject": "oskar", "slot": "likes", "value": "jazz", "quote": "I love jazz"}], "tags": []}
+{"uid": "u122", "date": "2026-03-14", "speaker": "xenia", "text": "I work at Swiss Re now.", "gold_rows": [{"subject": "xenia", "slot": "worksAt", "value": "Swiss Re", "quote": "I work at Swiss Re now"}], "tags": []}
+{"uid": "u123", "date": "2026-03-14", "speaker": "bob", "text": "I can't stand mushrooms.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u124", "date": "2026-03-14", "speaker": "quentin", "text": "My sibling Jonas is visiting from Hanoi next week.", "gold_rows": [], "tags": []}
+{"uid": "u125", "date": "2026-03-14", "speaker": "ueli", "text": "I signed up for a watercolour course on Friday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u126", "date": "2026-03-14", "speaker": "fatima", "text": "The balcony door in my flat is broken; the landlord promised to fix it by Tuesday.", "gold_rows": [], "tags": []}
+{"uid": "u127", "date": "2026-03-15", "speaker": "tara", "text": "The front door lock in my flat is broken; the landlord promised to fix it by Monday.", "gold_rows": [], "tags": []}
+{"uid": "u128", "date": "2026-03-15", "speaker": "paula", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u129", "date": "2026-03-15", "speaker": "samuel", "text": "Maybe one day I'll live in Lucerne.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u130", "date": "2026-03-16", "speaker": "karim", "text": "Hanna works at UBS.", "gold_rows": [{"subject": "hanna", "slot": "worksAt", "value": "UBS", "quote": "Hanna works at UBS"}], "tags": []}
+{"uid": "u131", "date": "2026-03-16", "speaker": "walter", "text": "I might move to Rapperswil next year.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u132", "date": "2026-03-16", "speaker": "hanna", "text": "Julia's birthday is on 24 March.", "gold_rows": [{"subject": "julia", "slot": "birthday", "value": "2026-03-24", "quote": "birthday is on 24 March"}], "tags": []}
+{"uid": "u133", "date": "2026-03-17", "speaker": "paula", "text": "My sibling Mira is visiting from Marrakesh next week.", "gold_rows": [], "tags": []}
+{"uid": "u134", "date": "2026-03-17", "speaker": "paula", "text": "I heard Ueli moved to Aarau.", "gold_rows": [{"subject": "ueli", "slot": "livesIn", "value": "aarau", "quote": "I heard Ueli moved to Aarau"}], "tags": []}
+{"uid": "u135", "date": "2026-03-17", "speaker": "nina", "text": "I'm planning a trip to Marrakesh in February with Vera.", "gold_rows": [], "tags": []}
+{"uid": "u136", "date": "2026-03-17", "speaker": "walter", "text": "Risotto is still my favourite.", "gold_rows": [{"subject": "walter", "slot": "likes", "value": "risotto", "quote": "Risotto is still my favourite"}], "tags": []}
+{"uid": "u137", "date": "2026-03-18", "speaker": "emil", "text": "What a rainy day.", "gold_rows": [], "tags": []}
+{"uid": "u138", "date": "2026-03-18", "speaker": "rosa", "text": "To submit travel expenses: first collect all receipts, then scan them into the expense tool, then send the report to finance.", "gold_rows": [{"kind": "step", "procedure": "submit travel expenses", "position": 1, "text": "collect all receipts", "quote": "collect all receipts"}, {"kind": "step", "procedure": "submit travel expenses", "position": 2, "text": "scan them into the expense tool", "quote": "scan them into the expense tool"}, {"kind": "step", "procedure": "submit travel expenses", "position": 3, "text": "send the report to finance", "quote": "send the report to finance"}], "tags": []}
+{"uid": "u139", "date": "2026-03-19", "speaker": "oskar", "text": "We just moved to Bellinzona.", "gold_rows": [{"subject": "oskar", "slot": "livesIn", "value": "bellinzona", "quote": "We just moved to Bellinzona"}], "tags": []}
+{"uid": "u140", "date": "2026-03-19", "speaker": "paula", "text": "I like opera.", "gold_rows": [{"subject": "paula", "slot": "likes", "value": "opera", "quote": "I like opera"}], "tags": []}
+{"uid": "u141", "date": "2026-03-19", "speaker": "fatima", "text": "Good morning!", "gold_rows": [], "tags": []}
+{"uid": "u142", "date": "2026-03-20", "speaker": "hanna", "text": "I might move to Vevey next year.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u143", "date": "2026-03-20", "speaker": "carol", "text": "I really don't like karaoke.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u144", "date": "2026-03-20", "speaker": "xenia", "text": "Samuel lives in Chur now.", "gold_rows": [{"subject": "samuel", "slot": "livesIn", "value": "chur", "quote": "Samuel lives in Chur now"}], "tags": []}
+{"uid": "u145", "date": "2026-03-21", "speaker": "nina", "text": "To report a sick day: first call your manager before nine, then enter it in the HR portal.", "gold_rows": [{"kind": "step", "procedure": "report a sick day", "position": 1, "text": "call your manager before nine", "quote": "call your manager before nine"}, {"kind": "step", "procedure": "report a sick day", "position": 2, "text": "enter it in the HR portal", "quote": "enter it in the HR portal"}], "tags": []}
+{"uid": "u146", "date": "2026-03-22", "speaker": "fatima", "text": "To book a meeting room: first open the room planner, then pick a free slot, then confirm with your badge number.", "gold_rows": [{"kind": "step", "procedure": "book a meeting room", "position": 1, "text": "open the room planner", "quote": "open the room planner"}, {"kind": "step", "procedure": "book a meeting room", "position": 2, "text": "pick a free slot", "quote": "pick a free slot"}, {"kind": "step", "procedure": "book a meeting room", "position": 3, "text": "confirm with your badge number", "quote": "confirm with your badge number"}], "tags": []}
+{"uid": "u147", "date": "2026-03-23", "speaker": "quentin", "text": "I love gardening.", "gold_rows": [{"subject": "quentin", "slot": "likes", "value": "gardening", "quote": "I love gardening"}], "tags": []}
+{"uid": "u148", "date": "2026-03-23", "speaker": "ueli", "text": "I like birdwatching.", "gold_rows": [{"subject": "ueli", "slot": "likes", "value": "birdwatching", "quote": "I like birdwatching"}], "tags": []}
+{"uid": "u149", "date": "2026-03-23", "speaker": "dana", "text": "I heard Vera moved to Thun.", "gold_rows": [{"subject": "vera", "slot": "livesIn", "value": "thun", "quote": "I heard Vera moved to Thun"}], "tags": []}
+{"uid": "u150", "date": "2026-03-24", "speaker": "paula", "text": "I relocated to Vevey this month.", "gold_rows": [{"subject": "paula", "slot": "livesIn", "value": "vevey", "quote": "I relocated to Vevey this month"}], "tags": []}
+{"uid": "u151", "date": "2026-03-24", "speaker": "quentin", "text": "I really enjoy crosswords.", "gold_rows": [{"subject": "quentin", "slot": "likes", "value": "crosswords", "quote": "I really enjoy crosswords"}], "tags": []}
+{"uid": "u152", "date": "2026-03-24", "speaker": "fatima", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u153", "date": "2026-03-24", "speaker": "alice", "text": "I like kayaking.", "gold_rows": [{"subject": "alice", "slot": "likes", "value": "kayaking", "quote": "I like kayaking"}], "tags": []}
+{"uid": "u154", "date": "2026-03-25", "speaker": "lena", "text": "I'm planning a trip to Marrakesh in December with Walter.", "gold_rows": [], "tags": []}
+{"uid": "u155", "date": "2026-03-25", "speaker": "oskar", "text": "I like ramen.", "gold_rows": [{"subject": "oskar", "slot": "likes", "value": "ramen", "quote": "I like ramen"}], "tags": []}
+{"uid": "u156", "date": "2026-03-25", "speaker": "emil", "text": "I signed up for a sourdough course on Monday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u157", "date": "2026-03-26", "speaker": "julia", "text": "Walter lives in Lausanne now.", "gold_rows": [{"subject": "walter", "slot": "livesIn", "value": "lausanne", "quote": "Walter lives in Lausanne now"}], "tags": []}
+{"uid": "u158", "date": "2026-03-26", "speaker": "hanna", "text": "I really enjoy jazz.", "gold_rows": [{"subject": "hanna", "slot": "likes", "value": "jazz", "quote": "I really enjoy jazz"}], "tags": []}
+{"uid": "u159", "date": "2026-03-26", "speaker": "tara", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u160", "date": "2026-03-27", "speaker": "xenia", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u161", "date": "2026-03-27", "speaker": "rosa", "text": "I'm planning a trip to Lisbon in November with Alice.", "gold_rows": [], "tags": []}
+{"uid": "u162", "date": "2026-03-27", "speaker": "paula", "text": "I like opera.", "gold_rows": [{"subject": "paula", "slot": "likes", "value": "opera", "quote": "I like opera"}], "tags": []}
+{"uid": "u163", "date": "2026-03-28", "speaker": "lena", "text": "New address: I live in Bellinzona now.", "gold_rows": [{"subject": "lena", "slot": "livesIn", "value": "bellinzona", "quote": "I live in Bellinzona now"}], "tags": []}
+{"uid": "u164", "date": "2026-03-28", "speaker": "julia", "text": "Vera lives in Thun now.", "gold_rows": [{"subject": "vera", "slot": "livesIn", "value": "thun", "quote": "Vera lives in Thun now"}], "tags": []}
+{"uid": "u165", "date": "2026-03-28", "speaker": "bob", "text": "I love photography.", "gold_rows": [{"subject": "bob", "slot": "likes", "value": "photography", "quote": "I love photography"}], "tags": []}
+{"uid": "u166", "date": "2026-03-29", "speaker": "lena", "text": "I really enjoy espresso.", "gold_rows": [{"subject": "lena", "slot": "likes", "value": "espresso", "quote": "I really enjoy espresso"}], "tags": []}
+{"uid": "u167", "date": "2026-03-29", "speaker": "emil", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u168", "date": "2026-03-29", "speaker": "lena", "text": "I just joined Galaxus.", "gold_rows": [{"subject": "lena", "slot": "worksAt", "value": "Galaxus", "quote": "I just joined Galaxus"}], "tags": []}
+{"uid": "u169", "date": "2026-03-30", "speaker": "ueli", "text": "My sibling Sofia is visiting from Hanoi next week.", "gold_rows": [], "tags": []}
+{"uid": "u170", "date": "2026-03-31", "speaker": "xenia", "text": "I like fondue.", "gold_rows": [{"subject": "xenia", "slot": "likes", "value": "fondue", "quote": "I like fondue"}], "tags": []}
+{"uid": "u171", "date": "2026-03-31", "speaker": "karim", "text": "I really enjoy photography.", "gold_rows": [{"subject": "karim", "slot": "likes", "value": "photography", "quote": "I really enjoy photography"}], "tags": []}
+{"uid": "u172", "date": "2026-04-02", "speaker": "alice", "text": "I can't stand olives.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u173", "date": "2026-04-02", "speaker": "paula", "text": "I really enjoy crosswords.", "gold_rows": [{"subject": "paula", "slot": "likes", "value": "crosswords", "quote": "I really enjoy crosswords"}], "tags": []}
+{"uid": "u174", "date": "2026-04-03", "speaker": "vera", "text": "I signed up for a Italian course on Wednesday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u175", "date": "2026-04-04", "speaker": "oskar", "text": "I like climbing.", "gold_rows": [{"subject": "oskar", "slot": "likes", "value": "climbing", "quote": "I like climbing"}], "tags": []}
+{"uid": "u176", "date": "2026-04-04", "speaker": "alice", "text": "Good morning!", "gold_rows": [], "tags": []}
+{"uid": "u177", "date": "2026-04-05", "speaker": "karim", "text": "Ivan works at ABB.", "gold_rows": [{"subject": "ivan", "slot": "worksAt", "value": "ABB", "quote": "Ivan works at ABB"}], "tags": []}
+{"uid": "u178", "date": "2026-04-05", "speaker": "hanna", "text": "I work at Coop now.", "gold_rows": [{"subject": "hanna", "slot": "worksAt", "value": "Coop", "quote": "I work at Coop now"}], "tags": []}
+{"uid": "u179", "date": "2026-04-06", "speaker": "walter", "text": "I work at UBS now.", "gold_rows": [{"subject": "walter", "slot": "worksAt", "value": "UBS", "quote": "I work at UBS now"}], "tags": []}
+{"uid": "u180", "date": "2026-04-07", "speaker": "lena", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u181", "date": "2026-04-07", "speaker": "emil", "text": "I'm planning a trip to Lisbon in September with Alice.", "gold_rows": [], "tags": []}
+{"uid": "u182", "date": "2026-04-08", "speaker": "emil", "text": "I like chess.", "gold_rows": [{"subject": "emil", "slot": "likes", "value": "chess", "quote": "I like chess"}], "tags": []}
+{"uid": "u183", "date": "2026-04-08", "speaker": "carol", "text": "My birthday is on 26 September.", "gold_rows": [{"subject": "carol", "slot": "birthday", "value": "2026-09-26", "quote": "birthday is on 26 September"}], "tags": []}
+{"uid": "u184", "date": "2026-04-08", "speaker": "emil", "text": "Paula's birthday is on 16 May.", "gold_rows": [{"subject": "paula", "slot": "birthday", "value": "2026-05-16", "quote": "birthday is on 16 May"}], "tags": []}
+{"uid": "u185", "date": "2026-04-09", "speaker": "hanna", "text": "My sibling Leila is visiting from Tbilisi next week.", "gold_rows": [], "tags": []}
+{"uid": "u186", "date": "2026-04-09", "speaker": "lena", "text": "The washing machine in my flat is broken; the landlord promised to fix it by Monday.", "gold_rows": [], "tags": []}
+{"uid": "u187", "date": "2026-04-10", "speaker": "julia", "text": "I moved to Thun last week.", "gold_rows": [{"subject": "julia", "slot": "livesIn", "value": "thun", "quote": "I moved to Thun last week"}], "tags": []}
+{"uid": "u188", "date": "2026-04-10", "speaker": "george", "text": "The front door lock in my flat is broken; the landlord promised to fix it by Wednesday.", "gold_rows": [], "tags": []}
+{"uid": "u189", "date": "2026-04-11", "speaker": "fatima", "text": "Back from lunch.", "gold_rows": [], "tags": []}
+{"uid": "u190", "date": "2026-04-11", "speaker": "carol", "text": "I really don't like olives.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u191", "date": "2026-04-12", "speaker": "rosa", "text": "Back from lunch.", "gold_rows": [], "tags": []}
+{"uid": "u192", "date": "2026-04-12", "speaker": "lena", "text": "I moved to Solothurn last week.", "gold_rows": [{"subject": "lena", "slot": "livesIn", "value": "solothurn", "quote": "I moved to Solothurn last week"}], "tags": []}
+{"uid": "u193", "date": "2026-04-12", "speaker": "samuel", "text": "I can't stand cilantro.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u194", "date": "2026-04-12", "speaker": "marco", "text": "I'm planning a trip to Lisbon in January with Julia.", "gold_rows": [], "tags": []}
+{"uid": "u195", "date": "2026-04-13", "speaker": "marco", "text": "I work at Coop now.", "gold_rows": [{"subject": "marco", "slot": "worksAt", "value": "Coop", "quote": "I work at Coop now"}], "tags": []}
+{"uid": "u196", "date": "2026-04-13", "speaker": "alice", "text": "Gardening is still my favourite.", "gold_rows": [{"subject": "alice", "slot": "likes", "value": "gardening", "quote": "Gardening is still my favourite"}], "tags": []}
+{"uid": "u197", "date": "2026-04-13", "speaker": "rosa", "text": "Can you remind me later?", "gold_rows": [], "tags": []}
+{"uid": "u198", "date": "2026-04-14", "speaker": "lena", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u199", "date": "2026-04-14", "speaker": "lena", "text": "My sibling Marta is visiting from Montreal next week.", "gold_rows": [], "tags": []}
+{"uid": "u200", "date": "2026-04-14", "speaker": "carol", "text": "What a rainy day.", "gold_rows": [], "tags": []}
+{"uid": "u201", "date": "2026-04-15", "speaker": "dana", "text": "I started a new job at Migros.", "gold_rows": [{"subject": "dana", "slot": "worksAt", "value": "Migros", "quote": "I started a new job at Migros"}], "tags": []}
+{"uid": "u202", "date": "2026-04-15", "speaker": "tara", "text": "My sibling Tomas is visiting from Kyoto next week.", "gold_rows": [], "tags": []}
+{"uid": "u203", "date": "2026-04-15", "speaker": "ueli", "text": "Can you remind me later?", "gold_rows": [], "tags": []}
+{"uid": "u204", "date": "2026-04-15", "speaker": "ueli", "text": "I'm planning a trip to Hanoi in April with Lena.", "gold_rows": [], "tags": []}
+{"uid": "u205", "date": "2026-04-15", "speaker": "nina", "text": "I signed up for a first aid course on Monday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u206", "date": "2026-04-15", "speaker": "quentin", "text": "Walter works at UBS.", "gold_rows": [{"subject": "walter", "slot": "worksAt", "value": "UBS", "quote": "Walter works at UBS"}], "tags": []}
+{"uid": "u207", "date": "2026-04-16", "speaker": "oskar", "text": "Jazz is still my favourite.", "gold_rows": [{"subject": "oskar", "slot": "likes", "value": "jazz", "quote": "Jazz is still my favourite"}], "tags": []}
+{"uid": "u208", "date": "2026-04-16", "speaker": "quentin", "text": "What a rainy day.", "gold_rows": [], "tags": []}
+{"uid": "u209", "date": "2026-04-16", "speaker": "alice", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u210", "date": "2026-04-18", "speaker": "nina", "text": "The balcony door in my flat is broken; the landlord promised to fix it by Friday.", "gold_rows": [], "tags": []}
+{"uid": "u211", "date": "2026-04-19", "speaker": "george", "text": "I signed up for a sourdough course on Wednesday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u212", "date": "2026-04-19", "speaker": "marco", "text": "The balcony door in my flat is broken; the landlord promised to fix it by Wednesday.", "gold_rows": [], "tags": []}
+{"uid": "u213", "date": "2026-04-19", "speaker": "paula", "text": "Can you remind me later?", "gold_rows": [], "tags": []}
+{"uid": "u214", "date": "2026-04-19", "speaker": "oskar", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u215", "date": "2026-04-20", "speaker": "emil", "text": "Chess is still my favourite.", "gold_rows": [{"subject": "emil", "slot": "likes", "value": "chess", "quote": "Chess is still my favourite"}], "tags": []}
+{"uid": "u216", "date": "2026-04-20", "speaker": "fatima", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u217", "date": "2026-04-20", "speaker": "ivan", "text": "I work at Coop now.", "gold_rows": [{"subject": "ivan", "slot": "worksAt", "value": "Coop", "quote": "I work at Coop now"}], "tags": []}
+{"uid": "u218", "date": "2026-04-20", "speaker": "dana", "text": "I like sailing.", "gold_rows": [{"subject": "dana", "slot": "likes", "value": "sailing", "quote": "I like sailing"}], "tags": []}
+{"uid": "u219", "date": "2026-04-21", "speaker": "tara", "text": "I love crosswords.", "gold_rows": [{"subject": "tara", "slot": "likes", "value": "crosswords", "quote": "I love crosswords"}], "tags": []}
+{"uid": "u220", "date": "2026-04-21", "speaker": "ueli", "text": "Chess is still my favourite.", "gold_rows": [{"subject": "ueli", "slot": "likes", "value": "chess", "quote": "Chess is still my favourite"}], "tags": []}
+{"uid": "u221", "date": "2026-04-22", "speaker": "alice", "text": "Espresso is still my favourite.", "gold_rows": [{"subject": "alice", "slot": "likes", "value": "espresso", "quote": "Espresso is still my favourite"}], "tags": []}
+{"uid": "u222", "date": "2026-04-23", "speaker": "walter", "text": "Bob lives in Chur now.", "gold_rows": [{"subject": "bob", "slot": "livesIn", "value": "chur", "quote": "Bob lives in Chur now"}], "tags": []}
+{"uid": "u223", "date": "2026-04-23", "speaker": "vera", "text": "I like baking.", "gold_rows": [{"subject": "vera", "slot": "likes", "value": "baking", "quote": "I like baking"}], "tags": []}
+{"uid": "u224", "date": "2026-04-23", "speaker": "oskar", "text": "Jazz is still my favourite.", "gold_rows": [{"subject": "oskar", "slot": "likes", "value": "jazz", "quote": "Jazz is still my favourite"}], "tags": []}
+{"uid": "u225", "date": "2026-04-24", "speaker": "julia", "text": "I just joined SBB.", "gold_rows": [{"subject": "julia", "slot": "worksAt", "value": "SBB", "quote": "I just joined SBB"}], "tags": []}
+{"uid": "u226", "date": "2026-04-25", "speaker": "hanna", "text": "Back from lunch.", "gold_rows": [], "tags": []}
+{"uid": "u227", "date": "2026-04-25", "speaker": "tara", "text": "I really don't like licorice.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u228", "date": "2026-04-25", "speaker": "karim", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u229", "date": "2026-04-26", "speaker": "nina", "text": "I work at Ricola now.", "gold_rows": [{"subject": "nina", "slot": "worksAt", "value": "Ricola", "quote": "I work at Ricola now"}], "tags": []}
+{"uid": "u230", "date": "2026-04-26", "speaker": "oskar", "text": "I heard Vera moved to Thun.", "gold_rows": [{"subject": "vera", "slot": "livesIn", "value": "thun", "quote": "I heard Vera moved to Thun"}], "tags": []}
+{"uid": "u231", "date": "2026-04-26", "speaker": "karim", "text": "Can you remind me later?", "gold_rows": [], "tags": []}
+{"uid": "u232", "date": "2026-04-27", "speaker": "nina", "text": "I love birdwatching.", "gold_rows": [{"subject": "nina", "slot": "likes", "value": "birdwatching", "quote": "I love birdwatching"}], "tags": []}
+{"uid": "u233", "date": "2026-04-27", "speaker": "ivan", "text": "I love pottery.", "gold_rows": [{"subject": "ivan", "slot": "likes", "value": "pottery", "quote": "I love pottery"}], "tags": []}
+{"uid": "u234", "date": "2026-04-28", "speaker": "walter", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u235", "date": "2026-04-29", "speaker": "paula", "text": "Ueli's birthday is on 17 February.", "gold_rows": [{"subject": "ueli", "slot": "birthday", "value": "2026-02-17", "quote": "birthday is on 17 February"}], "tags": []}
+{"uid": "u236", "date": "2026-04-30", "speaker": "lena", "text": "Good morning!", "gold_rows": [], "tags": []}
+{"uid": "u237", "date": "2026-05-01", "speaker": "ueli", "text": "I like chess.", "gold_rows": [{"subject": "ueli", "slot": "likes", "value": "chess", "quote": "I like chess"}], "tags": []}
+{"uid": "u238", "date": "2026-05-01", "speaker": "karim", "text": "We just moved to Frauenfeld.", "gold_rows": [{"subject": "karim", "slot": "livesIn", "value": "frauenfeld", "quote": "We just moved to Frauenfeld"}], "tags": []}
+{"uid": "u239", "date": "2026-05-02", "speaker": "paula", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u240", "date": "2026-05-02", "speaker": "rosa", "text": "What a rainy day.", "gold_rows": [], "tags": []}
+{"uid": "u241", "date": "2026-05-02", "speaker": "nina", "text": "Hiking is still my favourite.", "gold_rows": [{"subject": "nina", "slot": "likes", "value": "hiking", "quote": "Hiking is still my favourite"}], "tags": []}
+{"uid": "u242", "date": "2026-05-02", "speaker": "nina", "text": "Update on how to report a sick day: first send a message to the team chat, then enter it in the HR portal, then bring a doctor's note after three days.", "gold_rows": [{"kind": "step", "procedure": "report a sick day", "position": 1, "text": "send a message to the team chat", "quote": "send a message to the team chat"}, {"kind": "step", "procedure": "report a sick day", "position": 2, "text": "enter it in the HR portal", "quote": "enter it in the HR portal"}, {"kind": "step", "procedure": "report a sick day", "position": 3, "text": "bring a doctor's note after three days", "quote": "bring a doctor's note after three days"}], "tags": []}
+{"uid": "u243", "date": "2026-05-03", "speaker": "julia", "text": "I'm planning a trip to Lisbon in June with Dana.", "gold_rows": [], "tags": []}
+{"uid": "u244", "date": "2026-05-03", "speaker": "nina", "text": "We just moved to Biel.", "gold_rows": [{"subject": "nina", "slot": "livesIn", "value": "biel", "quote": "We just moved to Biel"}], "tags": []}
+{"uid": "u245", "date": "2026-05-03", "speaker": "hanna", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u246", "date": "2026-05-04", "speaker": "walter", "text": "To renew the parking permit: first fill in form P2, then pay 40 francs at the counter, then wait for the letter.", "gold_rows": [{"kind": "step", "procedure": "renew the parking permit", "position": 1, "text": "fill in form P2", "quote": "fill in form P2"}, {"kind": "step", "procedure": "renew the parking permit", "position": 2, "text": "pay 40 francs at the counter", "quote": "pay 40 francs at the counter"}, {"kind": "step", "procedure": "renew the parking permit", "position": 3, "text": "wait for the letter", "quote": "wait for the letter"}], "tags": []}
+{"uid": "u247", "date": "2026-05-04", "speaker": "nina", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u248", "date": "2026-05-04", "speaker": "fatima", "text": "I just joined Raiffeisen.", "gold_rows": [{"subject": "fatima", "slot": "worksAt", "value": "Raiffeisen", "quote": "I just joined Raiffeisen"}], "tags": []}
+{"uid": "u249", "date": "2026-05-04", "speaker": "marco", "text": "New address: I live in Baden now.", "gold_rows": [{"subject": "marco", "slot": "livesIn", "value": "baden", "quote": "I live in Baden now"}], "tags": []}
+{"uid": "u250", "date": "2026-05-05", "speaker": "lena", "text": "What a rainy day.", "gold_rows": [], "tags": []}
+{"uid": "u251", "date": "2026-05-06", "speaker": "tara", "text": "Alice's birthday is on 1 August.", "gold_rows": [{"subject": "alice", "slot": "birthday", "value": "2026-08-01", "quote": "birthday is on 1 August"}], "tags": []}
+{"uid": "u252", "date": "2026-05-06", "speaker": "fatima", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u253", "date": "2026-05-06", "speaker": "dana", "text": "I like board games.", "gold_rows": [{"subject": "dana", "slot": "likes", "value": "board games", "quote": "I like board games"}], "tags": []}
+{"uid": "u254", "date": "2026-05-06", "speaker": "marco", "text": "I really enjoy dark chocolate.", "gold_rows": [{"subject": "marco", "slot": "likes", "value": "dark chocolate", "quote": "I really enjoy dark chocolate"}], "tags": []}
+{"uid": "u255", "date": "2026-05-07", "speaker": "marco", "text": "I might move to Winterthur next year.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u256", "date": "2026-05-07", "speaker": "julia", "text": "I might move to Zurich next year.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u257", "date": "2026-05-07", "speaker": "bob", "text": "Back from lunch.", "gold_rows": [], "tags": []}
+{"uid": "u258", "date": "2026-05-09", "speaker": "quentin", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u259", "date": "2026-05-09", "speaker": "bob", "text": "Good morning!", "gold_rows": [], "tags": []}
+{"uid": "u260", "date": "2026-05-09", "speaker": "hanna", "text": "New address: I live in Bellinzona now.", "gold_rows": [{"subject": "hanna", "slot": "livesIn", "value": "bellinzona", "quote": "I live in Bellinzona now"}], "tags": []}
+{"uid": "u261", "date": "2026-05-09", "speaker": "tara", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u262", "date": "2026-05-10", "speaker": "xenia", "text": "The dishwasher in my flat is broken; the landlord promised to fix it by Tuesday.", "gold_rows": [], "tags": []}
+{"uid": "u263", "date": "2026-05-10", "speaker": "hanna", "text": "I'm planning a trip to Tbilisi in January with Paula.", "gold_rows": [], "tags": []}
+{"uid": "u264", "date": "2026-05-11", "speaker": "carol", "text": "I love baking.", "gold_rows": [{"subject": "carol", "slot": "likes", "value": "baking", "quote": "I love baking"}], "tags": []}
+{"uid": "u265", "date": "2026-05-12", "speaker": "tara", "text": "New address: I live in Lucerne now.", "gold_rows": [{"subject": "tara", "slot": "livesIn", "value": "lucerne", "quote": "I live in Lucerne now"}], "tags": []}
+{"uid": "u266", "date": "2026-05-13", "speaker": "fatima", "text": "I can't stand olives.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u267", "date": "2026-05-13", "speaker": "carol", "text": "Vera works at Sika.", "gold_rows": [{"subject": "vera", "slot": "worksAt", "value": "Sika", "quote": "Vera works at Sika"}], "tags": []}
+{"uid": "u268", "date": "2026-05-13", "speaker": "fatima", "text": "Update on how to submit travel expenses: first collect all receipts, then photograph them in the mobile app, then ask your manager to approve.", "gold_rows": [{"kind": "step", "procedure": "submit travel expenses", "position": 1, "text": "collect all receipts", "quote": "collect all receipts"}, {"kind": "step", "procedure": "submit travel expenses", "position": 2, "text": "photograph them in the mobile app", "quote": "photograph them in the mobile app"}, {"kind": "step", "procedure": "submit travel expenses", "position": 3, "text": "ask your manager to approve", "quote": "ask your manager to approve"}], "tags": []}
+{"uid": "u269", "date": "2026-05-13", "speaker": "xenia", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u270", "date": "2026-05-14", "speaker": "karim", "text": "My sibling Jonas is visiting from Seville next week.", "gold_rows": [], "tags": []}
+{"uid": "u271", "date": "2026-05-14", "speaker": "julia", "text": "The balcony door in my flat is broken; the landlord promised to fix it by Thursday.", "gold_rows": [], "tags": []}
+{"uid": "u272", "date": "2026-05-14", "speaker": "karim", "text": "What a rainy day.", "gold_rows": [], "tags": []}
+{"uid": "u273", "date": "2026-05-14", "speaker": "carol", "text": "I heard Quentin moved to Solothurn.", "gold_rows": [{"subject": "quentin", "slot": "livesIn", "value": "solothurn", "quote": "I heard Quentin moved to Solothurn"}], "tags": []}
+{"uid": "u274", "date": "2026-05-15", "speaker": "ivan", "text": "I heard Vera moved to Thun.", "gold_rows": [{"subject": "vera", "slot": "livesIn", "value": "thun", "quote": "I heard Vera moved to Thun"}], "tags": []}
+{"uid": "u275", "date": "2026-05-16", "speaker": "xenia", "text": "I signed up for a first aid course on Friday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u276", "date": "2026-05-16", "speaker": "vera", "text": "I moved to Frauenfeld last week.", "gold_rows": [{"subject": "vera", "slot": "livesIn", "value": "frauenfeld", "quote": "I moved to Frauenfeld last week"}], "tags": []}
+{"uid": "u277", "date": "2026-05-16", "speaker": "paula", "text": "I really don't like licorice.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u278", "date": "2026-05-16", "speaker": "carol", "text": "I relocated to Baden this month.", "gold_rows": [{"subject": "carol", "slot": "livesIn", "value": "baden", "quote": "I relocated to Baden this month"}], "tags": []}
+{"uid": "u279", "date": "2026-05-16", "speaker": "walter", "text": "I started a new job at Roche.", "gold_rows": [{"subject": "walter", "slot": "worksAt", "value": "Roche", "quote": "I started a new job at Roche"}], "tags": []}
+{"uid": "u280", "date": "2026-05-18", "speaker": "carol", "text": "I can't stand cilantro.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u281", "date": "2026-05-18", "speaker": "dana", "text": "I heard Walter moved to Lausanne.", "gold_rows": [{"subject": "walter", "slot": "livesIn", "value": "lausanne", "quote": "I heard Walter moved to Lausanne"}], "tags": []}
+{"uid": "u282", "date": "2026-05-19", "speaker": "tara", "text": "Oskar works at SBB.", "gold_rows": [{"subject": "oskar", "slot": "worksAt", "value": "SBB", "quote": "Oskar works at SBB"}], "tags": []}
+{"uid": "u283", "date": "2026-05-19", "speaker": "ivan", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u284", "date": "2026-05-19", "speaker": "carol", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u285", "date": "2026-05-19", "speaker": "lena", "text": "New address: I live in Fribourg now.", "gold_rows": [{"subject": "lena", "slot": "livesIn", "value": "fribourg", "quote": "I live in Fribourg now"}], "tags": []}
+{"uid": "u286", "date": "2026-05-20", "speaker": "ueli", "text": "Can you remind me later?", "gold_rows": [], "tags": []}
+{"uid": "u287", "date": "2026-05-21", "speaker": "marco", "text": "I really enjoy sushi.", "gold_rows": [{"subject": "marco", "slot": "likes", "value": "sushi", "quote": "I really enjoy sushi"}], "tags": []}
+{"uid": "u288", "date": "2026-05-22", "speaker": "nina", "text": "Skiing is still my favourite.", "gold_rows": [{"subject": "nina", "slot": "likes", "value": "skiing", "quote": "Skiing is still my favourite"}], "tags": []}
+{"uid": "u289", "date": "2026-05-23", "speaker": "ivan", "text": "I love baking.", "gold_rows": [{"subject": "ivan", "slot": "likes", "value": "baking", "quote": "I love baking"}], "tags": []}
+{"uid": "u290", "date": "2026-05-23", "speaker": "oskar", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u291", "date": "2026-05-24", "speaker": "walter", "text": "I love climbing.", "gold_rows": [{"subject": "walter", "slot": "likes", "value": "climbing", "quote": "I love climbing"}], "tags": []}
+{"uid": "u292", "date": "2026-05-24", "speaker": "bob", "text": "I really enjoy photography.", "gold_rows": [{"subject": "bob", "slot": "likes", "value": "photography", "quote": "I really enjoy photography"}], "tags": []}
+{"uid": "u293", "date": "2026-05-25", "speaker": "paula", "text": "I started a new job at UBS.", "gold_rows": [{"subject": "paula", "slot": "worksAt", "value": "UBS", "quote": "I started a new job at UBS"}], "tags": []}
+{"uid": "u294", "date": "2026-05-25", "speaker": "george", "text": "I really don't like karaoke.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u295", "date": "2026-05-25", "speaker": "tara", "text": "I'm planning a trip to Montreal in December with Lena.", "gold_rows": [], "tags": []}
+{"uid": "u296", "date": "2026-05-26", "speaker": "paula", "text": "I'm planning a trip to Lima in May with Samuel.", "gold_rows": [], "tags": []}
+{"uid": "u297", "date": "2026-05-27", "speaker": "xenia", "text": "Back from lunch.", "gold_rows": [], "tags": []}
+{"uid": "u298", "date": "2026-05-27", "speaker": "marco", "text": "Nina works at Ricola.", "gold_rows": [{"subject": "nina", "slot": "worksAt", "value": "Ricola", "quote": "Nina works at Ricola"}], "tags": []}
+{"uid": "u299", "date": "2026-05-27", "speaker": "rosa", "text": "Good morning!", "gold_rows": [], "tags": []}
+{"uid": "u300", "date": "2026-05-28", "speaker": "xenia", "text": "I'm planning a trip to Lisbon in November with Walter.", "gold_rows": [], "tags": []}
+{"uid": "u301", "date": "2026-05-29", "speaker": "bob", "text": "Good morning!", "gold_rows": [], "tags": []}
+{"uid": "u302", "date": "2026-05-29", "speaker": "ueli", "text": "I work at Swiss Re now.", "gold_rows": [{"subject": "ueli", "slot": "worksAt", "value": "Swiss Re", "quote": "I work at Swiss Re now"}], "tags": []}
+{"uid": "u303", "date": "2026-05-30", "speaker": "bob", "text": "The balcony door in my flat is broken; the landlord promised to fix it by Wednesday.", "gold_rows": [], "tags": []}
+{"uid": "u304", "date": "2026-05-30", "speaker": "vera", "text": "I like risotto.", "gold_rows": [{"subject": "vera", "slot": "likes", "value": "risotto", "quote": "I like risotto"}], "tags": []}
+{"uid": "u305", "date": "2026-05-30", "speaker": "ueli", "text": "I just joined Galaxus.", "gold_rows": [{"subject": "ueli", "slot": "worksAt", "value": "Galaxus", "quote": "I just joined Galaxus"}], "tags": []}
+{"uid": "u306", "date": "2026-05-31", "speaker": "karim", "text": "The heating in my flat is broken; the landlord promised to fix it by Friday.", "gold_rows": [], "tags": []}
+{"uid": "u307", "date": "2026-06-01", "speaker": "oskar", "text": "We just moved to Locarno.", "gold_rows": [{"subject": "oskar", "slot": "livesIn", "value": "locarno", "quote": "We just moved to Locarno"}], "tags": []}
+{"uid": "u308", "date": "2026-06-01", "speaker": "bob", "text": "I like opera.", "gold_rows": [{"subject": "bob", "slot": "likes", "value": "opera", "quote": "I like opera"}], "tags": []}
+{"uid": "u309", "date": "2026-06-01", "speaker": "ivan", "text": "The heating in my flat is broken; the landlord promised to fix it by Friday.", "gold_rows": [], "tags": []}
+{"uid": "u310", "date": "2026-06-02", "speaker": "ueli", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u311", "date": "2026-06-03", "speaker": "walter", "text": "Nina lives in Biel now.", "gold_rows": [{"subject": "nina", "slot": "livesIn", "value": "biel", "quote": "Nina lives in Biel now"}], "tags": []}
+{"uid": "u312", "date": "2026-06-04", "speaker": "karim", "text": "I'm planning a trip to Montreal in June with Paula.", "gold_rows": [], "tags": []}
+{"uid": "u313", "date": "2026-06-05", "speaker": "dana", "text": "I'm planning a trip to Reykjavik in October with Fatima.", "gold_rows": [], "tags": []}
+{"uid": "u314", "date": "2026-06-06", "speaker": "fatima", "text": "I love dark chocolate.", "gold_rows": [{"subject": "fatima", "slot": "likes", "value": "dark chocolate", "quote": "I love dark chocolate"}], "tags": []}
+{"uid": "u315", "date": "2026-06-06", "speaker": "oskar", "text": "I started a new job at Coop.", "gold_rows": [{"subject": "oskar", "slot": "worksAt", "value": "Coop", "quote": "I started a new job at Coop"}], "tags": []}
+{"uid": "u316", "date": "2026-06-06", "speaker": "nina", "text": "I really enjoy gardening.", "gold_rows": [{"subject": "nina", "slot": "likes", "value": "gardening", "quote": "I really enjoy gardening"}], "tags": []}
+{"uid": "u317", "date": "2026-06-06", "speaker": "ueli", "text": "The washing machine in my flat is broken; the landlord promised to fix it by Thursday.", "gold_rows": [], "tags": []}
+{"uid": "u318", "date": "2026-06-06", "speaker": "xenia", "text": "My sibling Marta is visiting from Oslo next week.", "gold_rows": [], "tags": []}
+{"uid": "u319", "date": "2026-06-07", "speaker": "vera", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u320", "date": "2026-06-08", "speaker": "quentin", "text": "Update on how to renew the parking permit: first fill in the online form, then pay 45 francs by card, then wait for the letter.", "gold_rows": [{"kind": "step", "procedure": "renew the parking permit", "position": 1, "text": "fill in the online form", "quote": "fill in the online form"}, {"kind": "step", "procedure": "renew the parking permit", "position": 2, "text": "pay 45 francs by card", "quote": "pay 45 francs by card"}, {"kind": "step", "procedure": "renew the parking permit", "position": 3, "text": "wait for the letter", "quote": "wait for the letter"}], "tags": []}
+{"uid": "u321", "date": "2026-06-08", "speaker": "xenia", "text": "What a rainy day.", "gold_rows": [], "tags": []}
+{"uid": "u322", "date": "2026-06-08", "speaker": "quentin", "text": "My birthday is on 20 September.", "gold_rows": [{"subject": "quentin", "slot": "birthday", "value": "2026-09-20", "quote": "birthday is on 20 September"}], "tags": []}
+{"uid": "u323", "date": "2026-06-09", "speaker": "samuel", "text": "I might move to Basel next year.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u324", "date": "2026-06-09", "speaker": "oskar", "text": "I started a new job at Victorinox.", "gold_rows": [{"subject": "oskar", "slot": "worksAt", "value": "Victorinox", "quote": "I started a new job at Victorinox"}], "tags": []}
+{"uid": "u325", "date": "2026-06-10", "speaker": "samuel", "text": "I really enjoy running.", "gold_rows": [{"subject": "samuel", "slot": "likes", "value": "running", "quote": "I really enjoy running"}], "tags": []}
+{"uid": "u326", "date": "2026-06-10", "speaker": "marco", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u327", "date": "2026-06-10", "speaker": "hanna", "text": "I signed up for a salsa course on Friday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u328", "date": "2026-06-10", "speaker": "quentin", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u329", "date": "2026-06-11", "speaker": "ueli", "text": "I moved to Solothurn last week.", "gold_rows": [{"subject": "ueli", "slot": "livesIn", "value": "solothurn", "quote": "I moved to Solothurn last week"}], "tags": []}
+{"uid": "u330", "date": "2026-06-11", "speaker": "ueli", "text": "I really don't like karaoke.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u331", "date": "2026-06-13", "speaker": "ivan", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u332", "date": "2026-06-13", "speaker": "marco", "text": "I really enjoy dark chocolate.", "gold_rows": [{"subject": "marco", "slot": "likes", "value": "dark chocolate", "quote": "I really enjoy dark chocolate"}], "tags": []}
+{"uid": "u333", "date": "2026-06-14", "speaker": "xenia", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u334", "date": "2026-06-15", "speaker": "xenia", "text": "Good morning!", "gold_rows": [], "tags": []}
+{"uid": "u335", "date": "2026-06-15", "speaker": "rosa", "text": "I heard Lena moved to Fribourg.", "gold_rows": [{"subject": "lena", "slot": "livesIn", "value": "fribourg", "quote": "I heard Lena moved to Fribourg"}], "tags": []}
+{"uid": "u336", "date": "2026-06-16", "speaker": "paula", "text": "Good morning!", "gold_rows": [], "tags": []}
+{"uid": "u337", "date": "2026-06-16", "speaker": "carol", "text": "I signed up for a first aid course on Friday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u338", "date": "2026-06-16", "speaker": "xenia", "text": "My birthday is on 6 October.", "gold_rows": [{"subject": "xenia", "slot": "birthday", "value": "2026-10-06", "quote": "birthday is on 6 October"}], "tags": []}
+{"uid": "u339", "date": "2026-06-16", "speaker": "ueli", "text": "I really enjoy espresso.", "gold_rows": [{"subject": "ueli", "slot": "likes", "value": "espresso", "quote": "I really enjoy espresso"}], "tags": []}
+{"uid": "u340", "date": "2026-06-17", "speaker": "fatima", "text": "We just moved to Zug.", "gold_rows": [{"subject": "fatima", "slot": "livesIn", "value": "zug", "quote": "We just moved to Zug"}], "tags": []}
+{"uid": "u341", "date": "2026-06-19", "speaker": "fatima", "text": "I'm planning a trip to Oslo in September with Hanna.", "gold_rows": [], "tags": []}
+{"uid": "u342", "date": "2026-06-21", "speaker": "paula", "text": "I like crosswords.", "gold_rows": [{"subject": "paula", "slot": "likes", "value": "crosswords", "quote": "I like crosswords"}], "tags": []}
+{"uid": "u343", "date": "2026-06-22", "speaker": "carol", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u344", "date": "2026-06-22", "speaker": "fatima", "text": "Can you remind me later?", "gold_rows": [], "tags": []}
+{"uid": "u345", "date": "2026-06-22", "speaker": "vera", "text": "To order new business cards: first fill in the print form, then attach your photo, then send it to marketing.", "gold_rows": [{"kind": "step", "procedure": "order new business cards", "position": 1, "text": "fill in the print form", "quote": "fill in the print form"}, {"kind": "step", "procedure": "order new business cards", "position": 2, "text": "attach your photo", "quote": "attach your photo"}, {"kind": "step", "procedure": "order new business cards", "position": 3, "text": "send it to marketing", "quote": "send it to marketing"}], "tags": []}
+{"uid": "u346", "date": "2026-06-22", "speaker": "nina", "text": "Hanna lives in Bellinzona now.", "gold_rows": [{"subject": "hanna", "slot": "livesIn", "value": "bellinzona", "quote": "Hanna lives in Bellinzona now"}], "tags": []}
+{"uid": "u347", "date": "2026-06-22", "speaker": "rosa", "text": "I just joined Galaxus.", "gold_rows": [{"subject": "rosa", "slot": "worksAt", "value": "Galaxus", "quote": "I just joined Galaxus"}], "tags": []}
+{"uid": "u348", "date": "2026-06-23", "speaker": "oskar", "text": "Pottery is still my favourite.", "gold_rows": [{"subject": "oskar", "slot": "likes", "value": "pottery", "quote": "Pottery is still my favourite"}], "tags": []}
+{"uid": "u349", "date": "2026-06-23", "speaker": "bob", "text": "What a rainy day.", "gold_rows": [], "tags": []}
+{"uid": "u350", "date": "2026-06-23", "speaker": "xenia", "text": "We just moved to Lausanne.", "gold_rows": [{"subject": "xenia", "slot": "livesIn", "value": "lausanne", "quote": "We just moved to Lausanne"}], "tags": []}
+{"uid": "u351", "date": "2026-06-23", "speaker": "xenia", "text": "Paula lives in Vevey now.", "gold_rows": [{"subject": "paula", "slot": "livesIn", "value": "vevey", "quote": "Paula lives in Vevey now"}], "tags": []}
+{"uid": "u352", "date": "2026-06-24", "speaker": "george", "text": "Can you remind me later?", "gold_rows": [], "tags": []}
+{"uid": "u353", "date": "2026-06-24", "speaker": "xenia", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u354", "date": "2026-06-25", "speaker": "dana", "text": "My sibling Basil is visiting from Marrakesh next week.", "gold_rows": [], "tags": []}
+{"uid": "u355", "date": "2026-06-27", "speaker": "oskar", "text": "I really enjoy swimming.", "gold_rows": [{"subject": "oskar", "slot": "likes", "value": "swimming", "quote": "I really enjoy swimming"}], "tags": []}
+{"uid": "u356", "date": "2026-06-27", "speaker": "george", "text": "I heard Karim moved to Frauenfeld.", "gold_rows": [{"subject": "karim", "slot": "livesIn", "value": "frauenfeld", "quote": "I heard Karim moved to Frauenfeld"}], "tags": []}
+{"uid": "u357", "date": "2026-06-27", "speaker": "tara", "text": "Crosswords is still my favourite.", "gold_rows": [{"subject": "tara", "slot": "likes", "value": "crosswords", "quote": "Crosswords is still my favourite"}], "tags": []}
+{"uid": "u358", "date": "2026-06-27", "speaker": "lena", "text": "I started a new job at Lindt.", "gold_rows": [{"subject": "lena", "slot": "worksAt", "value": "Lindt", "quote": "I started a new job at Lindt"}], "tags": []}
+{"uid": "u359", "date": "2026-06-28", "speaker": "paula", "text": "The dishwasher in my flat is broken; the landlord promised to fix it by Thursday.", "gold_rows": [], "tags": []}
+{"uid": "u360", "date": "2026-06-28", "speaker": "hanna", "text": "Yoga is still my favourite.", "gold_rows": [{"subject": "hanna", "slot": "likes", "value": "yoga", "quote": "Yoga is still my favourite"}], "tags": []}
+{"uid": "u361", "date": "2026-06-30", "speaker": "ivan", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u362", "date": "2026-06-30", "speaker": "bob", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u363", "date": "2026-06-30", "speaker": "xenia", "text": "I heard George moved to Fribourg.", "gold_rows": [{"subject": "george", "slot": "livesIn", "value": "fribourg", "quote": "I heard George moved to Fribourg"}], "tags": []}
+{"uid": "u364", "date": "2026-06-30", "speaker": "karim", "text": "We just moved to Bellinzona.", "gold_rows": [{"subject": "karim", "slot": "livesIn", "value": "bellinzona", "quote": "We just moved to Bellinzona"}], "tags": []}
+{"uid": "u365", "date": "2026-07-01", "speaker": "ueli", "text": "Hanna works at Coop.", "gold_rows": [{"subject": "hanna", "slot": "worksAt", "value": "Coop", "quote": "Hanna works at Coop"}], "tags": []}
+{"uid": "u366", "date": "2026-07-01", "speaker": "lena", "text": "I really enjoy climbing.", "gold_rows": [{"subject": "lena", "slot": "likes", "value": "climbing", "quote": "I really enjoy climbing"}], "tags": []}
+{"uid": "u367", "date": "2026-07-01", "speaker": "george", "text": "Good morning!", "gold_rows": [], "tags": []}
+{"uid": "u368", "date": "2026-07-03", "speaker": "samuel", "text": "My sibling Leila is visiting from Reykjavik next week.", "gold_rows": [], "tags": []}
+{"uid": "u369", "date": "2026-07-03", "speaker": "oskar", "text": "I signed up for a Python course on Tuesday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u370", "date": "2026-07-03", "speaker": "bob", "text": "I can't stand licorice.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u371", "date": "2026-07-04", "speaker": "nina", "text": "Skiing is still my favourite.", "gold_rows": [{"subject": "nina", "slot": "likes", "value": "skiing", "quote": "Skiing is still my favourite"}], "tags": []}
+{"uid": "u372", "date": "2026-07-05", "speaker": "bob", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u373", "date": "2026-07-05", "speaker": "vera", "text": "I moved to Vevey last week.", "gold_rows": [{"subject": "vera", "slot": "livesIn", "value": "vevey", "quote": "I moved to Vevey last week"}], "tags": []}
+{"uid": "u374", "date": "2026-07-05", "speaker": "ueli", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u375", "date": "2026-07-05", "speaker": "ivan", "text": "I started a new job at Roche.", "gold_rows": [{"subject": "ivan", "slot": "worksAt", "value": "Roche", "quote": "I started a new job at Roche"}], "tags": []}
+{"uid": "u376", "date": "2026-07-05", "speaker": "ueli", "text": "Marco's birthday is on 12 July.", "gold_rows": [{"subject": "marco", "slot": "birthday", "value": "2026-07-12", "quote": "birthday is on 12 July"}], "tags": []}
+{"uid": "u377", "date": "2026-07-05", "speaker": "bob", "text": "I love pottery.", "gold_rows": [{"subject": "bob", "slot": "likes", "value": "pottery", "quote": "I love pottery"}], "tags": []}
+{"uid": "u378", "date": "2026-07-06", "speaker": "quentin", "text": "Update on how to order new business cards: first use the online card shop, then check the proof, then pay with the cost centre.", "gold_rows": [{"kind": "step", "procedure": "order new business cards", "position": 1, "text": "use the online card shop", "quote": "use the online card shop"}, {"kind": "step", "procedure": "order new business cards", "position": 2, "text": "check the proof", "quote": "check the proof"}, {"kind": "step", "procedure": "order new business cards", "position": 3, "text": "pay with the cost centre", "quote": "pay with the cost centre"}], "tags": []}
+{"uid": "u379", "date": "2026-07-06", "speaker": "nina", "text": "I like pottery.", "gold_rows": [{"subject": "nina", "slot": "likes", "value": "pottery", "quote": "I like pottery"}], "tags": []}
+{"uid": "u380", "date": "2026-07-06", "speaker": "walter", "text": "I relocated to Solothurn this month.", "gold_rows": [{"subject": "walter", "slot": "livesIn", "value": "solothurn", "quote": "I relocated to Solothurn this month"}], "tags": []}
+{"uid": "u381", "date": "2026-07-07", "speaker": "carol", "text": "Good morning!", "gold_rows": [], "tags": []}
+{"uid": "u382", "date": "2026-07-08", "speaker": "emil", "text": "Can you remind me later?", "gold_rows": [], "tags": []}
+{"uid": "u383", "date": "2026-07-09", "speaker": "marco", "text": "Good morning!", "gold_rows": [], "tags": []}
+{"uid": "u384", "date": "2026-07-09", "speaker": "nina", "text": "Pottery is still my favourite.", "gold_rows": [{"subject": "nina", "slot": "likes", "value": "pottery", "quote": "Pottery is still my favourite"}], "tags": []}
+{"uid": "u385", "date": "2026-07-10", "speaker": "paula", "text": "I love chess.", "gold_rows": [{"subject": "paula", "slot": "likes", "value": "chess", "quote": "I love chess"}], "tags": []}
+{"uid": "u386", "date": "2026-07-10", "speaker": "tara", "text": "My birthday is on 19 February.", "gold_rows": [{"subject": "tara", "slot": "birthday", "value": "2026-02-19", "quote": "birthday is on 19 February"}], "tags": []}
+{"uid": "u387", "date": "2026-07-11", "speaker": "bob", "text": "I heard Rosa moved to Basel.", "gold_rows": [{"subject": "rosa", "slot": "livesIn", "value": "basel", "quote": "I heard Rosa moved to Basel"}], "tags": []}
+{"uid": "u388", "date": "2026-07-12", "speaker": "vera", "text": "George's birthday is on 18 May.", "gold_rows": [{"subject": "george", "slot": "birthday", "value": "2026-05-18", "quote": "birthday is on 18 May"}], "tags": []}
+{"uid": "u389", "date": "2026-07-12", "speaker": "samuel", "text": "I signed up for a first aid course on Tuesday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u390", "date": "2026-07-13", "speaker": "vera", "text": "Good morning!", "gold_rows": [], "tags": []}
+{"uid": "u391", "date": "2026-07-16", "speaker": "george", "text": "Crosswords is still my favourite.", "gold_rows": [{"subject": "george", "slot": "likes", "value": "crosswords", "quote": "Crosswords is still my favourite"}], "tags": []}
+{"uid": "u392", "date": "2026-07-16", "speaker": "fatima", "text": "Tennis is still my favourite.", "gold_rows": [{"subject": "fatima", "slot": "likes", "value": "tennis", "quote": "Tennis is still my favourite"}], "tags": []}
+{"uid": "u393", "date": "2026-07-17", "speaker": "carol", "text": "Good morning!", "gold_rows": [], "tags": []}
+{"uid": "u394", "date": "2026-07-17", "speaker": "ueli", "text": "Maybe one day I'll live in Locarno.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u395", "date": "2026-07-18", "speaker": "marco", "text": "I signed up for a first aid course on Wednesday evenings.", "gold_rows": [], "tags": []}
+{"uid": "u396", "date": "2026-07-19", "speaker": "carol", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u397", "date": "2026-07-19", "speaker": "samuel", "text": "I really enjoy board games.", "gold_rows": [{"subject": "samuel", "slot": "likes", "value": "board games", "quote": "I really enjoy board games"}], "tags": []}
+{"uid": "u398", "date": "2026-07-19", "speaker": "paula", "text": "I just joined Migros.", "gold_rows": [{"subject": "paula", "slot": "worksAt", "value": "Migros", "quote": "I just joined Migros"}], "tags": []}
+{"uid": "u399", "date": "2026-07-20", "speaker": "ivan", "text": "My sibling Jonas is visiting from Seville next week.", "gold_rows": [], "tags": []}
+{"uid": "u400", "date": "2026-07-20", "speaker": "samuel", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u401", "date": "2026-07-20", "speaker": "xenia", "text": "I started a new job at SBB.", "gold_rows": [{"subject": "xenia", "slot": "worksAt", "value": "SBB", "quote": "I started a new job at SBB"}], "tags": []}
+{"uid": "u402", "date": "2026-07-20", "speaker": "ivan", "text": "Good morning!", "gold_rows": [], "tags": []}
+{"uid": "u403", "date": "2026-07-21", "speaker": "george", "text": "I moved to Sion last week.", "gold_rows": [{"subject": "george", "slot": "livesIn", "value": "sion", "quote": "I moved to Sion last week"}], "tags": []}
+{"uid": "u404", "date": "2026-07-22", "speaker": "oskar", "text": "I really enjoy swimming.", "gold_rows": [{"subject": "oskar", "slot": "likes", "value": "swimming", "quote": "I really enjoy swimming"}], "tags": []}
+{"uid": "u405", "date": "2026-07-22", "speaker": "bob", "text": "I like kayaking.", "gold_rows": [{"subject": "bob", "slot": "likes", "value": "kayaking", "quote": "I like kayaking"}], "tags": []}
+{"uid": "u406", "date": "2026-07-23", "speaker": "alice", "text": "I relocated to Geneva this month.", "gold_rows": [{"subject": "alice", "slot": "livesIn", "value": "geneva", "quote": "I relocated to Geneva this month"}], "tags": []}
+{"uid": "u407", "date": "2026-07-24", "speaker": "julia", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u408", "date": "2026-07-24", "speaker": "bob", "text": "I'm planning a trip to Marrakesh in December with Lena.", "gold_rows": [], "tags": []}
+{"uid": "u409", "date": "2026-07-24", "speaker": "quentin", "text": "I work at ABB now.", "gold_rows": [{"subject": "quentin", "slot": "worksAt", "value": "ABB", "quote": "I work at ABB now"}], "tags": []}
+{"uid": "u410", "date": "2026-07-24", "speaker": "samuel", "text": "Back from lunch.", "gold_rows": [], "tags": []}
+{"uid": "u411", "date": "2026-07-25", "speaker": "samuel", "text": "I really enjoy sushi.", "gold_rows": [{"subject": "samuel", "slot": "likes", "value": "sushi", "quote": "I really enjoy sushi"}], "tags": []}
+{"uid": "u412", "date": "2026-07-25", "speaker": "paula", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u413", "date": "2026-07-26", "speaker": "nina", "text": "Bob lives in Chur now.", "gold_rows": [{"subject": "bob", "slot": "livesIn", "value": "chur", "quote": "Bob lives in Chur now"}], "tags": []}
+{"uid": "u414", "date": "2026-07-26", "speaker": "emil", "text": "Cycling is still my favourite.", "gold_rows": [{"subject": "emil", "slot": "likes", "value": "cycling", "quote": "Cycling is still my favourite"}], "tags": []}
+{"uid": "u415", "date": "2026-07-27", "speaker": "ivan", "text": "We just moved to Lugano.", "gold_rows": [{"subject": "ivan", "slot": "livesIn", "value": "lugano", "quote": "We just moved to Lugano"}], "tags": []}
+{"uid": "u416", "date": "2026-07-27", "speaker": "paula", "text": "I heard Nina moved to Biel.", "gold_rows": [{"subject": "nina", "slot": "livesIn", "value": "biel", "quote": "I heard Nina moved to Biel"}], "tags": []}
+{"uid": "u417", "date": "2026-07-28", "speaker": "samuel", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u418", "date": "2026-07-29", "speaker": "lena", "text": "Can you remind me later?", "gold_rows": [], "tags": []}
+{"uid": "u419", "date": "2026-07-29", "speaker": "tara", "text": "I like tennis.", "gold_rows": [{"subject": "tara", "slot": "likes", "value": "tennis", "quote": "I like tennis"}], "tags": []}
+{"uid": "u420", "date": "2026-07-29", "speaker": "hanna", "text": "Marco works at Coop.", "gold_rows": [{"subject": "marco", "slot": "worksAt", "value": "Coop", "quote": "Marco works at Coop"}], "tags": []}
+{"uid": "u421", "date": "2026-07-31", "speaker": "paula", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u422", "date": "2026-07-31", "speaker": "carol", "text": "I heard Fatima moved to Zug.", "gold_rows": [{"subject": "fatima", "slot": "livesIn", "value": "zug", "quote": "I heard Fatima moved to Zug"}], "tags": []}
+{"uid": "u423", "date": "2026-08-01", "speaker": "walter", "text": "What a rainy day.", "gold_rows": [], "tags": []}
+{"uid": "u424", "date": "2026-08-02", "speaker": "emil", "text": "Can you remind me later?", "gold_rows": [], "tags": []}
+{"uid": "u425", "date": "2026-08-02", "speaker": "samuel", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u426", "date": "2026-08-03", "speaker": "bob", "text": "I might move to Zug next year.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u427", "date": "2026-08-03", "speaker": "emil", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u428", "date": "2026-08-03", "speaker": "quentin", "text": "I might move to Davos next year.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u429", "date": "2026-08-04", "speaker": "samuel", "text": "I love sushi.", "gold_rows": [{"subject": "samuel", "slot": "likes", "value": "sushi", "quote": "I love sushi"}], "tags": []}
+{"uid": "u430", "date": "2026-08-05", "speaker": "nina", "text": "I like risotto.", "gold_rows": [{"subject": "nina", "slot": "likes", "value": "risotto", "quote": "I like risotto"}], "tags": []}
+{"uid": "u431", "date": "2026-08-05", "speaker": "walter", "text": "I can't stand mushrooms.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u432", "date": "2026-08-05", "speaker": "oskar", "text": "I work at Novartis now.", "gold_rows": [{"subject": "oskar", "slot": "worksAt", "value": "Novartis", "quote": "I work at Novartis now"}], "tags": []}
+{"uid": "u433", "date": "2026-08-06", "speaker": "bob", "text": "I really don't like licorice.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u434", "date": "2026-08-06", "speaker": "paula", "text": "I started a new job at Emmi.", "gold_rows": [{"subject": "paula", "slot": "worksAt", "value": "Emmi", "quote": "I started a new job at Emmi"}], "tags": []}
+{"uid": "u435", "date": "2026-08-06", "speaker": "nina", "text": "Walter's birthday is on 2 November.", "gold_rows": [{"subject": "walter", "slot": "birthday", "value": "2026-11-02", "quote": "birthday is on 2 November"}], "tags": []}
+{"uid": "u436", "date": "2026-08-07", "speaker": "fatima", "text": "My sibling Tomas is visiting from Kyoto next week.", "gold_rows": [], "tags": []}
+{"uid": "u437", "date": "2026-08-07", "speaker": "george", "text": "We just moved to Aarau.", "gold_rows": [{"subject": "george", "slot": "livesIn", "value": "aarau", "quote": "We just moved to Aarau"}], "tags": []}
+{"uid": "u438", "date": "2026-08-07", "speaker": "emil", "text": "I relocated to Biel this month.", "gold_rows": [{"subject": "emil", "slot": "livesIn", "value": "biel", "quote": "I relocated to Biel this month"}], "tags": []}
+{"uid": "u439", "date": "2026-08-07", "speaker": "vera", "text": "Risotto is still my favourite.", "gold_rows": [{"subject": "vera", "slot": "likes", "value": "risotto", "quote": "Risotto is still my favourite"}], "tags": []}
+{"uid": "u440", "date": "2026-08-08", "speaker": "walter", "text": "Back from lunch.", "gold_rows": [], "tags": []}
+{"uid": "u441", "date": "2026-08-08", "speaker": "oskar", "text": "I love birdwatching.", "gold_rows": [{"subject": "oskar", "slot": "likes", "value": "birdwatching", "quote": "I love birdwatching"}], "tags": []}
+{"uid": "u442", "date": "2026-08-08", "speaker": "emil", "text": "I work at Nestle now.", "gold_rows": [{"subject": "emil", "slot": "worksAt", "value": "Nestle", "quote": "I work at Nestle now"}], "tags": []}
+{"uid": "u443", "date": "2026-08-09", "speaker": "carol", "text": "New address: I live in Olten now.", "gold_rows": [{"subject": "carol", "slot": "livesIn", "value": "olten", "quote": "I live in Olten now"}], "tags": []}
+{"uid": "u444", "date": "2026-08-10", "speaker": "george", "text": "Update on how to book a meeting room: first ask the front desk, then pick a free slot, then confirm by email.", "gold_rows": [{"kind": "step", "procedure": "book a meeting room", "position": 1, "text": "ask the front desk", "quote": "ask the front desk"}, {"kind": "step", "procedure": "book a meeting room", "position": 2, "text": "pick a free slot", "quote": "pick a free slot"}, {"kind": "step", "procedure": "book a meeting room", "position": 3, "text": "confirm by email", "quote": "confirm by email"}], "tags": []}
+{"uid": "u445", "date": "2026-08-12", "speaker": "bob", "text": "What a rainy day.", "gold_rows": [], "tags": []}
+{"uid": "u446", "date": "2026-08-12", "speaker": "tara", "text": "Maybe one day I'll live in Zug.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u447", "date": "2026-08-14", "speaker": "rosa", "text": "I moved to Bern last week.", "gold_rows": [{"subject": "rosa", "slot": "livesIn", "value": "bern", "quote": "I moved to Bern last week"}], "tags": []}
+{"uid": "u448", "date": "2026-08-14", "speaker": "fatima", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u449", "date": "2026-08-15", "speaker": "samuel", "text": "I heard Paula moved to Vevey.", "gold_rows": [{"subject": "paula", "slot": "livesIn", "value": "vevey", "quote": "I heard Paula moved to Vevey"}], "tags": []}
+{"uid": "u450", "date": "2026-08-17", "speaker": "paula", "text": "Maybe one day I'll live in Aarau.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u451", "date": "2026-08-18", "speaker": "hanna", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u452", "date": "2026-08-19", "speaker": "rosa", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u453", "date": "2026-08-19", "speaker": "lena", "text": "We just moved to Lugano.", "gold_rows": [{"subject": "lena", "slot": "livesIn", "value": "lugano", "quote": "We just moved to Lugano"}], "tags": []}
+{"uid": "u454", "date": "2026-08-19", "speaker": "ivan", "text": "I started a new job at Emmi.", "gold_rows": [{"subject": "ivan", "slot": "worksAt", "value": "Emmi", "quote": "I started a new job at Emmi"}], "tags": []}
+{"uid": "u455", "date": "2026-08-20", "speaker": "oskar", "text": "I'm planning a trip to Kyoto in August with Marco.", "gold_rows": [], "tags": []}
+{"uid": "u456", "date": "2026-08-20", "speaker": "hanna", "text": "I like birdwatching.", "gold_rows": [{"subject": "hanna", "slot": "likes", "value": "birdwatching", "quote": "I like birdwatching"}], "tags": []}
+{"uid": "u457", "date": "2026-08-20", "speaker": "emil", "text": "Opera is still my favourite.", "gold_rows": [{"subject": "emil", "slot": "likes", "value": "opera", "quote": "Opera is still my favourite"}], "tags": []}
+{"uid": "u458", "date": "2026-08-21", "speaker": "fatima", "text": "New address: I live in Locarno now.", "gold_rows": [{"subject": "fatima", "slot": "livesIn", "value": "locarno", "quote": "I live in Locarno now"}], "tags": []}
+{"uid": "u459", "date": "2026-08-21", "speaker": "quentin", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u460", "date": "2026-08-21", "speaker": "tara", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u461", "date": "2026-08-22", "speaker": "lena", "text": "I really don't like mushrooms.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u462", "date": "2026-08-23", "speaker": "rosa", "text": "Ivan lives in Lugano now.", "gold_rows": [{"subject": "ivan", "slot": "livesIn", "value": "lugano", "quote": "Ivan lives in Lugano now"}], "tags": []}
+{"uid": "u463", "date": "2026-08-24", "speaker": "tara", "text": "Can you remind me later?", "gold_rows": [], "tags": []}
+{"uid": "u464", "date": "2026-08-24", "speaker": "samuel", "text": "Bob lives in Chur now.", "gold_rows": [{"subject": "bob", "slot": "livesIn", "value": "chur", "quote": "Bob lives in Chur now"}], "tags": []}
+{"uid": "u465", "date": "2026-08-25", "speaker": "paula", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u466", "date": "2026-08-25", "speaker": "samuel", "text": "Board games is still my favourite.", "gold_rows": [{"subject": "samuel", "slot": "likes", "value": "board games", "quote": "Board games is still my favourite"}], "tags": []}
+{"uid": "u467", "date": "2026-08-27", "speaker": "carol", "text": "What a rainy day.", "gold_rows": [], "tags": []}
+{"uid": "u468", "date": "2026-08-28", "speaker": "vera", "text": "Good morning!", "gold_rows": [], "tags": []}
+{"uid": "u469", "date": "2026-08-28", "speaker": "paula", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u470", "date": "2026-08-28", "speaker": "marco", "text": "New address: I live in Thun now.", "gold_rows": [{"subject": "marco", "slot": "livesIn", "value": "thun", "quote": "I live in Thun now"}], "tags": []}
+{"uid": "u471", "date": "2026-08-28", "speaker": "quentin", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u472", "date": "2026-08-29", "speaker": "tara", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u473", "date": "2026-08-30", "speaker": "xenia", "text": "I really enjoy fondue.", "gold_rows": [{"subject": "xenia", "slot": "likes", "value": "fondue", "quote": "I really enjoy fondue"}], "tags": []}
+{"uid": "u474", "date": "2026-08-30", "speaker": "nina", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u475", "date": "2026-08-30", "speaker": "ivan", "text": "I started a new job at Lindt.", "gold_rows": [{"subject": "ivan", "slot": "worksAt", "value": "Lindt", "quote": "I started a new job at Lindt"}], "tags": []}
+{"uid": "u476", "date": "2026-08-31", "speaker": "alice", "text": "I relocated to Biel this month.", "gold_rows": [{"subject": "alice", "slot": "livesIn", "value": "biel", "quote": "I relocated to Biel this month"}], "tags": []}
+{"uid": "u477", "date": "2026-08-31", "speaker": "lena", "text": "What a rainy day.", "gold_rows": [], "tags": []}
+{"uid": "u478", "date": "2026-09-01", "speaker": "rosa", "text": "I love photography.", "gold_rows": [{"subject": "rosa", "slot": "likes", "value": "photography", "quote": "I love photography"}], "tags": []}
+{"uid": "u479", "date": "2026-09-01", "speaker": "emil", "text": "I heard Carol moved to Olten.", "gold_rows": [{"subject": "carol", "slot": "livesIn", "value": "olten", "quote": "I heard Carol moved to Olten"}], "tags": []}
+{"uid": "u480", "date": "2026-09-01", "speaker": "marco", "text": "My sibling Marta is visiting from Marrakesh next week.", "gold_rows": [], "tags": []}
+{"uid": "u481", "date": "2026-09-02", "speaker": "lena", "text": "What a rainy day.", "gold_rows": [], "tags": []}
+{"uid": "u482", "date": "2026-09-03", "speaker": "oskar", "text": "I might move to Sion next year.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u483", "date": "2026-09-03", "speaker": "lena", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u484", "date": "2026-09-03", "speaker": "ueli", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u485", "date": "2026-09-04", "speaker": "julia", "text": "I started a new job at Emmi.", "gold_rows": [{"subject": "julia", "slot": "worksAt", "value": "Emmi", "quote": "I started a new job at Emmi"}], "tags": []}
+{"uid": "u486", "date": "2026-09-04", "speaker": "julia", "text": "My sibling Basil is visiting from Reykjavik next week.", "gold_rows": [], "tags": []}
+{"uid": "u487", "date": "2026-09-05", "speaker": "ueli", "text": "Back from lunch.", "gold_rows": [], "tags": []}
+{"uid": "u488", "date": "2026-09-05", "speaker": "hanna", "text": "New address: I live in Winterthur now.", "gold_rows": [{"subject": "hanna", "slot": "livesIn", "value": "winterthur", "quote": "I live in Winterthur now"}], "tags": []}
+{"uid": "u489", "date": "2026-09-06", "speaker": "bob", "text": "What a rainy day.", "gold_rows": [], "tags": []}
+{"uid": "u490", "date": "2026-09-06", "speaker": "bob", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u491", "date": "2026-09-06", "speaker": "nina", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u492", "date": "2026-09-07", "speaker": "marco", "text": "Ivan works at Lindt.", "gold_rows": [{"subject": "ivan", "slot": "worksAt", "value": "Lindt", "quote": "Ivan works at Lindt"}], "tags": []}
+{"uid": "u493", "date": "2026-09-07", "speaker": "xenia", "text": "New address: I live in Locarno now.", "gold_rows": [{"subject": "xenia", "slot": "livesIn", "value": "locarno", "quote": "I live in Locarno now"}], "tags": []}
+{"uid": "u494", "date": "2026-09-07", "speaker": "ivan", "text": "What a rainy day.", "gold_rows": [], "tags": []}
+{"uid": "u495", "date": "2026-09-07", "speaker": "marco", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u496", "date": "2026-09-08", "speaker": "xenia", "text": "Can you remind me later?", "gold_rows": [], "tags": []}
+{"uid": "u497", "date": "2026-09-08", "speaker": "xenia", "text": "Back from lunch.", "gold_rows": [], "tags": []}
+{"uid": "u498", "date": "2026-09-08", "speaker": "fatima", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u499", "date": "2026-09-08", "speaker": "rosa", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u500", "date": "2026-09-09", "speaker": "julia", "text": "I just joined Helvetia.", "gold_rows": [{"subject": "julia", "slot": "worksAt", "value": "Helvetia", "quote": "I just joined Helvetia"}], "tags": []}
+{"uid": "u501", "date": "2026-09-09", "speaker": "fatima", "text": "We just moved to Winterthur.", "gold_rows": [{"subject": "fatima", "slot": "livesIn", "value": "winterthur", "quote": "We just moved to Winterthur"}], "tags": []}
+{"uid": "u502", "date": "2026-09-10", "speaker": "paula", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u503", "date": "2026-09-10", "speaker": "carol", "text": "I really enjoy baking.", "gold_rows": [{"subject": "carol", "slot": "likes", "value": "baking", "quote": "I really enjoy baking"}], "tags": []}
+{"uid": "u504", "date": "2026-09-11", "speaker": "dana", "text": "I love dark chocolate.", "gold_rows": [{"subject": "dana", "slot": "likes", "value": "dark chocolate", "quote": "I love dark chocolate"}], "tags": []}
+{"uid": "u505", "date": "2026-09-11", "speaker": "karim", "text": "Lena works at Lindt.", "gold_rows": [{"subject": "lena", "slot": "worksAt", "value": "Lindt", "quote": "Lena works at Lindt"}], "tags": []}
+{"uid": "u506", "date": "2026-09-12", "speaker": "fatima", "text": "Emil works at Nestle.", "gold_rows": [{"subject": "emil", "slot": "worksAt", "value": "Nestle", "quote": "Emil works at Nestle"}], "tags": []}
+{"uid": "u507", "date": "2026-09-12", "speaker": "hanna", "text": "I might move to Solothurn next year.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u508", "date": "2026-09-12", "speaker": "fatima", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u509", "date": "2026-09-13", "speaker": "paula", "text": "I love opera.", "gold_rows": [{"subject": "paula", "slot": "likes", "value": "opera", "quote": "I love opera"}], "tags": []}
+{"uid": "u510", "date": "2026-09-14", "speaker": "tara", "text": "I like crosswords.", "gold_rows": [{"subject": "tara", "slot": "likes", "value": "crosswords", "quote": "I like crosswords"}], "tags": []}
+{"uid": "u511", "date": "2026-09-16", "speaker": "walter", "text": "Maybe one day I'll live in Lugano.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u512", "date": "2026-09-17", "speaker": "vera", "text": "I moved to Davos last week.", "gold_rows": [{"subject": "vera", "slot": "livesIn", "value": "davos", "quote": "I moved to Davos last week"}], "tags": []}
+{"uid": "u513", "date": "2026-09-18", "speaker": "bob", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u514", "date": "2026-09-19", "speaker": "nina", "text": "We just moved to Fribourg.", "gold_rows": [{"subject": "nina", "slot": "livesIn", "value": "fribourg", "quote": "We just moved to Fribourg"}], "tags": []}
+{"uid": "u515", "date": "2026-09-19", "speaker": "rosa", "text": "I like photography.", "gold_rows": [{"subject": "rosa", "slot": "likes", "value": "photography", "quote": "I like photography"}], "tags": []}
+{"uid": "u516", "date": "2026-09-20", "speaker": "carol", "text": "Back from lunch.", "gold_rows": [], "tags": []}
+{"uid": "u517", "date": "2026-09-20", "speaker": "bob", "text": "What a rainy day.", "gold_rows": [], "tags": []}
+{"uid": "u518", "date": "2026-09-20", "speaker": "samuel", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u519", "date": "2026-09-22", "speaker": "walter", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u520", "date": "2026-09-22", "speaker": "nina", "text": "I really enjoy pottery.", "gold_rows": [{"subject": "nina", "slot": "likes", "value": "pottery", "quote": "I really enjoy pottery"}], "tags": []}
+{"uid": "u521", "date": "2026-09-23", "speaker": "dana", "text": "I really don't like olives.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u522", "date": "2026-09-25", "speaker": "hanna", "text": "I moved to Aarau last week.", "gold_rows": [{"subject": "hanna", "slot": "livesIn", "value": "aarau", "quote": "I moved to Aarau last week"}], "tags": []}
+{"uid": "u523", "date": "2026-09-27", "speaker": "paula", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u524", "date": "2026-09-28", "speaker": "alice", "text": "I really enjoy gardening.", "gold_rows": [{"subject": "alice", "slot": "likes", "value": "gardening", "quote": "I really enjoy gardening"}], "tags": []}
+{"uid": "u525", "date": "2026-09-28", "speaker": "karim", "text": "Carol works at UBS.", "gold_rows": [{"subject": "carol", "slot": "worksAt", "value": "UBS", "quote": "Carol works at UBS"}], "tags": []}
+{"uid": "u526", "date": "2026-09-30", "speaker": "alice", "text": "My sibling Basil is visiting from Lima next week.", "gold_rows": [], "tags": []}
+{"uid": "u527", "date": "2026-09-30", "speaker": "nina", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u528", "date": "2026-09-30", "speaker": "julia", "text": "Good morning!", "gold_rows": [], "tags": []}
+{"uid": "u529", "date": "2026-10-01", "speaker": "marco", "text": "I like running.", "gold_rows": [{"subject": "marco", "slot": "likes", "value": "running", "quote": "I like running"}], "tags": []}
+{"uid": "u530", "date": "2026-10-01", "speaker": "carol", "text": "I'm planning a trip to Oslo in April with Samuel.", "gold_rows": [], "tags": []}
+{"uid": "u531", "date": "2026-10-02", "speaker": "nina", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u532", "date": "2026-10-02", "speaker": "dana", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u533", "date": "2026-10-02", "speaker": "fatima", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u534", "date": "2026-10-02", "speaker": "samuel", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u535", "date": "2026-10-03", "speaker": "alice", "text": "I moved to Lucerne last week.", "gold_rows": [{"subject": "alice", "slot": "livesIn", "value": "lucerne", "quote": "I moved to Lucerne last week"}], "tags": []}
+{"uid": "u536", "date": "2026-10-03", "speaker": "lena", "text": "I can't stand cilantro.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u537", "date": "2026-10-03", "speaker": "fatima", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u538", "date": "2026-10-04", "speaker": "tara", "text": "I heard Julia moved to Thun.", "gold_rows": [{"subject": "julia", "slot": "livesIn", "value": "thun", "quote": "I heard Julia moved to Thun"}], "tags": []}
+{"uid": "u539", "date": "2026-10-04", "speaker": "nina", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u540", "date": "2026-10-04", "speaker": "julia", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u541", "date": "2026-10-04", "speaker": "lena", "text": "Back from lunch.", "gold_rows": [], "tags": []}
+{"uid": "u542", "date": "2026-10-05", "speaker": "rosa", "text": "New address: I live in Rapperswil now.", "gold_rows": [{"subject": "rosa", "slot": "livesIn", "value": "rapperswil", "quote": "I live in Rapperswil now"}], "tags": []}
+{"uid": "u543", "date": "2026-10-05", "speaker": "quentin", "text": "I relocated to Aarau this month.", "gold_rows": [{"subject": "quentin", "slot": "livesIn", "value": "aarau", "quote": "I relocated to Aarau this month"}], "tags": []}
+{"uid": "u544", "date": "2026-10-05", "speaker": "lena", "text": "I might move to Frauenfeld next year.", "gold_rows": [], "tags": ["trap"]}
+{"uid": "u545", "date": "2026-10-05", "speaker": "lena", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u546", "date": "2026-10-05", "speaker": "dana", "text": "I love dark chocolate.", "gold_rows": [{"subject": "dana", "slot": "likes", "value": "dark chocolate", "quote": "I love dark chocolate"}], "tags": []}
+{"uid": "u547", "date": "2026-10-06", "speaker": "quentin", "text": "Paula lives in Vevey now.", "gold_rows": [{"subject": "paula", "slot": "livesIn", "value": "vevey", "quote": "Paula lives in Vevey now"}], "tags": []}
+{"uid": "u548", "date": "2026-10-06", "speaker": "emil", "text": "I heard Karim moved to Bellinzona.", "gold_rows": [{"subject": "karim", "slot": "livesIn", "value": "bellinzona", "quote": "I heard Karim moved to Bellinzona"}], "tags": []}
+{"uid": "u549", "date": "2026-10-06", "speaker": "rosa", "text": "Back from lunch.", "gold_rows": [], "tags": []}
+{"uid": "u550", "date": "2026-10-06", "speaker": "lena", "text": "Thanks, that was helpful.", "gold_rows": [], "tags": []}
+{"uid": "u551", "date": "2026-10-07", "speaker": "paula", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u552", "date": "2026-10-08", "speaker": "fatima", "text": "I heard Carol moved to Olten.", "gold_rows": [{"subject": "carol", "slot": "livesIn", "value": "olten", "quote": "I heard Carol moved to Olten"}], "tags": []}
+{"uid": "u553", "date": "2026-10-08", "speaker": "xenia", "text": "I like fondue.", "gold_rows": [{"subject": "xenia", "slot": "likes", "value": "fondue", "quote": "I like fondue"}], "tags": []}
+{"uid": "u554", "date": "2026-10-08", "speaker": "george", "text": "I like crosswords.", "gold_rows": [{"subject": "george", "slot": "likes", "value": "crosswords", "quote": "I like crosswords"}], "tags": []}
+{"uid": "u555", "date": "2026-10-09", "speaker": "george", "text": "I work at Emmi now.", "gold_rows": [{"subject": "george", "slot": "worksAt", "value": "Emmi", "quote": "I work at Emmi now"}], "tags": []}
+{"uid": "u556", "date": "2026-10-10", "speaker": "emil", "text": "The front door lock in my flat is broken; the landlord promised to fix it by Wednesday.", "gold_rows": [], "tags": []}
+{"uid": "u557", "date": "2026-10-10", "speaker": "karim", "text": "I heard Bob moved to Chur.", "gold_rows": [{"subject": "bob", "slot": "livesIn", "value": "chur", "quote": "I heard Bob moved to Chur"}], "tags": []}
+{"uid": "u558", "date": "2026-10-10", "speaker": "quentin", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u559", "date": "2026-10-11", "speaker": "nina", "text": "I heard Oskar moved to Locarno.", "gold_rows": [{"subject": "oskar", "slot": "livesIn", "value": "locarno", "quote": "I heard Oskar moved to Locarno"}], "tags": []}
+{"uid": "u560", "date": "2026-10-11", "speaker": "hanna", "text": "I love skiing.", "gold_rows": [{"subject": "hanna", "slot": "likes", "value": "skiing", "quote": "I love skiing"}], "tags": []}
+{"uid": "u561", "date": "2026-10-12", "speaker": "walter", "text": "My sibling Jonas is visiting from Hanoi next week.", "gold_rows": [], "tags": []}
+{"uid": "u562", "date": "2026-10-13", "speaker": "lena", "text": "I relocated to Bellinzona this month.", "gold_rows": [{"subject": "lena", "slot": "livesIn", "value": "bellinzona", "quote": "I relocated to Bellinzona this month"}], "tags": []}
+{"uid": "u563", "date": "2026-10-14", "speaker": "george", "text": "That's all for today.", "gold_rows": [], "tags": []}
+{"uid": "u564", "date": "2026-10-14", "speaker": "xenia", "text": "I like photography.", "gold_rows": [{"subject": "xenia", "slot": "likes", "value": "photography", "quote": "I like photography"}], "tags": []}
+{"uid": "u565", "date": "2026-10-14", "speaker": "george", "text": "I moved to Davos last week.", "gold_rows": [{"subject": "george", "slot": "livesIn", "value": "davos", "quote": "I moved to Davos last week"}], "tags": []}
+{"uid": "u566", "date": "2026-10-14", "speaker": "rosa", "text": "Photography is still my favourite.", "gold_rows": [{"subject": "rosa", "slot": "likes", "value": "photography", "quote": "Photography is still my favourite"}], "tags": []}
+{"uid": "u567", "date": "2026-10-14", "speaker": "carol", "text": "I love baking.", "gold_rows": [{"subject": "carol", "slot": "likes", "value": "baking", "quote": "I love baking"}], "tags": []}
+{"uid": "u568", "date": "2026-10-15", "speaker": "bob", "text": "I moved to Olten last week.", "gold_rows": [{"subject": "bob", "slot": "livesIn", "value": "olten", "quote": "I moved to Olten last week"}], "tags": []}
+{"uid": "u569", "date": "2026-10-15", "speaker": "nina", "text": "Can you remind me later?", "gold_rows": [], "tags": []}
+{"uid": "u570", "date": "2026-10-16", "speaker": "ueli", "text": "Back from lunch.", "gold_rows": [], "tags": []}
+{"uid": "u571", "date": "2026-10-17", "speaker": "samuel", "text": "I love board games.", "gold_rows": [{"subject": "samuel", "slot": "likes", "value": "board games", "quote": "I love board games"}], "tags": []}
+{"uid": "u572", "date": "2026-10-18", "speaker": "paula", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u573", "date": "2026-10-18", "speaker": "dana", "text": "Jazz is still my favourite.", "gold_rows": [{"subject": "dana", "slot": "likes", "value": "jazz", "quote": "Jazz is still my favourite"}], "tags": []}
+{"uid": "u574", "date": "2026-10-19", "speaker": "paula", "text": "Back from lunch.", "gold_rows": [], "tags": []}
+{"uid": "u575", "date": "2026-10-19", "speaker": "marco", "text": "Jazz is still my favourite.", "gold_rows": [{"subject": "marco", "slot": "likes", "value": "jazz", "quote": "Jazz is still my favourite"}], "tags": []}
+{"uid": "u576", "date": "2026-10-19", "speaker": "paula", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u577", "date": "2026-10-19", "speaker": "emil", "text": "Ok, noted.", "gold_rows": [], "tags": []}
+{"uid": "u578", "date": "2026-10-20", "speaker": "dana", "text": "I started a new job at Victorinox.", "gold_rows": [{"subject": "dana", "slot": "worksAt", "value": "Victorinox", "quote": "I started a new job at Victorinox"}], "tags": []}
+{"uid": "u579", "date": "2026-10-21", "speaker": "lena", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u580", "date": "2026-10-22", "speaker": "quentin", "text": "Busy week ahead.", "gold_rows": [], "tags": []}
+{"uid": "u581", "date": "2026-10-25", "speaker": "hanna", "text": "Alice's birthday is on 12 December.", "gold_rows": [{"subject": "alice", "slot": "birthday", "value": "2026-12-12", "quote": "birthday is on 12 December"}], "tags": []}
+{"uid": "u582", "date": "2026-10-25", "speaker": "oskar", "text": "Pottery is still my favourite.", "gold_rows": [{"subject": "oskar", "slot": "likes", "value": "pottery", "quote": "Pottery is still my favourite"}], "tags": []}
+{"uid": "u583", "date": "2026-10-26", "speaker": "ueli", "text": "We just moved to Sion.", "gold_rows": [{"subject": "ueli", "slot": "livesIn", "value": "sion", "quote": "We just moved to Sion"}], "tags": []}
+{"uid": "u584", "date": "2026-10-26", "speaker": "vera", "text": "I heard Ueli moved to Chur.", "gold_rows": [{"subject": "ueli", "slot": "livesIn", "value": "chur", "quote": "I heard Ueli moved to Chur"}], "tags": ["conflict"]}
+{"uid": "u585", "date": "2026-10-26", "speaker": "ueli", "text": "I like birdwatching.", "gold_rows": [{"subject": "ueli", "slot": "likes", "value": "birdwatching", "quote": "I like birdwatching"}], "tags": []}
+{"uid": "u586", "date": "2026-10-27", "speaker": "emil", "text": "New address: I live in Olten now.", "gold_rows": [{"subject": "emil", "slot": "livesIn", "value": "olten", "quote": "I live in Olten now"}], "tags": []}
+{"uid": "u587", "date": "2026-10-27", "speaker": "lena", "text": "Emil lives in Lugano now.", "gold_rows": [{"subject": "emil", "slot": "livesIn", "value": "lugano", "quote": "Emil lives in Lugano now"}], "tags": ["conflict"]}
+{"uid": "u588", "date": "2026-10-28", "speaker": "nina", "text": "New address: I live in Zürich now.", "gold_rows": [{"subject": "nina", "slot": "livesIn", "value": "zurich", "quote": "I live in Zürich now"}], "tags": []}
+{"uid": "u589", "date": "2026-10-28", "speaker": "george", "text": "I heard Nina moved to Sion.", "gold_rows": [{"subject": "nina", "slot": "livesIn", "value": "sion", "quote": "I heard Nina moved to Sion"}], "tags": ["conflict"]}
+{"uid": "u590", "date": "2026-10-28", "speaker": "paula", "text": "Samuel's birthday is on 28 December.", "gold_rows": [{"subject": "samuel", "slot": "birthday", "value": "2026-12-28", "quote": "birthday is on 28 December"}], "tags": []}
+{"uid": "u591", "date": "2026-10-28", "speaker": "carol", "text": "I really enjoy baking.", "gold_rows": [{"subject": "carol", "slot": "likes", "value": "baking", "quote": "I really enjoy baking"}], "tags": []}
+{"uid": "u592", "date": "2026-10-28", "speaker": "nina", "text": "I really enjoy birdwatching.", "gold_rows": [{"subject": "nina", "slot": "likes", "value": "birdwatching", "quote": "I really enjoy birdwatching"}], "tags": []}
+{"uid": "u593", "date": "2026-10-30", "speaker": "oskar", "text": "We just moved to Olten.", "gold_rows": [{"subject": "oskar", "slot": "livesIn", "value": "olten", "quote": "We just moved to Olten"}], "tags": []}
+{"uid": "u594", "date": "2026-10-30", "speaker": "hanna", "text": "I heard Oskar moved to Vevey.", "gold_rows": [{"subject": "oskar", "slot": "livesIn", "value": "vevey", "quote": "I heard Oskar moved to Vevey"}], "tags": ["conflict"]}
+{"uid": "u595", "date": "2026-10-30", "speaker": "paula", "text": "Fatima's birthday is on 10 December.", "gold_rows": [{"subject": "fatima", "slot": "birthday", "value": "2026-12-10", "quote": "birthday is on 10 December"}], "tags": []}
+{"uid": "u596", "date": "2026-11-01", "speaker": "julia", "text": "Lena's birthday is on 19 December.", "gold_rows": [{"subject": "lena", "slot": "birthday", "value": "2026-12-19", "quote": "birthday is on 19 December"}], "tags": []}
+{"uid": "u597", "date": "2026-11-03", "speaker": "carol", "text": "I relocated to Chur this month.", "gold_rows": [{"subject": "carol", "slot": "livesIn", "value": "chur", "quote": "I relocated to Chur this month"}], "tags": []}
+{"uid": "u598", "date": "2026-11-03", "speaker": "paula", "text": "Carol lives in Thun now.", "gold_rows": [{"subject": "carol", "slot": "livesIn", "value": "thun", "quote": "Carol lives in Thun now"}], "tags": ["conflict"]}
+{"uid": "u599", "date": "2026-11-04", "speaker": "tara", "text": "I heard Xenia moved to Chur.", "gold_rows": [{"subject": "xenia", "slot": "livesIn", "value": "chur", "quote": "I heard Xenia moved to Chur"}], "tags": ["rumour"]}
+{"uid": "u600", "date": "2026-11-04", "speaker": "emil", "text": "I love sailing.", "gold_rows": [{"subject": "emil", "slot": "likes", "value": "sailing", "quote": "I love sailing"}], "tags": []}
+{"uid": "u601", "date": "2026-11-08", "speaker": "george", "text": "Walter lives in Frauenfeld now.", "gold_rows": [{"subject": "walter", "slot": "livesIn", "value": "frauenfeld", "quote": "Walter lives in Frauenfeld now"}], "tags": ["rumour"]}
+{"uid": "u602", "date": "2026-11-09", "speaker": "lena", "text": "Karim lives in Sion now.", "gold_rows": [{"subject": "karim", "slot": "livesIn", "value": "sion", "quote": "Karim lives in Sion now"}], "tags": ["rumour"]}
+{"uid": "u603", "date": "2026-11-12", "speaker": "alice", "text": "Hanna's birthday is on 28 December.", "gold_rows": [{"subject": "hanna", "slot": "birthday", "value": "2026-12-28", "quote": "birthday is on 28 December"}], "tags": []}
+{"uid": "u604", "date": "2026-11-13", "speaker": "carol", "text": "I heard Tara moved to Solothurn.", "gold_rows": [{"subject": "tara", "slot": "livesIn", "value": "solothurn", "quote": "I heard Tara moved to Solothurn"}], "tags": ["rumour"]}
+{"uid": "u605", "date": "2026-11-13", "speaker": "carol", "text": "George lives in Fribourg now.", "gold_rows": [{"subject": "george", "slot": "livesIn", "value": "fribourg", "quote": "George lives in Fribourg now"}], "tags": ["rumour"]}

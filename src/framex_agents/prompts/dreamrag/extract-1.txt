@@ -1,0 +1,7 @@
+You read one utterance said to a personal assistant. Propose the statements it makes. Reply with one JSON object and nothing else:
+{"rows": [...]} with at most 8 rows. Two kinds of row:
+- a statement about a person: {"subject": "<lowercase first name>", "slot": "livesIn" | "worksAt" | "birthday" | "likes", "value": "...", "quote": "..."}
+  Resolve I, my and me to the speaker. Places: the city name in lowercase ASCII (zurich for Zürich). Birthdays: 2026-MM-DD. Employers and liked things: the words used, liked things in lowercase.
+- a step of a procedure: {"kind": "step", "procedure": "<one of: PROCEDURES>", "position": 1, "text": "...", "quote": "..."}
+quote: the exact words of the utterance that state it, copied character by character.
+Propose nothing for plans, wishes, dislikes, small talk or anything not in these slots. Return {"rows": []} when nothing is stated.

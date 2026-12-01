@@ -1,0 +1,8 @@
+{
+  "cancel_reservation": {
+    "cancel_reason": {
+      "question": "Why does the customer want to cancel the reservation?",
+      "options": ["change_of_plan", "airline_cancelled", "health", "weather", "other"]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "version": "framex-agents-command-1",
+  "name": "docx",
+  "description": "Convert a Markdown file to a Word document (DOCX) with pandoc.",
+  "program": "/opt/homebrew/bin/pandoc",
+  "argv": [
+    "{input}",
+    "-o",
+    "{output}"
+  ],
+  "arguments": {
+    "input": {
+      "kind": "path",
+      "suffix": [
+        ".md"
+      ],
+      "exists": true
+    },
+    "output": {
+      "kind": "path",
+      "suffix": [
+        ".docx"
+      ],
+      "exists": false
+    }
+  },
+  "runs_workspace_code": false,
+  "timeout_seconds": 60,
+  "output_bytes": 65536
+}

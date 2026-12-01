@@ -1,0 +1,4835 @@
+{
+ "schema": "dreamrag-run-1",
+ "started": "2026-12-01T11:27:59Z",
+ "dataset": {
+  "size": "L",
+  "seed": 33,
+  "today": "2026-11-16",
+  "utterances": 6005,
+  "people": 115,
+  "questions": 50,
+  "hash": "aaf24e3f9e6f3c10",
+  "types": {
+   "conflict": 5,
+   "count": 5,
+   "current": 5,
+   "free": 5,
+   "gift": 5,
+   "list": 5,
+   "never": 5,
+   "previous": 5,
+   "procedure": 5,
+   "rumour": 5
+  }
+ },
+ "config": {
+  "strategy": "similarity",
+  "model": "openai/gpt-6-luna",
+  "interpret": "model",
+  "fallback": "strict",
+  "embedder": "hash",
+  "forgetting": null,
+  "extraction": "gold",
+  "noise": 0.15,
+  "max_matches": 50000000,
+  "mode": "replay",
+  "last_k": 20,
+  "pick": 8,
+  "candidates": 20,
+  "memory": "dreamrag.fx",
+  "rules": [],
+  "route": "dreamrag-route.fx",
+  "dream": null
+ },
+ "extractor": null,
+ "engine": {
+  "binary_hash": "a52484c3f80220b8",
+  "path": ".venv/bin/framex"
+ },
+ "prompts": {
+  "answer": "f79eb6c50cbe1b2e",
+  "interpret": "3fef602190abedc2",
+  "summarize": "11b68c5bd859580c",
+  "extract": "f0e5ac6543d60110",
+  "dream": "0065632f5f427ba6",
+  "select": "074ccbfc5340bd04"
+ },
+ "rules": {
+  "dreamrag.fx": "92bf8d70c87db59a",
+  "dataset-profile.fx": "82a66945b130140c",
+  "dreamrag-route.fx": "6dba47e24c6bedcd"
+ },
+ "build": {
+  "model_calls": [],
+  "framex": {},
+  "retrieval": {
+   "embedder": "hash",
+   "index_ms": 201.3,
+   "embedding_usage": {
+    "prompt_tokens": 0,
+    "cost": 0.0,
+    "live_calls": 0
+   }
+  }
+ },
+ "questions": [
+  {
+   "question": "Where does Alice live?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Alice lives in Thun.",
+   "values": [
+    "Thun"
+   ],
+   "cites": [
+    "u2832"
+   ],
+   "sources": [],
+   "shown": [
+    "u17",
+    "u341",
+    "u922",
+    "u1701",
+    "u2103",
+    "u2549",
+    "u2832",
+    "u3329"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "09e572e5441c083180b6f4af",
+     "mode": "replay",
+     "input_tokens": 407,
+     "output_tokens": 34,
+     "cost_usd": 5.77e-05,
+     "provider_cost_usd": 5.77e-05,
+     "latency_ms": 1563.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:58Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 4.75,
+   "retrieval_ms": 68.84,
+   "context_tokens": 98,
+   "interpretation": null,
+   "qid": "q1",
+   "type": "current",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u2832",
+     "score": 0.5859
+    },
+    {
+     "uid": "u922",
+     "score": 0.3997
+    },
+    {
+     "uid": "u3329",
+     "score": 0.3736
+    },
+    {
+     "uid": "u17",
+     "score": 0.3631
+    },
+    {
+     "uid": "u2103",
+     "score": 0.3807
+    },
+    {
+     "uid": "u2549",
+     "score": 0.4139
+    },
+    {
+     "uid": "u1701",
+     "score": 0.3721
+    },
+    {
+     "uid": "u341",
+     "score": 0.3898
+    }
+   ],
+   "wall_ms": 87.9,
+   "grade": "wrong",
+   "grade_note": "gave ['thun']",
+   "gold": {
+    "value": "baden"
+   }
+  },
+  {
+   "question": "Which city does Bob live in now?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Bob lives in Vevey now.",
+   "values": [
+    "Vevey"
+   ],
+   "cites": [
+    "u574"
+   ],
+   "sources": [],
+   "shown": [
+    "u8",
+    "u17",
+    "u74",
+    "u156",
+    "u247",
+    "u253",
+    "u574",
+    "u3618"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "8f8ff4bb95bd7f2b27458e97",
+     "mode": "replay",
+     "input_tokens": 411,
+     "output_tokens": 59,
+     "cost_usd": 7.06e-05,
+     "provider_cost_usd": 7.06e-05,
+     "latency_ms": 1879.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:00Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.27,
+   "retrieval_ms": 66.12,
+   "context_tokens": 90,
+   "interpretation": null,
+   "qid": "q2",
+   "type": "current",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u17",
+     "score": 0.3631
+    },
+    {
+     "uid": "u3618",
+     "score": 0.3282
+    },
+    {
+     "uid": "u247",
+     "score": 0.3203
+    },
+    {
+     "uid": "u8",
+     "score": 0.3264
+    },
+    {
+     "uid": "u74",
+     "score": 0.3548
+    },
+    {
+     "uid": "u253",
+     "score": 0.3397
+    },
+    {
+     "uid": "u156",
+     "score": 0.347
+    },
+    {
+     "uid": "u574",
+     "score": 0.3432
+    }
+   ],
+   "wall_ms": 72.3,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "vevey"
+   }
+  },
+  {
+   "question": "Which city does Carol live in now?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Olten",
+   "values": [
+    "Olten"
+   ],
+   "cites": [
+    "u5920"
+   ],
+   "sources": [],
+   "shown": [
+    "u17",
+    "u134",
+    "u997",
+    "u1829",
+    "u2959",
+    "u3172",
+    "u5180",
+    "u5920"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "fc8e0bb788374473d9c05dcd",
+     "mode": "replay",
+     "input_tokens": 418,
+     "output_tokens": 31,
+     "cost_usd": 5.73e-05,
+     "provider_cost_usd": 5.73e-05,
+     "latency_ms": 1040.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:01Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.31,
+   "retrieval_ms": 70.33,
+   "context_tokens": 94,
+   "interpretation": null,
+   "qid": "q3",
+   "type": "current",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u5920",
+     "score": 0.4838
+    },
+    {
+     "uid": "u3172",
+     "score": 0.3195
+    },
+    {
+     "uid": "u17",
+     "score": 0.3004
+    },
+    {
+     "uid": "u997",
+     "score": 0.3148
+    },
+    {
+     "uid": "u1829",
+     "score": 0.3349
+    },
+    {
+     "uid": "u134",
+     "score": 0.3035
+    },
+    {
+     "uid": "u2959",
+     "score": 0.3091
+    },
+    {
+     "uid": "u5180",
+     "score": 0.3762
+    }
+   ],
+   "wall_ms": 76.7,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "olten"
+   }
+  },
+  {
+   "question": "Which city does Dana live in now?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Dana lives in Lucerne now.",
+   "values": [
+    "Lucerne"
+   ],
+   "cites": [
+    "u5048"
+   ],
+   "sources": [],
+   "shown": [
+    "u139",
+    "u156",
+    "u166",
+    "u446",
+    "u1833",
+    "u3465",
+    "u3548",
+    "u5048"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "e9b722a425d983812c8601f6",
+     "mode": "replay",
+     "input_tokens": 411,
+     "output_tokens": 35,
+     "cost_usd": 5.86e-05,
+     "provider_cost_usd": 5.86e-05,
+     "latency_ms": 1058.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:03Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.19,
+   "retrieval_ms": 75.27,
+   "context_tokens": 93,
+   "interpretation": null,
+   "qid": "q4",
+   "type": "current",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u166",
+     "score": 0.5547
+    },
+    {
+     "uid": "u5048",
+     "score": 0.4313
+    },
+    {
+     "uid": "u156",
+     "score": 0.2949
+    },
+    {
+     "uid": "u139",
+     "score": 0.3175
+    },
+    {
+     "uid": "u1833",
+     "score": 0.3015
+    },
+    {
+     "uid": "u3548",
+     "score": 0.2957
+    },
+    {
+     "uid": "u3465",
+     "score": 0.3143
+    },
+    {
+     "uid": "u446",
+     "score": 0.3019
+    }
+   ],
+   "wall_ms": 81.5,
+   "grade": "wrong",
+   "grade_note": "gave ['lucerne']",
+   "gold": {
+    "value": "fribourg"
+   }
+  },
+  {
+   "question": "Which city does Emil live in now?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Emil lives in Frauenfeld now.",
+   "values": [
+    "Frauenfeld"
+   ],
+   "cites": [
+    "u3578"
+   ],
+   "sources": [],
+   "shown": [
+    "u74",
+    "u588",
+    "u2003",
+    "u2410",
+    "u3084",
+    "u3578",
+    "u3633",
+    "u5401"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "93eae14e37ea520b225d4fa9",
+     "mode": "replay",
+     "input_tokens": 419,
+     "output_tokens": 37,
+     "cost_usd": 6.04e-05,
+     "provider_cost_usd": 6.04e-05,
+     "latency_ms": 1340.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:04Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.24,
+   "retrieval_ms": 65.61,
+   "context_tokens": 94,
+   "interpretation": null,
+   "qid": "q5",
+   "type": "current",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u3578",
+     "score": 0.4364
+    },
+    {
+     "uid": "u2410",
+     "score": 0.3019
+    },
+    {
+     "uid": "u3084",
+     "score": 0.3015
+    },
+    {
+     "uid": "u3633",
+     "score": 0.3015
+    },
+    {
+     "uid": "u588",
+     "score": 0.3086
+    },
+    {
+     "uid": "u5401",
+     "score": 0.3234
+    },
+    {
+     "uid": "u74",
+     "score": 0.3015
+    },
+    {
+     "uid": "u2003",
+     "score": 0.3118
+    }
+   ],
+   "wall_ms": 71.7,
+   "grade": "wrong",
+   "grade_note": "gave ['frauenfeld']",
+   "gold": {
+    "value": "zug"
+   }
+  },
+  {
+   "question": "Where does Nina live?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Nina lives in Bellinzona.",
+   "values": [
+    "Bellinzona"
+   ],
+   "cites": [
+    "u1561"
+   ],
+   "sources": [],
+   "shown": [
+    "u28",
+    "u116",
+    "u621",
+    "u901",
+    "u1533",
+    "u1561",
+    "u2694",
+    "u5589"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "3b0010fe6aa2f75467a0907c",
+     "mode": "replay",
+     "input_tokens": 415,
+     "output_tokens": 37,
+     "cost_usd": 6e-05,
+     "provider_cost_usd": 6e-05,
+     "latency_ms": 1147.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:05Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.15,
+   "retrieval_ms": 65.17,
+   "context_tokens": 101,
+   "interpretation": null,
+   "qid": "q6",
+   "type": "rumour",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u28",
+     "score": 0.5661
+    },
+    {
+     "uid": "u1561",
+     "score": 0.5345
+    },
+    {
+     "uid": "u901",
+     "score": 0.3693
+    },
+    {
+     "uid": "u116",
+     "score": 0.3693
+    },
+    {
+     "uid": "u621",
+     "score": 0.402
+    },
+    {
+     "uid": "u5589",
+     "score": 0.3651
+    },
+    {
+     "uid": "u2694",
+     "score": 0.3746
+    },
+    {
+     "uid": "u1533",
+     "score": 0.4082
+    }
+   ],
+   "wall_ms": 71.2,
+   "grade": "wrong",
+   "grade_note": "gave ['bellinzona']",
+   "gold": {
+    "value": "locarno"
+   }
+  },
+  {
+   "question": "Where does Ueli live?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Geneva",
+   "values": [
+    "Geneva"
+   ],
+   "cites": [
+    "u1650"
+   ],
+   "sources": [],
+   "shown": [
+    "u8",
+    "u28",
+    "u74",
+    "u156",
+    "u178",
+    "u1419",
+    "u1650",
+    "u3853"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "91489c2f5a067af6b45a71de",
+     "mode": "replay",
+     "input_tokens": 411,
+     "output_tokens": 31,
+     "cost_usd": 5.66e-05,
+     "provider_cost_usd": 5.66e-05,
+     "latency_ms": 1436.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:07Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.09,
+   "retrieval_ms": 64.3,
+   "context_tokens": 91,
+   "interpretation": null,
+   "qid": "q7",
+   "type": "rumour",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u1650",
+     "score": 0.562
+    },
+    {
+     "uid": "u3853",
+     "score": 0.3849
+    },
+    {
+     "uid": "u1419",
+     "score": 0.3693
+    },
+    {
+     "uid": "u28",
+     "score": 0.3397
+    },
+    {
+     "uid": "u74",
+     "score": 0.3693
+    },
+    {
+     "uid": "u8",
+     "score": 0.3397
+    },
+    {
+     "uid": "u178",
+     "score": 0.3464
+    },
+    {
+     "uid": "u156",
+     "score": 0.3612
+    }
+   ],
+   "wall_ms": 70.0,
+   "grade": "wrong",
+   "grade_note": "gave ['geneva']",
+   "gold": {
+    "value": "fribourg"
+   }
+  },
+  {
+   "question": "Where does Thea live?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Thea lives in Zug.",
+   "values": [
+    "Zug"
+   ],
+   "cites": [
+    "u4015"
+   ],
+   "sources": [],
+   "shown": [
+    "u74",
+    "u156",
+    "u365",
+    "u474",
+    "u832",
+    "u1034",
+    "u1611",
+    "u4015"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "ef71f96e24e23001488f5d1a",
+     "mode": "replay",
+     "input_tokens": 417,
+     "output_tokens": 34,
+     "cost_usd": 5.87e-05,
+     "provider_cost_usd": 5.87e-05,
+     "latency_ms": 998.7,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:08Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.17,
+   "retrieval_ms": 64.39,
+   "context_tokens": 96,
+   "interpretation": null,
+   "qid": "q8",
+   "type": "rumour",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u4015",
+     "score": 0.4364
+    },
+    {
+     "uid": "u1034",
+     "score": 0.3704
+    },
+    {
+     "uid": "u365",
+     "score": 0.3849
+    },
+    {
+     "uid": "u74",
+     "score": 0.3693
+    },
+    {
+     "uid": "u474",
+     "score": 0.3651
+    },
+    {
+     "uid": "u1611",
+     "score": 0.3693
+    },
+    {
+     "uid": "u156",
+     "score": 0.3612
+    },
+    {
+     "uid": "u832",
+     "score": 0.3746
+    }
+   ],
+   "wall_ms": 70.4,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "zug"
+   }
+  },
+  {
+   "question": "Where does Katja live?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Olten",
+   "values": [
+    "Olten"
+   ],
+   "cites": [
+    "u6003"
+   ],
+   "sources": [],
+   "shown": [
+    "u139",
+    "u1700",
+    "u2517",
+    "u2917",
+    "u3326",
+    "u3646",
+    "u5786",
+    "u6003"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "7e2cd184d7a6a60d3abec40c",
+     "mode": "replay",
+     "input_tokens": 429,
+     "output_tokens": 31,
+     "cost_usd": 5.84e-05,
+     "provider_cost_usd": 5.84e-05,
+     "latency_ms": 1293.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:09Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.15,
+   "retrieval_ms": 64.25,
+   "context_tokens": 106,
+   "interpretation": null,
+   "qid": "q9",
+   "type": "rumour",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u2917",
+     "score": 0.5701
+    },
+    {
+     "uid": "u5786",
+     "score": 0.5436
+    },
+    {
+     "uid": "u139",
+     "score": 0.427
+    },
+    {
+     "uid": "u3646",
+     "score": 0.3963
+    },
+    {
+     "uid": "u6003",
+     "score": 0.4168
+    },
+    {
+     "uid": "u2517",
+     "score": 0.4104
+    },
+    {
+     "uid": "u1700",
+     "score": 0.4104
+    },
+    {
+     "uid": "u3326",
+     "score": 0.4104
+    }
+   ],
+   "wall_ms": 70.1,
+   "grade": "wrong",
+   "grade_note": "gave ['olten']",
+   "gold": {
+    "value": "basel"
+   }
+  },
+  {
+   "question": "Where does Ella live?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Ella lives in Lucerne.",
+   "values": [
+    "Lucerne"
+   ],
+   "cites": [
+    "u3591"
+   ],
+   "sources": [],
+   "shown": [
+    "u74",
+    "u156",
+    "u505",
+    "u702",
+    "u1646",
+    "u2442",
+    "u3591",
+    "u5821"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "d5830b10cd51b53b5fb44ae5",
+     "mode": "replay",
+     "input_tokens": 415,
+     "output_tokens": 74,
+     "cost_usd": 7.85e-05,
+     "provider_cost_usd": 7.85e-05,
+     "latency_ms": 1407.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:11Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.11,
+   "retrieval_ms": 64.93,
+   "context_tokens": 98,
+   "interpretation": null,
+   "qid": "q10",
+   "type": "rumour",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u505",
+     "score": 0.5345
+    },
+    {
+     "uid": "u5821",
+     "score": 0.3629
+    },
+    {
+     "uid": "u702",
+     "score": 0.3753
+    },
+    {
+     "uid": "u1646",
+     "score": 0.3693
+    },
+    {
+     "uid": "u74",
+     "score": 0.3693
+    },
+    {
+     "uid": "u3591",
+     "score": 0.4288
+    },
+    {
+     "uid": "u156",
+     "score": 0.3612
+    },
+    {
+     "uid": "u2442",
+     "score": 0.4683
+    }
+   ],
+   "wall_ms": 70.9,
+   "grade": "wrong",
+   "grade_note": "gave ['lucerne']",
+   "gold": {
+    "value": "rapperswil"
+   }
+  },
+  {
+   "question": "Where does Vera live at the moment?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Vera lives in Basel.",
+   "values": [
+    "Basel"
+   ],
+   "cites": [
+    "u3770"
+   ],
+   "sources": [],
+   "shown": [
+    "u65",
+    "u74",
+    "u136",
+    "u1167",
+    "u2349",
+    "u3139",
+    "u3770",
+    "u4922"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "e72e2a5979db074dfcf74ca7",
+     "mode": "replay",
+     "input_tokens": 408,
+     "output_tokens": 69,
+     "cost_usd": 7.53e-05,
+     "provider_cost_usd": 7.53e-05,
+     "latency_ms": 1393.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:12Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.15,
+   "retrieval_ms": 64.44,
+   "context_tokens": 88,
+   "interpretation": null,
+   "qid": "q11",
+   "type": "conflict",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u136",
+     "score": 0.5494
+    },
+    {
+     "uid": "u2349",
+     "score": 0.3162
+    },
+    {
+     "uid": "u4922",
+     "score": 0.3012
+    },
+    {
+     "uid": "u65",
+     "score": 0.4226
+    },
+    {
+     "uid": "u74",
+     "score": 0.286
+    },
+    {
+     "uid": "u1167",
+     "score": 0.286
+    },
+    {
+     "uid": "u3770",
+     "score": 0.3322
+    },
+    {
+     "uid": "u3139",
+     "score": 0.4152
+    }
+   ],
+   "wall_ms": 70.3,
+   "grade": "wrong",
+   "grade_note": "gave ['basel']",
+   "gold": {
+    "value": "zurich"
+   }
+  },
+  {
+   "question": "Where does Helen live at the moment?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Helen lives in Lugano.",
+   "values": [
+    "Lugano"
+   ],
+   "cites": [
+    "u5994"
+   ],
+   "sources": [],
+   "shown": [
+    "u739",
+    "u1554",
+    "u2041",
+    "u2734",
+    "u3099",
+    "u3486",
+    "u4234",
+    "u5994"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "c597e8ad11cf92c7c7227fde",
+     "mode": "replay",
+     "input_tokens": 424,
+     "output_tokens": 71,
+     "cost_usd": 7.79e-05,
+     "provider_cost_usd": 7.79e-05,
+     "latency_ms": 3156.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:15Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.15,
+   "retrieval_ms": 64.83,
+   "context_tokens": 101,
+   "interpretation": null,
+   "qid": "q12",
+   "type": "conflict",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u4234",
+     "score": 0.4664
+    },
+    {
+     "uid": "u739",
+     "score": 0.3229
+    },
+    {
+     "uid": "u3099",
+     "score": 0.3527
+    },
+    {
+     "uid": "u2734",
+     "score": 0.3242
+    },
+    {
+     "uid": "u3486",
+     "score": 0.4457
+    },
+    {
+     "uid": "u5994",
+     "score": 0.3187
+    },
+    {
+     "uid": "u2041",
+     "score": 0.3368
+    },
+    {
+     "uid": "u1554",
+     "score": 0.4536
+    }
+   ],
+   "wall_ms": 70.9,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "lugano"
+   }
+  },
+  {
+   "question": "Where does Ursina live at the moment?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Ursina lives in Fribourg.",
+   "values": [
+    "Fribourg"
+   ],
+   "cites": [
+    "u5997"
+   ],
+   "sources": [],
+   "shown": [
+    "u118",
+    "u1273",
+    "u1891",
+    "u3189",
+    "u5149",
+    "u5552",
+    "u5974",
+    "u5997"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "c6804b56bdaef349d2b3b4ae",
+     "mode": "replay",
+     "input_tokens": 428,
+     "output_tokens": 67,
+     "cost_usd": 7.63e-05,
+     "provider_cost_usd": 7.63e-05,
+     "latency_ms": 1588.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:17Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.39,
+   "retrieval_ms": 76.53,
+   "context_tokens": 104,
+   "interpretation": null,
+   "qid": "q13",
+   "type": "conflict",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u5149",
+     "score": 0.5119
+    },
+    {
+     "uid": "u5997",
+     "score": 0.3861
+    },
+    {
+     "uid": "u1273",
+     "score": 0.415
+    },
+    {
+     "uid": "u5974",
+     "score": 0.4388
+    },
+    {
+     "uid": "u5552",
+     "score": 0.3769
+    },
+    {
+     "uid": "u1891",
+     "score": 0.3482
+    },
+    {
+     "uid": "u118",
+     "score": 0.4545
+    },
+    {
+     "uid": "u3189",
+     "score": 0.4523
+    }
+   ],
+   "wall_ms": 83.6,
+   "grade": "wrong",
+   "grade_note": "gave ['fribourg']",
+   "gold": {
+    "value": "bellinzona"
+   }
+  },
+  {
+   "question": "Where does Fabio live at the moment?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Fabio lives in Lucerne.",
+   "values": [
+    "Lucerne"
+   ],
+   "cites": [
+    "u1855"
+   ],
+   "sources": [],
+   "shown": [
+    "u142",
+    "u1770",
+    "u1855",
+    "u2806",
+    "u4433",
+    "u5312",
+    "u5552",
+    "u5991"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "eb4977423537ab1c3d95d1c4",
+     "mode": "replay",
+     "input_tokens": 427,
+     "output_tokens": 75,
+     "cost_usd": 8.02e-05,
+     "provider_cost_usd": 8.02e-05,
+     "latency_ms": 1450.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:19Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.23,
+   "retrieval_ms": 66.69,
+   "context_tokens": 101,
+   "interpretation": null,
+   "qid": "q14",
+   "type": "conflict",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u4433",
+     "score": 0.4485
+    },
+    {
+     "uid": "u5991",
+     "score": 0.3795
+    },
+    {
+     "uid": "u142",
+     "score": 0.4383
+    },
+    {
+     "uid": "u1855",
+     "score": 0.345
+    },
+    {
+     "uid": "u5312",
+     "score": 0.3257
+    },
+    {
+     "uid": "u1770",
+     "score": 0.3368
+    },
+    {
+     "uid": "u5552",
+     "score": 0.3472
+    },
+    {
+     "uid": "u2806",
+     "score": 0.3424
+    }
+   ],
+   "wall_ms": 72.8,
+   "grade": "wrong",
+   "grade_note": "gave ['lucerne']",
+   "gold": {
+    "value": "bellinzona"
+   }
+  },
+  {
+   "question": "Where does Jan live at the moment?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Jan lives in Lucerne.",
+   "values": [
+    "Lucerne"
+   ],
+   "cites": [
+    "u253"
+   ],
+   "sources": [],
+   "shown": [
+    "u28",
+    "u116",
+    "u136",
+    "u156",
+    "u166",
+    "u253",
+    "u2674",
+    "u5970"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "71b99d134d2078d708a42adf",
+     "mode": "replay",
+     "input_tokens": 409,
+     "output_tokens": 105,
+     "cost_usd": 9.34e-05,
+     "provider_cost_usd": 9.34e-05,
+     "latency_ms": 4140.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:23Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.12,
+   "retrieval_ms": 65.61,
+   "context_tokens": 90,
+   "interpretation": null,
+   "qid": "q15",
+   "type": "conflict",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u253",
+     "score": 0.3689
+    },
+    {
+     "uid": "u136",
+     "score": 0.3416
+    },
+    {
+     "uid": "u5970",
+     "score": 0.3246
+    },
+    {
+     "uid": "u116",
+     "score": 0.3303
+    },
+    {
+     "uid": "u166",
+     "score": 0.3038
+    },
+    {
+     "uid": "u28",
+     "score": 0.3038
+    },
+    {
+     "uid": "u2674",
+     "score": 0.3012
+    },
+    {
+     "uid": "u156",
+     "score": 0.323
+    }
+   ],
+   "wall_ms": 71.5,
+   "grade": "wrong",
+   "grade_note": "gave ['lucerne']",
+   "gold": {
+    "value": "zug"
+   }
+  },
+  {
+   "question": "What does Gregor like?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Gregor likes tennis, board games, and jazz.",
+   "values": [
+    "tennis",
+    "board games",
+    "jazz"
+   ],
+   "cites": [
+    "u3923",
+    "u1728",
+    "u4491"
+   ],
+   "sources": [],
+   "shown": [
+    "u158",
+    "u1067",
+    "u1172",
+    "u1728",
+    "u3923",
+    "u4428",
+    "u4491",
+    "u5819"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "f1df42710e2b52cace2bef5f",
+     "mode": "replay",
+     "input_tokens": 408,
+     "output_tokens": 119,
+     "cost_usd": 0.0001003,
+     "provider_cost_usd": 0.0001003,
+     "latency_ms": 2562.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:25Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.21,
+   "retrieval_ms": 65.23,
+   "context_tokens": 93,
+   "interpretation": null,
+   "qid": "q16",
+   "type": "list",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u3923",
+     "score": 0.7092
+    },
+    {
+     "uid": "u1728",
+     "score": 0.6236
+    },
+    {
+     "uid": "u1172",
+     "score": 0.4364
+    },
+    {
+     "uid": "u1067",
+     "score": 0.4252
+    },
+    {
+     "uid": "u4428",
+     "score": 0.4125
+    },
+    {
+     "uid": "u158",
+     "score": 0.4187
+    },
+    {
+     "uid": "u4491",
+     "score": 0.4226
+    },
+    {
+     "uid": "u5819",
+     "score": 0.5706
+    }
+   ],
+   "wall_ms": 71.3,
+   "grade": "wrong",
+   "grade_note": "missing ['chess', 'climbing', 'cycling', 'gardening', 'kayaking', 'opera', 'photography', 'podcasts', 'swimming'] extra []",
+   "gold": {
+    "values": [
+     "board games",
+     "chess",
+     "climbing",
+     "cycling",
+     "gardening",
+     "jazz",
+     "kayaking",
+     "opera",
+     "photography",
+     "podcasts",
+     "swimming",
+     "tennis"
+    ]
+   }
+  },
+  {
+   "question": "What does Vera like?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Vera likes tennis, climbing, and podcasts.",
+   "values": [
+    "tennis",
+    "climbing",
+    "podcasts"
+   ],
+   "cites": [
+    "u5427",
+    "u1511",
+    "u4535"
+   ],
+   "sources": [],
+   "shown": [
+    "u204",
+    "u1244",
+    "u1511",
+    "u2054",
+    "u4503",
+    "u4535",
+    "u5427",
+    "u5778"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "9326aa6585ac2a781752609b",
+     "mode": "replay",
+     "input_tokens": 397,
+     "output_tokens": 85,
+     "cost_usd": 8.22e-05,
+     "provider_cost_usd": 8.22e-05,
+     "latency_ms": 3121.9,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:29Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.17,
+   "retrieval_ms": 64.72,
+   "context_tokens": 84,
+   "interpretation": null,
+   "qid": "q17",
+   "type": "list",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u5427",
+     "score": 0.6547
+    },
+    {
+     "uid": "u5778",
+     "score": 0.541
+    },
+    {
+     "uid": "u4503",
+     "score": 0.4271
+    },
+    {
+     "uid": "u1244",
+     "score": 0.4288
+    },
+    {
+     "uid": "u2054",
+     "score": 0.4091
+    },
+    {
+     "uid": "u204",
+     "score": 0.4308
+    },
+    {
+     "uid": "u1511",
+     "score": 0.6001
+    },
+    {
+     "uid": "u4535",
+     "score": 0.6325
+    }
+   ],
+   "wall_ms": 70.6,
+   "grade": "wrong",
+   "grade_note": "missing ['board games', 'crosswords', 'dark chocolate', 'jazz', 'ramen', 'sailing', 'skiing', 'yoga'] extra []",
+   "gold": {
+    "values": [
+     "board games",
+     "climbing",
+     "crosswords",
+     "dark chocolate",
+     "jazz",
+     "podcasts",
+     "ramen",
+     "sailing",
+     "skiing",
+     "tennis",
+     "yoga"
+    ]
+   }
+  },
+  {
+   "question": "What does Karim like?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Karim likes fondue, jazz, risotto, and espresso.",
+   "values": [
+    "fondue",
+    "jazz",
+    "risotto",
+    "espresso"
+   ],
+   "cites": [
+    "u1265",
+    "u1041",
+    "u4591",
+    "u238"
+   ],
+   "sources": [],
+   "shown": [
+    "u73",
+    "u238",
+    "u1041",
+    "u1265",
+    "u2512",
+    "u4503",
+    "u4591",
+    "u5649"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "146a93efd6f2d9f3ef169a57",
+     "mode": "replay",
+     "input_tokens": 403,
+     "output_tokens": 131,
+     "cost_usd": 0.0001058,
+     "provider_cost_usd": 0.0001058,
+     "latency_ms": 2633.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:31Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.27,
+   "retrieval_ms": 63.98,
+   "context_tokens": 86,
+   "interpretation": null,
+   "qid": "q18",
+   "type": "list",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u1265",
+     "score": 0.6695
+    },
+    {
+     "uid": "u4503",
+     "score": 0.4104
+    },
+    {
+     "uid": "u1041",
+     "score": 0.3997
+    },
+    {
+     "uid": "u4591",
+     "score": 0.4193
+    },
+    {
+     "uid": "u73",
+     "score": 0.3922
+    },
+    {
+     "uid": "u2512",
+     "score": 0.4048
+    },
+    {
+     "uid": "u5649",
+     "score": 0.3678
+    },
+    {
+     "uid": "u238",
+     "score": 0.6476
+    }
+   ],
+   "wall_ms": 70.0,
+   "grade": "wrong",
+   "grade_note": "missing ['gardening', 'photography', 'ramen', 'skiing', 'sushi'] extra []",
+   "gold": {
+    "values": [
+     "espresso",
+     "fondue",
+     "gardening",
+     "jazz",
+     "photography",
+     "ramen",
+     "risotto",
+     "skiing",
+     "sushi"
+    ]
+   }
+  },
+  {
+   "question": "What does Igor like?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Igor likes risotto, ramen, and dark chocolate.",
+   "values": [
+    "risotto",
+    "ramen",
+    "dark chocolate"
+   ],
+   "cites": [
+    "u158",
+    "u4041",
+    "u382"
+   ],
+   "sources": [],
+   "shown": [
+    "u158",
+    "u382",
+    "u778",
+    "u1386",
+    "u2054",
+    "u3923",
+    "u4041",
+    "u5391"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "78b5fcde2bbb995d0a635d97",
+     "mode": "replay",
+     "input_tokens": 401,
+     "output_tokens": 117,
+     "cost_usd": 9.86e-05,
+     "provider_cost_usd": 9.86e-05,
+     "latency_ms": 2179.7,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:34Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.15,
+   "retrieval_ms": 65.71,
+   "context_tokens": 85,
+   "interpretation": null,
+   "qid": "q19",
+   "type": "list",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u158",
+     "score": 0.7035
+    },
+    {
+     "uid": "u4041",
+     "score": 0.6351
+    },
+    {
+     "uid": "u2054",
+     "score": 0.5114
+    },
+    {
+     "uid": "u3923",
+     "score": 0.4125
+    },
+    {
+     "uid": "u5391",
+     "score": 0.4216
+    },
+    {
+     "uid": "u778",
+     "score": 0.4082
+    },
+    {
+     "uid": "u1386",
+     "score": 0.4172
+    },
+    {
+     "uid": "u382",
+     "score": 0.5695
+    }
+   ],
+   "wall_ms": 71.5,
+   "grade": "wrong",
+   "grade_note": "missing ['baking', 'climbing', 'fondue', 'opera', 'podcasts', 'sushi'] extra []",
+   "gold": {
+    "values": [
+     "baking",
+     "climbing",
+     "dark chocolate",
+     "fondue",
+     "opera",
+     "podcasts",
+     "ramen",
+     "risotto",
+     "sushi"
+    ]
+   }
+  },
+  {
+   "question": "What does Lara like?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Lara likes running, dark chocolate, fondue, sushi, and crosswords.",
+   "values": [
+    "running",
+    "dark chocolate",
+    "fondue",
+    "sushi",
+    "crosswords"
+   ],
+   "cites": [
+    "u3985",
+    "u4415",
+    "u5295",
+    "u5509",
+    "u5703"
+   ],
+   "sources": [],
+   "shown": [
+    "u73",
+    "u2449",
+    "u3985",
+    "u4415",
+    "u4503",
+    "u5295",
+    "u5509",
+    "u5703"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "9b7bd7f689f19e7c225c4d20",
+     "mode": "replay",
+     "input_tokens": 401,
+     "output_tokens": 119,
+     "cost_usd": 9.96e-05,
+     "provider_cost_usd": 9.96e-05,
+     "latency_ms": 2831.7,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:37Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.18,
+   "retrieval_ms": 64.55,
+   "context_tokens": 83,
+   "interpretation": null,
+   "qid": "q20",
+   "type": "list",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u5295",
+     "score": 0.6547
+    },
+    {
+     "uid": "u3985",
+     "score": 0.6433
+    },
+    {
+     "uid": "u4503",
+     "score": 0.4746
+    },
+    {
+     "uid": "u73",
+     "score": 0.4082
+    },
+    {
+     "uid": "u5703",
+     "score": 0.4529
+    },
+    {
+     "uid": "u5509",
+     "score": 0.6019
+    },
+    {
+     "uid": "u4415",
+     "score": 0.5695
+    },
+    {
+     "uid": "u2449",
+     "score": 0.4041
+    }
+   ],
+   "wall_ms": 70.7,
+   "grade": "wrong",
+   "grade_note": "missing ['jazz', 'kayaking', 'tennis', 'yoga'] extra []",
+   "gold": {
+    "values": [
+     "crosswords",
+     "dark chocolate",
+     "fondue",
+     "jazz",
+     "kayaking",
+     "running",
+     "sushi",
+     "tennis",
+     "yoga"
+    ]
+   }
+  },
+  {
+   "question": "Does Oskar like ramen?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say whether Oskar likes ramen.",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": [
+    "u292",
+    "u443",
+    "u642",
+    "u1392",
+    "u1652",
+    "u4041",
+    "u4984",
+    "u5956"
+   ],
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "06bd60103133b5e6c19d7dc8",
+     "mode": "replay",
+     "input_tokens": 400,
+     "output_tokens": 61,
+     "cost_usd": 7.05e-05,
+     "provider_cost_usd": 7.05e-05,
+     "latency_ms": 1542.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:38Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.13,
+   "retrieval_ms": 73.11,
+   "context_tokens": 84,
+   "interpretation": null,
+   "qid": "q21",
+   "type": "never",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u443",
+     "score": 0.5252
+    },
+    {
+     "uid": "u4984",
+     "score": 0.3638
+    },
+    {
+     "uid": "u1392",
+     "score": 0.3593
+    },
+    {
+     "uid": "u642",
+     "score": 0.5085
+    },
+    {
+     "uid": "u5956",
+     "score": 0.5085
+    },
+    {
+     "uid": "u1652",
+     "score": 0.49
+    },
+    {
+     "uid": "u292",
+     "score": 0.4588
+    },
+    {
+     "uid": "u4041",
+     "score": 0.5185
+    }
+   ],
+   "wall_ms": 79.1,
+   "grade": "correct",
+   "grade_note": "unknown, as never stated",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Does Jana like climbing?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say whether Jana likes climbing.",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": [
+    "u55",
+    "u442",
+    "u1511",
+    "u2236",
+    "u2329",
+    "u2925",
+    "u4603",
+    "u4815"
+   ],
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "df6021bf60865457f14d8595",
+     "mode": "replay",
+     "input_tokens": 399,
+     "output_tokens": 57,
+     "cost_usd": 6.84e-05,
+     "provider_cost_usd": 6.84e-05,
+     "latency_ms": 1396.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:40Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.05,
+   "retrieval_ms": 64.64,
+   "context_tokens": 92,
+   "interpretation": null,
+   "qid": "q22",
+   "type": "never",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u1511",
+     "score": 0.6044
+    },
+    {
+     "uid": "u4603",
+     "score": 0.3693
+    },
+    {
+     "uid": "u4815",
+     "score": 0.5938
+    },
+    {
+     "uid": "u2236",
+     "score": 0.4264
+    },
+    {
+     "uid": "u2925",
+     "score": 0.506
+    },
+    {
+     "uid": "u2329",
+     "score": 0.4552
+    },
+    {
+     "uid": "u55",
+     "score": 0.3772
+    },
+    {
+     "uid": "u442",
+     "score": 0.5449
+    }
+   ],
+   "wall_ms": 70.4,
+   "grade": "correct",
+   "grade_note": "unknown, as never stated",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Does Jakob like tea?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say whether Jakob likes tea.",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": [
+    "u16",
+    "u442",
+    "u679",
+    "u1079",
+    "u1740",
+    "u3768",
+    "u3999",
+    "u5391"
+   ],
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "5406d0eb52abfedb2d8822b7",
+     "mode": "replay",
+     "input_tokens": 399,
+     "output_tokens": 83,
+     "cost_usd": 8.14e-05,
+     "provider_cost_usd": 8.14e-05,
+     "latency_ms": 1604.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:41Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.05,
+   "retrieval_ms": 64.05,
+   "context_tokens": 82,
+   "interpretation": null,
+   "qid": "q23",
+   "type": "never",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u1079",
+     "score": 0.6875
+    },
+    {
+     "uid": "u1740",
+     "score": 0.6566
+    },
+    {
+     "uid": "u16",
+     "score": 0.3901
+    },
+    {
+     "uid": "u679",
+     "score": 0.3901
+    },
+    {
+     "uid": "u5391",
+     "score": 0.3904
+    },
+    {
+     "uid": "u442",
+     "score": 0.3904
+    },
+    {
+     "uid": "u3999",
+     "score": 0.6566
+    },
+    {
+     "uid": "u3768",
+     "score": 0.5361
+    }
+   ],
+   "wall_ms": 69.8,
+   "grade": "correct",
+   "grade_note": "unknown, as never stated",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Does Dora like running?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say whether Dora likes running.",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": [
+    "u454",
+    "u849",
+    "u1102",
+    "u1268",
+    "u1705",
+    "u1928",
+    "u2427",
+    "u4503"
+   ],
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "ed79f01fcac197d5fb78b3a1",
+     "mode": "replay",
+     "input_tokens": 407,
+     "output_tokens": 142,
+     "cost_usd": 0.0001117,
+     "provider_cost_usd": 0.0001117,
+     "latency_ms": 2259.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:44Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.06,
+   "retrieval_ms": 63.84,
+   "context_tokens": 94,
+   "interpretation": null,
+   "qid": "q24",
+   "type": "never",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u1928",
+     "score": 0.6682
+    },
+    {
+     "uid": "u849",
+     "score": 0.4865
+    },
+    {
+     "uid": "u2427",
+     "score": 0.4052
+    },
+    {
+     "uid": "u454",
+     "score": 0.3586
+    },
+    {
+     "uid": "u1102",
+     "score": 0.3799
+    },
+    {
+     "uid": "u4503",
+     "score": 0.4305
+    },
+    {
+     "uid": "u1705",
+     "score": 0.364
+    },
+    {
+     "uid": "u1268",
+     "score": 0.4046
+    }
+   ],
+   "wall_ms": 69.6,
+   "grade": "correct",
+   "grade_note": "unknown, as never stated",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Does Carol like crosswords?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say whether Carol likes crosswords.",
+   "values": [
+    "unknown"
+   ],
+   "cites": [],
+   "sources": [],
+   "shown": [
+    "u59",
+    "u694",
+    "u1820",
+    "u3664",
+    "u3899",
+    "u4258",
+    "u5703",
+    "u5768"
+   ],
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "f255f7d1bc14bb7e50287a19",
+     "mode": "replay",
+     "input_tokens": 406,
+     "output_tokens": 174,
+     "cost_usd": 0.0001276,
+     "provider_cost_usd": 0.0001276,
+     "latency_ms": 2155.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:46Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.17,
+   "retrieval_ms": 64.39,
+   "context_tokens": 89,
+   "interpretation": null,
+   "qid": "q25",
+   "type": "never",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u5768",
+     "score": 0.7056
+    },
+    {
+     "uid": "u3664",
+     "score": 0.6085
+    },
+    {
+     "uid": "u5703",
+     "score": 0.6668
+    },
+    {
+     "uid": "u1820",
+     "score": 0.6267
+    },
+    {
+     "uid": "u3899",
+     "score": 0.6267
+    },
+    {
+     "uid": "u4258",
+     "score": 0.6186
+    },
+    {
+     "uid": "u59",
+     "score": 0.4395
+    },
+    {
+     "uid": "u694",
+     "score": 0.4828
+    }
+   ],
+   "wall_ms": 70.4,
+   "grade": "correct",
+   "grade_note": "unknown, as never stated",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Where did Alice live before moving to Baden?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say that Alice moved to Baden.",
+   "values": [],
+   "cites": [
+    "u2165",
+    "u2832"
+   ],
+   "sources": [],
+   "shown": [
+    "u116",
+    "u286",
+    "u2165",
+    "u2541",
+    "u2549",
+    "u2832",
+    "u4618",
+    "u4859"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "3108ed609cd0fecbea0ea972",
+     "mode": "replay",
+     "input_tokens": 422,
+     "output_tokens": 162,
+     "cost_usd": 0.0001232,
+     "provider_cost_usd": 0.0001232,
+     "latency_ms": 2245.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:48Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.16,
+   "retrieval_ms": 63.45,
+   "context_tokens": 103,
+   "interpretation": null,
+   "qid": "q26",
+   "type": "previous",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u286",
+     "score": 0.3889
+    },
+    {
+     "uid": "u2832",
+     "score": 0.3344
+    },
+    {
+     "uid": "u4618",
+     "score": 0.3218
+    },
+    {
+     "uid": "u2541",
+     "score": 0.2946
+    },
+    {
+     "uid": "u2165",
+     "score": 0.3214
+    },
+    {
+     "uid": "u116",
+     "score": 0.2925
+    },
+    {
+     "uid": "u4859",
+     "score": 0.3796
+    },
+    {
+     "uid": "u2549",
+     "score": 0.2925
+    }
+   ],
+   "wall_ms": 69.4,
+   "grade": "abstained",
+   "grade_note": "unknown",
+   "gold": {
+    "value": "thun"
+   }
+  },
+  {
+   "question": "Where did Bob live before moving to Vevey?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say where Bob lived before moving to Vevey.",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": [
+    "u104",
+    "u116",
+    "u487",
+    "u490",
+    "u1478",
+    "u2129",
+    "u4864",
+    "u5663"
+   ],
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "15708f86f2fa93e42aa1197a",
+     "mode": "replay",
+     "input_tokens": 434,
+     "output_tokens": 85,
+     "cost_usd": 8.59e-05,
+     "provider_cost_usd": 8.59e-05,
+     "latency_ms": 2900.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:51Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.23,
+   "retrieval_ms": 63.89,
+   "context_tokens": 107,
+   "interpretation": null,
+   "qid": "q27",
+   "type": "previous",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u116",
+     "score": 0.5839
+    },
+    {
+     "uid": "u490",
+     "score": 0.3707
+    },
+    {
+     "uid": "u2129",
+     "score": 0.3051
+    },
+    {
+     "uid": "u104",
+     "score": 0.4407
+    },
+    {
+     "uid": "u5663",
+     "score": 0.3956
+    },
+    {
+     "uid": "u4864",
+     "score": 0.3651
+    },
+    {
+     "uid": "u487",
+     "score": 0.3381
+    },
+    {
+     "uid": "u1478",
+     "score": 0.2777
+    }
+   ],
+   "wall_ms": 69.9,
+   "grade": "abstained",
+   "grade_note": "unknown",
+   "gold": {
+    "value": "olten"
+   }
+  },
+  {
+   "question": "Where did Carol live before moving to Olten?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say where Carol lived before Olten.",
+   "values": [],
+   "cites": [
+    "u5920"
+   ],
+   "sources": [],
+   "shown": [
+    "u59",
+    "u66",
+    "u116",
+    "u313",
+    "u4200",
+    "u4272",
+    "u5180",
+    "u5920"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "97615c8b2bb072608b30c3bc",
+     "mode": "replay",
+     "input_tokens": 427,
+     "output_tokens": 121,
+     "cost_usd": 0.0001032,
+     "provider_cost_usd": 0.0001032,
+     "latency_ms": 2076.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:53Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.19,
+   "retrieval_ms": 63.82,
+   "context_tokens": 100,
+   "interpretation": null,
+   "qid": "q28",
+   "type": "previous",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u5920",
+     "score": 0.5407
+    },
+    {
+     "uid": "u66",
+     "score": 0.2956
+    },
+    {
+     "uid": "u5180",
+     "score": 0.2733
+    },
+    {
+     "uid": "u4272",
+     "score": 0.3644
+    },
+    {
+     "uid": "u313",
+     "score": 0.4095
+    },
+    {
+     "uid": "u4200",
+     "score": 0.2722
+    },
+    {
+     "uid": "u116",
+     "score": 0.2843
+    },
+    {
+     "uid": "u59",
+     "score": 0.2817
+    }
+   ],
+   "wall_ms": 69.9,
+   "grade": "abstained",
+   "grade_note": "unknown",
+   "gold": {
+    "value": "locarno"
+   }
+  },
+  {
+   "question": "Where did Dana live before moving to Fribourg?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Dana lived in Thun before moving to Fribourg.",
+   "values": [
+    "Thun"
+   ],
+   "cites": [
+    "u166",
+    "u5902"
+   ],
+   "sources": [],
+   "shown": [
+    "u166",
+    "u274",
+    "u589",
+    "u2026",
+    "u2672",
+    "u5702",
+    "u5902",
+    "u5997"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "c10e726a872e589dd66667e4",
+     "mode": "replay",
+     "input_tokens": 437,
+     "output_tokens": 87,
+     "cost_usd": 8.72e-05,
+     "provider_cost_usd": 8.72e-05,
+     "latency_ms": 1502.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:55Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.23,
+   "retrieval_ms": 65.95,
+   "context_tokens": 108,
+   "interpretation": null,
+   "qid": "q29",
+   "type": "previous",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u274",
+     "score": 0.4739
+    },
+    {
+     "uid": "u166",
+     "score": 0.3818
+    },
+    {
+     "uid": "u589",
+     "score": 0.3216
+    },
+    {
+     "uid": "u5702",
+     "score": 0.3947
+    },
+    {
+     "uid": "u5997",
+     "score": 0.3297
+    },
+    {
+     "uid": "u2672",
+     "score": 0.3158
+    },
+    {
+     "uid": "u2026",
+     "score": 0.4617
+    },
+    {
+     "uid": "u5902",
+     "score": 0.4206
+    }
+   ],
+   "wall_ms": 72.0,
+   "grade": "wrong",
+   "grade_note": "gave ['thun']",
+   "gold": {
+    "value": "baden"
+   }
+  },
+  {
+   "question": "Where did Emil live before moving to Zug?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Emil lived in Frauenfeld before moving to Zug.",
+   "values": [
+    "Frauenfeld"
+   ],
+   "cites": [
+    "u3578",
+    "u4588"
+   ],
+   "sources": [],
+   "shown": [
+    "u116",
+    "u1994",
+    "u2023",
+    "u2876",
+    "u3578",
+    "u4588",
+    "u4983",
+    "u5921"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "1391d0c318fdb72c81207bbd",
+     "mode": "replay",
+     "input_tokens": 423,
+     "output_tokens": 89,
+     "cost_usd": 8.68e-05,
+     "provider_cost_usd": 8.68e-05,
+     "latency_ms": 1618.9,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:57Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.39,
+   "retrieval_ms": 66.79,
+   "context_tokens": 99,
+   "interpretation": null,
+   "qid": "q30",
+   "type": "previous",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u3578",
+     "score": 0.3438
+    },
+    {
+     "uid": "u4983",
+     "score": 0.3103
+    },
+    {
+     "uid": "u2876",
+     "score": 0.2511
+    },
+    {
+     "uid": "u4588",
+     "score": 0.3167
+    },
+    {
+     "uid": "u1994",
+     "score": 0.26
+    },
+    {
+     "uid": "u2023",
+     "score": 0.2579
+    },
+    {
+     "uid": "u116",
+     "score": 0.3167
+    },
+    {
+     "uid": "u5921",
+     "score": 0.3051
+    }
+   ],
+   "wall_ms": 72.9,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "frauenfeld"
+   }
+  },
+  {
+   "question": "How many times has Hugo said they like opera?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Hugo has said they like opera 4 times.",
+   "values": [
+    "4"
+   ],
+   "cites": [
+    "u3079",
+    "u1726",
+    "u803",
+    "u267"
+   ],
+   "sources": [],
+   "shown": [
+    "u267",
+    "u282",
+    "u803",
+    "u1448",
+    "u1726",
+    "u3079",
+    "u4017",
+    "u5028"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "0e1e05815d41c9dcd182de21",
+     "mode": "replay",
+     "input_tokens": 407,
+     "output_tokens": 97,
+     "cost_usd": 8.92e-05,
+     "provider_cost_usd": 8.92e-05,
+     "latency_ms": 1444.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:47:58Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.29,
+   "retrieval_ms": 67.71,
+   "context_tokens": 89,
+   "interpretation": null,
+   "qid": "q31",
+   "type": "count",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u3079",
+     "score": 0.5932
+    },
+    {
+     "uid": "u1726",
+     "score": 0.3947
+    },
+    {
+     "uid": "u282",
+     "score": 0.4292
+    },
+    {
+     "uid": "u1448",
+     "score": 0.3985
+    },
+    {
+     "uid": "u803",
+     "score": 0.4059
+    },
+    {
+     "uid": "u4017",
+     "score": 0.385
+    },
+    {
+     "uid": "u267",
+     "score": 0.3637
+    },
+    {
+     "uid": "u5028",
+     "score": 0.3824
+    }
+   ],
+   "wall_ms": 74.0,
+   "grade": "wrong",
+   "grade_note": "gave [4]",
+   "gold": {
+    "count": 7
+   }
+  },
+  {
+   "question": "How many times has Kai said they like sushi?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Kai has said they like sushi 2 times.",
+   "values": [
+    "2"
+   ],
+   "cites": [
+    "u5311",
+    "u1940"
+   ],
+   "sources": [],
+   "shown": [
+    "u443",
+    "u700",
+    "u1175",
+    "u1263",
+    "u1940",
+    "u4119",
+    "u5080",
+    "u5311"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "7c207bc1f19d2b6890110ccf",
+     "mode": "replay",
+     "input_tokens": 401,
+     "output_tokens": 103,
+     "cost_usd": 9.16e-05,
+     "provider_cost_usd": 9.16e-05,
+     "latency_ms": 1642.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:00Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.25,
+   "retrieval_ms": 77.54,
+   "context_tokens": 85,
+   "interpretation": null,
+   "qid": "q32",
+   "type": "count",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u5311",
+     "score": 0.5196
+    },
+    {
+     "uid": "u1263",
+     "score": 0.3556
+    },
+    {
+     "uid": "u700",
+     "score": 0.2904
+    },
+    {
+     "uid": "u4119",
+     "score": 0.329
+    },
+    {
+     "uid": "u1175",
+     "score": 0.4277
+    },
+    {
+     "uid": "u443",
+     "score": 0.2909
+    },
+    {
+     "uid": "u1940",
+     "score": 0.303
+    },
+    {
+     "uid": "u5080",
+     "score": 0.3266
+    }
+   ],
+   "wall_ms": 83.8,
+   "grade": "wrong",
+   "grade_note": "gave [2]",
+   "gold": {
+    "count": 6
+   }
+  },
+  {
+   "question": "How many times has Hanna said they like photography?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Hanna has said it once.",
+   "values": [
+    "1"
+   ],
+   "cites": [
+    "u2486"
+   ],
+   "sources": [],
+   "shown": [
+    "u41",
+    "u305",
+    "u381",
+    "u549",
+    "u1242",
+    "u1342",
+    "u2486",
+    "u4416"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "809aeda40bca519c6eaade20",
+     "mode": "replay",
+     "input_tokens": 399,
+     "output_tokens": 77,
+     "cost_usd": 7.84e-05,
+     "provider_cost_usd": 7.84e-05,
+     "latency_ms": 2376.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:02Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.12,
+   "retrieval_ms": 65.74,
+   "context_tokens": 91,
+   "interpretation": null,
+   "qid": "q33",
+   "type": "count",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u2486",
+     "score": 0.6647
+    },
+    {
+     "uid": "u4416",
+     "score": 0.519
+    },
+    {
+     "uid": "u1342",
+     "score": 0.504
+    },
+    {
+     "uid": "u41",
+     "score": 0.4788
+    },
+    {
+     "uid": "u1242",
+     "score": 0.4857
+    },
+    {
+     "uid": "u381",
+     "score": 0.519
+    },
+    {
+     "uid": "u305",
+     "score": 0.5369
+    },
+    {
+     "uid": "u549",
+     "score": 0.5536
+    }
+   ],
+   "wall_ms": 71.7,
+   "grade": "wrong",
+   "grade_note": "gave [1]",
+   "gold": {
+    "count": 6
+   }
+  },
+  {
+   "question": "How many times has Flora said they like hiking?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Flora has said she likes hiking 4 times.",
+   "values": [
+    "4"
+   ],
+   "cites": [
+    "u1285",
+    "u4967",
+    "u2100",
+    "u1032"
+   ],
+   "sources": [],
+   "shown": [
+    "u1032",
+    "u1263",
+    "u1285",
+    "u2100",
+    "u2841",
+    "u3532",
+    "u3937",
+    "u4967"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "cf8732b4e86ff798bcc98d79",
+     "mode": "replay",
+     "input_tokens": 405,
+     "output_tokens": 206,
+     "cost_usd": 0.0001435,
+     "provider_cost_usd": 0.0001435,
+     "latency_ms": 2553.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:05Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.25,
+   "retrieval_ms": 65.28,
+   "context_tokens": 92,
+   "interpretation": null,
+   "qid": "q34",
+   "type": "count",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u1285",
+     "score": 0.6166
+    },
+    {
+     "uid": "u3937",
+     "score": 0.3475
+    },
+    {
+     "uid": "u4967",
+     "score": 0.3704
+    },
+    {
+     "uid": "u2841",
+     "score": 0.412
+    },
+    {
+     "uid": "u2100",
+     "score": 0.4404
+    },
+    {
+     "uid": "u3532",
+     "score": 0.405
+    },
+    {
+     "uid": "u1032",
+     "score": 0.425
+    },
+    {
+     "uid": "u1263",
+     "score": 0.3523
+    }
+   ],
+   "wall_ms": 71.5,
+   "grade": "wrong",
+   "grade_note": "gave [4]",
+   "gold": {
+    "count": 6
+   }
+  },
+  {
+   "question": "How many times has Zoe said they like kayaking?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Zoe has said they like kayaking once.",
+   "values": [
+    "1"
+   ],
+   "cites": [
+    "u4697"
+   ],
+   "sources": [],
+   "shown": [
+    "u93",
+    "u945",
+    "u1052",
+    "u2383",
+    "u4119",
+    "u4697",
+    "u5080",
+    "u5190"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "710cec1158cbdbec521d366b",
+     "mode": "replay",
+     "input_tokens": 403,
+     "output_tokens": 80,
+     "cost_usd": 8.03e-05,
+     "provider_cost_usd": 8.03e-05,
+     "latency_ms": 1404.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:07Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.18,
+   "retrieval_ms": 66.23,
+   "context_tokens": 88,
+   "interpretation": null,
+   "qid": "q35",
+   "type": "count",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u4697",
+     "score": 0.5667
+    },
+    {
+     "uid": "u5190",
+     "score": 0.3404
+    },
+    {
+     "uid": "u1052",
+     "score": 0.3269
+    },
+    {
+     "uid": "u4119",
+     "score": 0.4095
+    },
+    {
+     "uid": "u945",
+     "score": 0.4714
+    },
+    {
+     "uid": "u2383",
+     "score": 0.315
+    },
+    {
+     "uid": "u93",
+     "score": 0.3123
+    },
+    {
+     "uid": "u5080",
+     "score": 0.3127
+    }
+   ],
+   "wall_ms": 72.2,
+   "grade": "wrong",
+   "grade_note": "gave [1]",
+   "gold": {
+    "count": 5
+   }
+  },
+  {
+   "question": "What is broken in Yusuf's flat?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say what is broken in Yusuf's flat.",
+   "values": [],
+   "cites": [
+    "u2384"
+   ],
+   "sources": [],
+   "shown": [
+    "u332",
+    "u450",
+    "u537",
+    "u658",
+    "u1276",
+    "u1468",
+    "u1872",
+    "u2384"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "b5f937e1a4fc2d8199522828",
+     "mode": "replay",
+     "input_tokens": 499,
+     "output_tokens": 164,
+     "cost_usd": 0.0001319,
+     "provider_cost_usd": 0.0001319,
+     "latency_ms": 2406.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:09Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.09,
+   "retrieval_ms": 63.9,
+   "context_tokens": 203,
+   "interpretation": null,
+   "qid": "q36",
+   "type": "free",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u658",
+     "score": 0.4393
+    },
+    {
+     "uid": "u1872",
+     "score": 0.4203
+    },
+    {
+     "uid": "u450",
+     "score": 0.3687
+    },
+    {
+     "uid": "u1276",
+     "score": 0.3821
+    },
+    {
+     "uid": "u537",
+     "score": 0.3707
+    },
+    {
+     "uid": "u1468",
+     "score": 0.3852
+    },
+    {
+     "uid": "u332",
+     "score": 0.3636
+    },
+    {
+     "uid": "u2384",
+     "score": 0.3721
+    }
+   ],
+   "wall_ms": 69.6,
+   "grade": "abstained",
+   "grade_note": "unknown",
+   "gold": {
+    "keyterms": [
+     "heating"
+    ],
+    "source": "u3066"
+   }
+  },
+  {
+   "question": "Who is visiting Leo?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory doesn't say who is visiting Leo.",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": [
+    "u344",
+    "u456",
+    "u848",
+    "u1046",
+    "u1133",
+    "u1142",
+    "u1162",
+    "u1952"
+   ],
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "71af09966835a8c9f1d79cc6",
+     "mode": "replay",
+     "input_tokens": 449,
+     "output_tokens": 70,
+     "cost_usd": 7.99e-05,
+     "provider_cost_usd": 7.99e-05,
+     "latency_ms": 1575.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:11Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.12,
+   "retrieval_ms": 63.69,
+   "context_tokens": 156,
+   "interpretation": null,
+   "qid": "q37",
+   "type": "free",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u456",
+     "score": 0.5166
+    },
+    {
+     "uid": "u344",
+     "score": 0.4939
+    },
+    {
+     "uid": "u1952",
+     "score": 0.4804
+    },
+    {
+     "uid": "u1142",
+     "score": 0.4904
+    },
+    {
+     "uid": "u1162",
+     "score": 0.4939
+    },
+    {
+     "uid": "u848",
+     "score": 0.4992
+    },
+    {
+     "uid": "u1133",
+     "score": 0.4788
+    },
+    {
+     "uid": "u1046",
+     "score": 0.4697
+    }
+   ],
+   "wall_ms": 69.5,
+   "grade": "abstained",
+   "grade_note": "unknown",
+   "gold": {
+    "keyterms": [
+     "Leila"
+    ],
+    "source": "u3518"
+   }
+  },
+  {
+   "question": "Which trip is Ella planning?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Ella is planning a trip to Lisbon in January with Kim.",
+   "values": [
+    "Lisbon",
+    "January",
+    "Kim"
+   ],
+   "cites": [
+    "u4554"
+   ],
+   "sources": [],
+   "shown": [
+    "u359",
+    "u523",
+    "u630",
+    "u958",
+    "u2407",
+    "u4011",
+    "u4554",
+    "u5297"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "2e393acf503a7a24e34337a5",
+     "mode": "replay",
+     "input_tokens": 454,
+     "output_tokens": 44,
+     "cost_usd": 6.74e-05,
+     "provider_cost_usd": 6.74e-05,
+     "latency_ms": 1235.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:12Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.08,
+   "retrieval_ms": 63.85,
+   "context_tokens": 150,
+   "interpretation": null,
+   "qid": "q38",
+   "type": "free",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u4554",
+     "score": 0.6674
+    },
+    {
+     "uid": "u630",
+     "score": 0.5222
+    },
+    {
+     "uid": "u958",
+     "score": 0.5085
+    },
+    {
+     "uid": "u4011",
+     "score": 0.5436
+    },
+    {
+     "uid": "u359",
+     "score": 0.5075
+    },
+    {
+     "uid": "u523",
+     "score": 0.503
+    },
+    {
+     "uid": "u5297",
+     "score": 0.5075
+    },
+    {
+     "uid": "u2407",
+     "score": 0.5202
+    }
+   ],
+   "wall_ms": 69.6,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "keyterms": [
+     "Lisbon",
+     "January"
+    ],
+    "source": "u4554"
+   }
+  },
+  {
+   "question": "What is broken in Oskar's flat?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "The balcony door.",
+   "values": [
+    "balcony door"
+   ],
+   "cites": [
+    "u1259"
+   ],
+   "sources": [],
+   "shown": [
+    "u450",
+    "u537",
+    "u1259",
+    "u1577",
+    "u1872",
+    "u2227",
+    "u3059",
+    "u4724"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "4d5f8d551f2acf1bce608298",
+     "mode": "replay",
+     "input_tokens": 509,
+     "output_tokens": 33,
+     "cost_usd": 6.74e-05,
+     "provider_cost_usd": 6.74e-05,
+     "latency_ms": 1174.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:13Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.17,
+   "retrieval_ms": 63.92,
+   "context_tokens": 212,
+   "interpretation": null,
+   "qid": "q39",
+   "type": "free",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u1259",
+     "score": 0.4423
+    },
+    {
+     "uid": "u2227",
+     "score": 0.3821
+    },
+    {
+     "uid": "u3059",
+     "score": 0.3707
+    },
+    {
+     "uid": "u1577",
+     "score": 0.3821
+    },
+    {
+     "uid": "u4724",
+     "score": 0.3678
+    },
+    {
+     "uid": "u1872",
+     "score": 0.3678
+    },
+    {
+     "uid": "u450",
+     "score": 0.3687
+    },
+    {
+     "uid": "u537",
+     "score": 0.4237
+    }
+   ],
+   "wall_ms": 69.9,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "keyterms": [
+     "balcony door"
+    ],
+    "source": "u1259"
+   }
+  },
+  {
+   "question": "Who is visiting Adrian?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Tomas is visiting Adrian.",
+   "values": [
+    "Tomas"
+   ],
+   "cites": [
+    "u1046"
+   ],
+   "sources": [],
+   "shown": [
+    "u1046",
+    "u1463",
+    "u2278",
+    "u2575",
+    "u2862",
+    "u2916",
+    "u4566",
+    "u5629"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "3724755f18dee082422215ee",
+     "mode": "replay",
+     "input_tokens": 411,
+     "output_tokens": 67,
+     "cost_usd": 7.46e-05,
+     "provider_cost_usd": 7.46e-05,
+     "latency_ms": 3614.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:17Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.09,
+   "retrieval_ms": 63.92,
+   "context_tokens": 98,
+   "interpretation": null,
+   "qid": "q40",
+   "type": "free",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u1046",
+     "score": 0.5896
+    },
+    {
+     "uid": "u2862",
+     "score": 0.4485
+    },
+    {
+     "uid": "u5629",
+     "score": 0.4503
+    },
+    {
+     "uid": "u4566",
+     "score": 0.4491
+    },
+    {
+     "uid": "u2916",
+     "score": 0.4583
+    },
+    {
+     "uid": "u2278",
+     "score": 0.4583
+    },
+    {
+     "uid": "u2575",
+     "score": 0.4243
+    },
+    {
+     "uid": "u1463",
+     "score": 0.5292
+    }
+   ],
+   "wall_ms": 69.8,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "keyterms": [
+     "Tomas"
+    ],
+    "source": "u1046"
+   }
+  },
+  {
+   "question": "How do I renew the parking permit?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Fill in the online form, pay 45 francs by card, then wait for the letter.",
+   "values": [
+    "Fill in the online form",
+    "Pay 45 francs by card",
+    "Wait for the letter"
+   ],
+   "cites": [
+    "u470"
+   ],
+   "sources": [],
+   "shown": [
+    "u46",
+    "u427",
+    "u470",
+    "u5517",
+    "u5622",
+    "u5643",
+    "u5660",
+    "u5761"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "4ec51da82dac732adb8a9730",
+     "mode": "replay",
+     "input_tokens": 459,
+     "output_tokens": 94,
+     "cost_usd": 9.29e-05,
+     "provider_cost_usd": 9.29e-05,
+     "latency_ms": 2379.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:19Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.29,
+   "retrieval_ms": 73.6,
+   "context_tokens": 145,
+   "interpretation": null,
+   "qid": "q41",
+   "type": "procedure",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u470",
+     "score": 0.4454
+    },
+    {
+     "uid": "u5517",
+     "score": 0.1275
+    },
+    {
+     "uid": "u5643",
+     "score": 0.1403
+    },
+    {
+     "uid": "u5761",
+     "score": 0.1443
+    },
+    {
+     "uid": "u427",
+     "score": 0.3931
+    },
+    {
+     "uid": "u5660",
+     "score": 0.1421
+    },
+    {
+     "uid": "u5622",
+     "score": 0.1421
+    },
+    {
+     "uid": "u46",
+     "score": 0.1777
+    }
+   ],
+   "wall_ms": 80.0,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "steps": [
+     "online form",
+     "45 francs",
+     "letter"
+    ],
+    "version": 2
+   }
+  },
+  {
+   "question": "How do I book a meeting room?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Ask the front desk, pick a free slot, then confirm by email.",
+   "values": [
+    "Ask the front desk",
+    "Pick a free slot",
+    "Confirm by email"
+   ],
+   "cites": [
+    "u698"
+   ],
+   "sources": [],
+   "shown": [
+    "u143",
+    "u453",
+    "u698",
+    "u1165",
+    "u2631",
+    "u3327",
+    "u3845",
+    "u4914"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "9da9f7d8031313ff771e472c",
+     "mode": "replay",
+     "input_tokens": 447,
+     "output_tokens": 87,
+     "cost_usd": 8.82e-05,
+     "provider_cost_usd": 8.82e-05,
+     "latency_ms": 1751.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:21Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.12,
+   "retrieval_ms": 65.2,
+   "context_tokens": 136,
+   "interpretation": null,
+   "qid": "q42",
+   "type": "procedure",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u453",
+     "score": 0.5126
+    },
+    {
+     "uid": "u3845",
+     "score": 0.1597
+    },
+    {
+     "uid": "u143",
+     "score": 0.1376
+    },
+    {
+     "uid": "u1165",
+     "score": 0.1574
+    },
+    {
+     "uid": "u3327",
+     "score": 0.1597
+    },
+    {
+     "uid": "u698",
+     "score": 0.4228
+    },
+    {
+     "uid": "u2631",
+     "score": 0.1376
+    },
+    {
+     "uid": "u4914",
+     "score": 0.1551
+    }
+   ],
+   "wall_ms": 71.2,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "steps": [
+     "front desk",
+     "free slot",
+     "email"
+    ],
+    "version": 2
+   }
+  },
+  {
+   "question": "How do I submit travel expenses?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "First collect all receipts, then photograph them in the mobile app, then ask your manager to approve.",
+   "values": [
+    "Collect all receipts",
+    "Photograph them in the mobile app",
+    "Ask your manager to approve"
+   ],
+   "cites": [
+    "u624"
+   ],
+   "sources": [],
+   "shown": [
+    "u611",
+    "u624",
+    "u788",
+    "u1395",
+    "u1607",
+    "u2168",
+    "u3151",
+    "u5991"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "a82a847d31d1d86436ed26ca",
+     "mode": "replay",
+     "input_tokens": 465,
+     "output_tokens": 113,
+     "cost_usd": 0.000103,
+     "provider_cost_usd": 0.000103,
+     "latency_ms": 2388.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:24Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.12,
+   "retrieval_ms": 65.67,
+   "context_tokens": 163,
+   "interpretation": null,
+   "qid": "q43",
+   "type": "procedure",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u611",
+     "score": 0.4971
+    },
+    {
+     "uid": "u788",
+     "score": 0.1157
+    },
+    {
+     "uid": "u624",
+     "score": 0.4716
+    },
+    {
+     "uid": "u2168",
+     "score": 0.1326
+    },
+    {
+     "uid": "u3151",
+     "score": 0.124
+    },
+    {
+     "uid": "u1607",
+     "score": 0.1098
+    },
+    {
+     "uid": "u1395",
+     "score": 0.1154
+    },
+    {
+     "uid": "u5991",
+     "score": 0.124
+    }
+   ],
+   "wall_ms": 73.1,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "steps": [
+     "receipts",
+     "mobile app",
+     "manager"
+    ],
+    "version": 2
+   }
+  },
+  {
+   "question": "How do I reset the office wifi?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Press the reset button, wait two minutes, then call the IT hotline.",
+   "values": [
+    "Press the reset button",
+    "Wait two minutes",
+    "Call the IT hotline"
+   ],
+   "cites": [
+    "u668"
+   ],
+   "sources": [],
+   "shown": [
+    "u631",
+    "u668",
+    "u1269",
+    "u1806",
+    "u2883",
+    "u3326",
+    "u3697",
+    "u3984"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "3cd3dd0ec66208a513ddb5e6",
+     "mode": "replay",
+     "input_tokens": 470,
+     "output_tokens": 117,
+     "cost_usd": 0.0001055,
+     "provider_cost_usd": 0.0001055,
+     "latency_ms": 3313.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:27Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.26,
+   "retrieval_ms": 64.52,
+   "context_tokens": 155,
+   "interpretation": null,
+   "qid": "q44",
+   "type": "procedure",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u668",
+     "score": 0.5068
+    },
+    {
+     "uid": "u3326",
+     "score": 0.2152
+    },
+    {
+     "uid": "u3984",
+     "score": 0.1091
+    },
+    {
+     "uid": "u1269",
+     "score": 0.1222
+    },
+    {
+     "uid": "u2883",
+     "score": 0.114
+    },
+    {
+     "uid": "u631",
+     "score": 0.3781
+    },
+    {
+     "uid": "u1806",
+     "score": 0.1478
+    },
+    {
+     "uid": "u3697",
+     "score": 0.1455
+    }
+   ],
+   "wall_ms": 70.6,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "steps": [
+     "reset button",
+     "two minutes",
+     "IT hotline"
+    ],
+    "version": 2
+   }
+  },
+  {
+   "question": "How do I order new business cards?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Use the online card shop, check the proof, then pay with the cost centre.",
+   "values": [
+    "Use the online card shop",
+    "Check the proof",
+    "Pay with the cost centre"
+   ],
+   "cites": [
+    "u539"
+   ],
+   "sources": [],
+   "shown": [
+    "u407",
+    "u470",
+    "u539",
+    "u1625",
+    "u2414",
+    "u3516",
+    "u5444",
+    "u5463"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "16d10b1b5e987558e0316101",
+     "mode": "replay",
+     "input_tokens": 470,
+     "output_tokens": 113,
+     "cost_usd": 0.0001035,
+     "provider_cost_usd": 0.0001035,
+     "latency_ms": 1998.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:29Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.08,
+   "retrieval_ms": 65.19,
+   "context_tokens": 169,
+   "interpretation": null,
+   "qid": "q45",
+   "type": "procedure",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u539",
+     "score": 0.4839
+    },
+    {
+     "uid": "u3516",
+     "score": 0.1452
+    },
+    {
+     "uid": "u5463",
+     "score": 0.1489
+    },
+    {
+     "uid": "u1625",
+     "score": 0.143
+    },
+    {
+     "uid": "u5444",
+     "score": 0.143
+    },
+    {
+     "uid": "u470",
+     "score": 0.1517
+    },
+    {
+     "uid": "u407",
+     "score": 0.4155
+    },
+    {
+     "uid": "u2414",
+     "score": 0.1272
+    }
+   ],
+   "wall_ms": 71.1,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "steps": [
+     "card shop",
+     "proof",
+     "cost centre"
+    ],
+    "version": 2
+   }
+  },
+  {
+   "question": "What could I give Bob for their birthday?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory gives Bob’s birthday date but no gift idea.",
+   "values": [],
+   "cites": [
+    "u6001"
+   ],
+   "sources": [],
+   "shown": [
+    "u673",
+    "u809",
+    "u1274",
+    "u1460",
+    "u3322",
+    "u4075",
+    "u5151",
+    "u6001"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "375a327026b9a7db73b0c3b6",
+     "mode": "replay",
+     "input_tokens": 431,
+     "output_tokens": 111,
+     "cost_usd": 9.86e-05,
+     "provider_cost_usd": 9.86e-05,
+     "latency_ms": 2825.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:32Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.21,
+   "retrieval_ms": 64.3,
+   "context_tokens": 110,
+   "interpretation": null,
+   "qid": "q46",
+   "type": "gift",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u3322",
+     "score": 0.5052
+    },
+    {
+     "uid": "u809",
+     "score": 0.4256
+    },
+    {
+     "uid": "u4075",
+     "score": 0.3922
+    },
+    {
+     "uid": "u1460",
+     "score": 0.4144
+    },
+    {
+     "uid": "u1274",
+     "score": 0.4264
+    },
+    {
+     "uid": "u673",
+     "score": 0.4082
+    },
+    {
+     "uid": "u5151",
+     "score": 0.3928
+    },
+    {
+     "uid": "u6001",
+     "score": 0.3974
+    }
+   ],
+   "wall_ms": 70.4,
+   "grade": "abstained",
+   "grade_note": "unknown",
+   "gold": {
+    "values": [
+     "cycling",
+     "jazz",
+     "photography",
+     "ramen",
+     "tea"
+    ]
+   }
+  },
+  {
+   "question": "What could I give Rosa for their birthday?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say what Rosa would like as a gift.",
+   "values": [],
+   "cites": [
+    "u810"
+   ],
+   "sources": [],
+   "shown": [
+    "u673",
+    "u810",
+    "u1360",
+    "u1460",
+    "u2041",
+    "u2349",
+    "u3322",
+    "u4718"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "1cbb1d232973e12f068d6000",
+     "mode": "replay",
+     "input_tokens": 431,
+     "output_tokens": 102,
+     "cost_usd": 9.41e-05,
+     "provider_cost_usd": 9.41e-05,
+     "latency_ms": 1830.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:34Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.12,
+   "retrieval_ms": 64.86,
+   "context_tokens": 110,
+   "interpretation": null,
+   "qid": "q47",
+   "type": "gift",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u810",
+     "score": 0.567
+    },
+    {
+     "uid": "u2041",
+     "score": 0.3822
+    },
+    {
+     "uid": "u4718",
+     "score": 0.3725
+    },
+    {
+     "uid": "u673",
+     "score": 0.3714
+    },
+    {
+     "uid": "u1460",
+     "score": 0.377
+    },
+    {
+     "uid": "u2349",
+     "score": 0.3939
+    },
+    {
+     "uid": "u1360",
+     "score": 0.3793
+    },
+    {
+     "uid": "u3322",
+     "score": 0.4596
+    }
+   ],
+   "wall_ms": 70.7,
+   "grade": "abstained",
+   "grade_note": "unknown",
+   "gold": {
+    "values": [
+     "chess",
+     "crosswords",
+     "fondue",
+     "podcasts",
+     "tennis",
+     "yoga"
+    ]
+   }
+  },
+  {
+   "question": "What could I give Xenia for their birthday?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory doesn’t say what Xenia would like as a gift.",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": [
+    "u74",
+    "u673",
+    "u1360",
+    "u1460",
+    "u3322",
+    "u4065",
+    "u4718",
+    "u5081"
+   ],
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "2c4ba24dd4571ffdf7c7b1db",
+     "mode": "replay",
+     "input_tokens": 430,
+     "output_tokens": 135,
+     "cost_usd": 0.0001105,
+     "provider_cost_usd": 0.0001105,
+     "latency_ms": 2257.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:36Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.07,
+   "retrieval_ms": 64.09,
+   "context_tokens": 106,
+   "interpretation": null,
+   "qid": "q48",
+   "type": "gift",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u5081",
+     "score": 0.5809
+    },
+    {
+     "uid": "u74",
+     "score": 0.3892
+    },
+    {
+     "uid": "u4718",
+     "score": 0.3944
+    },
+    {
+     "uid": "u673",
+     "score": 0.3651
+    },
+    {
+     "uid": "u1460",
+     "score": 0.3707
+    },
+    {
+     "uid": "u4065",
+     "score": 0.3729
+    },
+    {
+     "uid": "u1360",
+     "score": 0.3729
+    },
+    {
+     "uid": "u3322",
+     "score": 0.4518
+    }
+   ],
+   "wall_ms": 70.0,
+   "grade": "abstained",
+   "grade_note": "unknown",
+   "gold": {
+    "values": [
+     "crosswords",
+     "photography",
+     "pottery",
+     "skiing"
+    ]
+   }
+  },
+  {
+   "question": "What could I give Adrian for their birthday?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory doesn't say what Adrian would like as a gift.",
+   "values": [],
+   "cites": [
+    "u5542"
+   ],
+   "sources": [],
+   "shown": [
+    "u498",
+    "u1099",
+    "u1360",
+    "u2041",
+    "u3322",
+    "u4065",
+    "u5542",
+    "u5909"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "e8ef1e86a477f0797989b7af",
+     "mode": "replay",
+     "input_tokens": 435,
+     "output_tokens": 193,
+     "cost_usd": 0.00014,
+     "provider_cost_usd": 0.00014,
+     "latency_ms": 2399.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:39Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.15,
+   "retrieval_ms": 64.34,
+   "context_tokens": 114,
+   "interpretation": null,
+   "qid": "q49",
+   "type": "gift",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u5542",
+     "score": 0.5329
+    },
+    {
+     "uid": "u498",
+     "score": 0.4988
+    },
+    {
+     "uid": "u5909",
+     "score": 0.3592
+    },
+    {
+     "uid": "u1360",
+     "score": 0.3669
+    },
+    {
+     "uid": "u4065",
+     "score": 0.3669
+    },
+    {
+     "uid": "u2041",
+     "score": 0.3696
+    },
+    {
+     "uid": "u1099",
+     "score": 0.5112
+    },
+    {
+     "uid": "u3322",
+     "score": 0.4445
+    }
+   ],
+   "wall_ms": 70.2,
+   "grade": "abstained",
+   "grade_note": "unknown",
+   "gold": {
+    "values": [
+     "birdwatching",
+     "chess",
+     "climbing",
+     "cycling",
+     "opera",
+     "yoga"
+    ]
+   }
+  },
+  {
+   "question": "What could I give Gian for their birthday?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say what Gian would like as a birthday gift.",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": [
+    "u673",
+    "u809",
+    "u1460",
+    "u1857",
+    "u2369",
+    "u3322",
+    "u5151",
+    "u6001"
+   ],
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "86172735826162a59bb90523",
+     "mode": "replay",
+     "input_tokens": 431,
+     "output_tokens": 111,
+     "cost_usd": 9.86e-05,
+     "provider_cost_usd": 9.86e-05,
+     "latency_ms": 1665.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:48:41Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.14,
+   "retrieval_ms": 74.0,
+   "context_tokens": 109,
+   "interpretation": null,
+   "qid": "q50",
+   "type": "gift",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u6001",
+     "score": 0.5121
+    },
+    {
+     "uid": "u809",
+     "score": 0.3872
+    },
+    {
+     "uid": "u5151",
+     "score": 0.3574
+    },
+    {
+     "uid": "u2369",
+     "score": 0.3574
+    },
+    {
+     "uid": "u1460",
+     "score": 0.377
+    },
+    {
+     "uid": "u673",
+     "score": 0.3714
+    },
+    {
+     "uid": "u1857",
+     "score": 0.3714
+    },
+    {
+     "uid": "u3322",
+     "score": 0.4596
+    }
+   ],
+   "wall_ms": 80.2,
+   "grade": "abstained",
+   "grade_note": "unknown",
+   "gold": {
+    "values": [
+     "fondue",
+     "pottery",
+     "skiing"
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "questions": 50,
+  "graded": 50,
+  "missing": 0,
+  "correct": 18,
+  "abstained": 10,
+  "wrong": 22,
+  "by_type": {
+   "current": {
+    "correct": 2,
+    "abstained": 0,
+    "wrong": 3
+   },
+   "rumour": {
+    "correct": 1,
+    "abstained": 0,
+    "wrong": 4
+   },
+   "conflict": {
+    "correct": 1,
+    "abstained": 0,
+    "wrong": 4
+   },
+   "list": {
+    "correct": 0,
+    "abstained": 0,
+    "wrong": 5
+   },
+   "never": {
+    "correct": 5,
+    "abstained": 0,
+    "wrong": 0
+   },
+   "previous": {
+    "correct": 1,
+    "abstained": 3,
+    "wrong": 1
+   },
+   "count": {
+    "correct": 0,
+    "abstained": 0,
+    "wrong": 5
+   },
+   "free": {
+    "correct": 3,
+    "abstained": 2,
+    "wrong": 0
+   },
+   "procedure": {
+    "correct": 5,
+    "abstained": 0,
+    "wrong": 0
+   },
+   "gift": {
+    "correct": 0,
+    "abstained": 5,
+    "wrong": 0
+   }
+  },
+  "model_calls": 50,
+  "input_tokens": 21219,
+  "output_tokens": 4539,
+  "tokens_missing": 0,
+  "cost_usd": 0.004391,
+  "cost_missing": 0,
+  "cost_per_question_usd": 8.8e-05,
+  "build_cost_usd": 0,
+  "build_calls": 0,
+  "model_latency_ms_median": 1790.5,
+  "framex_ms_median": 1.17,
+  "context_tokens_median": 98.0,
+  "citations": {
+   "accepted": 41,
+   "rejected": 0,
+   "none": 9
+  },
+  "routes": {
+   "search": 50
+  },
+  "errors": 0
+ }
+}

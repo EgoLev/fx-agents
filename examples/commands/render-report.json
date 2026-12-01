@@ -1,0 +1,45 @@
+{
+  "version": "framex-agents-command-1",
+  "name": "render-report",
+  "description": "Render a report source (*.src.md) into *.report.md (locale de-CH, de-DE or en): every number comes from results/*.json or an explicit {{lit:value|reason}}; writes <output>.provenance.json beside it. A required *.report.md is complete only when this command rendered it in the task from the current source and results of successful run-analysis or run-notebook runs. Executes no workspace code. Written for this machine by scripts/setup-analysis-env.sh.",
+  "program": "/opt/framex-envs/analysis/bin/python",
+  "argv": [
+    "-I",
+    "/opt/framex-envs/analysis/share/framex/render.py",
+    "{source}",
+    "{output}",
+    "--locale",
+    "{locale}"
+  ],
+  "arguments": {
+    "source": {
+      "kind": "path",
+      "suffix": [
+        ".src.md"
+      ],
+      "exists": true
+    },
+    "output": {
+      "kind": "path",
+      "suffix": [
+        ".report.md"
+      ]
+    },
+    "locale": {
+      "kind": "enum",
+      "values": [
+        "de-CH",
+        "de-DE",
+        "en"
+      ]
+    }
+  },
+  "runs_workspace_code": false,
+  "timeout_seconds": 120,
+  "output_bytes": 65536,
+  "path": "/opt/framex-envs/analysis/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+  "extra_read": [
+    "/opt/framex-envs/analysis",
+    "/opt/homebrew/Cellar/python@3.12"
+  ]
+}

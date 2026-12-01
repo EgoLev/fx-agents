@@ -1,0 +1,136 @@
+# DreamRAG benchmark: the memory of a personal assistant, measured
+
+This folder measures the memory the System overview draws (*The memory of a personal assistant*,
+Hackathon 3): it stores what a small group of people tell an assistant, answers questions with the memory
+that fits (rules for known facts and procedures, retrieval and a language model for everything else) and
+can consolidate its memory at night («dreaming»). Every answer comes with its route, the memory lines it
+read, its citations and, where the rules answered, a proof back to the sentence someone said.
+
+The memory is the agent's own: the same rules (`src/framex_agents/policies/dreamrag.fx` and
+`dreamrag-route.fx`), the same answer core (`src/framex_agents/dreamrag_pipeline.py`) and the same prompts
+(`src/framex_agents/prompts/dreamrag/`). This folder adds the datasets, the baselines, grading, recorded
+model calls and the measurements.
+
+## Setup and the model
+
+```sh
+uv sync && sh scripts/install-engine.sh       # once, from the repository root (see the main README)
+uv run python evaluation/dreamrag/bench.py run --dataset S --strategy all -v
+```
+
+**Offline by default.** Every model call is replayed from `recorded/calls/`, so a run needs no network and
+no key, and gives the same numbers every time. You need the key only for **live runs**: a new prompt, new
+retrieval settings, your own data. Add `--live`; calls that are not recorded yet are then made and recorded.
+Label every live run as such.
+
+```sh
+export OPENAI_API_KEY=...                      # your team's key (or OPENROUTER_API_KEY); never written to any file
+uv run python evaluation/dreamrag/bench.py run --dataset S --strategy hybrid --model openai/gpt-6-luna --live --max-usd 0.50 --out my-runs
+```
+
+The key may be an OpenAI key (`OPENAI_API_KEY`, calls go to api.openai.com as `gpt-6-luna`) or an
+OpenRouter key (`OPENROUTER_API_KEY`); with both set, OpenRouter is used, and `DREAMRAG_TRANSPORT=openai`
+or `openrouter` chooses. Calls are recorded under `openai/gpt-6-luna` either way, so they replay the same.
+Only `openai/gpt-6-luna` is allowed in the hackathon. `--max-usd` stops a live run before it spends more.
+The bundled calls were recorded at temperature 0; OpenAI's gpt-6 models accept only their default
+temperature, so two live runs through OpenAI can give different answers. A recorded call replays the same.
+
+## Commands
+
+```sh
+B="uv run python evaluation/dreamrag/bench.py"
+$B run --dataset S --strategy all -v                    # every strategy, offline replay
+$B run --dataset M --strategy hybrid --only current list -v
+$B run --dataset M --strategy hybrid --extraction noisy  # a weaker extractor (seeded errors)
+$B run --dataset M --strategy similarity                 # retrieval only
+$B run --dataset L --strategy hybrid --dream rules --max-matches 50000000
+$B run --dataset M --strategy hybrid --fallback contextual
+$B run --dataset M --strategy hybrid --rules my-rule.fx  # your rule file, composed after the memory rules
+$B run --dataset M --strategy hybrid --memory my-dreamrag.fx   # a copy of the memory rules, changed
+$B report evaluation/dreamrag/runs/M_*.json              # a table: correct / abstained / wrong, cost, time
+$B explain --dataset M 'alice[livesIn -> "lucerne"]'     # the proof of a fact, back to its message
+$B why --dataset M 'carol[livesIn -> "zurich"]'          # what blocks a fact
+uv run python evaluation/dreamrag/explore.py              # http://127.0.0.1:8797/: compare runs question by question
+```
+
+A run writes `runs/<size>_<strategy>_<model>[_options].json`: every question with its route, outcome,
+answer, values, memory lines shown, citations and verdict, model calls (tokens, cost, latency) and the time
+spent in FrameX and retrieval, then a summary with correct / abstained / wrong per question type.
+Use `--out DIR` to keep your before and after runs apart.
+
+| Option | Values | Default |
+|---|---|---|
+| `--dataset` | S (65 messages, 20 questions), M (605, 50), L (6005, 50) | S |
+| `--strategy` | full-history, last-k, summary, similarity, rules, hybrid, all | hybrid |
+| `--model` | the answer, interpretation and dream model | openai/gpt-6-luna |
+| `--extraction` | gold (perfect), noisy (seeded errors, `--noise 0.15`), llm (recorded, `--extractor MODEL`) | gold |
+| `--interpret` | model, or gold (the generator's structured question, a diagnostic control) | model |
+| `--embedder` | hash, or a recorded embedding model such as sentence-transformers/all-minilm-l6-v2 | hash |
+| `--forgetting` | the forgetting curve's strength in days (MemoryBank) | off |
+| `--fallback` | strict (an unknown exact answer stays unknown), contextual (search may try) | strict |
+| `--dream` | rules (consolidation only), or a model id (also episodes) | off |
+| `--memory`, `--rules`, `--route` | your copy of the memory rules, extra rule files, your copy of the router | the agent's |
+| `--max-matches` | the FrameX match budget; L needs 50000000 | engine default |
+| `--only` | question types to run | all |
+
+## The six strategies
+
+| Strategy | What the answer model reads | Memory types used |
+|---|---|---|
+| `full-history` | every message | working memory as the whole history |
+| `last-k` | the last 20 messages | trimmed working memory |
+| `summary` | stacked summaries of 50-message chunks + the last 20 | summarisation |
+| `similarity` | 8 messages: top 20 by cosine, MMR λ = 0.5, lost-in-the-middle order | RAG |
+| `rules` | nothing: the router answers exact and steps questions, otherwise «unknown» | semantic, procedural |
+| `hybrid` | the System overview: router, exact, steps, episodes, and search with the rules' labels | all, routed by rules |
+
+## Question types (the generator's gold answers)
+
+| Type | Example from S |
+|---|---|
+| `current` | Where does George live? |
+| `rumour` | Where does Bob live? |
+| `conflict` | Where does Carol live at the moment? |
+| `list` | What does Carol like? |
+| `never` | Does Alice like birdwatching? |
+| `previous` | Where did George live before moving to Basel? |
+| `count` | How many times has Carol said they like opera? |
+| `free` | Which trip is Carol planning? |
+| `procedure` | How do I renew the parking permit? |
+| `gift` | What could I give Alice for their birthday? |
+
+Each answer is graded deterministically (`grade.py`, no model judge): **correct**, **abstained** (the memory
+said unknown or conflict) or **wrong**. An honest «unknown» and a wrong answer are different failures.
+
+## Where the System overview lives in the code
+
+| Box | Where |
+|---|---|
+| Message, Extraction (LLM), Quote check | `datamemory.py` (datasets; recorded extractions with `--extraction llm`, `bench.py extract`), `dreamrag_pipeline.remember_message` (the agent) |
+| Journal | `dreamrag.journal_source`, the same for a dataset and for the agent |
+| FrameX memory rules | `src/framex_agents/policies/dreamrag.fx`, with `dataset-profile.fx` (slots, views, reminder, gift idea) |
+| Embeddings | `src/framex_agents/dreamrag_retrieval.py`; `pipeline.Index` embeds every message once |
+| Interpretation (LLM), Router (rules), Routes 1–3, Episode route, Citation check | `src/framex_agents/dreamrag_pipeline.py`, `policies/dreamrag-route.fx` |
+| Answer + trace | the record of each question in a run file |
+| When?, Archive, Episodes, Accept an episode | `policies/dreamrag.fx` (rules), `dream.py` (a dataset, night by night) |
+
+`bench.py run` takes further rule files (`--rules`), a copy of the memory rules (`--memory`) and a copy of
+the router (`--route`). A new prompt file in `src/framex_agents/prompts/dreamrag/` changes the model calls, so
+a run with it is a live run.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `bench.py` | `run`, `extract`, `report`, `explain`, `why` |
+| `pipeline.py` | the six strategies behind one question interface |
+| `datamemory.py` | a dataset as the agent's journal, extraction sources, one FrameX session |
+| `dream.py` | dreaming over a dataset, night by night |
+| `llm.py`, `recorded/calls/`, `prices.json` | recorded model calls with receipts (tokens, cost, latency) |
+| `grade.py` | deterministic grading against the generator's gold answers |
+| `dataset.py`, `datasets/` | the seeded generator and the datasets S, M, L |
+| `dataset-profile.fx` | the datasets' memory profile |
+| `runs/`, `record.sh` | the bundled runs and the commands that made them |
+| `explore.py`, `web/explore.html` | a read-only viewer of the runs |
+
+Tests: `uv run python tests/test_dreamrag_bench.py` (the benchmark) and `tests/test_dreamrag.py` (the memory).

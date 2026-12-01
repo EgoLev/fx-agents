@@ -1,0 +1,150 @@
+{
+ "kind": "dreamrag",
+ "people": "open",
+ "keys": {
+  "name": "single",
+  "nickname": "many",
+  "label": "single",
+  "role": "many",
+  "kind": "single",
+  "year": "single",
+  "birthday": "single",
+  "born": "single",
+  "age_said": "single",
+  "lives_in": "single",
+  "works_at": "many",
+  "leads": "many",
+  "co_directs": "many",
+  "founded": "many",
+  "advises": "many",
+  "part_of": "many",
+  "researches": "many",
+  "works_on": "many",
+  "partner": "single",
+  "child": "many",
+  "therapist": "many",
+  "coach": "many",
+  "likes": "many",
+  "dislikes": "many",
+  "notes": "many",
+  "response_style": "many",
+  "language": "single",
+  "health": "many"
+ },
+ "relations": {
+  "name": {
+   "domain": "Person"
+  },
+  "nickname": {
+   "domain": "Person"
+  },
+  "role": {
+   "domain": "Person"
+  },
+  "birthday": {
+   "domain": "Person"
+  },
+  "born": {
+   "domain": "Person"
+  },
+  "age_said": {
+   "domain": "Person"
+  },
+  "health": {
+   "domain": "Person"
+  },
+  "lives_in": {
+   "domain": "Person",
+   "range": "Place"
+  },
+  "works_at": {
+   "domain": "Person",
+   "range": "Organization"
+  },
+  "leads": {
+   "domain": "Person",
+   "range": "Organization"
+  },
+  "co_directs": {
+   "domain": "Person",
+   "range": "Organization"
+  },
+  "founded": {
+   "domain": "Person",
+   "range": "Organization"
+  },
+  "advises": {
+   "range": "Organization"
+  },
+  "part_of": {
+   "domain": "Organization",
+   "range": "Organization"
+  },
+  "researches": {
+   "domain": "Person",
+   "range": "Topic"
+  },
+  "works_on": {
+   "domain": "Person",
+   "range": "Project"
+  },
+  "partner": {
+   "domain": "Person",
+   "range": "Person"
+  },
+  "child": {
+   "domain": "Person",
+   "range": "Person"
+  },
+  "therapist": {
+   "domain": "Person",
+   "range": "Person"
+  },
+  "coach": {
+   "domain": "Person",
+   "range": "Person"
+  }
+ },
+ "descriptions": {
+  "name": "full name",
+  "nickname": "a name the person goes by",
+  "label": "the display name of a thing (organisation, project, topic, place)",
+  "role": "a position or function in words, e.g. Professor für Informatik; a person may have several",
+  "kind": "what kind of thing it is, e.g. Forschungsprojekt, Lehrstuhl",
+  "year": "a year, e.g. 2026",
+  "birthday": "day and month as MM-DD, e.g. 11-23",
+  "born": "a year of birth the user stated, e.g. 2008",
+  "age_said": "an age as the user stated it, a whole number; the rules compute the age today",
+  "lives_in": "the place a person lives in (a Place)",
+  "works_at": "an organisation a person works at",
+  "leads": "an organisation or unit a person leads",
+  "co_directs": "an organisation a person co-directs",
+  "founded": "an organisation a person (co-)founded",
+  "advises": "an organisation someone advises or accompanies",
+  "part_of": "the organisation an organisation or unit belongs to, e.g. a chair is part of a university",
+  "researches": "a research topic (a Topic)",
+  "works_on": "a project (a Project)",
+  "partner": "the person's partner",
+  "child": "a child of the person",
+  "therapist": "a therapist of the person (sensitive)",
+  "coach": "a coach of the person",
+  "likes": "something the person likes, in words",
+  "dislikes": "something the person dislikes, in words",
+  "notes": "anything else worth keeping, one fact per note",
+  "response_style": "how the user wants answers or texts",
+  "language": "the language a person prefers",
+  "health": "health, therapy and care; sensitive: shown only when the request names the person"
+ },
+ "derived": {
+  "born_year": "year of birth, from born or from age_said with the birthday",
+  "age_now": "age today, exact (needs the birthday)",
+  "age_now_range": "age today without the birthday, e.g. 18-19",
+  "parent": "inverse of child",
+  "family": "partner, child or parent, both directions",
+  "belongs_to": "organisations someone works at, leads or co-directs, and what they are part of"
+ },
+ "sensitive": [
+  "health",
+  "therapist"
+ ]
+}

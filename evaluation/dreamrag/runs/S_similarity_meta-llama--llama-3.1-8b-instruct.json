@@ -1,0 +1,2001 @@
+{
+ "schema": "dreamrag-run-1",
+ "started": "2026-12-01T11:23:40Z",
+ "dataset": {
+  "size": "S",
+  "seed": 11,
+  "today": "2026-11-16",
+  "utterances": 65,
+  "people": 8,
+  "questions": 20,
+  "hash": "e09518cb152c1523",
+  "types": {
+   "conflict": 2,
+   "count": 2,
+   "current": 2,
+   "free": 2,
+   "gift": 2,
+   "list": 2,
+   "never": 2,
+   "previous": 2,
+   "procedure": 2,
+   "rumour": 2
+  }
+ },
+ "config": {
+  "strategy": "similarity",
+  "model": "meta-llama/llama-3.1-8b-instruct",
+  "interpret": "model",
+  "fallback": "strict",
+  "embedder": "hash",
+  "forgetting": null,
+  "extraction": "gold",
+  "noise": 0.15,
+  "max_matches": null,
+  "mode": "replay",
+  "last_k": 20,
+  "pick": 8,
+  "candidates": 20,
+  "memory": "dreamrag.fx",
+  "rules": [],
+  "route": "dreamrag-route.fx",
+  "dream": null
+ },
+ "extractor": null,
+ "engine": {
+  "binary_hash": "a52484c3f80220b8",
+  "path": ".venv/bin/framex"
+ },
+ "prompts": {
+  "answer": "f79eb6c50cbe1b2e",
+  "interpret": "3fef602190abedc2",
+  "summarize": "11b68c5bd859580c",
+  "extract": "f0e5ac6543d60110",
+  "dream": "0065632f5f427ba6",
+  "select": "074ccbfc5340bd04"
+ },
+ "rules": {
+  "dreamrag.fx": "92bf8d70c87db59a",
+  "dataset-profile.fx": "82a66945b130140c",
+  "dreamrag-route.fx": "6dba47e24c6bedcd"
+ },
+ "build": {
+  "model_calls": [],
+  "framex": {},
+  "retrieval": {
+   "embedder": "hash",
+   "index_ms": 2.3,
+   "embedding_usage": {
+    "prompt_tokens": 0,
+    "cost": 0.0,
+    "live_calls": 0
+   }
+  }
+ },
+ "questions": [
+  {
+   "question": "Where does George live?",
+   "route": "search",
+   "outcome": "conflict",
+   "status": "conflict",
+   "answer": "Basel and Frauenfeld",
+   "values": [
+    "Basel",
+    "Frauenfeld"
+   ],
+   "cites": [
+    "u47",
+    "u13"
+   ],
+   "sources": [],
+   "shown": [
+    "u11",
+    "u12",
+    "u13",
+    "u38",
+    "u45",
+    "u47",
+    "u55",
+    "u58"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "c591c61a73720cb8cd746b12",
+     "mode": "replay",
+     "input_tokens": 465,
+     "output_tokens": 47,
+     "cost_usd": 1.118e-05,
+     "provider_cost_usd": 2.701e-05,
+     "latency_ms": 276.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:05:57Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 4.88,
+   "retrieval_ms": 0.72,
+   "context_tokens": 107,
+   "interpretation": null,
+   "qid": "q1",
+   "type": "current",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u47",
+     "score": 0.48
+    },
+    {
+     "uid": "u45",
+     "score": 0.2883
+    },
+    {
+     "uid": "u11",
+     "score": 0.4041
+    },
+    {
+     "uid": "u13",
+     "score": 0.3299
+    },
+    {
+     "uid": "u58",
+     "score": 0.0917
+    },
+    {
+     "uid": "u55",
+     "score": 0.2417
+    },
+    {
+     "uid": "u38",
+     "score": 0.3904
+    },
+    {
+     "uid": "u12",
+     "score": 0.303
+    }
+   ],
+   "wall_ms": 12.8,
+   "grade": "abstained",
+   "grade_note": "conflict",
+   "gold": {
+    "value": "basel"
+   }
+  },
+  {
+   "question": "Which city does Alice live in now?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": [
+    "u15",
+    "u23",
+    "u48",
+    "u51",
+    "u52",
+    "u53",
+    "u55",
+    "u63"
+   ],
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "ce08a54926b6baf659b7e1bb",
+     "mode": "replay",
+     "input_tokens": 490,
+     "output_tokens": 25,
+     "cost_usd": 1.08e-05,
+     "provider_cost_usd": 2.65e-05,
+     "latency_ms": 405.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:05:58Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.95,
+   "retrieval_ms": 0.73,
+   "context_tokens": 135,
+   "interpretation": null,
+   "qid": "q2",
+   "type": "current",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u23",
+     "score": 0.3424
+    },
+    {
+     "uid": "u51",
+     "score": 0.1496
+    },
+    {
+     "uid": "u48",
+     "score": 0.2361
+    },
+    {
+     "uid": "u52",
+     "score": 0.1949
+    },
+    {
+     "uid": "u63",
+     "score": 0.1791
+    },
+    {
+     "uid": "u55",
+     "score": 0.2075
+    },
+    {
+     "uid": "u53",
+     "score": 0.2368
+    },
+    {
+     "uid": "u15",
+     "score": 0.2649
+    }
+   ],
+   "wall_ms": 6.0,
+   "grade": "abstained",
+   "grade_note": "unknown",
+   "gold": {
+    "value": "vevey"
+   }
+  },
+  {
+   "question": "Where does Bob live?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Locarno",
+   "values": [
+    "Locarno"
+   ],
+   "cites": [
+    "u48"
+   ],
+   "sources": [],
+   "shown": [
+    "u1",
+    "u12",
+    "u15",
+    "u17",
+    "u47",
+    "u48",
+    "u53",
+    "u55"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "995fb433043b518b3a74e9f9",
+     "mode": "replay",
+     "input_tokens": 461,
+     "output_tokens": 36,
+     "cost_usd": 1.066e-05,
+     "provider_cost_usd": 2.593e-05,
+     "latency_ms": 365.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:05:58Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.98,
+   "retrieval_ms": 0.65,
+   "context_tokens": 103,
+   "interpretation": null,
+   "qid": "q3",
+   "type": "rumour",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u48",
+     "score": 0.4537
+    },
+    {
+     "uid": "u55",
+     "score": 0.3419
+    },
+    {
+     "uid": "u1",
+     "score": 0.4286
+    },
+    {
+     "uid": "u53",
+     "score": 0.0557
+    },
+    {
+     "uid": "u17",
+     "score": 0.1245
+    },
+    {
+     "uid": "u12",
+     "score": 0.4286
+    },
+    {
+     "uid": "u47",
+     "score": 0.2037
+    },
+    {
+     "uid": "u15",
+     "score": 0.4364
+    }
+   ],
+   "wall_ms": 6.0,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "locarno"
+   }
+  },
+  {
+   "question": "Where does Fatima live?",
+   "route": "search",
+   "outcome": "conflict",
+   "status": "conflict",
+   "answer": "Olten, Aarau, Geneva, Biel",
+   "values": [
+    "Olten",
+    "Aarau",
+    "Geneva",
+    "Biel"
+   ],
+   "cites": [
+    "u55",
+    "u28",
+    "u14",
+    "u62"
+   ],
+   "sources": [],
+   "shown": [
+    "u1",
+    "u3",
+    "u14",
+    "u28",
+    "u44",
+    "u50",
+    "u55",
+    "u62"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "0e24a353aa6bb75ca76ad388",
+     "mode": "replay",
+     "input_tokens": 466,
+     "output_tokens": 69,
+     "cost_usd": 1.208e-05,
+     "provider_cost_usd": 2.882e-05,
+     "latency_ms": 451.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:05:59Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.9,
+   "retrieval_ms": 0.67,
+   "context_tokens": 103,
+   "interpretation": null,
+   "qid": "q4",
+   "type": "rumour",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u55",
+     "score": 0.6044
+    },
+    {
+     "uid": "u28",
+     "score": 0.2636
+    },
+    {
+     "uid": "u1",
+     "score": 0.303
+    },
+    {
+     "uid": "u44",
+     "score": 0.288
+    },
+    {
+     "uid": "u50",
+     "score": 0.3299
+    },
+    {
+     "uid": "u14",
+     "score": 0.3468
+    },
+    {
+     "uid": "u62",
+     "score": 0.3299
+    },
+    {
+     "uid": "u3",
+     "score": 0.378
+    }
+   ],
+   "wall_ms": 5.9,
+   "grade": "abstained",
+   "grade_note": "conflict",
+   "gold": {
+    "value": "geneva"
+   }
+  },
+  {
+   "question": "Where does Carol live at the moment?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Baden",
+   "values": [
+    "Baden"
+   ],
+   "cites": [
+    "u1"
+   ],
+   "sources": [],
+   "shown": [
+    "u1",
+    "u7",
+    "u23",
+    "u28",
+    "u31",
+    "u32",
+    "u45",
+    "u55"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "d3a46adafe11eb42a15457a7",
+     "mode": "replay",
+     "input_tokens": 480,
+     "output_tokens": 34,
+     "cost_usd": 1.096e-05,
+     "provider_cost_usd": 2.672e-05,
+     "latency_ms": 249.9,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:05:59Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.87,
+   "retrieval_ms": 0.7,
+   "context_tokens": 117,
+   "interpretation": null,
+   "qid": "q5",
+   "type": "conflict",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u1",
+     "score": 0.5361
+    },
+    {
+     "uid": "u32",
+     "score": 0.1752
+    },
+    {
+     "uid": "u45",
+     "score": 0.206
+    },
+    {
+     "uid": "u55",
+     "score": 0.1974
+    },
+    {
+     "uid": "u28",
+     "score": 0.2152
+    },
+    {
+     "uid": "u31",
+     "score": 0.2795
+    },
+    {
+     "uid": "u7",
+     "score": 0.4457
+    },
+    {
+     "uid": "u23",
+     "score": 0.1861
+    }
+   ],
+   "wall_ms": 5.9,
+   "grade": "wrong",
+   "grade_note": "gave ['baden']",
+   "gold": {
+    "value": "zurich"
+   }
+  },
+  {
+   "question": "Where does Dana live at the moment?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Aarau",
+   "values": [
+    "Aarau"
+   ],
+   "cites": [
+    "u28"
+   ],
+   "sources": [],
+   "shown": [
+    "u1",
+    "u9",
+    "u24",
+    "u28",
+    "u55",
+    "u57",
+    "u62",
+    "u63"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "fdb30d5f1ce6bcad80b23013",
+     "mode": "replay",
+     "input_tokens": 470,
+     "output_tokens": 36,
+     "cost_usd": 1.084e-05,
+     "provider_cost_usd": 2.638e-05,
+     "latency_ms": 285.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:05:59Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.87,
+   "retrieval_ms": 0.66,
+   "context_tokens": 102,
+   "interpretation": null,
+   "qid": "q6",
+   "type": "conflict",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u28",
+     "score": 0.4411
+    },
+    {
+     "uid": "u63",
+     "score": 0.2095
+    },
+    {
+     "uid": "u55",
+     "score": 0.2023
+    },
+    {
+     "uid": "u1",
+     "score": 0.2535
+    },
+    {
+     "uid": "u62",
+     "score": 0.207
+    },
+    {
+     "uid": "u57",
+     "score": 0.3068
+    },
+    {
+     "uid": "u24",
+     "score": 0.3381
+    },
+    {
+     "uid": "u9",
+     "score": 0.4152
+    }
+   ],
+   "wall_ms": 5.9,
+   "grade": "wrong",
+   "grade_note": "gave ['aarau']",
+   "gold": {
+    "value": "zurich"
+   }
+  },
+  {
+   "question": "What does Carol like?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "sushi, opera, birdwatching",
+   "values": [
+    "sushi",
+    "opera",
+    "birdwatching"
+   ],
+   "cites": [
+    "u43",
+    "u18",
+    "u39"
+   ],
+   "sources": [],
+   "shown": [
+    "u7",
+    "u18",
+    "u32",
+    "u35",
+    "u39",
+    "u43",
+    "u45",
+    "u60"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "18cec7a46b6cf82faf9e7685",
+     "mode": "replay",
+     "input_tokens": 493,
+     "output_tokens": 57,
+     "cost_usd": 1.214e-05,
+     "provider_cost_usd": 2.921e-05,
+     "latency_ms": 320.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:00Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.88,
+   "retrieval_ms": 0.73,
+   "context_tokens": 138,
+   "interpretation": null,
+   "qid": "q7",
+   "type": "list",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u43",
+     "score": 0.6814
+    },
+    {
+     "uid": "u32",
+     "score": 0.2227
+    },
+    {
+     "uid": "u35",
+     "score": 0.1861
+    },
+    {
+     "uid": "u18",
+     "score": 0.307
+    },
+    {
+     "uid": "u7",
+     "score": 0.3605
+    },
+    {
+     "uid": "u60",
+     "score": 0.2961
+    },
+    {
+     "uid": "u45",
+     "score": 0.2618
+    },
+    {
+     "uid": "u39",
+     "score": 0.6094
+    }
+   ],
+   "wall_ms": 5.9,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "values": [
+     "birdwatching",
+     "opera",
+     "sushi"
+    ]
+   }
+  },
+  {
+   "question": "What does Bob like?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "espresso",
+   "values": [
+    "espresso"
+   ],
+   "cites": [
+    "u42"
+   ],
+   "sources": [],
+   "shown": [
+    "u2",
+    "u25",
+    "u32",
+    "u39",
+    "u42",
+    "u43",
+    "u47",
+    "u58"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "054da0f2648539805afc79da",
+     "mode": "replay",
+     "input_tokens": 453,
+     "output_tokens": 34,
+     "cost_usd": 1.042e-05,
+     "provider_cost_usd": 2.537e-05,
+     "latency_ms": 318.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:00Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.92,
+   "retrieval_ms": 0.71,
+   "context_tokens": 104,
+   "interpretation": null,
+   "qid": "q8",
+   "type": "list",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u2",
+     "score": 0.5521
+    },
+    {
+     "uid": "u39",
+     "score": 0.3833
+    },
+    {
+     "uid": "u58",
+     "score": 0.0648
+    },
+    {
+     "uid": "u47",
+     "score": 0.0679
+    },
+    {
+     "uid": "u43",
+     "score": 0.4286
+    },
+    {
+     "uid": "u32",
+     "score": 0.0434
+    },
+    {
+     "uid": "u25",
+     "score": 0.3889
+    },
+    {
+     "uid": "u42",
+     "score": 0.5292
+    }
+   ],
+   "wall_ms": 6.1,
+   "grade": "wrong",
+   "grade_note": "missing ['podcasts'] extra []",
+   "gold": {
+    "values": [
+     "espresso",
+     "podcasts"
+    ]
+   }
+  },
+  {
+   "question": "Does Alice like birdwatching?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": [
+    "u25",
+    "u39",
+    "u49",
+    "u50",
+    "u51",
+    "u52",
+    "u53",
+    "u63"
+   ],
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "8d122759a2def00eb83df605",
+     "mode": "replay",
+     "input_tokens": 476,
+     "output_tokens": 25,
+     "cost_usd": 1.052e-05,
+     "provider_cost_usd": 2.58e-05,
+     "latency_ms": 272.9,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:00Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.91,
+   "retrieval_ms": 0.69,
+   "context_tokens": 132,
+   "interpretation": null,
+   "qid": "q9",
+   "type": "never",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u39",
+     "score": 0.6506
+    },
+    {
+     "uid": "u25",
+     "score": 0.4291
+    },
+    {
+     "uid": "u52",
+     "score": 0.2031
+    },
+    {
+     "uid": "u49",
+     "score": 0.231
+    },
+    {
+     "uid": "u50",
+     "score": 0.0594
+    },
+    {
+     "uid": "u51",
+     "score": 0.1793
+    },
+    {
+     "uid": "u63",
+     "score": 0.0902
+    },
+    {
+     "uid": "u53",
+     "score": 0.2554
+    }
+   ],
+   "wall_ms": 6.2,
+   "grade": "correct",
+   "grade_note": "unknown, as never stated",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Does Bob like climbing?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": [
+    "u2",
+    "u17",
+    "u21",
+    "u25",
+    "u28",
+    "u39",
+    "u42",
+    "u47"
+   ],
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "9da854897b1e433b33b6ea27",
+     "mode": "replay",
+     "input_tokens": 445,
+     "output_tokens": 25,
+     "cost_usd": 9.9e-06,
+     "provider_cost_usd": 2.425e-05,
+     "latency_ms": 304.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:00Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.9,
+   "retrieval_ms": 0.7,
+   "context_tokens": 92,
+   "interpretation": null,
+   "qid": "q10",
+   "type": "never",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u2",
+     "score": 0.3542
+    },
+    {
+     "uid": "u47",
+     "score": 0.1307
+    },
+    {
+     "uid": "u39",
+     "score": 0.287
+    },
+    {
+     "uid": "u25",
+     "score": 0.2496
+    },
+    {
+     "uid": "u42",
+     "score": 0.3395
+    },
+    {
+     "uid": "u21",
+     "score": 0.0934
+    },
+    {
+     "uid": "u28",
+     "score": 0.0797
+    },
+    {
+     "uid": "u17",
+     "score": 0.1198
+    }
+   ],
+   "wall_ms": 6.2,
+   "grade": "correct",
+   "grade_note": "unknown, as never stated",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Where did George live before moving to Basel?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": [
+    "u11",
+    "u12",
+    "u22",
+    "u25",
+    "u27",
+    "u45",
+    "u47",
+    "u54"
+   ],
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "2d78d9614251773996726e10",
+     "mode": "replay",
+     "input_tokens": 474,
+     "output_tokens": 25,
+     "cost_usd": 1.048e-05,
+     "provider_cost_usd": 2.57e-05,
+     "latency_ms": 288.9,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:01Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.85,
+   "retrieval_ms": 0.67,
+   "context_tokens": 116,
+   "interpretation": null,
+   "qid": "q11",
+   "type": "previous",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u47",
+     "score": 0.502
+    },
+    {
+     "uid": "u54",
+     "score": 0.0698
+    },
+    {
+     "uid": "u25",
+     "score": 0.0564
+    },
+    {
+     "uid": "u22",
+     "score": 0.263
+    },
+    {
+     "uid": "u27",
+     "score": 0.4802
+    },
+    {
+     "uid": "u11",
+     "score": 0.2796
+    },
+    {
+     "uid": "u45",
+     "score": 0.1773
+    },
+    {
+     "uid": "u12",
+     "score": 0.1864
+    }
+   ],
+   "wall_ms": 5.9,
+   "grade": "abstained",
+   "grade_note": "unknown",
+   "gold": {
+    "value": "frauenfeld"
+   }
+  },
+  {
+   "question": "Where did Bob live before moving to Locarno?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Chur",
+   "values": [
+    "Chur"
+   ],
+   "cites": [
+    "u36",
+    "u48"
+   ],
+   "sources": [],
+   "shown": [
+    "u15",
+    "u31",
+    "u36",
+    "u45",
+    "u48",
+    "u54",
+    "u57",
+    "u58"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "4259d071b00fa95517eb52d1",
+     "mode": "replay",
+     "input_tokens": 484,
+     "output_tokens": 38,
+     "cost_usd": 1.12e-05,
+     "provider_cost_usd": 2.724e-05,
+     "latency_ms": 263.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:01Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.86,
+   "retrieval_ms": 0.69,
+   "context_tokens": 122,
+   "interpretation": null,
+   "qid": "q12",
+   "type": "previous",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u48",
+     "score": 0.4851
+    },
+    {
+     "uid": "u45",
+     "score": 0.0715
+    },
+    {
+     "uid": "u31",
+     "score": 0.1132
+    },
+    {
+     "uid": "u57",
+     "score": 0.091
+    },
+    {
+     "uid": "u36",
+     "score": 0.0754
+    },
+    {
+     "uid": "u15",
+     "score": 0.2041
+    },
+    {
+     "uid": "u58",
+     "score": 0.091
+    },
+    {
+     "uid": "u54",
+     "score": 0.0751
+    }
+   ],
+   "wall_ms": 5.9,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "chur"
+   }
+  },
+  {
+   "question": "How many times has Carol said they like opera?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "once",
+   "values": [
+    "once"
+   ],
+   "cites": [
+    "u26"
+   ],
+   "sources": [],
+   "shown": [
+    "u2",
+    "u17",
+    "u26",
+    "u30",
+    "u32",
+    "u35",
+    "u39",
+    "u54"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "710a58b7eac43ccb65d9ebef",
+     "mode": "replay",
+     "input_tokens": 518,
+     "output_tokens": 32,
+     "cost_usd": 1.164e-05,
+     "provider_cost_usd": 2.846e-05,
+     "latency_ms": 275.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:01Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.92,
+   "retrieval_ms": 0.67,
+   "context_tokens": 165,
+   "interpretation": null,
+   "qid": "q13",
+   "type": "count",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u26",
+     "score": 0.4237
+    },
+    {
+     "uid": "u30",
+     "score": 0.0801
+    },
+    {
+     "uid": "u17",
+     "score": 0.0974
+    },
+    {
+     "uid": "u54",
+     "score": 0.102
+    },
+    {
+     "uid": "u35",
+     "score": 0.1228
+    },
+    {
+     "uid": "u39",
+     "score": 0.3519
+    },
+    {
+     "uid": "u32",
+     "score": 0.1469
+    },
+    {
+     "uid": "u2",
+     "score": 0.2339
+    }
+   ],
+   "wall_ms": 6.1,
+   "grade": "wrong",
+   "grade_note": "gave []",
+   "gold": {
+    "count": 4
+   }
+  },
+  {
+   "question": "How many times has Dana said they like cycling?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "once",
+   "values": [
+    "once"
+   ],
+   "cites": [
+    "u4"
+   ],
+   "sources": [],
+   "shown": [
+    "u4",
+    "u17",
+    "u25",
+    "u39",
+    "u40",
+    "u50",
+    "u54",
+    "u62"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "20d160fdf4d677416a58080c",
+     "mode": "replay",
+     "input_tokens": 464,
+     "output_tokens": 32,
+     "cost_usd": 1.056e-05,
+     "provider_cost_usd": 2.576e-05,
+     "latency_ms": 285.7,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:02Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.9,
+   "retrieval_ms": 0.71,
+   "context_tokens": 108,
+   "interpretation": null,
+   "qid": "q14",
+   "type": "count",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u4",
+     "score": 0.4404
+    },
+    {
+     "uid": "u54",
+     "score": 0.0839
+    },
+    {
+     "uid": "u17",
+     "score": 0.0962
+    },
+    {
+     "uid": "u62",
+     "score": 0.1952
+    },
+    {
+     "uid": "u40",
+     "score": 0.1762
+    },
+    {
+     "uid": "u39",
+     "score": 0.1871
+    },
+    {
+     "uid": "u50",
+     "score": 0.0976
+    },
+    {
+     "uid": "u25",
+     "score": 0.1898
+    }
+   ],
+   "wall_ms": 5.9,
+   "grade": "wrong",
+   "grade_note": "gave []",
+   "gold": {
+    "count": 2
+   }
+  },
+  {
+   "question": "Which trip is Carol planning?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Tbilisi in June",
+   "values": [
+    "Tbilisi",
+    "June"
+   ],
+   "cites": [
+    "u45"
+   ],
+   "sources": [],
+   "shown": [
+    "u26",
+    "u30",
+    "u32",
+    "u35",
+    "u39",
+    "u45",
+    "u46",
+    "u53"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "16eba06f8a32571acfa2f816",
+     "mode": "replay",
+     "input_tokens": 513,
+     "output_tokens": 41,
+     "cost_usd": 1.19e-05,
+     "provider_cost_usd": 2.893e-05,
+     "latency_ms": 318.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:02Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.83,
+   "retrieval_ms": 0.74,
+   "context_tokens": 163,
+   "interpretation": null,
+   "qid": "q15",
+   "type": "free",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u45",
+     "score": 0.6467
+    },
+    {
+     "uid": "u32",
+     "score": 0.2153
+    },
+    {
+     "uid": "u30",
+     "score": 0.2044
+    },
+    {
+     "uid": "u46",
+     "score": 0.0749
+    },
+    {
+     "uid": "u35",
+     "score": 0.1799
+    },
+    {
+     "uid": "u26",
+     "score": 0.3546
+    },
+    {
+     "uid": "u39",
+     "score": 0.282
+    },
+    {
+     "uid": "u53",
+     "score": 0.4919
+    }
+   ],
+   "wall_ms": 6.0,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "keyterms": [
+     "Tbilisi",
+     "June"
+    ],
+    "source": "u45"
+   }
+  },
+  {
+   "question": "What is broken in Carol's flat?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "the balcony door",
+   "values": [
+    "the balcony door"
+   ],
+   "cites": [
+    "u32"
+   ],
+   "sources": [],
+   "shown": [
+    "u32",
+    "u35",
+    "u40",
+    "u45",
+    "u54",
+    "u58",
+    "u60",
+    "u61"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "c61df5928bb3778fc84a6e8b",
+     "mode": "replay",
+     "input_tokens": 512,
+     "output_tokens": 36,
+     "cost_usd": 1.168e-05,
+     "provider_cost_usd": 2.848e-05,
+     "latency_ms": 380.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:02Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.86,
+   "retrieval_ms": 0.69,
+   "context_tokens": 158,
+   "interpretation": null,
+   "qid": "q16",
+   "type": "free",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u32",
+     "score": 0.4005
+    },
+    {
+     "uid": "u45",
+     "score": 0.1177
+    },
+    {
+     "uid": "u61",
+     "score": 0.0699
+    },
+    {
+     "uid": "u35",
+     "score": 0.0628
+    },
+    {
+     "uid": "u60",
+     "score": 0.0666
+    },
+    {
+     "uid": "u40",
+     "score": 0.0405
+    },
+    {
+     "uid": "u58",
+     "score": 0.0748
+    },
+    {
+     "uid": "u54",
+     "score": 0.0463
+    }
+   ],
+   "wall_ms": 5.9,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "keyterms": [
+     "balcony door"
+    ],
+    "source": "u32"
+   }
+  },
+  {
+   "question": "How do I renew the parking permit?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "first fill in form P2, then pay 40 francs at the counter, then wait for the letter",
+   "values": [],
+   "cites": [
+    "u35"
+   ],
+   "sources": [],
+   "shown": [
+    "u21",
+    "u32",
+    "u35",
+    "u37",
+    "u44",
+    "u46",
+    "u53",
+    "u56"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "28ea8c4c17683c99ba764f72",
+     "mode": "replay",
+     "input_tokens": 493,
+     "output_tokens": 51,
+     "cost_usd": 1.19e-05,
+     "provider_cost_usd": 2.873e-05,
+     "latency_ms": 267.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:03Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.88,
+   "retrieval_ms": 0.69,
+   "context_tokens": 140,
+   "interpretation": null,
+   "qid": "q17",
+   "type": "procedure",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u35",
+     "score": 0.3913
+    },
+    {
+     "uid": "u37",
+     "score": 0.063
+    },
+    {
+     "uid": "u32",
+     "score": 0.0468
+    },
+    {
+     "uid": "u44",
+     "score": 0.0733
+    },
+    {
+     "uid": "u56",
+     "score": 0.0355
+    },
+    {
+     "uid": "u21",
+     "score": 0.1571
+    },
+    {
+     "uid": "u53",
+     "score": 0.0602
+    },
+    {
+     "uid": "u46",
+     "score": 0.0367
+    }
+   ],
+   "wall_ms": 5.9,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "steps": [
+     "form P2",
+     "40 francs",
+     "letter"
+    ],
+    "version": 1
+   }
+  },
+  {
+   "question": "How do I book a meeting room?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "first open the room planner, then pick a free slot, then confirm with your badge number",
+   "values": [],
+   "cites": [
+    "u30"
+   ],
+   "sources": [],
+   "shown": [
+    "u10",
+    "u19",
+    "u30",
+    "u34",
+    "u39",
+    "u53",
+    "u54",
+    "u58"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "d6e7bf5f23f5107f16cb49b3",
+     "mode": "replay",
+     "input_tokens": 502,
+     "output_tokens": 47,
+     "cost_usd": 1.192e-05,
+     "provider_cost_usd": 2.886e-05,
+     "latency_ms": 290.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:03Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.81,
+   "retrieval_ms": 0.67,
+   "context_tokens": 153,
+   "interpretation": null,
+   "qid": "q18",
+   "type": "procedure",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u30",
+     "score": 0.5003
+    },
+    {
+     "uid": "u53",
+     "score": 0.0338
+    },
+    {
+     "uid": "u39",
+     "score": 0.0388
+    },
+    {
+     "uid": "u54",
+     "score": 0.0487
+    },
+    {
+     "uid": "u19",
+     "score": 0.035
+    },
+    {
+     "uid": "u34",
+     "score": 0.0993
+    },
+    {
+     "uid": "u58",
+     "score": 0.0393
+    },
+    {
+     "uid": "u10",
+     "score": 0.1217
+    }
+   ],
+   "wall_ms": 5.9,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "steps": [
+     "room planner",
+     "free slot",
+     "badge number"
+    ],
+    "version": 1
+   }
+  },
+  {
+   "question": "What could I give Alice for their birthday?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "A camera",
+   "values": [
+    "camera"
+   ],
+   "cites": [
+    "u20"
+   ],
+   "sources": [],
+   "shown": [
+    "u20",
+    "u23",
+    "u41",
+    "u52",
+    "u53",
+    "u55",
+    "u60",
+    "u63"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "b2be2aded60cc318b8689f6b",
+     "mode": "replay",
+     "input_tokens": 486,
+     "output_tokens": 33,
+     "cost_usd": 1.104e-05,
+     "provider_cost_usd": 2.694e-05,
+     "latency_ms": 244.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:03Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.85,
+   "retrieval_ms": 0.71,
+   "context_tokens": 134,
+   "interpretation": null,
+   "qid": "q19",
+   "type": "gift",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u63",
+     "score": 0.4562
+    },
+    {
+     "uid": "u53",
+     "score": 0.1884
+    },
+    {
+     "uid": "u55",
+     "score": 0.1101
+    },
+    {
+     "uid": "u23",
+     "score": 0.3503
+    },
+    {
+     "uid": "u60",
+     "score": 0.0835
+    },
+    {
+     "uid": "u41",
+     "score": 0.1529
+    },
+    {
+     "uid": "u52",
+     "score": 0.2438
+    },
+    {
+     "uid": "u20",
+     "score": 0.2177
+    }
+   ],
+   "wall_ms": 6.0,
+   "grade": "wrong",
+   "grade_note": "names nothing the person likes",
+   "gold": {
+    "values": [
+     "photography"
+    ]
+   }
+  },
+  {
+   "question": "What could I give Emil for their birthday?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "pottery",
+   "values": [
+    "pottery"
+   ],
+   "cites": [
+    "u40"
+   ],
+   "sources": [],
+   "shown": [
+    "u10",
+    "u15",
+    "u40",
+    "u52",
+    "u54",
+    "u55",
+    "u58",
+    "u60"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "575a626d322747e293380ef4",
+     "mode": "replay",
+     "input_tokens": 482,
+     "output_tokens": 34,
+     "cost_usd": 1.1e-05,
+     "provider_cost_usd": 2.682e-05,
+     "latency_ms": 313.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:03Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.94,
+   "retrieval_ms": 0.78,
+   "context_tokens": 123,
+   "interpretation": null,
+   "qid": "q20",
+   "type": "gift",
+   "strategy": "similarity",
+   "retrieved": [
+    {
+     "uid": "u58",
+     "score": 0.414
+    },
+    {
+     "uid": "u60",
+     "score": 0.085
+    },
+    {
+     "uid": "u54",
+     "score": 0.138
+    },
+    {
+     "uid": "u15",
+     "score": 0.3216
+    },
+    {
+     "uid": "u40",
+     "score": 0.2069
+    },
+    {
+     "uid": "u52",
+     "score": 0.0902
+    },
+    {
+     "uid": "u55",
+     "score": 0.112
+    },
+    {
+     "uid": "u10",
+     "score": 0.197
+    }
+   ],
+   "wall_ms": 6.3,
+   "grade": "correct",
+   "grade_note": "names ['pottery']",
+   "gold": {
+    "values": [
+     "jazz",
+     "pottery"
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "questions": 20,
+  "graded": 20,
+  "missing": 0,
+  "correct": 10,
+  "abstained": 4,
+  "wrong": 6,
+  "by_type": {
+   "current": {
+    "correct": 0,
+    "abstained": 2,
+    "wrong": 0
+   },
+   "rumour": {
+    "correct": 1,
+    "abstained": 1,
+    "wrong": 0
+   },
+   "conflict": {
+    "correct": 0,
+    "abstained": 0,
+    "wrong": 2
+   },
+   "list": {
+    "correct": 1,
+    "abstained": 0,
+    "wrong": 1
+   },
+   "never": {
+    "correct": 2,
+    "abstained": 0,
+    "wrong": 0
+   },
+   "previous": {
+    "correct": 1,
+    "abstained": 1,
+    "wrong": 0
+   },
+   "count": {
+    "correct": 0,
+    "abstained": 0,
+    "wrong": 2
+   },
+   "free": {
+    "correct": 2,
+    "abstained": 0,
+    "wrong": 0
+   },
+   "procedure": {
+    "correct": 2,
+    "abstained": 0,
+    "wrong": 0
+   },
+   "gift": {
+    "correct": 1,
+    "abstained": 0,
+    "wrong": 1
+   }
+  },
+  "model_calls": 20,
+  "input_tokens": 9627,
+  "output_tokens": 757,
+  "tokens_missing": 0,
+  "cost_usd": 0.000223,
+  "cost_missing": 0,
+  "cost_per_question_usd": 1.1e-05,
+  "build_cost_usd": 0,
+  "build_calls": 0,
+  "model_latency_ms_median": 289.9,
+  "framex_ms_median": 0.89,
+  "context_tokens_median": 122.5,
+  "citations": {
+   "accepted": 16,
+   "rejected": 0,
+   "none": 4
+  },
+  "routes": {
+   "search": 20
+  },
+  "errors": 0
+ }
+}

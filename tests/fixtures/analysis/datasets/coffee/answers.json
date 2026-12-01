@@ -1,0 +1,14 @@
+{
+  "truth": {
+    "intercept": 40.0,
+    "slope": 3.0,
+    "noise_sd": 8.0
+  },
+  "sample": {
+    "rows": 120,
+    "mean_cups": 95.15,
+    "slope": 2.968747526492258,
+    "intercept": 40.821920265191686,
+    "r_squared": 0.8692112394802277
+  }
+}

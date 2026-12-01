@@ -1,0 +1,3 @@
+You read utterances said to a personal assistant. None of them holds a stored fact. Find the episodes in them: a plan, a trip, a repair, a course, a visit or another event that the speaker tells about their own life. Reply with one JSON object and nothing else:
+{"episodes": [{"uid": "<the id in brackets>", "person": "<the speaker, lowercase>", "topic": "trip" | "repair" | "course" | "visit" | "other", "detail": "<the key words, copied from the utterance>", "quote": "<the exact words of the utterance that tell it, copied character by character>"}]}
+Propose nothing for small talk, greetings or requests to the assistant. Return {"episodes": []} when there is none.

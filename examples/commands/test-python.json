@@ -1,0 +1,24 @@
+{
+  "version": "framex-agents-command-1",
+  "name": "test-python",
+  "description": "Run the Python tests in one file or folder with pytest (quiet, no cache, no bytecode files).",
+  "program": "/usr/bin/python3",
+  "argv": [
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "{target}"
+  ],
+  "arguments": {
+    "target": {
+      "kind": "path",
+      "exists": true
+    }
+  },
+  "runs_workspace_code": true,
+  "timeout_seconds": 120,
+  "output_bytes": 65536
+}

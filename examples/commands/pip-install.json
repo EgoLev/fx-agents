@@ -1,0 +1,33 @@
+{
+  "version": "framex-agents-command-1",
+  "name": "pip-install",
+  "description": "Install one Python package (wheels only, no build step) from PyPI into ./vendor with pip, through the egress proxy.",
+  "program": "/opt/homebrew/bin/python3",
+  "argv": [
+    "-I",
+    "-m",
+    "pip",
+    "install",
+    "--disable-pip-version-check",
+    "--no-input",
+    "--no-cache-dir",
+    "--use-deprecated=legacy-certs",
+    "--only-binary=:all:",
+    "--target",
+    "./vendor",
+    "{package}"
+  ],
+  "arguments": {
+    "package": {
+      "kind": "pattern",
+      "pattern": "[A-Za-z0-9][A-Za-z0-9._-]{0,63}(==[0-9][0-9A-Za-z.]{0,31})?"
+    }
+  },
+  "runs_workspace_code": false,
+  "timeout_seconds": 120,
+  "output_bytes": 65536,
+  "allowed_hosts": [
+    "pypi.org",
+    "files.pythonhosted.org"
+  ]
+}

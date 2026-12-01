@@ -1,0 +1,2725 @@
+{
+ "schema": "dreamrag-run-1",
+ "started": "2026-12-01T11:25:59Z",
+ "dataset": {
+  "size": "L",
+  "seed": 33,
+  "today": "2026-11-16",
+  "utterances": 6005,
+  "people": 115,
+  "questions": 50,
+  "hash": "aaf24e3f9e6f3c10",
+  "types": {
+   "conflict": 5,
+   "count": 5,
+   "current": 5,
+   "free": 5,
+   "gift": 5,
+   "list": 5,
+   "never": 5,
+   "previous": 5,
+   "procedure": 5,
+   "rumour": 5
+  }
+ },
+ "config": {
+  "strategy": "full-history",
+  "model": "meta-llama/llama-3.1-8b-instruct",
+  "interpret": "model",
+  "fallback": "strict",
+  "embedder": "hash",
+  "forgetting": null,
+  "extraction": "gold",
+  "noise": 0.15,
+  "max_matches": null,
+  "mode": "replay",
+  "last_k": 20,
+  "pick": 8,
+  "candidates": 20,
+  "memory": "dreamrag.fx",
+  "rules": [],
+  "route": "dreamrag-route.fx",
+  "dream": null
+ },
+ "extractor": null,
+ "engine": {
+  "binary_hash": "a52484c3f80220b8",
+  "path": ".venv/bin/framex"
+ },
+ "prompts": {
+  "answer": "f79eb6c50cbe1b2e",
+  "interpret": "3fef602190abedc2",
+  "summarize": "11b68c5bd859580c",
+  "extract": "f0e5ac6543d60110",
+  "dream": "0065632f5f427ba6",
+  "select": "074ccbfc5340bd04"
+ },
+ "rules": {
+  "dreamrag.fx": "92bf8d70c87db59a",
+  "dataset-profile.fx": "82a66945b130140c",
+  "dreamrag-route.fx": "6dba47e24c6bedcd"
+ },
+ "build": {
+  "model_calls": [],
+  "framex": {},
+  "retrieval": {}
+ },
+ "questions": [
+  {
+   "question": "Where does Alice live?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "3ad1588aa27af2b29c905cb9",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1823.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:07Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 30.15,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q1",
+   "type": "current",
+   "strategy": "full-history",
+   "wall_ms": 41.8,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "baden"
+   }
+  },
+  {
+   "question": "Which city does Bob live in now?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "fc8aee2770c402d57f39ce26",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1184.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:08Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.72,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q2",
+   "type": "current",
+   "strategy": "full-history",
+   "wall_ms": 34.0,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "vevey"
+   }
+  },
+  {
+   "question": "Which city does Carol live in now?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "4559abbd395f8f1e50f50e0c",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1168.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:10Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.42,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q3",
+   "type": "current",
+   "strategy": "full-history",
+   "wall_ms": 32.7,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "olten"
+   }
+  },
+  {
+   "question": "Which city does Dana live in now?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "a078aa1b7a901c2087378059",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1058.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:11Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.24,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q4",
+   "type": "current",
+   "strategy": "full-history",
+   "wall_ms": 32.4,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "fribourg"
+   }
+  },
+  {
+   "question": "Which city does Emil live in now?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "7ccfee8754b916cd4394d05e",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1192.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:12Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.12,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q5",
+   "type": "current",
+   "strategy": "full-history",
+   "wall_ms": 32.4,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "zug"
+   }
+  },
+  {
+   "question": "Where does Nina live?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "c9cd786648d897fe671c6f6b",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1119.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:13Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 22.63,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q6",
+   "type": "rumour",
+   "strategy": "full-history",
+   "wall_ms": 31.8,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "locarno"
+   }
+  },
+  {
+   "question": "Where does Ueli live?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "dd4511bb635bce0cda0b060c",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1230.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:14Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.12,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q7",
+   "type": "rumour",
+   "strategy": "full-history",
+   "wall_ms": 32.4,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "fribourg"
+   }
+  },
+  {
+   "question": "Where does Thea live?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "cd5ddb4b96ca494a4bd949cc",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1114.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:15Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 22.96,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q8",
+   "type": "rumour",
+   "strategy": "full-history",
+   "wall_ms": 32.2,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "zug"
+   }
+  },
+  {
+   "question": "Where does Katja live?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "f2a26c80e7735d85ab6221b9",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1144.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:17Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.76,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q9",
+   "type": "rumour",
+   "strategy": "full-history",
+   "wall_ms": 33.0,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "basel"
+   }
+  },
+  {
+   "question": "Where does Ella live?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "4ac8894a67384fd071767d2b",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 2085.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:19Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.38,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q10",
+   "type": "rumour",
+   "strategy": "full-history",
+   "wall_ms": 33.9,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "rapperswil"
+   }
+  },
+  {
+   "question": "Where does Vera live at the moment?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "68c39183f1de316aef2847cc",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1774.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:21Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.89,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q11",
+   "type": "conflict",
+   "strategy": "full-history",
+   "wall_ms": 33.2,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "zurich"
+   }
+  },
+  {
+   "question": "Where does Helen live at the moment?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "a83d0a0b10ae99284e9b802f",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1051.9,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:22Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.15,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q12",
+   "type": "conflict",
+   "strategy": "full-history",
+   "wall_ms": 33.4,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "lugano"
+   }
+  },
+  {
+   "question": "Where does Ursina live at the moment?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "70b214d4040e4dc95b7357fd",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 2122.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:24Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.92,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q13",
+   "type": "conflict",
+   "strategy": "full-history",
+   "wall_ms": 33.1,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "bellinzona"
+   }
+  },
+  {
+   "question": "Where does Fabio live at the moment?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "622bdf3ac20147d989d7dc49",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 960.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:25Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.54,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q14",
+   "type": "conflict",
+   "strategy": "full-history",
+   "wall_ms": 32.7,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "bellinzona"
+   }
+  },
+  {
+   "question": "Where does Jan live at the moment?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "170ef42a83bae1eede36a5c7",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 2043.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:27Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.25,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q15",
+   "type": "conflict",
+   "strategy": "full-history",
+   "wall_ms": 33.5,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "zug"
+   }
+  },
+  {
+   "question": "What does Gregor like?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "3da7d1a088101877a9090927",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1204.7,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:28Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.07,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q16",
+   "type": "list",
+   "strategy": "full-history",
+   "wall_ms": 33.2,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "values": [
+     "board games",
+     "chess",
+     "climbing",
+     "cycling",
+     "gardening",
+     "jazz",
+     "kayaking",
+     "opera",
+     "photography",
+     "podcasts",
+     "swimming",
+     "tennis"
+    ]
+   }
+  },
+  {
+   "question": "What does Vera like?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "dfcfc05d1d6044832c0c7e0a",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1037.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:29Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.73,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q17",
+   "type": "list",
+   "strategy": "full-history",
+   "wall_ms": 32.8,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "values": [
+     "board games",
+     "climbing",
+     "crosswords",
+     "dark chocolate",
+     "jazz",
+     "podcasts",
+     "ramen",
+     "sailing",
+     "skiing",
+     "tennis",
+     "yoga"
+    ]
+   }
+  },
+  {
+   "question": "What does Karim like?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "96ccf9609af1e9a7b9db761d",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1266.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:31Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.42,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q18",
+   "type": "list",
+   "strategy": "full-history",
+   "wall_ms": 33.8,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "values": [
+     "espresso",
+     "fondue",
+     "gardening",
+     "jazz",
+     "photography",
+     "ramen",
+     "risotto",
+     "skiing",
+     "sushi"
+    ]
+   }
+  },
+  {
+   "question": "What does Igor like?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "9689c0625d8fd619a5ab22f5",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1695.7,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:32Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.93,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q19",
+   "type": "list",
+   "strategy": "full-history",
+   "wall_ms": 33.2,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "values": [
+     "baking",
+     "climbing",
+     "dark chocolate",
+     "fondue",
+     "opera",
+     "podcasts",
+     "ramen",
+     "risotto",
+     "sushi"
+    ]
+   }
+  },
+  {
+   "question": "What does Lara like?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "179c5061e745512d8ab14434",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1368.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:34Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.1,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q20",
+   "type": "list",
+   "strategy": "full-history",
+   "wall_ms": 33.5,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "values": [
+     "crosswords",
+     "dark chocolate",
+     "fondue",
+     "jazz",
+     "kayaking",
+     "running",
+     "sushi",
+     "tennis",
+     "yoga"
+    ]
+   }
+  },
+  {
+   "question": "Does Oskar like ramen?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "5a60fe8f7b4914bf9022687a",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1003.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:35Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.27,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q21",
+   "type": "never",
+   "strategy": "full-history",
+   "wall_ms": 33.3,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Does Jana like climbing?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "8cc6f5fd87e0ec1e2b410fa2",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 2038.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:37Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.19,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q22",
+   "type": "never",
+   "strategy": "full-history",
+   "wall_ms": 33.5,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Does Jakob like tea?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "0151f5e7522038ce7ead2ecd",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 2828.9,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:40Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.98,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q23",
+   "type": "never",
+   "strategy": "full-history",
+   "wall_ms": 33.3,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Does Dora like running?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "1d6de48fa5dfd46e51b21e33",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1792.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:42Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.45,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q24",
+   "type": "never",
+   "strategy": "full-history",
+   "wall_ms": 33.8,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Does Carol like crosswords?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "8b3f93c9184c4a2708ba53c8",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1783.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:43Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.13,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q25",
+   "type": "never",
+   "strategy": "full-history",
+   "wall_ms": 33.5,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Where did Alice live before moving to Baden?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "132a9376bdf85cfe05404ae4",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1049.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:45Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.24,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q26",
+   "type": "previous",
+   "strategy": "full-history",
+   "wall_ms": 33.7,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "thun"
+   }
+  },
+  {
+   "question": "Where did Bob live before moving to Vevey?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "379548b08d2fe446314e1b54",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1829.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:46Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.97,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q27",
+   "type": "previous",
+   "strategy": "full-history",
+   "wall_ms": 33.2,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "olten"
+   }
+  },
+  {
+   "question": "Where did Carol live before moving to Olten?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "61f577c3d97ecc0ad3fdb099",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1837.9,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:48Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.25,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q28",
+   "type": "previous",
+   "strategy": "full-history",
+   "wall_ms": 33.4,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "locarno"
+   }
+  },
+  {
+   "question": "Where did Dana live before moving to Fribourg?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "12e05e988da77d89b20d300b",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1031.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:49Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.59,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q29",
+   "type": "previous",
+   "strategy": "full-history",
+   "wall_ms": 33.9,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "baden"
+   }
+  },
+  {
+   "question": "Where did Emil live before moving to Zug?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "731b3998b376fbaaf13866e6",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 943.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:50Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.76,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q30",
+   "type": "previous",
+   "strategy": "full-history",
+   "wall_ms": 32.8,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "value": "frauenfeld"
+   }
+  },
+  {
+   "question": "How many times has Hugo said they like opera?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "786b3856b9088bff7d6db91a",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1149.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:52Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.23,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q31",
+   "type": "count",
+   "strategy": "full-history",
+   "wall_ms": 33.4,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "count": 7
+   }
+  },
+  {
+   "question": "How many times has Kai said they like sushi?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "f33e75321248768370d38517",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1655.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:53Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.57,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q32",
+   "type": "count",
+   "strategy": "full-history",
+   "wall_ms": 34.0,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "count": 6
+   }
+  },
+  {
+   "question": "How many times has Hanna said they like photography?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "320cefa5cbd30583ffb0119e",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1149.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:54Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.15,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q33",
+   "type": "count",
+   "strategy": "full-history",
+   "wall_ms": 33.5,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "count": 6
+   }
+  },
+  {
+   "question": "How many times has Flora said they like hiking?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "1a83ae6244eb823f70012368",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1720.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:56Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.14,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q34",
+   "type": "count",
+   "strategy": "full-history",
+   "wall_ms": 33.4,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "count": 6
+   }
+  },
+  {
+   "question": "How many times has Zoe said they like kayaking?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "ef66926fadc582eb4628f9a7",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1125.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:57Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.12,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q35",
+   "type": "count",
+   "strategy": "full-history",
+   "wall_ms": 33.5,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "count": 5
+   }
+  },
+  {
+   "question": "What is broken in Yusuf's flat?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "de170d076cc0beaaf540158e",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1680.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:13:59Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.94,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q36",
+   "type": "free",
+   "strategy": "full-history",
+   "wall_ms": 33.3,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "keyterms": [
+     "heating"
+    ],
+    "source": "u3066"
+   }
+  },
+  {
+   "question": "Who is visiting Leo?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "e87860271d00987bc0917b41",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1529.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:14:01Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.69,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q37",
+   "type": "free",
+   "strategy": "full-history",
+   "wall_ms": 33.0,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "keyterms": [
+     "Leila"
+    ],
+    "source": "u3518"
+   }
+  },
+  {
+   "question": "Which trip is Ella planning?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "2251de579a9bb8940f95fad6",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1037.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:14:02Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.35,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q38",
+   "type": "free",
+   "strategy": "full-history",
+   "wall_ms": 33.7,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "keyterms": [
+     "Lisbon",
+     "January"
+    ],
+    "source": "u4554"
+   }
+  },
+  {
+   "question": "What is broken in Oskar's flat?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "161a0d3fa68568040a3205da",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1707.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:14:04Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.37,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q39",
+   "type": "free",
+   "strategy": "full-history",
+   "wall_ms": 33.8,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "keyterms": [
+     "balcony door"
+    ],
+    "source": "u1259"
+   }
+  },
+  {
+   "question": "Who is visiting Adrian?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "c255605547cff3bb39aa6843",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1075.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:14:05Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.62,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q40",
+   "type": "free",
+   "strategy": "full-history",
+   "wall_ms": 32.8,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "keyterms": [
+     "Tomas"
+    ],
+    "source": "u1046"
+   }
+  },
+  {
+   "question": "How do I renew the parking permit?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "1b34215c4c40f9b73a660e9b",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1729.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:14:07Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.27,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q41",
+   "type": "procedure",
+   "strategy": "full-history",
+   "wall_ms": 33.6,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "steps": [
+     "online form",
+     "45 francs",
+     "letter"
+    ],
+    "version": 2
+   }
+  },
+  {
+   "question": "How do I book a meeting room?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "d21a43fddfdaea34a38151ca",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1047.7,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:14:08Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.44,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q42",
+   "type": "procedure",
+   "strategy": "full-history",
+   "wall_ms": 33.9,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "steps": [
+     "front desk",
+     "free slot",
+     "email"
+    ],
+    "version": 2
+   }
+  },
+  {
+   "question": "How do I submit travel expenses?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "eeef24d061011b2664a4e95c",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1680.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:14:09Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.93,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q43",
+   "type": "procedure",
+   "strategy": "full-history",
+   "wall_ms": 33.2,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "steps": [
+     "receipts",
+     "mobile app",
+     "manager"
+    ],
+    "version": 2
+   }
+  },
+  {
+   "question": "How do I reset the office wifi?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "2aa11df0b519c6c321dd00bf",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1775.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:14:11Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.29,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q44",
+   "type": "procedure",
+   "strategy": "full-history",
+   "wall_ms": 33.7,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "steps": [
+     "reset button",
+     "two minutes",
+     "IT hotline"
+    ],
+    "version": 2
+   }
+  },
+  {
+   "question": "How do I order new business cards?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "2d16be51a12c5ab8bee9376b",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1049.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:14:12Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.88,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q45",
+   "type": "procedure",
+   "strategy": "full-history",
+   "wall_ms": 33.3,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "steps": [
+     "card shop",
+     "proof",
+     "cost centre"
+    ],
+    "version": 2
+   }
+  },
+  {
+   "question": "What could I give Bob for their birthday?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "8611d228e84828980392d78d",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1007.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:14:13Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.21,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q46",
+   "type": "gift",
+   "strategy": "full-history",
+   "wall_ms": 33.6,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "values": [
+     "cycling",
+     "jazz",
+     "photography",
+     "ramen",
+     "tea"
+    ]
+   }
+  },
+  {
+   "question": "What could I give Rosa for their birthday?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "9a66c24b1c86c2bd6de7fe26",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1931.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:14:15Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.14,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q47",
+   "type": "gift",
+   "strategy": "full-history",
+   "wall_ms": 33.5,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "values": [
+     "chess",
+     "crosswords",
+     "fondue",
+     "podcasts",
+     "tennis",
+     "yoga"
+    ]
+   }
+  },
+  {
+   "question": "What could I give Xenia for their birthday?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "8d85489443dc289140c9e52d",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1028.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:14:16Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.23,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q48",
+   "type": "gift",
+   "strategy": "full-history",
+   "wall_ms": 33.4,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "values": [
+     "crosswords",
+     "photography",
+     "pottery",
+     "skiing"
+    ]
+   }
+  },
+  {
+   "question": "What could I give Adrian for their birthday?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "b621c1ac8538c4d07c463a93",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1305.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:14:18Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 23.71,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q49",
+   "type": "gift",
+   "strategy": "full-history",
+   "wall_ms": 33.2,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "values": [
+     "birdwatching",
+     "chess",
+     "climbing",
+     "cycling",
+     "opera",
+     "yoga"
+    ]
+   }
+  },
+  {
+   "question": "What could I give Gian for their birthday?",
+   "route": "full-history",
+   "outcome": "error",
+   "status": "error",
+   "answer": "ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 6005,
+    "first": "u1",
+    "last": "u6005",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "prompt": "answer-1",
+     "key": "9f282875109aec93777f0e27",
+     "mode": "replay",
+     "input_tokens": null,
+     "output_tokens": null,
+     "cost_usd": null,
+     "provider_cost_usd": null,
+     "latency_ms": 1955.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:14:20Z",
+     "error": "ProviderHTTPError: provider request failed: HTTP 400 http_error"
+    }
+   ],
+   "framex_ms": 24.11,
+   "retrieval_ms": null,
+   "context_tokens": 77341,
+   "interpretation": null,
+   "qid": "q50",
+   "type": "gift",
+   "strategy": "full-history",
+   "wall_ms": 33.5,
+   "grade": "wrong",
+   "grade_note": "error: ProviderHTTPError: provider request failed: HTTP 400 http_error",
+   "gold": {
+    "values": [
+     "fondue",
+     "pottery",
+     "skiing"
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "questions": 50,
+  "graded": 50,
+  "missing": 0,
+  "correct": 0,
+  "abstained": 0,
+  "wrong": 50,
+  "by_type": {
+   "current": {
+    "correct": 0,
+    "abstained": 0,
+    "wrong": 5
+   },
+   "rumour": {
+    "correct": 0,
+    "abstained": 0,
+    "wrong": 5
+   },
+   "conflict": {
+    "correct": 0,
+    "abstained": 0,
+    "wrong": 5
+   },
+   "list": {
+    "correct": 0,
+    "abstained": 0,
+    "wrong": 5
+   },
+   "never": {
+    "correct": 0,
+    "abstained": 0,
+    "wrong": 5
+   },
+   "previous": {
+    "correct": 0,
+    "abstained": 0,
+    "wrong": 5
+   },
+   "count": {
+    "correct": 0,
+    "abstained": 0,
+    "wrong": 5
+   },
+   "free": {
+    "correct": 0,
+    "abstained": 0,
+    "wrong": 5
+   },
+   "procedure": {
+    "correct": 0,
+    "abstained": 0,
+    "wrong": 5
+   },
+   "gift": {
+    "correct": 0,
+    "abstained": 0,
+    "wrong": 5
+   }
+  },
+  "model_calls": 50,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tokens_missing": 50,
+  "cost_usd": 0,
+  "cost_missing": 50,
+  "cost_per_question_usd": 0,
+  "build_cost_usd": 0,
+  "build_calls": 0,
+  "model_latency_ms_median": 1248.4,
+  "framex_ms_median": 24.12,
+  "context_tokens_median": 77341.0,
+  "citations": {
+   "accepted": 0,
+   "rejected": 0,
+   "none": 50
+  },
+  "routes": {
+   "full-history": 50
+  },
+  "errors": 50
+ }
+}

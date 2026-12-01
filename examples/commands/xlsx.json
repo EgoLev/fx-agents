@@ -1,0 +1,31 @@
+{
+  "version": "framex-agents-command-1",
+  "name": "xlsx",
+  "description": "Convert a UTF-8 CSV file to a one-sheet Excel workbook (XLSX); plain decimal numbers become numbers.",
+  "program": "/usr/bin/python3",
+  "argv": [
+    "-I",
+    "/usr/local/share/framex-agents/csv_to_xlsx.py",
+    "{input}",
+    "{output}"
+  ],
+  "arguments": {
+    "input": {
+      "kind": "path",
+      "suffix": [
+        ".csv"
+      ],
+      "exists": true
+    },
+    "output": {
+      "kind": "path",
+      "suffix": [
+        ".xlsx"
+      ],
+      "exists": false
+    }
+  },
+  "runs_workspace_code": false,
+  "timeout_seconds": 60,
+  "output_bytes": 65536
+}

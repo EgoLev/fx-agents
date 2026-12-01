@@ -1,0 +1,36 @@
+{
+  "version": "framex-agents-command-1",
+  "name": "run-notebook",
+  "description": "Execute a workspace notebook (*.ipynb) with the analysis environment's ipykernel and write the executed copy to {output}. The kernel uses unix sockets in the run's temporary folder (ipc_sockets); cells cannot open TCP or other sockets, child-process output is not captured, and workspace modules are not importable (-I). Cells run from the workspace root; any cell error (also raises-exception) stops the run and nothing is written. Written for this machine by scripts/setup-analysis-env.sh.",
+  "program": "/opt/framex-envs/analysis/bin/python",
+  "argv": [
+    "-I",
+    "/opt/framex-envs/analysis/share/framex/notebook.py",
+    "{notebook}",
+    "{output}"
+  ],
+  "arguments": {
+    "notebook": {
+      "kind": "path",
+      "suffix": [
+        ".ipynb"
+      ],
+      "exists": true
+    },
+    "output": {
+      "kind": "path",
+      "suffix": [
+        ".ipynb"
+      ]
+    }
+  },
+  "runs_workspace_code": true,
+  "timeout_seconds": 300,
+  "output_bytes": 65536,
+  "path": "/opt/framex-envs/analysis/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+  "extra_read": [
+    "/opt/framex-envs/analysis",
+    "/opt/homebrew/Cellar/python@3.12"
+  ],
+  "ipc_sockets": true
+}

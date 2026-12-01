@@ -1,0 +1,29 @@
+{
+  "version": "framex-agents-command-1",
+  "name": "git-checkpoint",
+  "description": "Commit all changes to tracked files as a checkpoint (git commit -a) with a fixed author; the message is one line.",
+  "program": "/opt/homebrew/bin/git",
+  "argv": [
+    "-c",
+    "user.name=FrameX-Agents",
+    "-c",
+    "user.email=framex-agents@localhost.invalid",
+    "-c",
+    "commit.gpgsign=false",
+    "commit",
+    "--no-verify",
+    "-a",
+    "-m",
+    "{message}"
+  ],
+  "arguments": {
+    "message": {
+      "kind": "pattern",
+      "pattern": "[A-Za-z0-9][A-Za-z0-9 .,:;()'_/-]{0,119}"
+    }
+  },
+  "runs_workspace_code": false,
+  "timeout_seconds": 30,
+  "output_bytes": 65536,
+  "path": "/usr/bin:/bin:/opt/homebrew/bin"
+}

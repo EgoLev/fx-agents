@@ -1,0 +1,845 @@
+#!/usr/bin/env python3
+"""framex-chat: an interactive terminal for FrameX-Agents.
+
+A thin client of the local service started by bin/startagent.sh: messages go through the
+same HTTP API as the browser interface (same permissions, same FrameX decisions; 127.0.0.1
+only, no sign-in); the live step view reads the service's journal read-only. It decides
+nothing itself.
+
+    bin/framex-chat            # starts the service if needed
+Type a request; /help lists the commands. Ctrl+C during a run asks FrameX to stop it.
+"""
+import difflib
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import readline  # noqa: F401  (line editing and history for input())
+import secrets
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+ROOT = Path(__file__).resolve().parents[1]
+# Run with the project environment (uv sync), which holds the pinned FrameX client.
+if (ROOT / ".venv/bin/python").exists() and Path(sys.prefix).resolve() != (ROOT / ".venv").resolve():
+    os.execv(str(ROOT / ".venv/bin/python"), [str(ROOT / ".venv/bin/python"), __file__, *sys.argv[1:]])
+HOME = Path(os.environ.get("FRAMEX_AGENTS_HOME", Path.home() / ".framex-agents"))
+PORT = int(os.environ.get("FRAMEX_AGENTS_PORT", "8795"))
+BASE = f"http://127.0.0.1:{PORT}"
+TTY = sys.stdout.isatty()
+
+
+def c(code, text):
+    return f"\033[{code}m{text}\033[0m" if TTY else text
+
+
+DIM, BOLD, GREEN, RED, YELLOW, CYAN, MAGENTA = "2", "1", "32", "31", "33", "36", "35"
+
+TOOLS = {"_praxis_read": "read", "_praxis_write": "write", "_praxis_edit": "edit", "_praxis_verify": "verify",
+         "_praxis_list": "list", "_praxis_search": "search", "_praxis_fetch": "read page", "_praxis_run": "run",
+         "_praxis_delete": "delete", "_praxis_memory": "memory", "_praxis_delegate": "delegate",
+         "_praxis_mcp": "MCP"}
+STATUS = {"needs_resolution": "needs resolution", "awaiting_user": "awaiting your answer",
+          "token_budget_exhausted": "token budget exhausted", "execution_failed": "execution failed",
+          "repair_stalled": "repair stalled", "usage_unknown": "usage unknown", "cost_unknown": "cost unknown"}
+KIND = {"contract": "plan", "respond": "answer", "write_json": "write JSON", "use_skill": "use skill",
+        "fetch": "read page", "remember": "remember"}
+
+
+def label(word):
+    return STATUS.get(str(word), str(word))
+
+
+QUIET = {"_praxis_plan", "_praxis_outputs", "_praxis_audit", "_praxis_recall"}
+
+
+class Client:
+    def call(self, method, path, body=None):
+        data = json.dumps(body).encode() if body is not None else None
+        request = urllib.request.Request(BASE + path, data=data, method=method, headers={
+            "Host": f"127.0.0.1:{PORT}",
+            **({"Content-Type": "application/json"} if data else {})})
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.loads(response.read())
+        except urllib.error.HTTPError as error:
+            raise RuntimeError(f"HTTP {error.code}: {error.read().decode(errors='replace')[:300]}") from None
+
+
+def cli(*args):
+    run = subprocess.run([str(ROOT / "bin/framex-agents"), "--db", str(HOME / "state.sqlite"), *args],
+                         capture_output=True, text=True, timeout=60)
+    return run.stdout if run.returncode == 0 else "  " + (run.stderr.strip().splitlines() or ["failed"])[-1]
+
+
+def show_memory(profile):
+    # The running service holds the database lock: inspect a read-only snapshot copy.
+    snapshot = HOME / "memory-view.sqlite"
+    snapshot.unlink(missing_ok=True)
+    source = sqlite3.connect(f"file:{HOME / 'state.sqlite'}?mode=ro", uri=True)
+    target = sqlite3.connect(snapshot)
+    source.backup(target)
+    source.close()
+    target.close()
+    run = subprocess.run([str(ROOT / "bin/framex-agents"), "--db", str(snapshot), "memory", "show", profile],
+                         capture_output=True, text=True, timeout=60)
+    for suffix in ("", "-wal", "-shm", ".lock"):
+        Path(str(snapshot) + suffix).unlink(missing_ok=True)
+    raw = run.stdout if run.returncode == 0 else run.stderr
+    try:
+        view = json.loads(raw)["memory"]
+    except (ValueError, KeyError):
+        print(raw[:400])
+        return
+    if view.get("kind") in ("dreamrag", "dreamrag-lite"):
+        print(c(DIM, f"  DreamRAG: rules, reasons and files in {HOME / 'memory' / profile}/report.md"))
+    print(c(BOLD, f"  Memory \"{profile}\", revision {view.get('revision')}") + c(DIM, "  ·  " + view.get("scope", "")))
+    for claim in view.get("claims", []):
+        print(f"  {claim['about'] + ' · ' if claim.get('about') else ''}{claim['key']} = " + json.dumps(claim["value"], ensure_ascii=False)
+              + c(DIM, f"   quote {json.dumps(claim['quote'], ensure_ascii=False)[:70]}  ·  /forget {claim['source']}"))
+    for conflict in view.get("conflicts", []):
+        print(c(YELLOW, "  conflict: " + json.dumps(conflict, ensure_ascii=False)[:200]))
+    unknown = [key for key, state in view.get("states", {}).items() if state == "unknown"]
+    if unknown:
+        print(c(DIM, "  unknown: " + ", ".join(unknown)))
+
+
+def switch_model(client, name):
+    """The model is pinned per task and configured per service process: switching restarts the
+    idle service with FRAMEX_MODEL=name. Running or queued work is never interrupted."""
+    queue = client.call("GET", "/v1/status").get("queue", {})
+    busy = {k: v for k, v in queue.items() if k in ("queued", "running", "accepted") and v}
+    if busy:
+        print(c(RED, f"  not switched: work is running {busy}; wait or stop it first"))
+        return
+    if "openrouter.ai" in endpoint():
+        try:
+            with urllib.request.urlopen("https://openrouter.ai/api/v1/models", timeout=15) as response:
+                known = {m["id"] for m in json.loads(response.read())["data"]}
+            if name not in known:
+                close = sorted(m for m in known if name.split("/")[-1].split("-")[0] in m)[:8]
+                print(c(RED, f"  OpenRouter does not know {name}") + (c(DIM, "; similar: " + ", ".join(close)) if close else ""))
+                return
+        except (OSError, ValueError, KeyError):
+            print(c(YELLOW, "  could not check the OpenRouter model list; trying anyway"))
+    (HOME / "model.selected").write_text(name + "\n")
+    env = dict(os.environ, FRAMEX_AGENTS_NO_OPEN="1")
+    env.pop("FRAMEX_MODEL", None)
+    print(c(DIM, "  restarting the service with the new model ..."))
+    subprocess.run(["sh", str(ROOT / "bin/stopagent.sh")], env=env, stdout=subprocess.DEVNULL)
+    subprocess.run(["sh", str(ROOT / "bin/startagent.sh")], env=env, stdout=subprocess.DEVNULL, check=True)
+    print(c(GREEN, f"  model is now {model()}") + c(DIM, "  (earlier tasks keep their model)"))
+
+
+PARAM = re.compile(r'^policy\[(\w+) -> (.+?)\]\.(\s*//.*)?$')
+
+
+def rule_files():
+    return sorted((HOME / "apps").glob("*/*.fx")) if (HOME / "apps").is_dir() else []
+
+
+def main_rules():
+    """All installed rule files without their -test companions, e.g. bike.fx."""
+    return [f for f in rule_files() if not f.name.endswith("-test.fx")]
+
+
+def show_rules(arg):
+    files = main_rules()
+    if not files:
+        print(c(DIM, "  no rule files; they live in ~/.framex-agents/apps/APPLICATION/NAME.fx"))
+        return
+    chosen = [f for f in files if f.stem == arg] if arg and arg != "params" else files
+    if not chosen:
+        print(c(RED, f"  no rule file {arg}; installed: " + ", ".join(f.stem for f in files)))
+        return
+    if not arg and len(files) > 1:
+        for path in files:
+            params = sum(1 for line in path.read_text().splitlines() if PARAM.match(line))
+            print(f"  {path.stem:12}" + c(DIM, f" {path}  ·  {params} parameters  ·  /rules {path.stem}"))
+        return
+    for path in chosen:
+        text = path.read_text()
+        print(c(BOLD, f"  {path}") + c(DIM, f"  ·  SHA-256 {hashlib.sha256(text.encode()).hexdigest()[:12]}"))
+        for number, line in enumerate(text.splitlines(), 1):
+            if arg == "params" and not PARAM.match(line):
+                continue
+            colour = YELLOW if PARAM.match(line) else (DIM if line.lstrip().startswith("//") else "0")
+            print(c(DIM, f"  {number:3} ") + c(colour, line))
+
+
+def literal(value):
+    try:
+        float(value)
+        return value
+    except ValueError:
+        if not re.fullmatch(r'[^"\\\n]{1,120}', value):
+            raise ValueError("a text value has 1-120 characters without quotes or backslashes")
+        return json.dumps(value)
+
+
+def install_rules(path, new_text):
+    """Check and test a candidate before it replaces the rules (the same module the browser uses)."""
+    sys.path.insert(0, str(ROOT / "src"))
+    from framex_agents import rule_editor
+    report_rules(rule_editor.install(path, new_text, str(ROOT / ".venv/bin/framex")))
+
+
+def report_rules(report):
+    if not report.get("installed"):
+        print(c(RED, "  not applied: " + (report.get("message") or report.get("reason", ""))))
+        for item in (report.get("broken_expectations") or [])[:6]:
+            print(c(DIM, f"    violated: {item['expectation']}   ({item['outcome']})"))
+        if not report.get("broken_expectations"):
+            for line in (report.get("failures") or [])[:6] + ([report["detail"]] if report.get("detail") else []):
+                print(c(DIM, "    " + line))
+        return False
+    print(c(GREEN, f"  ✓ parses, test cases: {report['tests']}"))
+    for line in report["diff"]:
+        print(c(GREEN if line.startswith("+") else RED, "    " + line))
+    print(c(GREEN, f"  rules now {report['sha256'][:12]}")
+          + c(DIM, "  ·  previous version kept in versions/  ·  the next check uses the new rules"))
+    return True
+
+
+def set_param(arg):
+    parts = arg.split(None, 2)
+    if len(parts) < 2:
+        print(c(DIM, "  /param NAME VALUE   ·   /param NAME + VALUE (add)   ·   /param NAME - VALUE (remove)"))
+        show_rules("params")
+        return
+    owners = [f for f in main_rules() if any((m := PARAM.match(line)) and m.group(1) == parts[0]
+                                            for line in f.read_text().splitlines())]
+    if len(owners) != 1:
+        print(c(RED, f"  no parameter {parts[0]}" if not owners else f"  {parts[0]} is in several files")
+              + c(DIM, "; /rules params lists them"))
+        return
+    path = owners[0]
+    lines = path.read_text().splitlines()
+    params = [(i, PARAM.match(line)) for i, line in enumerate(lines) if PARAM.match(line)]
+    name = parts[0]
+    matches = [(i, m) for i, m in params if m.group(1) == name]
+    if not matches:
+        print(c(RED, f"  no parameter {name}; /rules params lists them"))
+        return
+    try:
+        if parts[1] in ("+", "-") and len(parts) == 3:
+            value = literal(parts[2].strip().strip('"'))
+            if parts[1] == "+":
+                last = matches[-1][0]
+                lines.insert(last + 1, f"policy[{name} -> {value}].")
+            else:
+                hits = [i for i, m in matches if m.group(2) == value]
+                if not hits:
+                    print(c(RED, f"  {name} has no value {value}"))
+                    return
+                del lines[hits[0]]
+        else:
+            if len(matches) > 1:
+                print(c(RED, f"  {name} has several values; use /param {name} + VALUE or - VALUE"))
+                return
+            value = literal(" ".join(parts[1:]).strip().strip('"'))
+            index, match = matches[0]
+            lines[index] = f"policy[{name} -> {value}]." + (match.group(3) or "")
+    except ValueError as error:
+        print(c(RED, f"  {error}"))
+        return
+    install_rules(path, "\n".join(lines) + "\n")
+
+
+def edit_rules(name=""):
+    files = [f for f in main_rules() if not name or f.stem == name]
+    if len(files) != 1:
+        print(c(RED, "  /rules edit NAME, where NAME is one of: " + ", ".join(f.stem for f in main_rules())))
+        return
+    path = files[0]
+    with tempfile.TemporaryDirectory() as folder:
+        draft = Path(folder) / path.name
+        draft.write_text(path.read_text())
+        subprocess.run([os.environ.get("EDITOR", "nano"), str(draft)])
+        text = draft.read_text()
+    if text == path.read_text():
+        print(c(DIM, "  unchanged"))
+        return
+    install_rules(path, text)
+
+
+def iso_now(offset):
+    return time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(time.time() + offset))
+
+
+def run_spec(client, journal, name, totals):
+    specs = client.call("GET", "/v1/agents")["agents"]
+    if not name:
+        if not specs:
+            print(c(DIM, "  no agents; an agent is a JSON file in ~/.framex-agents/agents/"))
+        for spec in specs:
+            mean = spec["stats"]["usd_mean"]
+            print(f"  {spec['name']:22}" + c(DIM, f" {spec.get('title', '')}  ·  {spec['stats']['runs']} runs"
+                                              + (f"  ·  mean {mean:.4f} USD" if mean is not None else "")))
+        return None
+    if name not in {spec["name"] for spec in specs}:
+        print(c(RED, f"  no agent {name}; /run lists them"))
+        return None
+    try:
+        accepted = client.call("POST", f"/v1/agents/{name}/run", {})
+    except RuntimeError as error:
+        print(c(RED, f"  not started: {error}"))
+        return None
+    spec = next(s for s in specs if s["name"] == name)
+    print(c(BOLD, f"  {spec.get('title', name)}") + c(DIM, f"  ·  {spec['request'][:90]}"))
+    return follow(client, journal, accepted["message"], totals)
+
+
+def create_agent(client, arg, options):
+    match = re.fullmatch(r"every\s+(\d+)\s*m?(?:in)?\s*(?:x\s*(\d+))?\s*:\s*(.+)", arg.strip(), re.S)
+    if not match:
+        print(c(DIM, "  /agent every MIN [xN]: REQUEST   e.g.  /agent every 2 x3: Summarize the new files in inbox/"))
+        return
+    minutes, count, request = int(match[1]), int(match[2] or 3), match[3].strip()
+    payload = {"idempotency_key": "agent-" + secrets.token_hex(8), "request": request,
+               "options": {k: v for k, v in options.items() if v and k not in ("steps", "allow_memory_write")}
+               | {"steps": options["steps"]},
+               "timing": {"at": iso_now(15), "count": count, "interval_seconds": max(60, minutes * 60), "grace_seconds": 600},
+               "notify": "changes"}
+    try:
+        result = client.call("POST", "/v1/schedules", payload)
+    except RuntimeError as error:
+        print(c(RED, f"  not accepted: {error}"))
+        return
+    print(c(GREEN, f"  agent {result['schedule'][:8]} created") + c(DIM, f"  ·  {count} runs, every {max(1, minutes)} min, the first in 15 s"
+          "  ·  permissions fixed for all runs  ·  reports when the result changes"))
+    print(c(DIM, f"  /follow {result['schedule'][:8]} shows its next run"))
+
+
+def full_id(client, prefix):
+    ids = [row["id"] for row in client.call("GET", "/v1/schedules")["schedules"] if row["id"].startswith(prefix)]
+    if len(ids) != 1:
+        raise ValueError(f"no unique agent {prefix}")
+    return ids[0]
+
+
+def list_agents(client):
+    rows = client.call("GET", "/v1/schedules")["schedules"]
+    if not rows:
+        print(c(DIM, "  no recurring agents; /agent every MIN [xN]: REQUEST"))
+    for row in rows[:8]:
+        status = client.call("GET", f"/v1/schedules/{row['id']}")
+        print(c(BOLD, f"  {row['id'][:8]}") + c(GREEN if status["active"] else DIM, "  active" if status["active"] else "  ended")
+              + "  " + status["request"][:80])
+        for item in status["occurrences"]:
+            outcome = (item.get("outcome") or {}).get("status") or ""
+            print(c(DIM, f"    run {item['number']}  {item['due_at'][11:19]} UTC  {item['state']}  {outcome}"))
+
+
+def show_inbox(client):
+    rows = client.call("GET", "/v1/notifications")["notifications"]
+    if not rows:
+        print(c(DIM, "  inbox empty"))
+    for row in rows:
+        note = client.call("GET", f"/v1/notifications/{row['id']}")
+        outcome = note["payload"].get("outcome") or {}
+        status = outcome.get("workflow_status") or outcome.get("status") or outcome.get("execution_status") or ""
+        print(c(YELLOW, f"  ✉ agent {row['schedule'][:8]} run {row['number']}: ") + label(status)
+              + "\n    " + str(outcome.get("answer", ""))[:400].replace("\n", "\n    "))
+
+
+def follow_agent(client, journal, prefix, totals):
+    try:
+        identifier = full_id(client, prefix)
+    except ValueError as error:
+        print(c(RED, f"  {error}"))
+        return
+    print(c(DIM, "  waiting for the next run (Ctrl+C stops waiting) ..."))
+    seen = {item["message"] for item in client.call("GET", f"/v1/schedules/{identifier}")["occurrences"]
+            if item.get("message") and item["state"] in ("finished", "stopped", "failed", "expired", "cancelled", "settled")}
+    try:
+        while True:
+            status = client.call("GET", f"/v1/schedules/{identifier}")
+            fresh = [item for item in status["occurrences"] if item.get("message") and item["message"] not in seen]
+            if fresh:
+                print(c(BOLD, f"  run {fresh[0]['number']} of agent {identifier[:8]}"))
+                follow(client, journal, fresh[0]["message"], totals)
+                return
+            if not status["active"] and all(item["state"] not in ("pending",) for item in status["occurrences"]):
+                print(c(DIM, "  this agent has no further runs"))
+                return
+            time.sleep(1)
+    except KeyboardInterrupt:
+        print(c(DIM, "  stopped waiting; the agent keeps running"))
+
+
+def endpoint():
+    try:
+        return (HOME / "endpoint").read_text().strip()
+    except OSError:
+        return "as configured in the service"
+
+
+def export(db, state, journal):
+    """Audit dossier of one run, read from the journal; nothing in it is re-generated by a model."""
+    task = state["task"]
+    db.row_factory = sqlite3.Row
+    row = dict(db.execute("SELECT * FROM tasks WHERE id=?", (task,)).fetchone())
+    events = [{"seq": r["seq"], "kind": r["kind"], "created": r["created"], "payload": json.loads(r["payload"])}
+              for r in db.execute("SELECT * FROM events WHERE task=? ORDER BY seq", (task,))]
+    calls = [{"name": r["name"], "request": json.loads(r["request"]), "reply": json.loads(r["reply"]) if r["reply"] else None,
+              "started": r["started"]} for r in db.execute("SELECT * FROM calls WHERE task=? ORDER BY started", (task,))]
+    db.row_factory = None
+    dossier = {"format": "framex-chat-dossier-1", "exported": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+               "message": state["message"], "conversation": state["conversation"], "task": row,
+               "execution_status": state["execution_status"], "workflow_status": state.get("workflow_status"),
+               "answer": state.get("answer"), "provider": journal.provider,
+               "reported_tokens": journal.tokens, "reported_usd": journal.cost if journal.cost_known else None,
+               "data_egress": {h: {"calls": n, "approx_bytes": b} for h, (n, b) in journal.egress.items()},
+               "terminal_proof": journal.proof, "calls": calls, "events": events}
+    folder = Path.home() / "framex-agents-exports"
+    folder.mkdir(exist_ok=True)
+    data = json.dumps(dossier, indent=2, ensure_ascii=False).encode()
+    digest = hashlib.sha256(data).hexdigest()
+    base = folder / f"dossier-{task[:12]}"
+    base.with_suffix(".json").write_bytes(data)
+    effects = [e for e in events if e["kind"] == "intent" and not e["payload"]["request"]["tool"].startswith(("_praxis_plan", "_praxis_outputs", "_praxis_recall"))]
+    lines = [f"# FrameX-Agents audit dossier, task {task[:12]}", "",
+             f"- Request: {row['goal'][:500]}", f"- Granted: {row['allowed']}",
+             f"- Status (derived by FrameX): **{state.get('workflow_status')}**",
+             f"- Model: {journal.provider.get('model')} via {journal.provider.get('endpoint')}",
+             f"- Reported usage: {journal.tokens:,} tokens, " + (f"{journal.cost:.4f} USD" if journal.cost_known else "cost unknown"),
+             f"- Data that left this computer: {journal.egress_summary()}",
+             f"- SHA-256 of the FrameX rules: `{row['source_hash']}`", f"- SHA-256 of the engine: `{row['engine_hash']}`",
+             f"- SHA-256 of this dossier (JSON): `{digest}`", "", "## Steps", ""]
+    for e in effects:
+        r = e["payload"]["request"]
+        lines.append(f"1. `{r['tool']}` {json.dumps(r.get('parameters', {}), ensure_ascii=False)[:160]}")
+    lines += ["", "## Answer", "", state.get("answer") or "(none)", "", "## FrameX proof", "", "```", journal.proof, "```", ""]
+    base.with_suffix(".md").write_text("\n".join(lines))
+    print(c(GREEN, f"  audit dossier written: {base}.md and .json") + c(DIM, f"\n  SHA-256 {digest}"))
+
+
+def model():
+    try:
+        return (HOME / "model").read_text().strip()
+    except OSError:
+        return "as configured in the service"
+
+
+def ensure_service():
+    try:
+        urllib.request.urlopen(BASE + "/", timeout=2)
+        return
+    except Exception:
+        pass
+    print(c(DIM, "starting the FrameX-Agents service ..."))
+    env = dict(os.environ, FRAMEX_AGENTS_NO_OPEN="1")
+    subprocess.run(["sh", str(ROOT / "bin/startagent.sh")], env=env, check=True, stdout=subprocess.DEVNULL)
+
+
+class Journal:
+    """Read-only view of the service's task journal, for the live step display."""
+
+    def __init__(self):
+        self.db = sqlite3.connect(f"file:{HOME / 'state.sqlite'}?mode=ro", uri=True, timeout=5)
+        self.seen = 0
+        self.tokens = 0
+        self.cost = 0.0
+        self.cost_known = True
+        self.proof = ""
+        self.recalled = False
+        self.sources = {}
+        self.egress = {}      # host -> [calls, bytes]
+        self.provider = {}
+        self.pending_bytes = 0
+        self.rule_checks = 0
+
+    def out(self, host, size):
+        entry = self.egress.setdefault(host, [0, 0])
+        entry[0] += 1
+        entry[1] += size
+
+    def egress_summary(self):
+        if not self.egress:
+            return "no data left this computer"
+        return "  ·  ".join(f"{host} {n}×" + (f" ≈{b / 1024:.1f} KB" if b else "")
+                            for host, (n, b) in self.egress.items())
+
+    def new_events(self, task):
+        rows = self.db.execute("SELECT seq,kind,payload FROM events WHERE task=? AND seq>? ORDER BY seq",
+                               (task, self.seen)).fetchall()
+        for seq, kind, payload in rows:
+            self.seen = seq
+            yield kind, json.loads(payload)
+
+    def render(self, kind, p):
+        if kind == "model_context":
+            self.pending_bytes += len(json.dumps(p.get("content"), ensure_ascii=False).encode())
+            return None
+        if kind == "model_request":
+            self.pending_bytes += len(str(p.get("prompt", "")).encode())
+            return None
+        if kind == "intent":
+            tool, params = p["request"]["tool"], p["request"].get("parameters", {})
+            if tool in QUIET or tool.startswith("_praxis_plan"):
+                return None
+            if tool == "_praxis_run":
+                args = params.get("arguments") or {}
+                shown = " ".join(str(v) for v in args.values()) if isinstance(args, dict) else str(args)
+                return c(CYAN, f"  → run {params.get('command', '?')} ") + shown[:90]
+            if tool == "_praxis_skill":
+                return c(CYAN, "  → use skill ") + str(params.get("name") or params.get("skill") or "")
+            if tool == "_praxis_remember":
+                return (c(CYAN, f"  → remember {params.get('key')} = ") + json.dumps(params.get("value"), ensure_ascii=False)[:80]
+                        + c(DIM, f"   quote: {json.dumps(params.get('quote'), ensure_ascii=False)[:80]}"))
+            if tool.startswith("_praxis"):
+                name = TOOLS.get(tool, tool.replace("_praxis_", ""))
+                if tool == "_praxis_fetch" and params.get("source") in self.sources:
+                    url = self.sources[params["source"]]
+                    host = urllib.parse.urlsplit(url).hostname or "?"
+                    self.out(host, 0)
+                    return (c(CYAN, "  → read page ") + url[:100] + "\n" + c(YELLOW, f"    ↗ GET {host}")
+                            + c(DIM, "  GET, no data in the request body"))
+                if tool == "_praxis_search":
+                    query = str(params.get("query", ""))
+                    self.out("api.search.brave.com", len(query.encode()))
+                    return (c(CYAN, "  → search ") + query[:90] + "\n" + c(YELLOW, "    ↗ api.search.brave.com")
+                            + c(DIM, f"  only the search query, {len(query.encode())} bytes"))
+                arg = params.get("source") or params.get("path") or params.get("query") or params.get("url") or params.get("command") or ""
+                return c(CYAN, f"  → {name} ") + str(arg)[:90]
+            return c(CYAN, f"  → {tool} ") + json.dumps(params, ensure_ascii=False)[:90]
+        if kind == "result":
+            reply, call = p["reply"], p["call"]
+            if "propose" in call:
+                evidence = reply.get("evidence", {})
+                self.tokens += evidence.get("usage_tokens") or 0
+                cost = ((evidence.get("response") or {}).get("usage") or {}).get("cost")
+                if cost is None:
+                    self.cost_known = False
+                else:
+                    self.cost += cost
+                provider = evidence.get("provider") or {}
+                if provider:
+                    self.provider = provider
+                host = urllib.parse.urlsplit(provider.get("endpoint", "")).hostname or "model provider"
+                size = (evidence.get("context") or {}).get("utf8_bytes") or self.pending_bytes
+                self.pending_bytes = 0
+                self.out(host, size)
+                egress = (c(YELLOW, f"  ↗ {host}") + c(DIM, f"  {provider.get('model', '?')}  ·  ≈{size / 1024:.1f} KB Kontext"
+                          f"  ·  {evidence.get('usage_tokens') or '?'} tokens\n"))
+                proposal = evidence.get("proposal") or {}
+                what = proposal.get("kind") or "contract"
+                where = proposal.get("path") or proposal.get("key") or ""
+                if proposal.get("keys"):
+                    where = "(memory keys: " + ", ".join(proposal["keys"]) + ")"
+                line = egress + c(MAGENTA, "  ◆ model proposes: ") + f"{KIND.get(what, what)} {where}".rstrip()
+                if not reply.get("ok", True):
+                    line += c(RED, "  ✗ " + str(reply.get("error"))[:120])
+                return line
+            output = reply.get("output") if isinstance(reply.get("output"), dict) else {}
+            stdout = output.get("stdout") if isinstance(output.get("stdout"), str) else None
+            if stdout is not None:
+                try:
+                    verdict = json.loads(stdout)
+                except ValueError:
+                    verdict = None
+                if isinstance(verdict, dict) and "status" in verdict:
+                    self.rule_checks += 1
+                    # A FrameX-first command (it decides by its own rule file) reports its verdict as JSON.
+                    lines = [c(GREEN, "    ⊢ rules: ") + label(verdict["status"])]
+                    for item in verdict.get("steps", []):
+                        failed = any(w in item.get("what", "") for w in ("COMPENSATION", "FAILED"))
+                        lines.append(c(YELLOW if failed else DIM, f"      {item['step']}: {item['what']}"))
+                    if verdict.get("reason"):
+                        lines.append(c(YELLOW, "      reason: " + ", ".join(label(r) for r in verdict["reason"])))
+                    lines.append(c(DIM, f"      rules {str(verdict.get('rules_sha256', ''))[:12]}  ·  0 model calls"))
+                    return "\n".join(lines)
+                if isinstance(verdict, dict) and verdict.get("ok") is False:
+                    return c(YELLOW, "    ✗ the check rejects the input: ") + str(verdict.get("error"))[:160]
+                code = output.get("exit_code")
+                return c(GREEN if code == 0 else RED, f"    exit {code}") + c(DIM, f"  {output.get('seconds', '')} s")
+            if "searchWeb" in call and isinstance(output.get("results"), str):
+                try:
+                    found = json.loads(output["results"])
+                except ValueError:
+                    found = []
+                for item in found:
+                    self.sources[item.get("source")] = item.get("url", "")
+                return c(GREEN, f"    ✓ {len(found)} results") if found else c(YELLOW, "    no results")
+            if "recall" in call.lower():
+                if output.get("needsClarification"):
+                    return c(YELLOW, "    ↺ conflict in memory: ") + str(output.get("question"))[:160]
+                if not self.recalled:
+                    self.recalled = True
+                    return c(DIM, f"    ↺ memory loaded, revision {output.get('revision')}")
+                return None
+            if "remember" in call.lower() and "accepted" in output:
+                if output["accepted"]:
+                    return c(GREEN, "    ✓ FrameX accepts: ") + c(DIM, str(output.get("reason"))[:140])
+                return c(RED, "    ✗ FrameX did not accept: ") + str(output.get("reason"))[:140]
+            if not reply.get("ok", True):
+                return c(RED, "    ✗ FrameX refuses: ") + str(reply.get("error"))[:160]
+            if any(t in call for t in ("readFile", "write", "edit", "verify")):
+                return c(GREEN, "    ✓ ") + c(DIM, "done")
+            return None
+        if kind == "terminal_proof":
+            self.proof = p.get("proof", "")
+            lines = [line.strip() for line in self.proof.splitlines()]
+            chain = []
+            for fact, nxt in zip(lines, lines[1:]):
+                if nxt.startswith("Derived by rule #") and len(fact) < 80:
+                    chain.append(f"{fact} {c(DIM, '(rule ' + nxt.split()[3].rstrip(':') + ')')}")
+                if len(chain) == 3:
+                    break
+            return c(GREEN, "  ⊢ FrameX: ") + c(DIM, " ⇐ ").join(chain) + c(DIM, "   /why shows the full proof")
+        return None
+
+
+HELP = """Commands:
+  /run [NAME]       start a specified agent with its permissions, tools and skill
+                    (like "Run now" in the browser); without NAME: list the agents
+  /write on|off     allow creating files for the next requests (now: {write})
+  /edit on|off      allow changing existing files (now: {edit})
+  /search on|off    allow web search when a request needs it (now: {search}); a search must
+                    read at least one result before the answer may use it
+  /tool on|off      offer the registered commands {tools} (now: {tool})
+  /mcp on|off       let the agent read registered MCP servers
+  /skill on|off     offer the skills {skills} (now: {skill})
+  /budget N         token limit per request, 0 = none (now: {budget})
+  /steps N          steps per request, 3-32 (now: {steps})
+  /timeout S        time limit of one run in seconds, 30-3600 (default 600)
+  /remember on|off  use the memory profile; FrameX decides what is remembered (now: {remember});
+                    "off" leaves memory out
+  /memory           what FrameX currently holds as remembered, with sources
+  /forget SOURCE    withdraw a remembered statement (source id from /memory)
+  /rules [NAME|params]  the operator's rule files (parameters highlighted)
+  /param NAME VALUE change a parameter (+ VALUE / - VALUE for lists); checked and tested first
+  /rules edit NAME  edit in $EDITOR; applied only if it parses and all test cases pass
+  /agent every MIN [xN]: REQUEST
+                    create a recurring agent with the current permissions, tools and skills
+                    (N runs, default 3; reports when the result changes)
+  /agents           recurring agents and their runs   ·   /follow ID  watch the next run live
+  /inbox            reports of recurring agents   ·   /cancel ID  end an agent
+  /cost             totals of this session: runs, tokens, USD, time, rule checks
+  /why              the full FrameX proof of the last result
+  /model [NAME]     which model and endpoint receive the data; with NAME switch to that
+                    model (restarts the service between requests)
+  /export           write an audit dossier of the last run (JSON + Markdown, with SHA-256)
+  /new              start a new conversation
+  /status           service status
+  /quit             quit (the service keeps running; sh bin/stopagent.sh stops it)
+Anything else is a request. Ctrl+C during a run asks FrameX to stop it."""
+
+
+def follow(client, journal, message, totals):
+    """Show one message's run live from the journal, then its outcome; returns the final state."""
+    journal.seen, journal.tokens, journal.cost, journal.cost_known, journal.recalled = 0, 0, 0.0, True, False
+    journal.sources, journal.egress, journal.pending_bytes, journal.rule_checks = {}, {}, 0, 0
+    started, stop_sent = time.time(), False
+    while True:
+        try:
+            state = client.call("GET", f"/v1/messages/{message}")
+            if state.get("task"):
+                for kind, payload in journal.new_events(state["task"]):
+                    text = journal.render(kind, payload)
+                    if text:
+                        print(text)
+            if state["execution_status"] not in ("queued", "running", "accepted", "pending"):
+                break
+            time.sleep(0.4)
+        except KeyboardInterrupt:
+            if not stop_sent:
+                client.call("POST", f"/v1/messages/{message}/stop", {})
+                stop_sent = True
+                print(c(YELLOW, "  stop requested; FrameX ends the run at the next boundary"))
+    workflow = state.get("workflow_status") or state["execution_status"]
+    colour = GREEN if workflow == "completed" else YELLOW if workflow in ("awaiting_user", "stopped") else RED
+    if state.get("answer"):
+        print("\n" + state["answer"] + "\n")
+    if state.get("error"):
+        print(c(RED, "  " + str(state["error"])[:300]))
+    for reason in state.get("waiting_reasons") or []:
+        print(c(YELLOW, "  waiting: " + json.dumps(reason, ensure_ascii=False)[:200]))
+    cost = f"{journal.cost:.4f} USD" if journal.cost_known else "cost unknown"
+    print(c(colour, f"  ● {label(workflow)}") + c(DIM, f"  ·  {journal.tokens:,} tokens  ·  {cost}  ·  "
+          f"{time.time() - started:.0f} s  ·  task {state.get('task', '')[:12]}"))
+    print(c(YELLOW, "  ↗ data out: ") + c(DIM, journal.egress_summary()))
+    totals["runs"] += 1
+    totals["tokens"] += journal.tokens
+    totals["seconds"] += time.time() - started
+    totals["checks"] += journal.rule_checks
+    totals["cost"] += journal.cost
+    totals["cost_known"] &= journal.cost_known
+    if workflow == "awaiting_user":
+        print(c(DIM, "  your next line answers in the same conversation"))
+    return state
+
+
+def main():
+    sys.stdout.reconfigure(line_buffering=True)
+    ensure_service()
+    client, journal = Client(), Journal()
+    session = client.call("GET", "/v1/ui/session")
+    status = client.call("GET", "/v1/status")
+    # The operator's default memory (service.json memory_default, DreamRAG from startagent.sh), else "personal".
+    memory_profile = session.get("memory_default") or ("personal" if "personal" in session.get("memories", []) else None)
+    options = {"allow_write": False, "allow_edit": False, "token_limit": 0, "steps": 12,
+               "memory_profile": memory_profile, "allow_memory_write": memory_profile == session.get("memory_default")
+               and bool(memory_profile) and bool(session.get("permissions", {}).get("allow_memory_write")), "allow_search": bool(session.get("search_available")),
+               "search_optional": bool(session.get("search_available")), "allow_commands": None, "skill_names": list(session.get("skills") or []) or None,
+               "allow_mcp": bool(session.get("mcp_servers")), "mcp_optional": bool(session.get("mcp_servers")),
+               "timeout": 600}
+    conversation = tail = None
+    last = None
+    totals = {"runs": 0, "tokens": 0, "seconds": 0.0, "checks": 0, "cost": 0.0, "cost_known": True}
+    print(c(BOLD, "FrameX-Agents") + c(DIM, f"  ·  workspace {session['workspace']}  ·  model "
+          f"{model()}  ·  engine {status.get('engine_sha256', '')[:12]}"))
+    print(c(DIM, "The model proposes, FrameX decides. /help lists the commands.\n"))
+    while True:
+        try:
+            line = input(c(BOLD, "framex › ")).strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return
+        if not line:
+            continue
+        if line.startswith("/"):
+            word, _, arg = line.partition(" ")
+            if word in ("/quit", "/exit"):
+                return
+            if word == "/help":
+                onoff = lambda value: "on" if value else "off"
+                print(HELP.format(write=onoff(options["allow_write"]), edit=onoff(options["allow_edit"]),
+                                  budget=options["token_limit"] or "none", steps=options["steps"],
+                                  remember=onoff(options["allow_memory_write"]), search=onoff(options["allow_search"]),
+                                  tools=", ".join(session.get("commands", [])) or "(none)", tool=onoff(options["allow_commands"]),
+                                  skills=", ".join(session.get("skills", [])) or "(none)", skill=onoff(options["skill_names"])))
+            elif word in ("/write", "/edit"):
+                options["allow_" + word[1:]] = arg.strip() == "on"
+                print(c(YELLOW, f"  permission {word[1:]} {'granted' if options['allow_' + word[1:]] else 'withdrawn'} for the next requests"))
+            elif word == "/budget" and arg.strip().isdigit():
+                options["token_limit"] = int(arg)
+                print(c(YELLOW, f"  token limit {options['token_limit'] or 'none'}"))
+            elif word == "/timeout" and arg.strip().isdigit():
+                options["timeout"] = max(30, min(3600, int(arg)))
+                print(c(YELLOW, f"  each run may take up to {options['timeout']} s"))
+            elif word == "/steps" and arg.strip().isdigit():
+                options["steps"] = max(3, min(32, int(arg)))
+            elif word in ("/tool", "/skill"):
+                names = session.get("commands" if word == "/tool" else "skills", [])
+                if not names:
+                    print(c(RED, "  nothing registered; bin/framex-agents command add examples/commands/NAME.json (see docs/tools.md)"))
+                    continue
+                key = "allow_commands" if word == "/tool" else "skill_names"
+                options[key] = list(names) if arg.strip() == "on" else None
+                print(c(YELLOW, f"  {', '.join(names)} {'offered' if options[key] else 'withdrawn'} for the next requests"))
+            elif word == "/mcp":
+                if not session.get("mcp_servers"):
+                    print(c(RED, "  no MCP server registered (see docs/tools.md)"))
+                    continue
+                options["allow_mcp"] = options["mcp_optional"] = arg.strip() == "on"
+                print(c(YELLOW, f"  MCP {', '.join(session['mcp_servers'])} {'allowed' if options['allow_mcp'] else 'withdrawn'} for the next requests"))
+            elif word == "/search":
+                if not session.get("search_available"):
+                    print(c(RED, "  no search provider: add BRAVE_SEARCH_API_KEY to .env, then "
+                                 "sh bin/stopagent.sh && sh bin/startagent.sh"))
+                    continue
+                options["allow_search"] = options["search_optional"] = arg.strip() == "on"
+                print(c(YELLOW, f"  web search {'allowed' if options['allow_search'] else 'withdrawn'} for the next requests"))
+            elif word == "/remember":
+                if not memory_profile:
+                    print(c(RED, "  no memory profile; restart: sh bin/stopagent.sh && sh bin/startagent.sh"))
+                    continue
+                on = arg.strip() == "on"
+                options["memory_profile"] = memory_profile if on else None
+                options["allow_memory_write"] = on
+                print(c(YELLOW, "  memory " + ("on: FrameX may accept what you ask it to remember" if on else "off: no memory in the next requests")))
+            elif word == "/memory":
+                show_memory(memory_profile)
+            elif word == "/forget" and arg.strip():
+                # Withdrawing writes the store: briefly stop the service, withdraw, start again.
+                env = dict(os.environ, FRAMEX_AGENTS_NO_OPEN="1")
+                subprocess.run(["sh", str(ROOT / "bin/stopagent.sh")], env=env, stdout=subprocess.DEVNULL)
+                print(cli("memory", "forget", memory_profile or "personal", arg.strip(), "--reason", "withdrawn in framex-chat")[:400])
+                subprocess.run(["sh", str(ROOT / "bin/startagent.sh")], env=env, stdout=subprocess.DEVNULL)
+            elif word == "/model" and arg.strip():
+                switch_model(client, arg.strip())
+                session = client.call("GET", "/v1/ui/session")
+                journal.provider = {}
+            elif word == "/model":
+                provider = journal.provider or {"model": model(), "endpoint": endpoint()}
+                print(f"  model     {provider.get('model')}\n  endpoint  {provider.get('endpoint')}")
+                if provider.get("key_env"):
+                    print(f"  key from ${provider['key_env']} (environment only; never journalled)")
+                print(c(DIM, "  Switch with /model NAME (a model id of the configured provider).\n"
+                             "  Another endpoint (another provider, a local model) is FRAMEX_MODEL_ENDPOINT plus a restart.\n"
+                             "  Rules, permissions and the journal stay the same."))
+            elif word == "/export":
+                if not last:
+                    print(c(DIM, "  nothing to export yet"))
+                else:
+                    export(journal.db, last, journal)
+            elif word == "/rules" and arg.strip().split()[:1] == ["edit"]:
+                edit_rules(arg.strip()[4:].strip())
+            elif word == "/rules":
+                show_rules(arg.strip())
+            elif word == "/param":
+                set_param(arg.strip())
+            elif word == "/run":
+                last = run_spec(client, journal, arg.strip(), totals) or last
+            elif word == "/agent":
+                create_agent(client, arg, options)
+            elif word == "/agents":
+                list_agents(client)
+            elif word == "/inbox":
+                show_inbox(client)
+            elif word == "/cancel" and arg.strip():
+                try:
+                    client.call("POST", f"/v1/schedules/{full_id(client, arg.strip())}/cancel", {})
+                    print(c(YELLOW, "  agent ended; work already admitted is not undone"))
+                except (RuntimeError, ValueError) as error:
+                    print(c(RED, f"  {error}"))
+            elif word == "/follow" and arg.strip():
+                follow_agent(client, journal, arg.strip(), totals)
+            elif word == "/cost":
+                usd = f"{totals['cost']:.4f} USD" if totals["cost_known"] else f"≥{totals['cost']:.4f} USD (some costs unknown)"
+                print(f"  {totals['runs']} runs  ·  {totals['tokens']:,} tokens  ·  {usd}  ·  {totals['seconds']:.0f} s"
+                      + c(DIM, f"  ·  {totals['checks']} rule checks, 0 USD (no model call)"))
+                if totals["runs"]:
+                    print(c(DIM, f"  per run: {totals['cost'] / totals['runs']:.4f} USD, {totals['seconds'] / totals['runs']:.0f} s"))
+            elif word == "/why":
+                print(journal.proof or "  no proof yet")
+            elif word == "/new":
+                conversation = tail = None
+                print(c(DIM, "  new conversation"))
+            elif word == "/status":
+                print(json.dumps(client.call("GET", "/v1/status"), indent=2))
+            else:
+                print(c(RED, "  unknown command; /help"))
+            continue
+
+        body = {"idempotency_key": "cli-" + secrets.token_hex(8), "request": line,
+                "options": {k: v for k, v in options.items() if v and k != "steps"} | {"steps": options["steps"]}}
+        if conversation:
+            body.update(conversation=conversation, after=tail)
+        try:
+            sent = client.call("POST", "/v1/messages", body)
+        except RuntimeError as error:
+            print(c(RED, f"  not accepted: {error}"))
+            continue
+        message, conversation, tail = sent["message"], sent["conversation"], sent["message"]
+        granted = [k[6:] for k in ("allow_write", "allow_edit", "allow_memory_write", "allow_search", "allow_mcp") if options[k]] or ["read only"]
+        if options["allow_commands"]:
+            granted.append("commands " + ", ".join(options["allow_commands"]))
+        if options["skill_names"]:
+            granted.append("skills " + ", ".join(options["skill_names"]))
+        if options["memory_profile"]:
+            granted.append("read memory")
+        print(c(DIM, f"  permissions: {', '.join(granted)}" + (f"  ·  token limit {options['token_limit']}" if options["token_limit"] else "")))
+        last = follow(client, journal, message, totals)
+
+if __name__ == "__main__":
+    main()

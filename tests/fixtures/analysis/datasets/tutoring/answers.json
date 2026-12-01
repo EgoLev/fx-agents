@@ -1,0 +1,13 @@
+{
+  "truth": {
+    "control_mean": 62.0,
+    "effect": 6.0,
+    "noise_sd": 10.0
+  },
+  "sample": {
+    "rows": 120,
+    "mean_control": 61.108333333333334,
+    "mean_tutored": 70.11999999999999,
+    "difference": 9.011666666666656
+  }
+}

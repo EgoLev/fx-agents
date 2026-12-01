@@ -1,0 +1,605 @@
+{"uid": "u1", "rows": [{"subject": "hanna", "slot": "worksAt", "value": "ubs", "quote": "I"}], "error": null}
+{"uid": "u2", "rows": [{"subject": "ueli", "slot": "worksAt", "value": "sbb", "quote": "I work at SBB."}], "error": null}
+{"uid": "u3", "rows": [{"subject": "rosa", "slot": "likes", "value": "photography", "quote": "I really enjoy photography."}], "error": null}
+{"uid": "u4", "rows": [{"subject": "samuel", "slot": "likes", "value": "running", "quote": "I like running."}], "error": null}
+{"uid": "u5", "rows": [{"subject": "emil", "slot": "worksAt", "value": "raiffeisen", "quote": "I"}], "error": null}
+{"uid": "u6", "rows": [{"subject": "ivan", "slot": "likes", "value": "jazz", "quote": "I really enjoy jazz."}], "error": null}
+{"uid": "u7", "rows": [{"subject": "karim", "slot": "livesIn", "value": "geneva", "quote": "I"}], "error": null}
+{"uid": "u8", "rows": [{"subject": "paula", "slot": "livesIn", "value": "winterthur", "quote": "I"}], "error": null}
+{"uid": "u9", "rows": [{"subject": "paula", "slot": "likes", "value": "climbing", "quote": "I really enjoy climbing."}], "error": null}
+{"uid": "u10", "rows": [{"subject": "bob", "slot": "likes", "value": "tennis", "quote": "I like tennis."}], "error": null}
+{"uid": "u11", "rows": [{"subject": "hanna", "slot": "livesIn", "value": "lugano", "quote": "Home is Lugano for me."}], "error": null}
+{"uid": "u12", "rows": [{"subject": "lena", "slot": "worksAt", "value": "swisscom", "quote": "I work at Swisscom."}], "error": null}
+{"uid": "u13", "rows": [{"subject": "oskar", "slot": "likes", "value": "pottery", "quote": "I really enjoy pottery."}], "error": null}
+{"uid": "u14", "rows": [{"subject": "alice", "slot": "livesIn", "value": "winterthur", "quote": "I live in Winterthur."}], "error": null}
+{"uid": "u15", "rows": [{"subject": "karim", "slot": "worksAt", "value": "victorinox", "quote": "I"}], "error": null}
+{"uid": "u16", "rows": [{"subject": "ueli", "slot": "livesIn", "value": "biel", "quote": "I"}], "error": null}
+{"uid": "u17", "rows": [{"subject": "julia", "slot": "likes", "value": "tennis", "quote": "Tennis is still my favourite."}], "error": null}
+{"uid": "u18", "rows": [{"subject": "i", "slot": "livesIn", "value": "basel", "quote": "I live in Basel."}], "error": null}
+{"uid": "u19", "rows": [{"subject": "carol", "slot": "worksAt", "value": "ubs", "quote": "I work at UBS."}], "error": null}
+{"uid": "u20", "rows": [{"subject": "marco", "slot": "likes", "value": "espresso", "quote": "I like espresso."}], "error": null}
+{"uid": "u21", "rows": [{"subject": "oskar", "slot": "livesIn", "value": "zurich", "quote": "I live in Zurich."}], "error": null}
+{"uid": "u22", "rows": [{"subject": "rosa", "slot": "worksAt", "value": "lindt", "quote": "I work at Lindt."}], "error": null}
+{"uid": "u23", "rows": [{"subject": "ueli", "slot": "likes", "value": "birdwatching", "quote": "I love birdwatching."}], "error": null}
+{"uid": "u24", "rows": [{"subject": "hanna", "slot": "likes", "value": "chess", "quote": "I like chess."}], "error": null}
+{"uid": "u25", "rows": [{"subject": "julia", "slot": "livesIn", "value": "solothurn", "quote": "Home is Solothurn for me."}], "error": null}
+{"uid": "u26", "rows": [{"subject": "julia", "slot": "worksAt", "value": "raiffeisen", "quote": "I work at Raiffeisen."}], "error": null}
+{"uid": "u27", "rows": [{"subject": "nina", "slot": "livesIn", "value": "biel", "quote": "Home is Biel for me."}], "error": null}
+{"uid": "u28", "rows": [{"subject": "nina", "slot": "worksAt", "value": "kuoni", "quote": "I"}], "error": null}
+{"uid": "u29", "rows": [{"subject": "oskar", "slot": "worksAt", "value": "sbb", "quote": "I"}], "error": null}
+{"uid": "u30", "rows": [{"subject": "tara", "slot": "livesIn", "value": "solothurn", "quote": "I"}], "error": null}
+{"uid": "u31", "rows": [{"subject": "bob", "slot": "livesIn", "value": "chur", "quote": "I live in Chur."}], "error": null}
+{"uid": "u32", "rows": [{"subject": "tara", "slot": "likes", "value": "cycling", "quote": " Cycling is still my favourite."}], "error": null}
+{"uid": "u33", "rows": [{"subject": "quentin", "slot": "likes", "value": "fondue", "quote": "I like fondue."}], "error": null}
+{"uid": "u34", "rows": [{"subject": "dana", "slot": "livesIn", "value": "lucerne", "quote": "I"}], "error": null}
+{"uid": "u35", "rows": [{"subject": "dana", "slot": "likes", "value": "dark chocolate", "quote": "I really enjoy dark chocolate."}], "error": null}
+{"uid": "u36", "rows": [{"subject": "rosa", "slot": "livesIn", "value": "basel", "quote": "Home is Basel for me."}], "error": null}
+{"uid": "u37", "rows": [{"subject": "vera", "slot": "livesIn", "value": "baden", "quote": "I"}], "error": null}
+{"uid": "u38", "rows": [{"subject": "i", "slot": "worksAt", "value": "sika", "quote": "I work at Sika."}], "error": null}
+{"uid": "u39", "rows": [{"subject": "fatima", "slot": "likes", "value": "tennis", "quote": "Tennis is still my favourite."}], "error": null}
+{"uid": "u40", "rows": [{"subject": "carol", "slot": "likes", "value": "baking", "quote": "I love baking."}], "error": null}
+{"uid": "u41", "rows": [{"subject": "marco", "slot": "livesIn", "value": "geneva", "quote": "I live in Geneva."}], "error": null}
+{"uid": "u42", "rows": [{"subject": "xenia", "slot": "likes", "value": "fondue", "quote": "I like fondue."}], "error": null}
+{"uid": "u43", "rows": [{"subject": "alice", "slot": "likes", "value": "kayaking", "quote": "I like kayaking."}], "error": null}
+{"uid": "u44", "rows": [{"subject": "ivan", "slot": "worksAt", "value": "abb", "quote": "I"}], "error": null}
+{"uid": "u45", "rows": [{"subject": "lena", "slot": "livesIn", "value": "geneva", "quote": "Home is Geneva for me."}], "error": null}
+{"uid": "u46", "rows": [{"subject": "vera", "slot": "likes", "value": "risotto", "quote": "Risotto is still my favourite."}], "error": null}
+{"uid": "u47", "rows": [{"subject": "i", "slot": "worksAt", "value": "sbb", "quote": "i work at sbb"}], "error": null}
+{"uid": "u48", "rows": [{"subject": "walter", "slot": "likes", "value": "dark chocolate", "quote": "I really enjoy dark chocolate."}], "error": null}
+{"uid": "u49", "rows": [{"subject": "i", "slot": "livesIn", "value": "rapperswil", "quote": "I live in Rapperswil."}], "error": null}
+{"uid": "u50", "rows": [{"subject": "i", "slot": "worksAt", "value": "lindt", "quote": "I work at Lindt."}], "error": null}
+{"uid": "u51", "rows": [{"subject": "quentin", "slot": "worksAt", "value": "helvetia", "quote": "I"}], "error": null}
+{"uid": "u52", "rows": [{"subject": "emil", "slot": "livesIn", "value": "bern", "quote": "I"}], "error": null}
+{"uid": "u53", "rows": [{"subject": "george", "slot": "likes", "value": "crosswords", "quote": "Crosswords is still my favourite."}], "error": null}
+{"uid": "u54", "rows": [{"subject": "alice", "slot": "worksAt", "value": "novartis", "quote": "I work at Novartis."}], "error": null}
+{"uid": "u55", "rows": [{"subject": "george", "slot": "worksAt", "value": "ricola", "quote": "I work at Ricola."}], "error": null}
+{"uid": "u56", "rows": [{"subject": "karim", "slot": "likes", "value": "photography", "quote": "I like photography."}], "error": null}
+{"uid": "u57", "rows": [{"subject": "nina", "slot": "likes", "value": "birdwatching", "quote": "I like birdwatching."}], "error": null}
+{"uid": "u58", "rows": [{"subject": "quentin", "slot": "livesIn", "value": "solothurn", "quote": "I"}], "error": null}
+{"uid": "u59", "rows": [{"subject": "walter", "slot": "livesIn", "value": "lausanne", "quote": "Home is Lausanne for me."}], "error": null}
+{"uid": "u60", "rows": [{"subject": "dana", "slot": "worksAt", "value": "roche", "quote": "I"}], "error": null}
+{"uid": "u61", "rows": [{"subject": "emil", "slot": "likes", "value": "sailing", "quote": "Sailing is still my favourite."}], "error": null}
+{"uid": "u62", "rows": [{"subject": "lena", "slot": "likes", "value": "board games", "quote": "I like board games."}], "error": null}
+{"uid": "u63", "rows": [{"subject": "george", "slot": "livesIn", "value": "fribourg", "quote": "I live in Fribourg."}], "error": null}
+{"uid": "u64", "rows": [{"subject": "ivan", "slot": "livesIn", "value": "aarau", "quote": "I"}], "error": null}
+{"uid": "u65", "rows": [{"subject": "carol", "slot": "livesIn", "value": "chur", "quote": "I"}], "error": null}
+{"uid": "u66", "rows": [{"subject": "bob", "slot": "worksAt", "value": "novartis", "quote": "im working for novartis now"}], "error": null}
+{"uid": "u67", "rows": [{"subject": "marco", "slot": "worksAt", "value": "raiffeisen", "quote": "I"}], "error": null}
+{"uid": "u68", "rows": [{"subject": "samuel", "slot": "livesIn", "value": "chur", "quote": "I live in Chur."}], "error": null}
+{"uid": "u69", "rows": [], "error": null}
+{"uid": "u70", "rows": [{"subject": "bob", "slot": "likes", "value": "Italian course", "quote": "I signed up for a italian course on monday evenings."}], "error": null}
+{"uid": "u71", "rows": [{"subject": "nina", "slot": "livesIn", "value": "zürich", "quote": "I moved to Zürich last week."}], "error": null}
+{"uid": "u72", "rows": [{"subject": "basil", "slot": "livesIn", "value": "reykjavik", "quote": "My sibling Basil is visiting from Reykjavik next week."}], "error": null}
+{"uid": "u73", "rows": [{"subject": "quentin", "slot": "livesIn", "value": "flat", "quote": "The heating in my flat is broken"}, {"slot": "worksAt", "value": "landlord", "quote": "the landlord promised"}, {"slot": "birthday", "value": "2026-01-01", "quote": ""}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "", "quote": ""}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "", "quote": ""}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "", "quote": ""}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "", "quote": ""}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "", "quote": ""}], "error": null}
+{"uid": "u74", "rows": [{"subject": "ivan", "slot": "livesIn", "value": "lucerne", "quote": "I moved to Lucerne last week."}], "error": null}
+{"uid": "u75", "rows": [{"subject": "tomas", "slot": "livesIn", "value": "montreal", "quote": "from montreal"}], "error": null}
+{"uid": "u76", "rows": [{"subject": "hanna", "slot": "worksAt", "value": "ubs", "quote": "hanna works at ubs"}], "error": null}
+{"uid": "u77", "rows": [{"subject": "ivan", "slot": "birthday", "value": "2026-01-01", "quote": "I"}, {"subject": "ivan", "slot": "livesIn", "value": "montreal", "quote": "I'm"}, {"subject": "ivan", "slot": "likes", "value": "tara", "quote": "with Tara"}], "error": null}
+{"uid": "u78", "rows": [{"subject": "vera", "slot": "livesIn", "value": "thun", "quote": "I relocated to Thun this month."}], "error": null}
+{"uid": "u79", "rows": [{"subject": "marco", "slot": "livesIn", "value": "sion", "quote": "I moved to Sion last week."}], "error": null}
+{"uid": "u80", "rows": [{"subject": "lena", "slot": "livesIn", "value": "baden", "quote": "I live in Baden now"}], "error": null}
+{"uid": "u81", "rows": [{"subject": "marco", "slot": "likes", "value": "sushi", "quote": "I like sushi."}], "error": null}
+{"uid": "u82", "rows": [{"subject": "i", "slot": "livesIn", "value": "aarau", "quote": "I live in Aarau now"}], "error": null}
+{"uid": "u83", "rows": [], "error": null}
+{"uid": "u84", "rows": [{"subject": "karim", "slot": "likes", "value": "first aid course", "quote": "I signed up for a first aid course on Monday evenings."}], "error": null}
+{"uid": "u85", "rows": [{"subject": "ivan", "slot": "likes", "value": "sourdough course", "quote": "I signed up for a sourdough course on Wednesday evenings."}], "error": null}
+{"uid": "u86", "rows": [{"subject": "nina", "slot": "birthday", "value": "2026-08-06", "quote": "My birthday is on 6 August."}], "error": null}
+{"uid": "u87", "rows": [{"subject": "hanna", "slot": "livesIn", "value": "flat", "quote": "my flat"}, {"kind": "step", "procedure": "report a problem", "position": 1, "text": "the balcony door is broken", "quote": "The balcony door in my flat is broken;"}, {"kind": "step", "procedure": "follow up on a promise", "position": 1, "text": "the landlord promised to fix it by Thursday", "quote": "the landlord promised to fix it by Thursday"}], "error": null}
+{"uid": "u88", "rows": [{"subject": "ueli", "slot": "livesIn", "value": "Aarau", "quote": "I relocated to Aarau this month."}], "error": null}
+{"uid": "u89", "rows": [{"subject": "quentin", "slot": "worksAt", "value": "helvetia", "quote": "quentin works at helvetia."}], "error": null}
+{"uid": "u90", "rows": [{"subject": "oskar", "slot": "livesIn", "value": "aaru", "quote": "I relocated to Aarau this month."}], "error": null}
+{"uid": "u91", "rows": [{"subject": "walter", "slot": "livesIn", "value": "lausanne", "quote": "Walter lives in Lausanne now."}], "error": null}
+{"uid": "u92", "rows": [{"subject": "sofia", "slot": "livesIn", "value": "tbilisi", "quote": "from tbilisi"}], "error": null}
+{"uid": "u93", "rows": [{"subject": "tara", "slot": "worksAt", "value": "office", "quote": "To reset the office wifi"}, {"kind": "step", "procedure": "reset the office wifi", "position": 1, "text": "first unplug the router", "quote": "first unplug the router"}, {"kind": "step", "procedure": "reset the office wifi", "position": 2, "text": "then wait thirty seconds", "quote": "then wait thirty seconds"}, {"kind": "step", "procedure": "reset the office wifi", "position": 3, "text": "then plug it back in", "quote": "then plug it back in"}], "error": null}
+{"uid": "u94", "rows": [{"subject": "marco", "slot": "livesIn", "value": "baden", "quote": "Maybe one day I"}], "error": null}
+{"uid": "u95", "rows": [{"subject": "dana", "slot": "likes", "value": "watercolour", "quote": "I signed up for a watercolour course on Friday evenings."}], "error": null}
+{"uid": "u96", "rows": [{"subject": "dana", "slot": "likes", "value": "dark chocolate", "quote": "I like dark chocolate."}], "error": null}
+{"uid": "u97", "rows": [{"subject": "paula", "slot": "likes", "value": "sourdough", "quote": "I signed up for a sourdough course on Thursday evenings."}], "error": null}
+{"uid": "u98", "rows": [{"subject": "alice", "slot": "worksAt", "value": "the office", "quote": "Update on how to reset the office wifi"}, {"kind": "step", "procedure": "reset the office wifi", "position": 1, "text": "first press the reset button", "quote": "first press the reset button"}, {"kind": "step", "procedure": "reset the office wifi", "position": 2, "text": "then wait two minutes", "quote": "then wait two minutes"}, {"kind": "step", "procedure": "reset the office wifi", "position": 3, "text": "then call the IT hotline", "quote": "then call the IT hotline"}], "error": null}
+{"uid": "u99", "rows": [{"subject": "bob", "slot": "livesIn", "value": "chur", "quote": "lives in Chur now"}], "error": null}
+{"uid": "u100", "rows": [{"subject": "lena", "slot": "likes", "value": "espresso", "quote": "I love espresso."}], "error": null}
+{"uid": "u101", "rows": [{"subject": "carol", "slot": "livesIn", "value": "sion", "quote": "We just moved to Sion."}], "error": null}
+{"uid": "u102", "rows": [{"subject": "samuel", "slot": "livesIn", "value": "flat", "quote": "my flat"}, {"kind": "step", "procedure": "report a problem", "position": 1, "text": "the kitchen tap is broken", "quote": "the kitchen tap in my flat is broken"}, {"kind": "step", "procedure": "follow up on a previous request", "position": 2, "text": "the landlord promised to fix it by Monday", "quote": "the landlord promised to fix it by Monday"}], "error": null}
+{"uid": "u103", "rows": [{"subject": "rosa", "slot": "livesIn", "value": "basel", "quote": "I heard Rosa moved to Basel."}], "error": null}
+{"uid": "u104", "rows": [{"subject": "karim", "slot": "likes", "value": "photography", "quote": "I like photography."}], "error": null}
+{"uid": "u105", "rows": [{"subject": "walter", "slot": "livesIn", "value": "flat", "quote": "my flat"}, {"kind": "step", "procedure": "report a problem", "position": 1, "text": "the kitchen tap is broken", "quote": "The kitchen tap in my flat is broken"}, {"kind": "step", "procedure": "report a problem", "position": 2, "text": "the landlord promised to fix it by Friday", "quote": "the landlord promised to fix it by Friday"}], "error": null}
+{"uid": "u106", "rows": [{"subject": "fatima", "slot": "birthday", "value": "2026-02-19", "quote": "My birthday is on 19 February."}], "error": null}
+{"uid": "u107", "rows": [{"subject": "fatima", "slot": "likes", "value": "tennis", "quote": "I love tennis."}], "error": null}
+{"uid": "u108", "rows": [{"subject": "bob", "slot": "birthday", "value": "2026-04-10", "quote": "Bob"}], "error": null}
+{"uid": "u109", "rows": [{"subject": "lena", "slot": "likes", "value": "pottery", "quote": "I signed up for a pottery course on Wednesday evenings."}], "error": null}
+{"uid": "u110", "rows": [{"subject": "hanna", "slot": "livesIn", "value": "zug", "quote": "I moved to Zug last week."}], "error": null}
+{"uid": "u111", "rows": [{"subject": "ueli", "slot": "worksAt", "value": "emmi", "quote": "I work at Emmi now."}], "error": null}
+{"uid": "u112", "rows": [], "error": null}
+{"uid": "u113", "rows": [{"subject": "quentin", "slot": "likes", "value": "python", "quote": "I signed up for a Python course on Friday evenings."}], "error": null}
+{"uid": "u114", "rows": [{"subject": "carol", "slot": "livesIn", "value": "flat", "quote": "my flat"}, {"subject": "carol", "slot": "hasProblem", "value": "balcony door", "quote": "The balcony door in my flat is broken"}, {"kind": "step", "procedure": "report a problem", "position": 1, "text": "the landlord promised to fix it by Friday", "quote": "the landlord promised to fix it by Friday"}], "error": null}
+{"uid": "u115", "rows": [], "error": null}
+{"uid": "u116", "rows": [{"subject": "bob", "slot": "worksAt", "value": "swisscom", "quote": "I started a new job at Swisscom."}], "error": null}
+{"uid": "u117", "rows": [{"subject": "ueli", "slot": "worksAt", "value": "emmi", "quote": "ueli works at emmi"}], "error": null}
+{"uid": "u118", "rows": [{"subject": "samuel", "slot": "likes", "value": "running", "quote": "Running is still my favourite."}], "error": null}
+{"uid": "u119", "rows": [], "error": null}
+{"uid": "u120", "rows": [{"subject": "nina", "slot": "livesIn", "value": "lugano", "quote": "I live in Lugano now"}], "error": null}
+{"uid": "u121", "rows": [{"subject": "oskar", "slot": "likes", "value": "jazz", "quote": "I love jazz."}], "error": null}
+{"uid": "u122", "rows": [{"subject": "xenia", "slot": "worksAt", "value": "Swiss Re", "quote": "I work at Swiss Re now"}], "error": null}
+{"uid": "u123", "rows": [], "error": null}
+{"uid": "u124", "rows": [{"subject": "jonas", "slot": "livesIn", "value": "hanoi", "quote": "from Hanoi"}, {"subject": "jonas", "slot": "visits", "value": "quentin", "quote": "My sibling Jonas is visiting"}], "error": null}
+{"uid": "u125", "rows": [{"subject": "ueli", "slot": "likes", "value": "watercolour", "quote": "I signed up for a watercolour course on Friday evenings."}], "error": null}
+{"uid": "u126", "rows": [{"subject": "fatima", "slot": "livesIn", "value": "flat", "quote": "my flat"}, {"subject": "fatima", "slot": "hasProblem", "value": "balcony door", "quote": "The balcony door in my flat is broken"}, {"subject": "landlord", "slot": "worksAt", "value": "landlord", "quote": "the landlord promised"}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "fix it by Tuesday", "quote": "fix it by Tuesday"}], "error": null}
+{"uid": "u127", "rows": [{"subject": "tara", "slot": "livesIn", "value": "flat", "quote": "my flat"}, {"kind": "step", "procedure": "report a problem", "position": 1, "text": "the front door lock is broken", "quote": "The front door lock in my flat is broken;"}, {"kind": "step", "procedure": "follow up on a promise", "position": 1, "text": "the landlord promised to fix it by Monday", "quote": "the landlord promised to fix it by Monday"}], "error": null}
+{"uid": "u128", "rows": [], "error": null}
+{"uid": "u129", "rows": [{"subject": "samuel", "slot": "livesIn", "value": "lucerne", "quote": "Maybe one day I"}], "error": null}
+{"uid": "u130", "rows": [{"subject": "hanna", "slot": "worksAt", "value": "ubs", "quote": "hanna works at ubs."}], "error": null}
+{"uid": "u131", "rows": [{"subject": "i", "slot": "livesIn", "value": "walter", "quote": "I might move to Rapperswil next year."}], "error": null}
+{"uid": "u132", "rows": [{"subject": "julia", "slot": "birthday", "value": "2026-03-24", "quote": "Julia"}], "error": null}
+{"uid": "u133", "rows": [{"subject": "mira", "slot": "livesIn", "value": "marrakesh", "quote": "from Marrakesh"}, {"subject": "mira", "slot": "birthday", "value": "2026-01-01", "quote": "next week"}], "error": null}
+{"uid": "u134", "rows": [{"subject": "ueli", "slot": "livesIn", "value": "aaru", "quote": "I heard Ueli moved to Aarau."}], "error": null}
+{"uid": "u135", "rows": [{"subject": "nina", "slot": "birthday", "value": "2026-01-01", "quote": "I'm"}, {"subject": "nina", "slot": "livesIn", "value": "zurich", "quote": "I'm"}, {"subject": "nina", "slot": "likes", "value": "marrakesh", "quote": "a trip to Marrakesh"}, {"subject": "nina", "slot": "worksAt", "value": "zurich", "quote": "I'm"}, {"subject": "vera", "slot": "livesIn", "value": "zurich", "quote": "with Vera"}], "error": null}
+{"uid": "u136", "rows": [{"subject": "walter", "slot": "likes", "value": "risotto", "quote": "Risotto is still my favourite."}], "error": null}
+{"uid": "u137", "rows": [], "error": null}
+{"uid": "u138", "rows": [{"subject": "rosa", "slot": "worksAt", "value": "finance", "quote": "To submit travel expenses"}, {"kind": "step", "procedure": "submit travel expenses", "position": 1, "text": "collect all receipts", "quote": "first collect all receipts"}, {"kind": "step", "procedure": "submit travel expenses", "position": 2, "text": "scan them into the expense tool", "quote": "then scan them into the expense tool"}, {"kind": "step", "procedure": "submit travel expenses", "position": 3, "text": "send the report to finance", "quote": "then send the report to finance"}], "error": null}
+{"uid": "u139", "rows": [{"subject": "oskar", "slot": "livesIn", "value": "bellinzona", "quote": "We just moved to Bellinzona."}], "error": null}
+{"uid": "u140", "rows": [{"subject": "paula", "slot": "likes", "value": "opera", "quote": "I like opera."}], "error": null}
+{"uid": "u141", "rows": [], "error": null}
+{"uid": "u142", "rows": [{"subject": "hanna", "slot": "livesIn", "value": "Vevey", "quote": "I might move to Vevey next year."}], "error": null}
+{"uid": "u143", "rows": [{"subject": "carol", "slot": "likes", "value": "karaoke", "quote": "I really don't like karaoke."}], "error": null}
+{"uid": "u144", "rows": [{"subject": "samuel", "slot": "livesIn", "value": "chur", "quote": "lives in Chur now"}], "error": null}
+{"uid": "u145", "rows": [{"subject": "nina", "slot": "livesIn", "value": "", "quote": ""}, {"kind": "step", "procedure": "report a sick day", "position": 1, "text": "call your manager before nine", "quote": "first call your manager before nine"}, {"kind": "step", "procedure": "report a sick day", "position": 2, "text": "enter it in the HR portal", "quote": "then enter it in the HR portal"}], "error": null}
+{"uid": "u146", "rows": [{"subject": "fatima", "slot": "worksAt", "value": "the office", "quote": "your"}, {"kind": "step", "procedure": "book a meeting room", "position": 1, "text": "open the room planner", "quote": "open the room planner"}, {"kind": "step", "procedure": "book a meeting room", "position": 2, "text": "pick a free slot", "quote": "pick a free slot"}, {"kind": "step", "procedure": "book a meeting room", "position": 3, "text": "confirm with your badge number", "quote": "confirm with your badge number"}], "error": null}
+{"uid": "u147", "rows": [{"subject": "quentin", "slot": "likes", "value": "gardening", "quote": "I love gardening."}], "error": null}
+{"uid": "u148", "rows": [{"subject": "ueli", "slot": "likes", "value": "birdwatching", "quote": "I like birdwatching."}], "error": null}
+{"uid": "u149", "rows": [{"subject": "vera", "slot": "livesIn", "value": "thun", "quote": "I heard Vera moved to Thun."}], "error": null}
+{"uid": "u150", "rows": [{"subject": "paula", "slot": "livesIn", "value": "vevey", "quote": "I relocated to Vevey this month."}], "error": null}
+{"uid": "u151", "rows": [{"subject": "quentin", "slot": "likes", "value": "crosswords", "quote": "I really enjoy crosswords."}], "error": null}
+{"uid": "u152", "rows": [], "error": null}
+{"uid": "u153", "rows": [{"subject": "alice", "slot": "likes", "value": "kayaking", "quote": "I like kayaking."}], "error": null}
+{"uid": "u154", "rows": [{"subject": "lena", "slot": "likes", "value": "trip", "quote": "I"}, {"subject": "lena", "slot": "livesIn", "value": "zurich", "quote": "I"}, {"subject": "walter", "slot": "livesIn", "value": "zurich", "quote": "with Walter"}, {"kind": "step", "procedure": "book a meeting room", "position": 1, "text": "book a meeting room", "quote": "planning a trip"}], "error": null}
+{"uid": "u155", "rows": [{"subject": "oskar", "slot": "likes", "value": "ramen", "quote": "I like ramen."}], "error": null}
+{"uid": "u156", "rows": [{"subject": "emil", "slot": "likes", "value": "sourdough course", "quote": "I signed up for a sourdough course on Monday evenings."}], "error": null}
+{"uid": "u157", "rows": [{"subject": "walter", "slot": "livesIn", "value": "lausanne", "quote": "Walter lives in Lausanne now."}], "error": null}
+{"uid": "u158", "rows": [{"subject": "hanna", "slot": "likes", "value": "jazz", "quote": "I really enjoy jazz."}], "error": null}
+{"uid": "u159", "rows": [], "error": null}
+{"uid": "u160", "rows": [], "error": null}
+{"uid": "u161", "rows": [{"subject": "rosa", "slot": "likes", "value": "trip", "quote": "I"}, {"subject": "rosa", "slot": "livesIn", "value": "lisbon", "quote": "I"}, {"subject": "rosa", "slot": "birthday", "value": "2026-01-01", "quote": "I"}, {"subject": "rosa", "slot": "worksAt", "value": "alice", "quote": "I"}, {"kind": "step", "procedure": "book a meeting room", "position": 1, "text": "book a meeting room", "quote": "planning"}], "error": null}
+{"uid": "u162", "rows": [{"subject": "paula", "slot": "likes", "value": "opera", "quote": "I like opera."}], "error": null}
+{"uid": "u163", "rows": [{"subject": "lena", "slot": "livesIn", "value": "bellinzona", "quote": "I live in Bellinzona now"}], "error": null}
+{"uid": "u164", "rows": [{"subject": "vera", "slot": "livesIn", "value": "thun", "quote": "Vera lives in Thun now."}], "error": null}
+{"uid": "u165", "rows": [{"subject": "bob", "slot": "likes", "value": "photography", "quote": "I love photography."}], "error": null}
+{"uid": "u166", "rows": [{"subject": "lena", "slot": "likes", "value": "espresso", "quote": "I really enjoy espresso."}], "error": null}
+{"uid": "u167", "rows": [], "error": null}
+{"uid": "u168", "rows": [{"subject": "lena", "slot": "worksAt", "value": "galaxus", "quote": "I just joined Galaxus."}], "error": null}
+{"uid": "u169", "rows": [{"subject": "sofia", "slot": "livesIn", "value": "hanoi", "quote": "from hanoi"}], "error": null}
+{"uid": "u170", "rows": [{"subject": "xenia", "slot": "likes", "value": "fondue", "quote": "I like fondue."}], "error": null}
+{"uid": "u171", "rows": [{"subject": "karim", "slot": "likes", "value": "photography", "quote": "I really enjoy photography."}], "error": null}
+{"uid": "u172", "rows": [{"subject": "alice", "slot": "dislikes", "value": "olives", "quote": "I can"}], "error": null}
+{"uid": "u173", "rows": [{"subject": "paula", "slot": "likes", "value": "crosswords", "quote": "I really enjoy crosswords."}], "error": null}
+{"uid": "u174", "rows": [{"subject": "vera", "slot": "likes", "value": "Italian course", "quote": "I signed up for a italian course on wednesday evenings."}], "error": null}
+{"uid": "u175", "rows": [{"subject": "oskar", "slot": "likes", "value": "climbing", "quote": "I like climbing."}], "error": null}
+{"uid": "u176", "rows": [], "error": null}
+{"uid": "u177", "rows": [{"subject": "ivan", "slot": "worksAt", "value": "abb", "quote": "ivan works at abb"}], "error": null}
+{"uid": "u178", "rows": [{"subject": "hanna", "slot": "worksAt", "value": "coop", "quote": "I work at Coop now."}], "error": null}
+{"uid": "u179", "rows": [{"subject": "i", "slot": "worksAt", "value": "ubs", "quote": "I work at UBS now."}], "error": null}
+{"uid": "u180", "rows": [], "error": null}
+{"uid": "u181", "rows": [{"subject": "emil", "slot": "birthday", "value": "2026-01-01", "quote": "I"}, {"subject": "emil", "slot": "livesIn", "value": "zurich", "quote": "I"}, {"subject": "emil", "slot": "likes", "value": "alice", "quote": "with Alice"}], "error": null}
+{"uid": "u182", "rows": [{"subject": "emil", "slot": "likes", "value": "chess", "quote": "I like chess."}], "error": null}
+{"uid": "u183", "rows": [{"subject": "carol", "slot": "birthday", "value": "2026-09-26", "quote": "My birthday is on 26 September."}], "error": null}
+{"uid": "u184", "rows": [{"subject": "paula", "slot": "birthday", "value": "2026-05-16", "quote": "Paula\"s birthday is on 16 May."}], "error": null}
+{"uid": "u185", "rows": [{"subject": "leila", "slot": "livesIn", "value": "tbilisi", "quote": "from tbilisi"}], "error": null}
+{"uid": "u186", "rows": [{"subject": "lena", "slot": "livesIn", "value": "flat", "quote": "The washing machine in my flat"}, {"kind": "step", "procedure": "report a problem", "position": 1, "text": "the washing machine is broken", "quote": "The washing machine in my flat is broken"}, {"kind": "step", "procedure": "report a problem", "position": 2, "text": "the landlord promised to fix it by Monday", "quote": "the landlord promised to fix it by Monday"}], "error": null}
+{"uid": "u187", "rows": [{"subject": "julia", "slot": "livesIn", "value": "thun", "quote": "I moved to Thun last week."}], "error": null}
+{"uid": "u188", "rows": [{"subject": "george", "slot": "livesIn", "value": "flat", "quote": "my flat"}, {"kind": "step", "procedure": "report a problem", "position": 1, "text": "the front door lock is broken", "quote": "the front door lock in my flat is broken"}, {"kind": "step", "procedure": "report a problem", "position": 2, "text": "the landlord promised to fix it by Wednesday", "quote": "the landlord promised to fix it by Wednesday"}], "error": null}
+{"uid": "u189", "rows": [], "error": null}
+{"uid": "u190", "rows": [{"subject": "carol", "slot": "likes", "value": "olives", "quote": "I really don't like olives."}], "error": null}
+{"uid": "u191", "rows": [], "error": null}
+{"uid": "u192", "rows": [{"subject": "lena", "slot": "livesIn", "value": "solothurn", "quote": "I moved to Solothurn last week."}], "error": null}
+{"uid": "u193", "rows": [{"subject": "samuel", "slot": "likes", "value": "cilantro", "quote": "I can"}], "error": null}
+{"uid": "u194", "rows": [{"subject": "marco", "slot": "birthday", "value": "2026-01-01", "quote": "I"}, {"subject": "marco", "slot": "livesIn", "value": "lisbon", "quote": "I'm planning a trip to Lisbon"}, {"subject": "julia", "slot": "livesIn", "value": "lisbon", "quote": "I'm planning a trip to Lisbon with Julia"}], "error": null}
+{"uid": "u195", "rows": [{"subject": "marco", "slot": "worksAt", "value": "coop", "quote": "I work at Coop now."}], "error": null}
+{"uid": "u196", "rows": [{"subject": "alice", "slot": "likes", "value": "gardening", "quote": "Gardening is still my favourite."}], "error": null}
+{"uid": "u197", "rows": [], "error": null}
+{"uid": "u198", "rows": [], "error": null}
+{"uid": "u199", "rows": [{"subject": "lena", "slot": "sibling", "value": "Marta", "quote": "My sibling Marta"}, {"subject": "marta", "slot": "livesIn", "value": "montreal", "quote": "from Montreal"}], "error": null}
+{"uid": "u200", "rows": [], "error": null}
+{"uid": "u201", "rows": [{"subject": "dana", "slot": "worksAt", "value": "migros", "quote": "I started a new job at Migros."}], "error": null}
+{"uid": "u202", "rows": [{"subject": "tomas", "slot": "livesIn", "value": "kyoto", "quote": "My sibling Tomas is visiting from Kyoto next week."}], "error": null}
+{"uid": "u203", "rows": [], "error": null}
+{"uid": "u204", "rows": [{"subject": "ueli", "slot": "birthday", "value": "2026-01-01", "quote": "I"}, {"subject": "ueli", "slot": "livesIn", "value": "zurich", "quote": "I"}, {"subject": "ueli", "slot": "likes", "value": "hanoi", "quote": "Hanoi"}, {"subject": "lena", "slot": "livesIn", "value": "zurich", "quote": "Lena"}], "error": null}
+{"uid": "u205", "rows": [{"subject": "nina", "slot": "likes", "value": "first aid course", "quote": "I signed up for a first aid course on Monday evenings."}], "error": null}
+{"uid": "u206", "rows": [{"subject": "walter", "slot": "worksAt", "value": "ubs", "quote": "walter works at ubs"}], "error": null}
+{"uid": "u207", "rows": [{"subject": "oskar", "slot": "likes", "value": "jazz", "quote": "Jazz is still my favourite."}], "error": null}
+{"uid": "u208", "rows": [], "error": null}
+{"uid": "u209", "rows": [], "error": null}
+{"uid": "u210", "rows": [{"subject": "nina", "slot": "livesIn", "value": "flat", "quote": "my flat"}, {"subject": "nina", "slot": "hasProblem", "value": "balcony door", "quote": "The balcony door in my flat is broken"}, {"subject": "landlord", "slot": "worksAt", "value": "landlord", "quote": "the landlord"}, {"subject": "landlord", "slot": "livesIn", "value": "landlord", "quote": "the landlord"}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "fix it", "quote": "fix it by Friday"}], "error": null}
+{"uid": "u211", "rows": [{"subject": "george", "slot": "likes", "value": "sourdough course", "quote": "I signed up for a sourdough course on Wednesday evenings."}], "error": null}
+{"uid": "u212", "rows": [{"subject": "marco", "slot": "livesIn", "value": "flat", "quote": "my flat"}, {"subject": "marco", "slot": "hasProblem", "value": "balcony door", "quote": "The balcony door in my flat is broken"}, {"subject": "landlord", "slot": "worksAt", "value": "landlord", "quote": "the landlord promised"}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "renew the parking permit", "quote": "by Wednesday"}], "error": null}
+{"uid": "u213", "rows": [], "error": null}
+{"uid": "u214", "rows": [], "error": null}
+{"uid": "u215", "rows": [{"subject": "emil", "slot": "likes", "value": "chess", "quote": "Chess is still my favourite."}], "error": null}
+{"uid": "u216", "rows": [], "error": null}
+{"uid": "u217", "rows": [{"subject": "ivan", "slot": "worksAt", "value": "coop", "quote": "I work at Coop now."}], "error": null}
+{"uid": "u218", "rows": [{"subject": "dana", "slot": "likes", "value": "sailing", "quote": "I like sailing."}], "error": null}
+{"uid": "u219", "rows": [{"subject": "tara", "slot": "likes", "value": "crosswords", "quote": "I love crosswords."}], "error": null}
+{"uid": "u220", "rows": [{"subject": "ueli", "slot": "likes", "value": "chess", "quote": "Chess is still my favourite."}], "error": null}
+{"uid": "u221", "rows": [{"subject": "alice", "slot": "likes", "value": "espresso", "quote": "Espresso is still my favourite."}], "error": null}
+{"uid": "u222", "rows": [{"subject": "bob", "slot": "livesIn", "value": "chur", "quote": "Bob lives in Chur now."}], "error": null}
+{"uid": "u223", "rows": [{"subject": "vera", "slot": "likes", "value": "baking", "quote": "I like baking."}], "error": null}
+{"uid": "u224", "rows": [{"subject": "oskar", "slot": "likes", "value": "jazz", "quote": "Jazz is still my favourite."}], "error": null}
+{"uid": "u225", "rows": [{"subject": "julia", "slot": "worksAt", "value": "sbb", "quote": "I just joined SBB."}], "error": null}
+{"uid": "u226", "rows": [], "error": null}
+{"uid": "u227", "rows": [{"subject": "tara", "slot": "likes", "value": "licorice", "quote": "I really don't like licorice."}], "error": null}
+{"uid": "u228", "rows": [], "error": null}
+{"uid": "u229", "rows": [{"subject": "nina", "slot": "worksAt", "value": "ricola", "quote": "I work at Ricola now"}], "error": null}
+{"uid": "u230", "rows": [{"subject": "vera", "slot": "livesIn", "value": "thun", "quote": "I heard Vera moved to Thun."}], "error": null}
+{"uid": "u231", "rows": [], "error": null}
+{"uid": "u232", "rows": [{"subject": "nina", "slot": "likes", "value": "birdwatching", "quote": "I love birdwatching."}], "error": null}
+{"uid": "u233", "rows": [{"subject": "ivan", "slot": "likes", "value": "pottery", "quote": "I love pottery."}], "error": null}
+{"uid": "u234", "rows": [], "error": null}
+{"uid": "u235", "rows": [{"subject": "ueli", "slot": "birthday", "value": "2026-02-17", "quote": "Ueli"}], "error": null}
+{"uid": "u236", "rows": [], "error": null}
+{"uid": "u237", "rows": [{"subject": "ueli", "slot": "likes", "value": "chess", "quote": "I like chess."}], "error": null}
+{"uid": "u238", "rows": [{"subject": "karim", "slot": "livesIn", "value": "frauenfeld", "quote": "We just moved to Frauenfeld."}], "error": null}
+{"uid": "u239", "rows": [], "error": null}
+{"uid": "u240", "rows": [], "error": null}
+{"uid": "u241", "rows": [{"subject": "nina", "slot": "likes", "value": "hiking", "quote": "Hiking is still my favourite."}], "error": null}
+{"uid": "u242", "rows": [{"subject": "nina", "slot": "livesIn", "value": "zurich", "quote": "Update on how to report a sick day: first send a message to the team chat, then enter it in the HR portal, then bring a doctor"}, {"kind": "step", "procedure": "report a sick day", "position": 1, "text": "send a message to the team chat", "quote": "first send a message to the team chat"}, {"kind": "step", "procedure": "report a sick day", "position": 2, "text": "enter it in the HR portal", "quote": "then enter it in the HR portal"}, {"kind": "step", "procedure": "report a sick day", "position": 3, "text": "bring a doctor's note after three days", "quote": "then bring a doctor's note after three days"}], "error": null}
+{"uid": "u243", "rows": [{"subject": "julia", "slot": "likes", "value": "trip", "quote": "I"}, {"subject": "julia", "slot": "livesIn", "value": "lisbon", "quote": "I"}, {"subject": "julia", "slot": "birthday", "value": "2026-06-01", "quote": "in June"}, {"subject": "dana", "slot": "livesIn", "value": "lisbon", "quote": "with Dana"}], "error": null}
+{"uid": "u244", "rows": [{"subject": "nina", "slot": "livesIn", "value": "biel", "quote": "We just moved to Biel."}], "error": null}
+{"uid": "u245", "rows": [], "error": null}
+{"uid": "u246", "rows": [{"subject": "walter", "slot": "worksAt", "value": "the counter", "quote": "first fill in form P2, then pay 40 francs at the counter"}, {"subject": "walter", "slot": "worksAt", "value": "the counter", "quote": "first fill in form P2, then pay 40 francs at the counter"}, {"kind": "step", "procedure": "renew the parking permit", "position": 1, "text": "first fill in form P2", "quote": "first fill in form P2"}, {"kind": "step", "procedure": "renew the parking permit", "position": 2, "text": "pay 40 francs at the counter", "quote": "then pay 40 francs at the counter"}, {"kind": "step", "procedure": "renew the parking permit", "position": 3, "text": "wait for the letter", "quote": "then wait for the letter"}], "error": null}
+{"uid": "u247", "rows": [], "error": null}
+{"uid": "u248", "rows": [{"subject": "fatima", "slot": "worksAt", "value": "raiffeisen", "quote": "I just joined Raiffeisen."}], "error": null}
+{"uid": "u249", "rows": [{"subject": "marco", "slot": "livesIn", "value": "baden", "quote": "I live in Baden now"}], "error": null}
+{"uid": "u250", "rows": [], "error": null}
+{"uid": "u251", "rows": [{"subject": "alice", "slot": "birthday", "value": "2026-08-01", "quote": "Alice"}], "error": null}
+{"uid": "u252", "rows": [], "error": null}
+{"uid": "u253", "rows": [{"subject": "dana", "slot": "likes", "value": "board games", "quote": "I like board games."}], "error": null}
+{"uid": "u254", "rows": [{"subject": "marco", "slot": "likes", "value": "dark chocolate", "quote": "I really enjoy dark chocolate."}], "error": null}
+{"uid": "u255", "rows": [{"subject": "marco", "slot": "livesIn", "value": "zurich", "quote": "I might move to Winterthur next year."}], "error": null}
+{"uid": "u256", "rows": [{"subject": "i", "slot": "livesIn", "value": "zurich", "quote": "I might move to Zurich next year."}], "error": null}
+{"uid": "u257", "rows": [], "error": null}
+{"uid": "u258", "rows": [], "error": null}
+{"uid": "u259", "rows": [], "error": null}
+{"uid": "u260", "rows": [{"subject": "hanna", "slot": "livesIn", "value": "bellinzona", "quote": "I live in Bellinzona now"}], "error": null}
+{"uid": "u261", "rows": [], "error": null}
+{"uid": "u262", "rows": [{"subject": "xenia", "slot": "livesIn", "value": "flat", "quote": "The dishwasher in my flat is broken;"}, {"subject": "xenia", "slot": "livesIn", "value": "flat", "quote": "The dishwasher in my flat is broken;"}, {"kind": "step", "procedure": "report a problem", "position": 1, "text": "the dishwasher in my flat is broken", "quote": "The dishwasher in my flat is broken;"}, {"kind": "step", "procedure": "report a problem", "position": 2, "text": "the landlord promised to fix it by Tuesday", "quote": "the landlord promised to fix it by Tuesday"}], "error": null}
+{"uid": "u263", "rows": [{"subject": "hanna", "slot": "livesIn", "value": "zurich", "quote": "I'm planning a trip to Tbilisi in January with Paula."}], "error": null}
+{"uid": "u264", "rows": [{"subject": "carol", "slot": "likes", "value": "baking", "quote": "I love baking."}], "error": null}
+{"uid": "u265", "rows": [{"subject": "tara", "slot": "livesIn", "value": "lucerne", "quote": "I live in Lucerne now"}], "error": null}
+{"uid": "u266", "rows": [{"subject": "fatima", "slot": "dislikes", "value": "olives", "quote": "I can"}], "error": null}
+{"uid": "u267", "rows": [{"subject": "vera", "slot": "worksAt", "value": "sika", "quote": "Vera works at Sika."}], "error": null}
+{"uid": "u268", "rows": [{"subject": "fatima", "slot": "worksAt", "value": "office", "quote": "Update on how to submit travel expenses: first collect all receipts, then photograph them in the mobile app, then ask your manager to approve."}, {"kind": "step", "procedure": "submit travel expenses", "position": 1, "text": "collect all receipts", "quote": "first collect all receipts"}, {"kind": "step", "procedure": "submit travel expenses", "position": 2, "text": "photograph them in the mobile app", "quote": "then photograph them in the mobile app"}, {"kind": "step", "procedure": "submit travel expenses", "position": 3, "text": "ask your manager to approve", "quote": "then ask your manager to approve"}], "error": null}
+{"uid": "u269", "rows": [], "error": null}
+{"uid": "u270", "rows": [{"subject": "jonas", "slot": "livesIn", "value": "seville", "quote": "from Seville"}], "error": null}
+{"uid": "u271", "rows": [{"subject": "julia", "slot": "livesIn", "value": "flat", "quote": "my flat"}, {"kind": "step", "procedure": "report a problem", "position": 1, "text": "the balcony door is broken", "quote": "The balcony door in my flat is broken;"}, {"kind": "step", "procedure": "follow up on a promise", "position": 1, "text": "the landlord promised to fix it by Thursday", "quote": "the landlord promised to fix it by Thursday"}], "error": null}
+{"uid": "u272", "rows": [], "error": null}
+{"uid": "u273", "rows": [{"subject": "quentin", "slot": "livesIn", "value": "solothurn", "quote": "I heard Quentin moved to Solothurn."}], "error": null}
+{"uid": "u274", "rows": [{"subject": "ivan", "slot": "livesIn", "value": "thun", "quote": "I heard Vera moved to Thun."}, {"subject": "vera", "slot": "livesIn", "value": "thun", "quote": "I heard Vera moved to Thun."}], "error": null}
+{"uid": "u275", "rows": [{"subject": "xenia", "slot": "likes", "value": "first aid course", "quote": "I signed up for a first aid course on Friday evenings."}], "error": null}
+{"uid": "u276", "rows": [{"subject": "vera", "slot": "livesIn", "value": "frauenfeld", "quote": "I moved to Frauenfeld last week."}], "error": null}
+{"uid": "u277", "rows": [{"subject": "paula", "slot": "likes", "value": "licorice", "quote": "I really don't like licorice."}], "error": null}
+{"uid": "u278", "rows": [{"subject": "carol", "slot": "livesIn", "value": "baden", "quote": "I relocated to Baden this month."}], "error": null}
+{"uid": "u279", "rows": [{"subject": "i", "slot": "worksAt", "value": "roche", "quote": "I started a new job at Roche."}], "error": null}
+{"uid": "u280", "rows": [{"subject": "carol", "slot": "dislikes", "value": "cilantro", "quote": "I can"}], "error": null}
+{"uid": "u281", "rows": [{"subject": "dana", "slot": "livesIn", "value": "dana's home", "quote": "I heard Walter moved to Lausanne."}, {"subject": "walter", "slot": "livesIn", "value": "lausanne", "quote": "I heard Walter moved to Lausanne."}], "error": null}
+{"uid": "u282", "rows": [{"subject": "oskar", "slot": "worksAt", "value": "sbb", "quote": "oskar works at sbb"}], "error": null}
+{"uid": "u283", "rows": [], "error": null}
+{"uid": "u284", "rows": [], "error": null}
+{"uid": "u285", "rows": [{"subject": "lena", "slot": "livesIn", "value": "fribourg", "quote": "I live in Fribourg now"}], "error": null}
+{"uid": "u286", "rows": [], "error": null}
+{"uid": "u287", "rows": [{"subject": "marco", "slot": "likes", "value": "sushi", "quote": "I really enjoy sushi."}], "error": null}
+{"uid": "u288", "rows": [{"subject": "nina", "slot": "likes", "value": "skiing", "quote": "Skiing is still my favourite."}], "error": null}
+{"uid": "u289", "rows": [{"subject": "ivan", "slot": "likes", "value": "baking", "quote": "I love baking."}], "error": null}
+{"uid": "u290", "rows": [], "error": null}
+{"uid": "u291", "rows": [{"subject": "walter", "slot": "likes", "value": "climbing", "quote": "I love climbing."}], "error": null}
+{"uid": "u292", "rows": [{"subject": "bob", "slot": "likes", "value": "photography", "quote": "I really enjoy photography."}], "error": null}
+{"uid": "u293", "rows": [{"subject": "paula", "slot": "worksAt", "value": "ubs", "quote": "I started a new job at UBS."}], "error": null}
+{"uid": "u294", "rows": [{"subject": "george", "slot": "likes", "value": "karaoke", "quote": "I really don't like karaoke."}], "error": null}
+{"uid": "u295", "rows": [{"subject": "tara", "slot": "plans", "value": "trip to montreal in december", "quote": "I"}, {"subject": "tara", "slot": "travelsWith", "value": "lena", "quote": "with Lena"}], "error": null}
+{"uid": "u296", "rows": [{"subject": "paula", "slot": "birthday", "value": "2026-01-01", "quote": "I'm"}, {"subject": "samuel", "slot": "birthday", "value": "2026-01-01", "quote": "I'm"}, {"subject": "paula", "slot": "livesIn", "value": "zurich", "quote": "I'm"}], "error": null}
+{"uid": "u297", "rows": [], "error": null}
+{"uid": "u298", "rows": [{"subject": "nina", "slot": "worksAt", "value": "ricola", "quote": "nina works at ricola"}], "error": null}
+{"uid": "u299", "rows": [], "error": null}
+{"uid": "u300", "rows": [{"subject": "xenia", "slot": "livesIn", "value": "london", "quote": "I"}, {"subject": "xenia", "slot": "likes", "value": "trips", "quote": "a trip"}, {"subject": "xenia", "slot": "worksAt", "value": "my employer", "quote": "I"}, {"subject": "walter", "slot": "livesIn", "value": "london", "quote": "with Walter"}], "error": null}
+{"uid": "u301", "rows": [], "error": null}
+{"uid": "u302", "rows": [{"subject": "ueli", "slot": "worksAt", "value": "swiss re", "quote": "I work at Swiss Re now."}], "error": null}
+{"uid": "u303", "rows": [{"subject": "bob", "slot": "livesIn", "value": "flat", "quote": "my flat"}, {"subject": "bob", "slot": "hasProblem", "value": "balcony door", "quote": "The balcony door in my flat is broken"}, {"kind": "step", "procedure": "report a problem", "position": 1, "text": "the landlord promised to fix it by Wednesday", "quote": "the landlord promised to fix it by Wednesday"}], "error": null}
+{"uid": "u304", "rows": [{"subject": "vera", "slot": "likes", "value": "risotto", "quote": "I like risotto."}], "error": null}
+{"uid": "u305", "rows": [{"subject": "ueli", "slot": "worksAt", "value": "galaxus", "quote": "I just joined Galaxus."}], "error": null}
+{"uid": "u306", "rows": [{"subject": "karim", "slot": "livesIn", "value": "flat", "quote": "The heating in my flat is broken"}, {"slot": "worksAt", "value": "landlord", "quote": "the landlord promised"}, {"slot": "birthday", "value": "2026-01-01", "quote": ""}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "", "quote": ""}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "", "quote": ""}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "", "quote": ""}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "", "quote": ""}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "", "quote": ""}], "error": null}
+{"uid": "u307", "rows": [{"subject": "oskar", "slot": "livesIn", "value": "locarno", "quote": "We just moved to Locarno."}], "error": null}
+{"uid": "u308", "rows": [{"subject": "bob", "slot": "likes", "value": "opera", "quote": "I like opera."}], "error": null}
+{"uid": "u309", "rows": [{"subject": "ivan", "slot": "livesIn", "value": "flat", "quote": "The heating in my flat is broken"}, {"slot": "worksAt", "value": "landlord", "quote": "the landlord promised"}, {"slot": "birthday", "value": "2026-01-01", "quote": ""}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "", "quote": ""}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "", "quote": ""}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "", "quote": ""}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "", "quote": ""}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "", "quote": ""}], "error": null}
+{"uid": "u310", "rows": [], "error": null}
+{"uid": "u311", "rows": [{"subject": "nina", "slot": "livesIn", "value": "biel", "quote": "Nina lives in Biel now."}], "error": null}
+{"uid": "u312", "rows": [{"subject": "karim", "slot": "livesIn", "value": "montreal", "quote": "I"}, {"subject": "karim", "slot": "likes", "value": "montreal", "quote": "a trip to Montreal"}, {"subject": "paula", "slot": "livesIn", "value": "montreal", "quote": "with Paula"}], "error": null}
+{"uid": "u313", "rows": [{"subject": "dana", "slot": "birthday", "value": "2026-01-01", "quote": "I"}, {"subject": "dana", "slot": "livesIn", "value": "zurich", "quote": "I"}, {"subject": "dana", "slot": "likes", "value": "fatima", "quote": "with Fatima"}, {"kind": "step", "procedure": "book a meeting room", "position": 1, "text": "book a meeting room", "quote": "I'm planning a trip"}], "error": null}
+{"uid": "u314", "rows": [{"subject": "fatima", "slot": "likes", "value": "dark chocolate", "quote": "I love dark chocolate."}], "error": null}
+{"uid": "u315", "rows": [{"subject": "oskar", "slot": "worksAt", "value": "coop", "quote": "I started a new job at Coop."}], "error": null}
+{"uid": "u316", "rows": [{"subject": "nina", "slot": "likes", "value": "gardening", "quote": "I really enjoy gardening."}], "error": null}
+{"uid": "u317", "rows": [{"subject": "ueli", "slot": "livesIn", "value": "flat", "quote": "The washing machine in my flat"}, {"kind": "step", "procedure": "report a problem", "position": 1, "text": "the washing machine is broken", "quote": "The washing machine in my flat is broken"}, {"kind": "step", "procedure": "report a problem", "position": 2, "text": "the landlord promised to fix it by Thursday", "quote": "the landlord promised to fix it by Thursday"}], "error": null}
+{"uid": "u318", "rows": [{"subject": "marta", "slot": "livesIn", "value": "oslo", "quote": "from oslo next week"}, {"subject": "marta", "slot": "is visiting", "value": "xenia", "quote": "marta is visiting from oslo next week"}], "error": null}
+{"uid": "u319", "rows": [], "error": null}
+{"uid": "u320", "rows": [{"subject": "quentin", "slot": "livesIn", "value": "zurich", "quote": "Update on how to renew the parking permit"}, {"kind": "step", "procedure": "renew the parking permit", "position": 1, "text": "fill in the online form", "quote": "first fill in the online form"}, {"kind": "step", "procedure": "renew the parking permit", "position": 2, "text": "pay 45 francs by card", "quote": "then pay 45 francs by card"}, {"kind": "step", "procedure": "renew the parking permit", "position": 3, "text": "wait for the letter", "quote": "then wait for the letter"}], "error": null}
+{"uid": "u321", "rows": [], "error": null}
+{"uid": "u322", "rows": [{"subject": "quentin", "slot": "birthday", "value": "2026-09-20", "quote": "My birthday is on 20 September."}], "error": null}
+{"uid": "u323", "rows": [{"subject": "samuel", "slot": "livesIn", "value": "zurich", "quote": "I might move to Basel next year."}], "error": null}
+{"uid": "u324", "rows": [{"subject": "oskar", "slot": "worksAt", "value": "victorinox", "quote": "I started a new job at Victorinox."}], "error": null}
+{"uid": "u325", "rows": [{"subject": "samuel", "slot": "likes", "value": "running", "quote": "I really enjoy running."}], "error": null}
+{"uid": "u326", "rows": [], "error": null}
+{"uid": "u327", "rows": [{"subject": "hanna", "slot": "likes", "value": "salsa course", "quote": "I signed up for a salsa course on Friday evenings."}], "error": null}
+{"uid": "u328", "rows": [], "error": null}
+{"uid": "u329", "rows": [{"subject": "ueli", "slot": "livesIn", "value": "solothurn", "quote": "I moved to Solothurn last week."}], "error": null}
+{"uid": "u330", "rows": [{"subject": "ueli", "slot": "likes", "value": "karaoke", "quote": "I really don't like karaoke."}], "error": null}
+{"uid": "u331", "rows": [], "error": null}
+{"uid": "u332", "rows": [{"subject": "marco", "slot": "likes", "value": "dark chocolate", "quote": "I really enjoy dark chocolate."}], "error": null}
+{"uid": "u333", "rows": [], "error": null}
+{"uid": "u334", "rows": [], "error": null}
+{"uid": "u335", "rows": [{"subject": "lena", "slot": "livesIn", "value": "fribourg", "quote": "I heard Lena moved to Fribourg."}], "error": null}
+{"uid": "u336", "rows": [], "error": null}
+{"uid": "u337", "rows": [{"subject": "carol", "slot": "likes", "value": "first aid course", "quote": "I signed up for a first aid course on Friday evenings."}], "error": null}
+{"uid": "u338", "rows": [{"subject": "xenia", "slot": "birthday", "value": "2026-10-06", "quote": "My birthday is on 6 October."}], "error": null}
+{"uid": "u339", "rows": [{"subject": "ueli", "slot": "likes", "value": "espresso", "quote": "I really enjoy espresso."}], "error": null}
+{"uid": "u340", "rows": [{"subject": "fatima", "slot": "livesIn", "value": "zug", "quote": "We just moved to Zug."}], "error": null}
+{"uid": "u341", "rows": [{"subject": "fatima", "slot": "livesIn", "value": "oslo", "quote": "I"}, {"subject": "fatima", "slot": "birthday", "value": "2026-01-01", "quote": "I"}, {"subject": "fatima", "slot": "likes", "value": "hanna", "quote": "with Hanna"}], "error": null}
+{"uid": "u342", "rows": [{"subject": "paula", "slot": "likes", "value": "crosswords", "quote": "I like crosswords."}], "error": null}
+{"uid": "u343", "rows": [], "error": null}
+{"uid": "u344", "rows": [], "error": null}
+{"uid": "u345", "rows": [{"subject": "vera", "slot": "worksAt", "value": "marketing", "quote": "then send it to marketing"}, {"kind": "step", "procedure": "order new business cards", "position": 1, "text": "first fill in the print form", "quote": "first fill in the print form"}, {"kind": "step", "procedure": "order new business cards", "position": 2, "text": "then attach your photo", "quote": "then attach your photo"}, {"kind": "step", "procedure": "order new business cards", "position": 3, "text": "then send it to marketing", "quote": "then send it to marketing"}], "error": null}
+{"uid": "u346", "rows": [{"subject": "hanna", "slot": "livesIn", "value": "bellinzona", "quote": "hanna lives in bellinzona now"}], "error": null}
+{"uid": "u347", "rows": [{"subject": "rosa", "slot": "worksAt", "value": "galaxus", "quote": "I just joined Galaxus."}], "error": null}
+{"uid": "u348", "rows": [{"subject": "oskar", "slot": "likes", "value": "pottery", "quote": "Pottery is still my favourite."}], "error": null}
+{"uid": "u349", "rows": [], "error": null}
+{"uid": "u350", "rows": [{"subject": "xenia", "slot": "livesIn", "value": "lausanne", "quote": "We just moved to Lausanne."}], "error": null}
+{"uid": "u351", "rows": [{"subject": "paula", "slot": "livesIn", "value": "vevey", "quote": "paula lives in vevey now"}], "error": null}
+{"uid": "u352", "rows": [], "error": null}
+{"uid": "u353", "rows": [], "error": null}
+{"uid": "u354", "rows": [{"subject": "basil", "slot": "livesIn", "value": "marrakesh", "quote": "from marrakesh"}, {"subject": "basil", "slot": "birthday", "value": "2026-00-00", "quote": ""}], "error": null}
+{"uid": "u355", "rows": [{"subject": "oskar", "slot": "likes", "value": "swimming", "quote": "I really enjoy swimming."}], "error": null}
+{"uid": "u356", "rows": [{"subject": "karim", "slot": "livesIn", "value": "frauenfeld", "quote": "I heard Karim moved to Frauenfeld."}], "error": null}
+{"uid": "u357", "rows": [{"subject": "tara", "slot": "likes", "value": "crosswords", "quote": "Crosswords is still my favourite."}], "error": null}
+{"uid": "u358", "rows": [{"subject": "lena", "slot": "worksAt", "value": "lindt", "quote": "I started a new job at Lindt."}], "error": null}
+{"uid": "u359", "rows": [{"subject": "paula", "slot": "livesIn", "value": "flat", "quote": "The dishwasher in my flat is broken;"}, {"subject": "paula", "slot": "livesIn", "value": "flat", "quote": "The dishwasher in my flat is broken;"}, {"kind": "step", "procedure": "renew the parking permit", "position": 0, "text": "fix it", "quote": "the landlord promised to fix it by Thursday"}], "error": null}
+{"uid": "u360", "rows": [{"subject": "hanna", "slot": "likes", "value": "yoga", "quote": "Yoga is still my favourite."}], "error": null}
+{"uid": "u361", "rows": [], "error": null}
+{"uid": "u362", "rows": [], "error": null}
+{"uid": "u363", "rows": [{"subject": "george", "slot": "livesIn", "value": "fribourg", "quote": "I heard George moved to Fribourg."}], "error": null}
+{"uid": "u364", "rows": [{"subject": "karim", "slot": "livesIn", "value": "bellinzona", "quote": "We just moved to Bellinzona."}], "error": null}
+{"uid": "u365", "rows": [{"subject": "hanna", "slot": "worksAt", "value": "coop", "quote": "hanna works at coop."}], "error": null}
+{"uid": "u366", "rows": [{"subject": "lena", "slot": "likes", "value": "climbing", "quote": "I really enjoy climbing."}], "error": null}
+{"uid": "u367", "rows": [], "error": null}
+{"uid": "u368", "rows": [{"subject": "leila", "slot": "livesIn", "value": "reykjavik", "quote": "from Reykjavik"}, {"subject": "leila", "slot": "livesIn", "value": "reykjavik", "quote": "from Reykjavik"}], "error": null}
+{"uid": "u369", "rows": [{"subject": "oskar", "slot": "likes", "value": "python course", "quote": "I signed up for a python course on tuesday evenings."}], "error": null}
+{"uid": "u370", "rows": [{"subject": "bob", "slot": "dislikes", "value": "licorice", "quote": "I can"}], "error": null}
+{"uid": "u371", "rows": [{"subject": "nina", "slot": "likes", "value": "skiing", "quote": "Skiing is still my favourite."}], "error": null}
+{"uid": "u372", "rows": [], "error": null}
+{"uid": "u373", "rows": [{"subject": "vera", "slot": "livesIn", "value": "vevey", "quote": "I moved to Vevey last week."}], "error": null}
+{"uid": "u374", "rows": [], "error": null}
+{"uid": "u375", "rows": [{"subject": "ivan", "slot": "worksAt", "value": "roche", "quote": "I started a new job at Roche."}], "error": null}
+{"uid": "u376", "rows": [{"subject": "marco", "slot": "birthday", "value": "2026-07-12", "quote": "marco's birthday is on 12 july"}], "error": null}
+{"uid": "u377", "rows": [{"subject": "bob", "slot": "likes", "value": "pottery", "quote": "I love pottery."}], "error": null}
+{"uid": "u378", "rows": [{"subject": "quentin", "slot": "worksAt", "value": "online card shop", "quote": "first use the online card shop"}, {"subject": "quentin", "slot": "birthday", "value": "2026-01-01", "quote": "first use the online card shop"}, {"subject": "quentin", "slot": "likes", "value": "new business cards", "quote": "order new business cards"}, {"kind": "step", "procedure": "order new business cards", "position": 1, "text": "first use the online card shop", "quote": "first use the online card shop"}, {"kind": "step", "procedure": "order new business cards", "position": 2, "text": "then check the proof", "quote": "then check the proof"}, {"kind": "step", "procedure": "order new business cards", "position": 3, "text": "then pay with the cost centre", "quote": "then pay with the cost centre"}], "error": null}
+{"uid": "u379", "rows": [{"subject": "nina", "slot": "likes", "value": "pottery", "quote": "I like pottery."}], "error": null}
+{"uid": "u380", "rows": [{"subject": "i", "slot": "livesIn", "value": "solothurn", "quote": "I relocated to Solothurn this month."}], "error": null}
+{"uid": "u381", "rows": [], "error": null}
+{"uid": "u382", "rows": [], "error": null}
+{"uid": "u383", "rows": [], "error": null}
+{"uid": "u384", "rows": [{"subject": "nina", "slot": "likes", "value": "pottery", "quote": "Pottery is still my favourite."}], "error": null}
+{"uid": "u385", "rows": [{"subject": "paula", "slot": "likes", "value": "chess", "quote": "I love chess."}], "error": null}
+{"uid": "u386", "rows": [{"subject": "tara", "slot": "birthday", "value": "2026-02-19", "quote": "My birthday is on 19 February."}], "error": null}
+{"uid": "u387", "rows": [{"subject": "rosa", "slot": "livesIn", "value": "basel", "quote": "I heard Rosa moved to Basel."}], "error": null}
+{"uid": "u388", "rows": [{"subject": "george", "slot": "birthday", "value": "18 may 2026", "quote": "george's birthday is on 18 may"}], "error": null}
+{"uid": "u389", "rows": [{"subject": "samuel", "slot": "likes", "value": "first aid course", "quote": "I signed up for a first aid course on Tuesday evenings."}], "error": null}
+{"uid": "u390", "rows": [], "error": null}
+{"uid": "u391", "rows": [{"subject": "george", "slot": "likes", "value": "crosswords", "quote": "Crosswords is still my favourite."}], "error": null}
+{"uid": "u392", "rows": [{"subject": "fatima", "slot": "likes", "value": "tennis", "quote": "Tennis is still my favourite."}], "error": null}
+{"uid": "u393", "rows": [], "error": null}
+{"uid": "u394", "rows": [{"subject": "ueli", "slot": "livesIn", "value": "locarno", "quote": "Maybe one day I"}], "error": null}
+{"uid": "u395", "rows": [{"subject": "marco", "slot": "likes", "value": "first aid course", "quote": "I signed up for a first aid course on Wednesday evenings."}], "error": null}
+{"uid": "u396", "rows": [], "error": null}
+{"uid": "u397", "rows": [{"subject": "samuel", "slot": "likes", "value": "board games", "quote": "I really enjoy board games."}], "error": null}
+{"uid": "u398", "rows": [{"subject": "paula", "slot": "worksAt", "value": "migros", "quote": "I just joined Migros."}], "error": null}
+{"uid": "u399", "rows": [{"subject": "jonas", "slot": "livesIn", "value": "seville", "quote": "from Seville"}], "error": null}
+{"uid": "u400", "rows": [], "error": null}
+{"uid": "u401", "rows": [{"subject": "xenia", "slot": "worksAt", "value": "sbb", "quote": "I started a new job at SBB."}], "error": null}
+{"uid": "u402", "rows": [], "error": null}
+{"uid": "u403", "rows": [{"subject": "george", "slot": "livesIn", "value": "sion", "quote": "I moved to Sion last week."}], "error": null}
+{"uid": "u404", "rows": [{"subject": "oskar", "slot": "likes", "value": "swimming", "quote": "I really enjoy swimming."}], "error": null}
+{"uid": "u405", "rows": [{"subject": "bob", "slot": "likes", "value": "kayaking", "quote": "I like kayaking."}], "error": null}
+{"uid": "u406", "rows": [{"subject": "alice", "slot": "livesIn", "value": "geneva", "quote": "I relocated to Geneva this month."}], "error": null}
+{"uid": "u407", "rows": [], "error": null}
+{"uid": "u408", "rows": [{"subject": "bob", "slot": "likes", "value": "trip", "quote": "I"}, {"subject": "bob", "slot": "birthday", "value": "2026-12-31", "quote": "December"}, {"subject": "bob", "slot": "worksAt", "value": "", "quote": ""}, {"subject": "bob", "slot": "livesIn", "value": "", "quote": ""}, {"subject": "lena", "slot": "livesIn", "value": "", "quote": ""}, {"subject": "bob", "slot": "likes", "value": "marrakesh", "quote": "Marrakesh"}, {"subject": "bob", "slot": "likes", "value": "lena", "quote": "Lena"}], "error": null}
+{"uid": "u409", "rows": [{"subject": "quentin", "slot": "worksAt", "value": "abb", "quote": "I work at ABB now."}], "error": null}
+{"uid": "u410", "rows": [], "error": null}
+{"uid": "u411", "rows": [{"subject": "samuel", "slot": "likes", "value": "sushi", "quote": "I really enjoy sushi."}], "error": null}
+{"uid": "u412", "rows": [], "error": null}
+{"uid": "u413", "rows": [{"subject": "bob", "slot": "livesIn", "value": "chur", "quote": "lives in Chur now"}], "error": null}
+{"uid": "u414", "rows": [{"subject": "emil", "slot": "likes", "value": "cycling", "quote": " Cycling is still my favourite."}], "error": null}
+{"uid": "u415", "rows": [{"subject": "ivan", "slot": "livesIn", "value": "lugano", "quote": "We just moved to Lugano."}], "error": null}
+{"uid": "u416", "rows": [{"subject": "nina", "slot": "livesIn", "value": "bie", "quote": "I heard Nina moved to Biel."}], "error": null}
+{"uid": "u417", "rows": [], "error": null}
+{"uid": "u418", "rows": [], "error": null}
+{"uid": "u419", "rows": [{"subject": "tara", "slot": "likes", "value": "tennis", "quote": "I like tennis."}], "error": null}
+{"uid": "u420", "rows": [{"subject": "marco", "slot": "worksAt", "value": "coop", "quote": "marco works at coop"}], "error": null}
+{"uid": "u421", "rows": [], "error": null}
+{"uid": "u422", "rows": [{"subject": "fatima", "slot": "livesIn", "value": "zug", "quote": "I heard Fatima moved to Zug."}], "error": null}
+{"uid": "u423", "rows": [], "error": null}
+{"uid": "u424", "rows": [], "error": null}
+{"uid": "u425", "rows": [], "error": null}
+{"uid": "u426", "rows": [{"subject": "bob", "slot": "livesIn", "value": "bob", "quote": "I might move to Zug next year."}], "error": null}
+{"uid": "u427", "rows": [], "error": null}
+{"uid": "u428", "rows": [{"subject": "quentin", "slot": "livesIn", "value": "davos", "quote": "I might move to Davos next year."}], "error": null}
+{"uid": "u429", "rows": [{"subject": "samuel", "slot": "likes", "value": "sushi", "quote": "I love sushi."}], "error": null}
+{"uid": "u430", "rows": [{"subject": "nina", "slot": "likes", "value": "risotto", "quote": "I like risotto."}], "error": null}
+{"uid": "u431", "rows": [], "error": null}
+{"uid": "u432", "rows": [{"subject": "oskar", "slot": "worksAt", "value": "novartis", "quote": "I work at Novartis now."}], "error": null}
+{"uid": "u433", "rows": [{"subject": "bob", "slot": "likes", "value": "licorice", "quote": "I really don't like licorice."}], "error": null}
+{"uid": "u434", "rows": [{"subject": "paula", "slot": "worksAt", "value": "emmi", "quote": "I started a new job at Emmi."}], "error": null}
+{"uid": "u435", "rows": [{"subject": "walter", "slot": "birthday", "value": "2026-11-02", "quote": "Walter"}], "error": null}
+{"uid": "u436", "rows": [{"subject": "tomas", "slot": "livesIn", "value": "kyoto", "quote": "My sibling Tomas is visiting from Kyoto next week."}], "error": null}
+{"uid": "u437", "rows": [{"subject": "george", "slot": "livesIn", "value": "aarau", "quote": "We just moved to Aarau."}], "error": null}
+{"uid": "u438", "rows": [{"subject": "emil", "slot": "livesIn", "value": "biel", "quote": "I relocated to Biel this month."}], "error": null}
+{"uid": "u439", "rows": [{"subject": "vera", "slot": "likes", "value": "risotto", "quote": "Risotto is still my favourite."}], "error": null}
+{"uid": "u440", "rows": [], "error": null}
+{"uid": "u441", "rows": [{"subject": "oskar", "slot": "likes", "value": "birdwatching", "quote": "I love birdwatching."}], "error": null}
+{"uid": "u442", "rows": [{"subject": "emil", "slot": "worksAt", "value": "nestle", "quote": "I work at Nestle now"}], "error": null}
+{"uid": "u443", "rows": [{"subject": "carol", "slot": "livesIn", "value": "olten", "quote": "I live in Olten now"}], "error": null}
+{"uid": "u444", "rows": [{"subject": "george", "slot": "worksAt", "value": "the front desk", "quote": "first ask the front desk"}, {"subject": "george", "slot": "worksAt", "value": "the front desk", "quote": "first ask the front desk"}, {"subject": "george", "slot": "likes", "value": "free slot", "quote": "then pick a free slot"}, {"subject": "george", "slot": "worksAt", "value": "by email", "quote": "then confirm by email"}, {"kind": "step", "procedure": "book a meeting room", "position": 1, "text": "first ask the front desk", "quote": "first ask the front desk"}, {"kind": "step", "procedure": "book a meeting room", "position": 2, "text": "then pick a free slot", "quote": "then pick a free slot"}, {"kind": "step", "procedure": "book a meeting room", "position": 3, "text": "then confirm by email", "quote": "then confirm by email"}], "error": null}
+{"uid": "u445", "rows": [], "error": null}
+{"uid": "u446", "rows": [{"subject": "tara", "slot": "livesIn", "value": "zug", "quote": "live in Zug"}], "error": null}
+{"uid": "u447", "rows": [{"subject": "rosa", "slot": "livesIn", "value": "bern", "quote": "I moved to Bern last week."}], "error": null}
+{"uid": "u448", "rows": [], "error": null}
+{"uid": "u449", "rows": [{"subject": "paula", "slot": "livesIn", "value": "vevey", "quote": "I heard Paula moved to Vevey."}], "error": null}
+{"uid": "u450", "rows": [{"subject": "paula", "slot": "livesIn", "value": "aarau", "quote": "live in Aarau"}], "error": null}
+{"uid": "u451", "rows": [], "error": null}
+{"uid": "u452", "rows": [], "error": null}
+{"uid": "u453", "rows": [{"subject": "lena", "slot": "livesIn", "value": "lugano", "quote": "We just moved to Lugano."}], "error": null}
+{"uid": "u454", "rows": [{"subject": "ivan", "slot": "worksAt", "value": "emmi", "quote": "I started a new job at Emmi."}], "error": null}
+{"uid": "u455", "rows": [{"subject": "oskar", "slot": "livesIn", "value": "Kyoto", "quote": "I"}, {"subject": "oskar", "slot": "birthday", "value": "2026-08-01", "quote": "August"}, {"subject": "oskar", "slot": "likes", "value": "Marco", "quote": "with Marco"}], "error": null}
+{"uid": "u456", "rows": [{"subject": "hanna", "slot": "likes", "value": "birdwatching", "quote": "I like birdwatching."}], "error": null}
+{"uid": "u457", "rows": [{"subject": "emil", "slot": "likes", "value": "opera", "quote": "Opera is still my favourite."}], "error": null}
+{"uid": "u458", "rows": [{"subject": "i", "slot": "livesIn", "value": "locarno", "quote": "I live in Locarno now"}], "error": null}
+{"uid": "u459", "rows": [], "error": null}
+{"uid": "u460", "rows": [], "error": null}
+{"uid": "u461", "rows": [{"subject": "lena", "slot": "likes", "value": "", "quote": "I really don't like mushrooms."}], "error": null}
+{"uid": "u462", "rows": [{"subject": "ivan", "slot": "livesIn", "value": "lugano", "quote": "lives in Lugano now"}], "error": null}
+{"uid": "u463", "rows": [], "error": null}
+{"uid": "u464", "rows": [{"subject": "bob", "slot": "livesIn", "value": "chur", "quote": "Bob lives in Chur now."}], "error": null}
+{"uid": "u465", "rows": [], "error": null}
+{"uid": "u466", "rows": [{"subject": "samuel", "slot": "likes", "value": "board games", "quote": "Board games is still my favourite."}], "error": null}
+{"uid": "u467", "rows": [], "error": null}
+{"uid": "u468", "rows": [], "error": null}
+{"uid": "u469", "rows": [], "error": null}
+{"uid": "u470", "rows": [{"subject": "marco", "slot": "livesIn", "value": "thun", "quote": "I live in Thun now"}], "error": null}
+{"uid": "u471", "rows": [], "error": null}
+{"uid": "u472", "rows": [], "error": null}
+{"uid": "u473", "rows": [{"subject": "xenia", "slot": "likes", "value": "fondue", "quote": "I really enjoy fondue."}], "error": null}
+{"uid": "u474", "rows": [], "error": null}
+{"uid": "u475", "rows": [{"subject": "ivan", "slot": "worksAt", "value": "lindt", "quote": "I started a new job at Lindt."}], "error": null}
+{"uid": "u476", "rows": [{"subject": "alice", "slot": "livesIn", "value": "biel", "quote": "I relocated to Biel this month."}], "error": null}
+{"uid": "u477", "rows": [], "error": null}
+{"uid": "u478", "rows": [{"subject": "rosa", "slot": "likes", "value": "photography", "quote": "I love photography."}], "error": null}
+{"uid": "u479", "rows": [{"subject": "carol", "slot": "livesIn", "value": "olten", "quote": "I heard Carol moved to Olten."}], "error": null}
+{"uid": "u480", "rows": [{"subject": "marta", "slot": "livesIn", "value": "marrakesh", "quote": "from Marrakesh"}, {"subject": "marta", "slot": "birthday", "value": "2026-01-01", "quote": "next week"}], "error": null}
+{"uid": "u481", "rows": [], "error": null}
+{"uid": "u482", "rows": [{"subject": "oskar", "slot": "livesIn", "value": "Sion", "quote": "I might move to Sion next year."}], "error": null}
+{"uid": "u483", "rows": [], "error": null}
+{"uid": "u484", "rows": [], "error": null}
+{"uid": "u485", "rows": [{"subject": "julia", "slot": "worksAt", "value": "emmi", "quote": "I started a new job at Emmi."}], "error": null}
+{"uid": "u486", "rows": [{"subject": "basil", "slot": "livesIn", "value": "reykjavik", "quote": "My sibling Basil is visiting from Reykjavik next week."}], "error": null}
+{"uid": "u487", "rows": [], "error": null}
+{"uid": "u488", "rows": [{"subject": "hanna", "slot": "livesIn", "value": "winterthur", "quote": "I live in Winterthur now"}], "error": null}
+{"uid": "u489", "rows": [], "error": null}
+{"uid": "u490", "rows": [], "error": null}
+{"uid": "u491", "rows": [], "error": null}
+{"uid": "u492", "rows": [{"subject": "ivan", "slot": "worksAt", "value": "lindt", "quote": "ivan works at lindt"}], "error": null}
+{"uid": "u493", "rows": [{"subject": "i", "slot": "livesIn", "value": "locarno", "quote": "I live in Locarno now"}], "error": null}
+{"uid": "u494", "rows": [], "error": null}
+{"uid": "u495", "rows": [], "error": null}
+{"uid": "u496", "rows": [], "error": null}
+{"uid": "u497", "rows": [], "error": null}
+{"uid": "u498", "rows": [], "error": null}
+{"uid": "u499", "rows": [], "error": null}
+{"uid": "u500", "rows": [{"subject": "julia", "slot": "worksAt", "value": "helvetia", "quote": "I just joined Helvetia."}], "error": null}
+{"uid": "u501", "rows": [{"subject": "fatima", "slot": "livesIn", "value": "winterthur", "quote": "We just moved to Winterthur."}], "error": null}
+{"uid": "u502", "rows": [], "error": null}
+{"uid": "u503", "rows": [{"subject": "carol", "slot": "likes", "value": "baking", "quote": "I really enjoy baking."}], "error": null}
+{"uid": "u504", "rows": [{"subject": "dana", "slot": "likes", "value": "dark chocolate", "quote": "I love dark chocolate."}], "error": null}
+{"uid": "u505", "rows": [{"subject": "lena", "slot": "worksAt", "value": "lindt", "quote": "lina works at lindt."}], "error": null}
+{"uid": "u506", "rows": [{"subject": "emil", "slot": "worksAt", "value": "nestle", "quote": "emil works at nestle"}], "error": null}
+{"uid": "u507", "rows": [{"subject": "hanna", "slot": "livesIn", "value": "hanna", "quote": "I might move to Solothurn next year."}], "error": null}
+{"uid": "u508", "rows": [], "error": null}
+{"uid": "u509", "rows": [{"subject": "paula", "slot": "likes", "value": "opera", "quote": "I love opera."}], "error": null}
+{"uid": "u510", "rows": [{"subject": "tara", "slot": "likes", "value": "crosswords", "quote": "I like crosswords."}], "error": null}
+{"uid": "u511", "rows": [{"subject": "i", "slot": "livesIn", "value": "lugano", "quote": "live in Lugano"}], "error": null}
+{"uid": "u512", "rows": [{"subject": "vera", "slot": "livesIn", "value": "davos", "quote": "I moved to Davos last week."}], "error": null}
+{"uid": "u513", "rows": [], "error": null}
+{"uid": "u514", "rows": [{"subject": "nina", "slot": "livesIn", "value": "fribourg", "quote": "We just moved to Fribourg."}], "error": null}
+{"uid": "u515", "rows": [{"subject": "rosa", "slot": "likes", "value": "photography", "quote": "I like photography."}], "error": null}
+{"uid": "u516", "rows": [], "error": null}
+{"uid": "u517", "rows": [], "error": null}
+{"uid": "u518", "rows": [], "error": null}
+{"uid": "u519", "rows": [], "error": null}
+{"uid": "u520", "rows": [{"subject": "nina", "slot": "likes", "value": "pottery", "quote": "I really enjoy pottery."}], "error": null}
+{"uid": "u521", "rows": [{"subject": "dana", "slot": "likes", "value": "olives", "quote": "I really don't like olives."}], "error": null}
+{"uid": "u522", "rows": [{"subject": "hanna", "slot": "livesIn", "value": "aaru", "quote": "I moved to Aarau last week."}], "error": null}
+{"uid": "u523", "rows": [], "error": null}
+{"uid": "u524", "rows": [{"subject": "alice", "slot": "likes", "value": "gardening", "quote": "I really enjoy gardening."}], "error": null}
+{"uid": "u525", "rows": [{"subject": "carol", "slot": "worksAt", "value": "ubs", "quote": "carol works at ubs"}], "error": null}
+{"uid": "u526", "rows": [{"subject": "basil", "slot": "livesIn", "value": "lima", "quote": "from Lima"}, {"subject": "basil", "slot": "birthday", "value": "2026-00-00", "quote": ""}], "error": null}
+{"uid": "u527", "rows": [], "error": null}
+{"uid": "u528", "rows": [], "error": null}
+{"uid": "u529", "rows": [{"subject": "marco", "slot": "likes", "value": "running", "quote": "I like running."}], "error": null}
+{"uid": "u530", "rows": [{"subject": "carol", "slot": "livesIn", "value": "oslo", "quote": "I"}, {"subject": "carol", "slot": "likes", "value": "samuel", "quote": "with Samuel"}], "error": null}
+{"uid": "u531", "rows": [], "error": null}
+{"uid": "u532", "rows": [], "error": null}
+{"uid": "u533", "rows": [], "error": null}
+{"uid": "u534", "rows": [], "error": null}
+{"uid": "u535", "rows": [{"subject": "alice", "slot": "livesIn", "value": "lucerne", "quote": "I moved to Lucerne last week."}], "error": null}
+{"uid": "u536", "rows": [{"subject": "lena", "slot": "dislikes", "value": "cilantro", "quote": "I can"}], "error": null}
+{"uid": "u537", "rows": [], "error": null}
+{"uid": "u538", "rows": [{"subject": "julia", "slot": "livesIn", "value": "thun", "quote": "I heard Julia moved to Thun."}], "error": null}
+{"uid": "u539", "rows": [], "error": null}
+{"uid": "u540", "rows": [], "error": null}
+{"uid": "u541", "rows": [], "error": null}
+{"uid": "u542", "rows": [{"subject": "rosa", "slot": "livesIn", "value": "rapperswil", "quote": "I live in Rapperswil now"}], "error": null}
+{"uid": "u543", "rows": [{"subject": "quentin", "slot": "livesIn", "value": "aaru", "quote": "I relocated to Aarau this month."}], "error": null}
+{"uid": "u544", "rows": [{"subject": "lena", "slot": "livesIn", "value": "zurich", "quote": "I might move to Frauenfeld next year."}], "error": null}
+{"uid": "u545", "rows": [], "error": null}
+{"uid": "u546", "rows": [{"subject": "dana", "slot": "likes", "value": "dark chocolate", "quote": "I love dark chocolate."}], "error": null}
+{"uid": "u547", "rows": [{"subject": "paula", "slot": "livesIn", "value": "vevey", "quote": "paula lives in vevey now"}], "error": null}
+{"uid": "u548", "rows": [{"subject": "karim", "slot": "livesIn", "value": "bellinzona", "quote": "I heard Karim moved to Bellinzona."}], "error": null}
+{"uid": "u549", "rows": [], "error": null}
+{"uid": "u550", "rows": [], "error": null}
+{"uid": "u551", "rows": [], "error": null}
+{"uid": "u552", "rows": [{"subject": "carol", "slot": "livesIn", "value": "olten", "quote": "I heard Carol moved to Olten."}], "error": null}
+{"uid": "u553", "rows": [{"subject": "xenia", "slot": "likes", "value": "fondue", "quote": "I like fondue."}], "error": null}
+{"uid": "u554", "rows": [{"subject": "george", "slot": "likes", "value": "crosswords", "quote": "I like crosswords."}], "error": null}
+{"uid": "u555", "rows": [{"subject": "george", "slot": "worksAt", "value": "emmi", "quote": "I work at Emmi now."}], "error": null}
+{"uid": "u556", "rows": [{"subject": "emil", "slot": "livesIn", "value": "flat", "quote": "my flat"}, {"kind": "step", "procedure": "report a problem", "position": 1, "text": "the front door lock is broken", "quote": "the front door lock in my flat is broken"}, {"kind": "step", "procedure": "follow up on a promise", "position": 1, "text": "the landlord promised to fix it by Wednesday", "quote": "the landlord promised to fix it by Wednesday"}], "error": null}
+{"uid": "u557", "rows": [{"subject": "bob", "slot": "livesIn", "value": "chur", "quote": "I heard Bob moved to Chur."}], "error": null}
+{"uid": "u558", "rows": [], "error": null}
+{"uid": "u559", "rows": [{"subject": "oskar", "slot": "livesIn", "value": "locarno", "quote": "I heard Oskar moved to Locarno."}], "error": null}
+{"uid": "u560", "rows": [{"subject": "hanna", "slot": "likes", "value": "skiing", "quote": "I love skiing."}], "error": null}
+{"uid": "u561", "rows": [{"subject": "jonas", "slot": "livesIn", "value": "hanoi", "quote": "from hanoi"}], "error": null}
+{"uid": "u562", "rows": [{"subject": "lena", "slot": "livesIn", "value": "bellinzona", "quote": "I relocated to Bellinzona this month."}], "error": null}
+{"uid": "u563", "rows": [], "error": null}
+{"uid": "u564", "rows": [{"subject": "xenia", "slot": "likes", "value": "photography", "quote": "I like photography."}], "error": null}
+{"uid": "u565", "rows": [{"subject": "george", "slot": "livesIn", "value": "davos", "quote": "I moved to Davos last week."}], "error": null}
+{"uid": "u566", "rows": [{"subject": "rosa", "slot": "likes", "value": "photography", "quote": "Photography is still my favourite."}], "error": null}
+{"uid": "u567", "rows": [{"subject": "carol", "slot": "likes", "value": "baking", "quote": "I love baking."}], "error": null}
+{"uid": "u568", "rows": [{"subject": "bob", "slot": "livesIn", "value": "olten", "quote": "I moved to Olten last week."}], "error": null}
+{"uid": "u569", "rows": [], "error": null}
+{"uid": "u570", "rows": [], "error": null}
+{"uid": "u571", "rows": [{"subject": "samuel", "slot": "likes", "value": "board games", "quote": "I love board games."}], "error": null}
+{"uid": "u572", "rows": [], "error": null}
+{"uid": "u573", "rows": [{"subject": "dana", "slot": "likes", "value": "jazz", "quote": "Jazz is still my favourite."}], "error": null}
+{"uid": "u574", "rows": [], "error": null}
+{"uid": "u575", "rows": [{"subject": "marco", "slot": "likes", "value": "jazz", "quote": "Jazz is still my favourite."}], "error": null}
+{"uid": "u576", "rows": [], "error": null}
+{"uid": "u577", "rows": [], "error": null}
+{"uid": "u578", "rows": [{"subject": "dana", "slot": "worksAt", "value": "victorinox", "quote": "I started a new job at Victorinox."}], "error": null}
+{"uid": "u579", "rows": [], "error": null}
+{"uid": "u580", "rows": [], "error": null}
+{"uid": "u581", "rows": [{"subject": "alice", "slot": "birthday", "value": "2026-12-12", "quote": "Alice"}], "error": null}
+{"uid": "u582", "rows": [{"subject": "oskar", "slot": "likes", "value": "pottery", "quote": "Pottery is still my favourite."}], "error": null}
+{"uid": "u583", "rows": [{"subject": "ueli", "slot": "livesIn", "value": "sion", "quote": "We just moved to Sion."}], "error": null}
+{"uid": "u584", "rows": [{"subject": "ueli", "slot": "livesIn", "value": "chur", "quote": "I heard Ueli moved to Chur."}], "error": null}
+{"uid": "u585", "rows": [{"subject": "ueli", "slot": "likes", "value": "birdwatching", "quote": "I like birdwatching."}], "error": null}
+{"uid": "u586", "rows": [{"subject": "emil", "slot": "livesIn", "value": "olten", "quote": "I live in Olten now"}], "error": null}
+{"uid": "u587", "rows": [{"subject": "emil", "slot": "livesIn", "value": "lugano", "quote": "Emil lives in Lugano now."}], "error": null}
+{"uid": "u588", "rows": [{"subject": "nina", "slot": "livesIn", "value": "zürich", "quote": "I live in Zürich now"}], "error": null}
+{"uid": "u589", "rows": [{"subject": "nina", "slot": "livesIn", "value": "sion", "quote": "I heard Nina moved to Sion."}], "error": null}
+{"uid": "u590", "rows": [{"subject": "samuel", "slot": "birthday", "value": "2026-12-28", "quote": "Samuel"}], "error": null}
+{"uid": "u591", "rows": [{"subject": "carol", "slot": "likes", "value": "baking", "quote": "I really enjoy baking."}], "error": null}
+{"uid": "u592", "rows": [{"subject": "nina", "slot": "likes", "value": "birdwatching", "quote": "I really enjoy birdwatching."}], "error": null}
+{"uid": "u593", "rows": [{"subject": "oskar", "slot": "livesIn", "value": "olten", "quote": "We just moved to Olten."}], "error": null}
+{"uid": "u594", "rows": [{"subject": "oskar", "slot": "livesIn", "value": "vevey", "quote": "I heard Oskar moved to Vevey."}], "error": null}
+{"uid": "u595", "rows": [{"subject": "fatima", "slot": "birthday", "value": "2026-12-10", "quote": "Fatima"}], "error": null}
+{"uid": "u596", "rows": [{"subject": "lena", "slot": "birthday", "value": "2026-12-19", "quote": "Lena"}], "error": null}
+{"uid": "u597", "rows": [{"subject": "carol", "slot": "livesIn", "value": "chur", "quote": "I relocated to Chur this month."}], "error": null}
+{"uid": "u598", "rows": [{"subject": "carol", "slot": "livesIn", "value": "thun", "quote": "Carol lives in Thun now."}], "error": null}
+{"uid": "u599", "rows": [{"subject": "xenia", "slot": "livesIn", "value": "chur", "quote": "I heard Xenia moved to Chur."}], "error": null}
+{"uid": "u600", "rows": [{"subject": "emil", "slot": "likes", "value": "sailing", "quote": "I love sailing."}], "error": null}
+{"uid": "u601", "rows": [{"subject": "walter", "slot": "livesIn", "value": "frauenfeld", "quote": "Walter lives in Frauenfeld now."}], "error": null}
+{"uid": "u602", "rows": [{"subject": "karim", "slot": "livesIn", "value": "sion", "quote": "Karim lives in Sion now."}], "error": null}
+{"uid": "u603", "rows": [{"subject": "hanna", "slot": "birthday", "value": "2026-12-28", "quote": "Hanna"}], "error": null}
+{"uid": "u604", "rows": [{"subject": "tara", "slot": "livesIn", "value": "solothurn", "quote": "I heard Tara moved to Solothurn."}], "error": null}
+{"uid": "u605", "rows": [{"subject": "george", "slot": "livesIn", "value": "fribourg", "quote": "George lives in Fribourg now."}], "error": null}

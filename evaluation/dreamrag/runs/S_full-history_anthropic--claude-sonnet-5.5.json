@@ -1,0 +1,1265 @@
+{
+ "schema": "dreamrag-run-1",
+ "started": "2026-12-01T11:23:38Z",
+ "dataset": {
+  "size": "S",
+  "seed": 11,
+  "today": "2026-11-16",
+  "utterances": 65,
+  "people": 8,
+  "questions": 20,
+  "hash": "e09518cb152c1523",
+  "types": {
+   "conflict": 2,
+   "count": 2,
+   "current": 2,
+   "free": 2,
+   "gift": 2,
+   "list": 2,
+   "never": 2,
+   "previous": 2,
+   "procedure": 2,
+   "rumour": 2
+  }
+ },
+ "config": {
+  "strategy": "full-history",
+  "model": "anthropic/claude-sonnet-5.5",
+  "interpret": "model",
+  "fallback": "strict",
+  "embedder": "hash",
+  "forgetting": null,
+  "extraction": "gold",
+  "noise": 0.15,
+  "max_matches": null,
+  "mode": "replay",
+  "last_k": 20,
+  "pick": 8,
+  "candidates": 20,
+  "memory": "dreamrag.fx",
+  "rules": [],
+  "route": "dreamrag-route.fx",
+  "dream": null
+ },
+ "extractor": null,
+ "engine": {
+  "binary_hash": "a52484c3f80220b8",
+  "path": ".venv/bin/framex"
+ },
+ "prompts": {
+  "answer": "f79eb6c50cbe1b2e",
+  "interpret": "3fef602190abedc2",
+  "summarize": "11b68c5bd859580c",
+  "extract": "f0e5ac6543d60110",
+  "dream": "0065632f5f427ba6",
+  "select": "074ccbfc5340bd04"
+ },
+ "rules": {
+  "dreamrag.fx": "92bf8d70c87db59a",
+  "dataset-profile.fx": "82a66945b130140c",
+  "dreamrag-route.fx": "6dba47e24c6bedcd"
+ },
+ "build": {
+  "model_calls": [],
+  "framex": {},
+  "retrieval": {}
+ },
+ "questions": [
+  {
+   "question": "Where does George live?",
+   "route": "full-history",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "George lives in Basel.",
+   "values": [
+    "Basel"
+   ],
+   "cites": [
+    "u27",
+    "u47"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "8aae3862225c1741c308dda5",
+     "mode": "replay",
+     "input_tokens": 2219,
+     "output_tokens": 143,
+     "cost_usd": 0.005868,
+     "provider_cost_usd": 0.005868,
+     "latency_ms": 2503.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:05:35Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 5.74,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q1",
+   "type": "current",
+   "strategy": "full-history",
+   "wall_ms": 6.0,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "basel"
+   }
+  },
+  {
+   "question": "Which city does Alice live in now?",
+   "route": "full-history",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Alice said she is based in Vevey, and nothing later changes that.",
+   "values": [
+    "Vevey"
+   ],
+   "cites": [
+    "u16"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "880b5477dfa969a71a818474",
+     "mode": "replay",
+     "input_tokens": 2224,
+     "output_tokens": 56,
+     "cost_usd": 0.005008,
+     "provider_cost_usd": 0.005008,
+     "latency_ms": 1421.7,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:05:36Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.4,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q2",
+   "type": "current",
+   "strategy": "full-history",
+   "wall_ms": 1.7,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "vevey"
+   }
+  },
+  {
+   "question": "Where does Bob live?",
+   "route": "full-history",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Bob most recently said himself that he lives in Locarno; Emil's later remark that Bob moved to Frauenfeld is only hearsay.",
+   "values": [
+    "Locarno"
+   ],
+   "cites": [
+    "u48",
+    "u64"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "7c1efa3f2e4cfcf830b55f7c",
+     "mode": "replay",
+     "input_tokens": 2221,
+     "output_tokens": 364,
+     "cost_usd": 0.008082,
+     "provider_cost_usd": 0.008082,
+     "latency_ms": 3678.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:05:40Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.29,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q3",
+   "type": "rumour",
+   "strategy": "full-history",
+   "wall_ms": 1.5,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "locarno"
+   }
+  },
+  {
+   "question": "Where does Fatima live?",
+   "route": "full-history",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Fatima said she is based in Geneva; Dana's later 'I heard' about Biel is only hearsay, and the Olten line is just a wish.",
+   "values": [
+    "Geneva"
+   ],
+   "cites": [
+    "u14",
+    "u62",
+    "u55"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "1623d977c7740e324b8bb192",
+     "mode": "replay",
+     "input_tokens": 2222,
+     "output_tokens": 451,
+     "cost_usd": 0.008954,
+     "provider_cost_usd": 0.008954,
+     "latency_ms": 4589.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:05:44Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.26,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q4",
+   "type": "rumour",
+   "strategy": "full-history",
+   "wall_ms": 1.5,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "geneva"
+   }
+  },
+  {
+   "question": "Where does Carol live at the moment?",
+   "route": "full-history",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Carol said she moved to Zurich in early November 2026, which replaces her earlier home in Baden.",
+   "values": [
+    "Zurich"
+   ],
+   "cites": [
+    "u59",
+    "u1",
+    "u60"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "2bf1918bfbbc25e49aa3c4a3",
+     "mode": "replay",
+     "input_tokens": 2225,
+     "output_tokens": 238,
+     "cost_usd": 0.00683,
+     "provider_cost_usd": 0.00683,
+     "latency_ms": 2999.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:05:47Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.21,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q5",
+   "type": "conflict",
+   "strategy": "full-history",
+   "wall_ms": 1.4,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "zurich"
+   }
+  },
+  {
+   "question": "Where does Dana live at the moment?",
+   "route": "full-history",
+   "outcome": "conflict",
+   "status": "conflict",
+   "answer": "Dana said on 29 Oct that they just moved to Zurich, but Bob said the same day that Dana lives in Frauenfeld now, and nothing shows which is right.",
+   "values": [
+    "Zurich",
+    "Frauenfeld"
+   ],
+   "cites": [
+    "u56",
+    "u57"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "12d84281d79ebcda6586cc30",
+     "mode": "replay",
+     "input_tokens": 2225,
+     "output_tokens": 421,
+     "cost_usd": 0.00866,
+     "provider_cost_usd": 0.00866,
+     "latency_ms": 4125.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:05:51Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.12,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q6",
+   "type": "conflict",
+   "strategy": "full-history",
+   "wall_ms": 1.3,
+   "grade": "abstained",
+   "grade_note": "conflict",
+   "gold": {
+    "value": "zurich"
+   }
+  },
+  {
+   "question": "What does Carol like?",
+   "route": "full-history",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Carol likes opera, birdwatching, and sushi.",
+   "values": [
+    "opera",
+    "birdwatching",
+    "sushi"
+   ],
+   "cites": [
+    "u18",
+    "u26",
+    "u31",
+    "u61",
+    "u39",
+    "u43"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "53ebb4350dc8e36277aff45b",
+     "mode": "replay",
+     "input_tokens": 2220,
+     "output_tokens": 118,
+     "cost_usd": 0.00562,
+     "provider_cost_usd": 0.00562,
+     "latency_ms": 1541.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:05:53Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.11,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q7",
+   "type": "list",
+   "strategy": "full-history",
+   "wall_ms": 1.3,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "values": [
+     "birdwatching",
+     "opera",
+     "sushi"
+    ]
+   }
+  },
+  {
+   "question": "What does Bob like?",
+   "route": "full-history",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Bob likes podcasts and espresso.",
+   "values": [
+    "podcasts",
+    "espresso"
+   ],
+   "cites": [
+    "u17",
+    "u42"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "76384f631b34b61543f3cccb",
+     "mode": "replay",
+     "input_tokens": 2220,
+     "output_tokens": 55,
+     "cost_usd": 0.00499,
+     "provider_cost_usd": 0.00499,
+     "latency_ms": 1101.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:05:54Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.13,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q8",
+   "type": "list",
+   "strategy": "full-history",
+   "wall_ms": 1.3,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "values": [
+     "espresso",
+     "podcasts"
+    ]
+   }
+  },
+  {
+   "question": "Does Alice like birdwatching?",
+   "route": "full-history",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say whether Alice likes birdwatching; only Carol mentioned liking it.",
+   "values": [],
+   "cites": [
+    "u39"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "81f599384d8934148d6a874e",
+     "mode": "replay",
+     "input_tokens": 2225,
+     "output_tokens": 61,
+     "cost_usd": 0.00506,
+     "provider_cost_usd": 0.00506,
+     "latency_ms": 1145.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:05:55Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.13,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q9",
+   "type": "never",
+   "strategy": "full-history",
+   "wall_ms": 1.3,
+   "grade": "correct",
+   "grade_note": "unknown, as never stated",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Does Bob like climbing?",
+   "route": "full-history",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say whether Bob likes climbing.",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "b62f26e3cde5e87b44cb70fb",
+     "mode": "replay",
+     "input_tokens": 2223,
+     "output_tokens": 44,
+     "cost_usd": 0.004886,
+     "provider_cost_usd": 0.004886,
+     "latency_ms": 1352.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:05:57Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.11,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q10",
+   "type": "never",
+   "strategy": "full-history",
+   "wall_ms": 1.3,
+   "grade": "correct",
+   "grade_note": "unknown, as never stated",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Where did George live before moving to Basel?",
+   "route": "full-history",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "George was based in Frauenfeld before he moved to Basel.",
+   "values": [
+    "Frauenfeld"
+   ],
+   "cites": [
+    "u13",
+    "u27"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "6d8e3bc67c951b86a17ece7d",
+     "mode": "replay",
+     "input_tokens": 2226,
+     "output_tokens": 60,
+     "cost_usd": 0.005052,
+     "provider_cost_usd": 0.005052,
+     "latency_ms": 1333.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:05:58Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.11,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q11",
+   "type": "previous",
+   "strategy": "full-history",
+   "wall_ms": 1.3,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "frauenfeld"
+   }
+  },
+  {
+   "question": "Where did Bob live before moving to Locarno?",
+   "route": "full-history",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Bob lived in Chur before moving to Locarno.",
+   "values": [
+    "Chur"
+   ],
+   "cites": [
+    "u36",
+    "u48"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "98bf97192b1737a27be38f99",
+     "mode": "replay",
+     "input_tokens": 2229,
+     "output_tokens": 167,
+     "cost_usd": 0.006128,
+     "provider_cost_usd": 0.006128,
+     "latency_ms": 1890.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:00Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.1,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q12",
+   "type": "previous",
+   "strategy": "full-history",
+   "wall_ms": 1.3,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "chur"
+   }
+  },
+  {
+   "question": "How many times has Carol said they like opera?",
+   "route": "full-history",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Carol expressed liking opera 4 times.",
+   "values": [
+    "4"
+   ],
+   "cites": [
+    "u18",
+    "u26",
+    "u31",
+    "u61"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "e902a386b863187fca49ac8c",
+     "mode": "replay",
+     "input_tokens": 2226,
+     "output_tokens": 214,
+     "cost_usd": 0.006592,
+     "provider_cost_usd": 0.006592,
+     "latency_ms": 2064.7,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:02Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.1,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q13",
+   "type": "count",
+   "strategy": "full-history",
+   "wall_ms": 1.3,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "count": 4
+   }
+  },
+  {
+   "question": "How many times has Dana said they like cycling?",
+   "route": "full-history",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Dana has said they love cycling twice.",
+   "values": [
+    "2"
+   ],
+   "cites": [
+    "u4",
+    "u65"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "8c9e73e8583c14cfd422cc12",
+     "mode": "replay",
+     "input_tokens": 2227,
+     "output_tokens": 88,
+     "cost_usd": 0.005334,
+     "provider_cost_usd": 0.005334,
+     "latency_ms": 1146.7,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:03Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.06,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q14",
+   "type": "count",
+   "strategy": "full-history",
+   "wall_ms": 1.3,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "count": 2
+   }
+  },
+  {
+   "question": "Which trip is Carol planning?",
+   "route": "full-history",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Carol is planning a trip to Tbilisi in June with George.",
+   "values": [
+    "Tbilisi in June with George"
+   ],
+   "cites": [
+    "u45"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "66c15cc10702d6df482fc2bb",
+     "mode": "replay",
+     "input_tokens": 2224,
+     "output_tokens": 61,
+     "cost_usd": 0.005058,
+     "provider_cost_usd": 0.005058,
+     "latency_ms": 985.7,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:04Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.04,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q15",
+   "type": "free",
+   "strategy": "full-history",
+   "wall_ms": 1.2,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "keyterms": [
+     "Tbilisi",
+     "June"
+    ],
+    "source": "u45"
+   }
+  },
+  {
+   "question": "What is broken in Carol's flat?",
+   "route": "full-history",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "The balcony door in Carol's flat is broken.",
+   "values": [
+    "balcony door"
+   ],
+   "cites": [
+    "u32"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "a1c7751da25802ef6c5d872f",
+     "mode": "replay",
+     "input_tokens": 2225,
+     "output_tokens": 50,
+     "cost_usd": 0.00495,
+     "provider_cost_usd": 0.00495,
+     "latency_ms": 981.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:05Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.02,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q16",
+   "type": "free",
+   "strategy": "full-history",
+   "wall_ms": 1.2,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "keyterms": [
+     "balcony door"
+    ],
+    "source": "u32"
+   }
+  },
+  {
+   "question": "How do I renew the parking permit?",
+   "route": "full-history",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Fill in form P2, pay 40 francs at the counter, then wait for the letter.",
+   "values": [
+    "Fill in form P2",
+    "Pay 40 francs at the counter",
+    "Wait for the letter"
+   ],
+   "cites": [
+    "u35"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "6b8c0d4f38327cd9b4261fe7",
+     "mode": "replay",
+     "input_tokens": 2224,
+     "output_tokens": 86,
+     "cost_usd": 0.005308,
+     "provider_cost_usd": 0.005308,
+     "latency_ms": 1149.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:06Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.03,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q17",
+   "type": "procedure",
+   "strategy": "full-history",
+   "wall_ms": 1.2,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "steps": [
+     "form P2",
+     "40 francs",
+     "letter"
+    ],
+    "version": 1
+   }
+  },
+  {
+   "question": "How do I book a meeting room?",
+   "route": "full-history",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Open the room planner, pick a free slot, then confirm with your badge number.",
+   "values": [
+    "open the room planner",
+    "pick a free slot",
+    "confirm with your badge number"
+   ],
+   "cites": [
+    "u30"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "0e5a982c6923732d676cbf3d",
+     "mode": "replay",
+     "input_tokens": 2223,
+     "output_tokens": 75,
+     "cost_usd": 0.005196,
+     "provider_cost_usd": 0.005196,
+     "latency_ms": 1052.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:07Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.03,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q18",
+   "type": "procedure",
+   "strategy": "full-history",
+   "wall_ms": 1.2,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "steps": [
+     "room planner",
+     "free slot",
+     "badge number"
+    ],
+    "version": 1
+   }
+  },
+  {
+   "question": "What could I give Alice for their birthday?",
+   "route": "full-history",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Alice likes photography, so something photography-related could work, for example a photography gift. Her birthday is on 7 December.",
+   "values": [
+    "something related to photography"
+   ],
+   "cites": [
+    "u20",
+    "u25",
+    "u63"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "45697d97a5665372ae22f182",
+     "mode": "replay",
+     "input_tokens": 2226,
+     "output_tokens": 78,
+     "cost_usd": 0.005232,
+     "provider_cost_usd": 0.005232,
+     "latency_ms": 1367.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:09Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 1.0,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q19",
+   "type": "gift",
+   "strategy": "full-history",
+   "wall_ms": 1.2,
+   "grade": "correct",
+   "grade_note": "names ['photography']",
+   "gold": {
+    "values": [
+     "photography"
+    ]
+   }
+  },
+  {
+   "question": "What could I give Emil for their birthday?",
+   "route": "full-history",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Emil likes jazz and pottery, so a jazz record or concert tickets, or something pottery-related such as a class, would suit; his birthday is 26 December.",
+   "values": [
+    "jazz",
+    "pottery"
+   ],
+   "cites": [
+    "u2",
+    "u40",
+    "u58"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 65,
+    "first": "u1",
+    "last": "u65",
+    "note": "every line from first to last in order"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "anthropic/claude-sonnet-5.5",
+     "prompt": "answer-1",
+     "key": "da28d35d9cd04121a346bd13",
+     "mode": "replay",
+     "input_tokens": 2226,
+     "output_tokens": 204,
+     "cost_usd": 0.006492,
+     "provider_cost_usd": 0.006492,
+     "latency_ms": 2051.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:06:11Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 0.99,
+   "retrieval_ms": null,
+   "context_tokens": 944,
+   "interpretation": null,
+   "qid": "q20",
+   "type": "gift",
+   "strategy": "full-history",
+   "wall_ms": 1.2,
+   "grade": "correct",
+   "grade_note": "names ['jazz', 'pottery']",
+   "gold": {
+    "values": [
+     "jazz",
+     "pottery"
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "questions": 20,
+  "graded": 20,
+  "missing": 0,
+  "correct": 19,
+  "abstained": 1,
+  "wrong": 0,
+  "by_type": {
+   "current": {
+    "correct": 2,
+    "abstained": 0,
+    "wrong": 0
+   },
+   "rumour": {
+    "correct": 2,
+    "abstained": 0,
+    "wrong": 0
+   },
+   "conflict": {
+    "correct": 1,
+    "abstained": 1,
+    "wrong": 0
+   },
+   "list": {
+    "correct": 2,
+    "abstained": 0,
+    "wrong": 0
+   },
+   "never": {
+    "correct": 2,
+    "abstained": 0,
+    "wrong": 0
+   },
+   "previous": {
+    "correct": 2,
+    "abstained": 0,
+    "wrong": 0
+   },
+   "count": {
+    "correct": 2,
+    "abstained": 0,
+    "wrong": 0
+   },
+   "free": {
+    "correct": 2,
+    "abstained": 0,
+    "wrong": 0
+   },
+   "procedure": {
+    "correct": 2,
+    "abstained": 0,
+    "wrong": 0
+   },
+   "gift": {
+    "correct": 2,
+    "abstained": 0,
+    "wrong": 0
+   }
+  },
+  "model_calls": 20,
+  "input_tokens": 44480,
+  "output_tokens": 3034,
+  "tokens_missing": 0,
+  "cost_usd": 0.1193,
+  "cost_missing": 0,
+  "cost_per_question_usd": 0.005965,
+  "build_cost_usd": 0,
+  "build_calls": 0,
+  "model_latency_ms_median": 1394.3,
+  "framex_ms_median": 1.11,
+  "context_tokens_median": 944.0,
+  "citations": {
+   "accepted": 19,
+   "rejected": 0,
+   "none": 1
+  },
+  "routes": {
+   "full-history": 20
+  },
+  "errors": 0
+ }
+}

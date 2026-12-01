@@ -1,0 +1,4756 @@
+{
+ "schema": "dreamrag-run-1",
+ "started": "2026-12-01T11:28:03Z",
+ "dataset": {
+  "size": "L",
+  "seed": 33,
+  "today": "2026-11-16",
+  "utterances": 6005,
+  "people": 115,
+  "questions": 50,
+  "hash": "aaf24e3f9e6f3c10",
+  "types": {
+   "conflict": 5,
+   "count": 5,
+   "current": 5,
+   "free": 5,
+   "gift": 5,
+   "list": 5,
+   "never": 5,
+   "previous": 5,
+   "procedure": 5,
+   "rumour": 5
+  }
+ },
+ "config": {
+  "strategy": "summary",
+  "model": "openai/gpt-6-luna",
+  "interpret": "model",
+  "fallback": "strict",
+  "embedder": "hash",
+  "forgetting": null,
+  "extraction": "gold",
+  "noise": 0.15,
+  "max_matches": 50000000,
+  "mode": "replay",
+  "last_k": 20,
+  "pick": 8,
+  "candidates": 20,
+  "memory": "dreamrag.fx",
+  "rules": [],
+  "route": "dreamrag-route.fx",
+  "dream": null
+ },
+ "extractor": null,
+ "engine": {
+  "binary_hash": "a52484c3f80220b8",
+  "path": ".venv/bin/framex"
+ },
+ "prompts": {
+  "answer": "f79eb6c50cbe1b2e",
+  "interpret": "3fef602190abedc2",
+  "summarize": "11b68c5bd859580c",
+  "extract": "f0e5ac6543d60110",
+  "dream": "0065632f5f427ba6",
+  "select": "074ccbfc5340bd04"
+ },
+ "rules": {
+  "dreamrag.fx": "92bf8d70c87db59a",
+  "dataset-profile.fx": "82a66945b130140c",
+  "dreamrag-route.fx": "6dba47e24c6bedcd"
+ },
+ "build": {
+  "model_calls": [
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "ffd605fd20195598dc4e2609",
+    "mode": "replay",
+    "input_tokens": 1066,
+    "output_tokens": 1022,
+    "cost_usd": 0.0006176,
+    "provider_cost_usd": 0.000644175,
+    "latency_ms": 6185.9,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:30:12Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "ab82b464e817a56d3072d6d1",
+    "mode": "replay",
+    "input_tokens": 1070,
+    "output_tokens": 903,
+    "cost_usd": 0.0005585,
+    "provider_cost_usd": 0.000585175,
+    "latency_ms": 5631.4,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:30:18Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "009eb46ac97d45e8d894807a",
+    "mode": "replay",
+    "input_tokens": 1063,
+    "output_tokens": 974,
+    "cost_usd": 0.0005933,
+    "provider_cost_usd": 0.0006198,
+    "latency_ms": 5696.7,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:30:23Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "fba249b32833ac13b94046ab",
+    "mode": "replay",
+    "input_tokens": 1066,
+    "output_tokens": 1299,
+    "cost_usd": 0.0007561,
+    "provider_cost_usd": 0.000782675,
+    "latency_ms": 8269.8,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:30:32Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "0a53e6e35f0286eebc5aa887",
+    "mode": "replay",
+    "input_tokens": 1054,
+    "output_tokens": 990,
+    "cost_usd": 0.0006004,
+    "provider_cost_usd": 0.000626675,
+    "latency_ms": 5896.4,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:30:37Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "ba3a8233634cd4ea63a9780d",
+    "mode": "replay",
+    "input_tokens": 1065,
+    "output_tokens": 1048,
+    "cost_usd": 0.0006305,
+    "provider_cost_usd": 0.00065705,
+    "latency_ms": 7076.7,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:30:45Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "042f6359d4f8f0f677d04717",
+    "mode": "replay",
+    "input_tokens": 1117,
+    "output_tokens": 1362,
+    "cost_usd": 0.0007927,
+    "provider_cost_usd": 0.00082055,
+    "latency_ms": 9463.4,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:30:54Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "83f3cede35765678391a27b5",
+    "mode": "replay",
+    "input_tokens": 1160,
+    "output_tokens": 1251,
+    "cost_usd": 0.0007415,
+    "provider_cost_usd": 0.000770425,
+    "latency_ms": 8292.7,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:31:02Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "8fa7eb0e77ef3f4565bda746",
+    "mode": "replay",
+    "input_tokens": 1199,
+    "output_tokens": 1268,
+    "cost_usd": 0.0007539,
+    "provider_cost_usd": 0.0007838,
+    "latency_ms": 8455.4,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:31:11Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "8b47e4595b4b9ed944bec7ce",
+    "mode": "replay",
+    "input_tokens": 1219,
+    "output_tokens": 1317,
+    "cost_usd": 0.0007804,
+    "provider_cost_usd": 0.0008108,
+    "latency_ms": 8376.3,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:31:19Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "13742229f4e588e7616083c6",
+    "mode": "replay",
+    "input_tokens": 1217,
+    "output_tokens": 1360,
+    "cost_usd": 0.0008017,
+    "provider_cost_usd": 0.00083205,
+    "latency_ms": 9606.5,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:31:29Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "c3aaff63f0a1fbda5d9141ce",
+    "mode": "replay",
+    "input_tokens": 1185,
+    "output_tokens": 1029,
+    "cost_usd": 0.000633,
+    "provider_cost_usd": 0.00066255,
+    "latency_ms": 7328.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:31:36Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "3455b1f14c50b73c53718a58",
+    "mode": "replay",
+    "input_tokens": 1221,
+    "output_tokens": 1343,
+    "cost_usd": 0.0007936,
+    "provider_cost_usd": 0.00082405,
+    "latency_ms": 8881.3,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:31:45Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "cfde81a9ffb710a13ceed477",
+    "mode": "replay",
+    "input_tokens": 1190,
+    "output_tokens": 1244,
+    "cost_usd": 0.000741,
+    "provider_cost_usd": 0.000770675,
+    "latency_ms": 8291.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:31:53Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "ceba82b7b7ce4949cbb05f8e",
+    "mode": "replay",
+    "input_tokens": 1118,
+    "output_tokens": 1154,
+    "cost_usd": 0.0006888,
+    "provider_cost_usd": 0.000716675,
+    "latency_ms": 8298.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:32:02Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "ce4fc2f5e5896af0137279de",
+    "mode": "replay",
+    "input_tokens": 1101,
+    "output_tokens": 1002,
+    "cost_usd": 0.0006111,
+    "provider_cost_usd": 0.00063855,
+    "latency_ms": 7217.1,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:32:09Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "4fb01e03e67e56b5c79e18f0",
+    "mode": "replay",
+    "input_tokens": 1123,
+    "output_tokens": 1062,
+    "cost_usd": 0.0006433,
+    "provider_cost_usd": 0.0006713,
+    "latency_ms": 8321.1,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:32:17Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "051120194bfce8ca612eef03",
+    "mode": "replay",
+    "input_tokens": 1124,
+    "output_tokens": 1024,
+    "cost_usd": 0.0006244,
+    "provider_cost_usd": 0.000652425,
+    "latency_ms": 7102.5,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:32:24Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "ad204c093255e35a5464c6b2",
+    "mode": "replay",
+    "input_tokens": 1124,
+    "output_tokens": 997,
+    "cost_usd": 0.0006109,
+    "provider_cost_usd": 0.000638925,
+    "latency_ms": 7239.6,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:32:31Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "d32f7d2f0c202cc3aaec24f2",
+    "mode": "replay",
+    "input_tokens": 1122,
+    "output_tokens": 902,
+    "cost_usd": 0.0005632,
+    "provider_cost_usd": 0.000591175,
+    "latency_ms": 6567.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:32:38Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "a255855e2c361fb7c617d195",
+    "mode": "replay",
+    "input_tokens": 1168,
+    "output_tokens": 1204,
+    "cost_usd": 0.0007188,
+    "provider_cost_usd": 0.000747925,
+    "latency_ms": 8639.8,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:32:47Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "6ba9d22a70d285cd910aeb65",
+    "mode": "replay",
+    "input_tokens": 1217,
+    "output_tokens": 1144,
+    "cost_usd": 0.0006937,
+    "provider_cost_usd": 0.00072405,
+    "latency_ms": 7383.6,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:32:54Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "2d4ac81cb25b00c1084b63a4",
+    "mode": "replay",
+    "input_tokens": 1165,
+    "output_tokens": 1172,
+    "cost_usd": 0.0007025,
+    "provider_cost_usd": 0.00073155,
+    "latency_ms": 8460.9,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:33:02Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "53e8b3636232db912d5fbb6a",
+    "mode": "replay",
+    "input_tokens": 1136,
+    "output_tokens": 956,
+    "cost_usd": 0.0005916,
+    "provider_cost_usd": 0.000619925,
+    "latency_ms": 7919.2,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:33:10Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "b56b1fe76ffb8f4d0a94c368",
+    "mode": "replay",
+    "input_tokens": 1175,
+    "output_tokens": 961,
+    "cost_usd": 0.000598,
+    "provider_cost_usd": 0.0006273,
+    "latency_ms": 6655.6,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:33:17Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "17e4caf6b0372454685d3779",
+    "mode": "replay",
+    "input_tokens": 1206,
+    "output_tokens": 1142,
+    "cost_usd": 0.0006916,
+    "provider_cost_usd": 0.000721675,
+    "latency_ms": 7688.6,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:33:25Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "266924030ae4fa054ba638af",
+    "mode": "replay",
+    "input_tokens": 1115,
+    "output_tokens": 1070,
+    "cost_usd": 0.0006465,
+    "provider_cost_usd": 0.0006743,
+    "latency_ms": 7611.7,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:33:32Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "b86c028e20c0fcfde8edfbbc",
+    "mode": "replay",
+    "input_tokens": 1107,
+    "output_tokens": 1246,
+    "cost_usd": 0.0007337,
+    "provider_cost_usd": 0.0007613,
+    "latency_ms": 8687.6,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:33:41Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "4ca2389db18102f40fe7f5d7",
+    "mode": "replay",
+    "input_tokens": 1132,
+    "output_tokens": 964,
+    "cost_usd": 0.0005952,
+    "provider_cost_usd": 0.000623425,
+    "latency_ms": 6440.7,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:33:47Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "9035d2cfa7d1cd9e20bf32a5",
+    "mode": "replay",
+    "input_tokens": 1138,
+    "output_tokens": 969,
+    "cost_usd": 0.0005983,
+    "provider_cost_usd": 0.000626675,
+    "latency_ms": 6462.2,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:33:54Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "c9ae13d2cc5945da48f3f793",
+    "mode": "replay",
+    "input_tokens": 1163,
+    "output_tokens": 1210,
+    "cost_usd": 0.0007213,
+    "provider_cost_usd": 0.0007503,
+    "latency_ms": 7970.1,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:34:02Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "9a9aae2ef7214b18f56ccaca",
+    "mode": "replay",
+    "input_tokens": 1157,
+    "output_tokens": 987,
+    "cost_usd": 0.0006092,
+    "provider_cost_usd": 0.00063805,
+    "latency_ms": 6887.3,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:34:09Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "5cb8d4ad7815fb0b44a272e9",
+    "mode": "replay",
+    "input_tokens": 1172,
+    "output_tokens": 999,
+    "cost_usd": 0.0006167,
+    "provider_cost_usd": 0.000645925,
+    "latency_ms": 6947.6,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:34:16Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "0fd7a45530fcc512740f5dd7",
+    "mode": "replay",
+    "input_tokens": 1108,
+    "output_tokens": 785,
+    "cost_usd": 0.0005033,
+    "provider_cost_usd": 0.000530925,
+    "latency_ms": 5375.7,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:34:21Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "cb25772ef6c29f90ecd59f0f",
+    "mode": "replay",
+    "input_tokens": 1116,
+    "output_tokens": 980,
+    "cost_usd": 0.0006016,
+    "provider_cost_usd": 0.000629425,
+    "latency_ms": 6508.3,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:34:28Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "f20d1426ee841e4c7f592ba6",
+    "mode": "replay",
+    "input_tokens": 1149,
+    "output_tokens": 1126,
+    "cost_usd": 0.0006779,
+    "provider_cost_usd": 0.00070655,
+    "latency_ms": 7870.1,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:34:36Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "dca85701185f84a60207965b",
+    "mode": "replay",
+    "input_tokens": 1126,
+    "output_tokens": 1037,
+    "cost_usd": 0.0006311,
+    "provider_cost_usd": 0.000659175,
+    "latency_ms": 7390.3,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:34:43Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "ac74fcb848f48401809ee169",
+    "mode": "replay",
+    "input_tokens": 1177,
+    "output_tokens": 882,
+    "cost_usd": 0.0005587,
+    "provider_cost_usd": 0.00058805,
+    "latency_ms": 6042.3,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:34:49Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "41b069dd38b7a7b4ca7b8611",
+    "mode": "replay",
+    "input_tokens": 1168,
+    "output_tokens": 1133,
+    "cost_usd": 0.0006833,
+    "provider_cost_usd": 0.000712425,
+    "latency_ms": 7372.2,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:34:56Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "82a2dffd9369d2c9cb085228",
+    "mode": "replay",
+    "input_tokens": 1138,
+    "output_tokens": 739,
+    "cost_usd": 0.0004833,
+    "provider_cost_usd": 0.000511675,
+    "latency_ms": 5078.6,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:35:01Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "6007a2d3d25b5225bf93747b",
+    "mode": "replay",
+    "input_tokens": 1159,
+    "output_tokens": 1279,
+    "cost_usd": 0.0007554,
+    "provider_cost_usd": 0.0007843,
+    "latency_ms": 9220.8,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:35:11Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "c270a5c5a057e67268486a27",
+    "mode": "replay",
+    "input_tokens": 1188,
+    "output_tokens": 1160,
+    "cost_usd": 0.0006988,
+    "provider_cost_usd": 0.000728425,
+    "latency_ms": 8446.5,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:35:19Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "2186ba6a778639488d53fed5",
+    "mode": "replay",
+    "input_tokens": 1135,
+    "output_tokens": 825,
+    "cost_usd": 0.000526,
+    "provider_cost_usd": 0.0005543,
+    "latency_ms": 5900.2,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:35:25Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "e4185f970a3acab11bddb1e2",
+    "mode": "replay",
+    "input_tokens": 1148,
+    "output_tokens": 910,
+    "cost_usd": 0.0005698,
+    "provider_cost_usd": 0.000598425,
+    "latency_ms": 6532.6,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:35:32Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "9748f55d0d3eee9e58a98f07",
+    "mode": "replay",
+    "input_tokens": 1143,
+    "output_tokens": 1342,
+    "cost_usd": 0.0007853,
+    "provider_cost_usd": 0.0008138,
+    "latency_ms": 10514.3,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:35:42Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "bb273234902a3a7d20fb95ba",
+    "mode": "replay",
+    "input_tokens": 1154,
+    "output_tokens": 811,
+    "cost_usd": 0.0005209,
+    "provider_cost_usd": 0.000549675,
+    "latency_ms": 5352.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:35:47Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "ba640c01cdb2c7e31ab65ce0",
+    "mode": "replay",
+    "input_tokens": 1127,
+    "output_tokens": 1185,
+    "cost_usd": 0.0007052,
+    "provider_cost_usd": 0.0007333,
+    "latency_ms": 8535.1,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:35:56Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "2290270f4d704b2937adc10f",
+    "mode": "replay",
+    "input_tokens": 1150,
+    "output_tokens": 763,
+    "cost_usd": 0.0004965,
+    "provider_cost_usd": 0.000525175,
+    "latency_ms": 5148.9,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:36:01Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "45aa4ee73667b28b23a0bf8d",
+    "mode": "replay",
+    "input_tokens": 1101,
+    "output_tokens": 1146,
+    "cost_usd": 0.0006831,
+    "provider_cost_usd": 0.00071055,
+    "latency_ms": 7558.7,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:36:09Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "4f51dc0001f4af8e1451b226",
+    "mode": "replay",
+    "input_tokens": 1100,
+    "output_tokens": 1083,
+    "cost_usd": 0.0006515,
+    "provider_cost_usd": 0.000678925,
+    "latency_ms": 8538.4,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:36:17Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "7d6b0636e1b4ef14dc55bb86",
+    "mode": "replay",
+    "input_tokens": 1146,
+    "output_tokens": 1276,
+    "cost_usd": 0.0007526,
+    "provider_cost_usd": 0.000781175,
+    "latency_ms": 8668.4,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:36:26Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "7396b4f16b9f227718c212fc",
+    "mode": "replay",
+    "input_tokens": 1142,
+    "output_tokens": 1019,
+    "cost_usd": 0.0006237,
+    "provider_cost_usd": 0.000652175,
+    "latency_ms": 7425.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:36:33Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "f8b9691617ac28d09a70c541",
+    "mode": "replay",
+    "input_tokens": 1104,
+    "output_tokens": 1039,
+    "cost_usd": 0.0006299,
+    "provider_cost_usd": 0.000657425,
+    "latency_ms": 7341.2,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:36:41Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "57f73216727f03e6af470019",
+    "mode": "replay",
+    "input_tokens": 1111,
+    "output_tokens": 879,
+    "cost_usd": 0.0005506,
+    "provider_cost_usd": 0.0005783,
+    "latency_ms": 6374.9,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:36:47Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "31c5c79d10136b737befe090",
+    "mode": "replay",
+    "input_tokens": 1113,
+    "output_tokens": 871,
+    "cost_usd": 0.0005468,
+    "provider_cost_usd": 0.00057455,
+    "latency_ms": 6065.1,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:36:53Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "99e967b5f0b41e722af47a72",
+    "mode": "replay",
+    "input_tokens": 1121,
+    "output_tokens": 783,
+    "cost_usd": 0.0005036,
+    "provider_cost_usd": 0.00053155,
+    "latency_ms": 6324.5,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:36:59Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "8ce56938fdf0ffcc1bfe3504",
+    "mode": "replay",
+    "input_tokens": 1139,
+    "output_tokens": 774,
+    "cost_usd": 0.0005009,
+    "provider_cost_usd": 0.0005293,
+    "latency_ms": 5477.7,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:37:05Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "4ef380ebd5c402851e8e1938",
+    "mode": "replay",
+    "input_tokens": 1130,
+    "output_tokens": 678,
+    "cost_usd": 0.000452,
+    "provider_cost_usd": 0.000480175,
+    "latency_ms": 5128.4,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:37:10Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "d7eef80d3dafd50c3c185649",
+    "mode": "replay",
+    "input_tokens": 1144,
+    "output_tokens": 1107,
+    "cost_usd": 0.0006679,
+    "provider_cost_usd": 0.000696425,
+    "latency_ms": 7914.1,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:37:18Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "4c29a85ec3c71fe5f903f3e4",
+    "mode": "replay",
+    "input_tokens": 1108,
+    "output_tokens": 841,
+    "cost_usd": 0.0005313,
+    "provider_cost_usd": 0.000558925,
+    "latency_ms": 7179.1,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:37:25Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "e773c6762700b09400c4b42f",
+    "mode": "replay",
+    "input_tokens": 1102,
+    "output_tokens": 1047,
+    "cost_usd": 0.0006337,
+    "provider_cost_usd": 0.000661175,
+    "latency_ms": 7605.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:37:33Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "5c17fb1bc0f77de54d2f2190",
+    "mode": "replay",
+    "input_tokens": 1121,
+    "output_tokens": 970,
+    "cost_usd": 0.0005971,
+    "provider_cost_usd": 0.00062505,
+    "latency_ms": 7144.9,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:37:40Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "ba553e59d66b83932f05124d",
+    "mode": "replay",
+    "input_tokens": 1122,
+    "output_tokens": 959,
+    "cost_usd": 0.0005917,
+    "provider_cost_usd": 0.000619675,
+    "latency_ms": 6957.7,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:37:47Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "b681677e66da6d16a1116799",
+    "mode": "replay",
+    "input_tokens": 1116,
+    "output_tokens": 1087,
+    "cost_usd": 0.0006551,
+    "provider_cost_usd": 0.000682925,
+    "latency_ms": 7600.4,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:37:54Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "0df2add333106a9607569c1a",
+    "mode": "replay",
+    "input_tokens": 1096,
+    "output_tokens": 841,
+    "cost_usd": 0.0005301,
+    "provider_cost_usd": 0.000557425,
+    "latency_ms": 7102.2,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:38:01Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "38dee3abb72f817a20d4de4b",
+    "mode": "replay",
+    "input_tokens": 1102,
+    "output_tokens": 698,
+    "cost_usd": 0.0004592,
+    "provider_cost_usd": 0.000486675,
+    "latency_ms": 5566.5,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:38:07Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "9cc633dab53a36531ad38155",
+    "mode": "replay",
+    "input_tokens": 1125,
+    "output_tokens": 904,
+    "cost_usd": 0.0005645,
+    "provider_cost_usd": 0.00059255,
+    "latency_ms": 6416.8,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:38:13Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "cc888aaca008eed1cb56416e",
+    "mode": "replay",
+    "input_tokens": 1122,
+    "output_tokens": 817,
+    "cost_usd": 0.0005207,
+    "provider_cost_usd": 0.000548675,
+    "latency_ms": 6484.2,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:38:20Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "2ac353d6a65ceae75228c9be",
+    "mode": "replay",
+    "input_tokens": 1099,
+    "output_tokens": 727,
+    "cost_usd": 0.0004734,
+    "provider_cost_usd": 0.0005008,
+    "latency_ms": 5443.5,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:38:25Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "e89652abb74e60747abe5a1f",
+    "mode": "replay",
+    "input_tokens": 1144,
+    "output_tokens": 1163,
+    "cost_usd": 0.0006959,
+    "provider_cost_usd": 0.000724425,
+    "latency_ms": 7699.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:38:33Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "ac07ab9c2500d909e0976f40",
+    "mode": "replay",
+    "input_tokens": 1098,
+    "output_tokens": 1167,
+    "cost_usd": 0.0006933,
+    "provider_cost_usd": 0.000720675,
+    "latency_ms": 7944.5,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:38:41Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "5d843f75a4d7e8bcd3832a6c",
+    "mode": "replay",
+    "input_tokens": 1127,
+    "output_tokens": 1116,
+    "cost_usd": 0.0006707,
+    "provider_cost_usd": 0.0006988,
+    "latency_ms": 8300.7,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:38:49Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "3abd62592bdd43a2f1a1a974",
+    "mode": "replay",
+    "input_tokens": 1111,
+    "output_tokens": 949,
+    "cost_usd": 0.0005856,
+    "provider_cost_usd": 0.0006133,
+    "latency_ms": 6377.3,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:38:56Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "ba3788d67b499a8cc55587ae",
+    "mode": "replay",
+    "input_tokens": 1113,
+    "output_tokens": 825,
+    "cost_usd": 0.0005238,
+    "provider_cost_usd": 0.00055155,
+    "latency_ms": 5807.5,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:39:02Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "7c8077cfc863c9d7012851a7",
+    "mode": "replay",
+    "input_tokens": 1123,
+    "output_tokens": 1173,
+    "cost_usd": 0.0006988,
+    "provider_cost_usd": 0.0007268,
+    "latency_ms": 8115.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:39:10Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "04133d11f053c2e09dc2b6d1",
+    "mode": "replay",
+    "input_tokens": 1096,
+    "output_tokens": 824,
+    "cost_usd": 0.0005216,
+    "provider_cost_usd": 0.000548925,
+    "latency_ms": 5707.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:39:15Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "f64edc81a87eac52594f7eea",
+    "mode": "replay",
+    "input_tokens": 1088,
+    "output_tokens": 1040,
+    "cost_usd": 0.0006288,
+    "provider_cost_usd": 0.000655925,
+    "latency_ms": 7999.5,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:39:23Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "8c674a146a68c5f0ac458305",
+    "mode": "replay",
+    "input_tokens": 1117,
+    "output_tokens": 1103,
+    "cost_usd": 0.0006632,
+    "provider_cost_usd": 0.00069105,
+    "latency_ms": 8018.8,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:39:31Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "1a53ee48571fbb554e547603",
+    "mode": "replay",
+    "input_tokens": 1075,
+    "output_tokens": 958,
+    "cost_usd": 0.0005865,
+    "provider_cost_usd": 0.0006133,
+    "latency_ms": 6933.8,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:39:38Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "ccfc43756d30f71933777a11",
+    "mode": "replay",
+    "input_tokens": 1101,
+    "output_tokens": 758,
+    "cost_usd": 0.0004891,
+    "provider_cost_usd": 0.00051655,
+    "latency_ms": 6370.6,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:39:45Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "b1e11df3f0844d1041f7c41a",
+    "mode": "replay",
+    "input_tokens": 1095,
+    "output_tokens": 903,
+    "cost_usd": 0.000561,
+    "provider_cost_usd": 0.0005883,
+    "latency_ms": 6303.2,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:39:51Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "d3caef7c3991230f44712214",
+    "mode": "replay",
+    "input_tokens": 1132,
+    "output_tokens": 1244,
+    "cost_usd": 0.0007352,
+    "provider_cost_usd": 0.000763425,
+    "latency_ms": 8925.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:40:00Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "c936a3f4788ca2fe083563da",
+    "mode": "replay",
+    "input_tokens": 1119,
+    "output_tokens": 906,
+    "cost_usd": 0.0005649,
+    "provider_cost_usd": 0.0005928,
+    "latency_ms": 6740.3,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:40:07Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "afcfc8562199330931656973",
+    "mode": "replay",
+    "input_tokens": 1122,
+    "output_tokens": 976,
+    "cost_usd": 0.0006002,
+    "provider_cost_usd": 0.000628175,
+    "latency_ms": 7084.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:40:14Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "981d28602f4e46794249eaac",
+    "mode": "replay",
+    "input_tokens": 1115,
+    "output_tokens": 1215,
+    "cost_usd": 0.000719,
+    "provider_cost_usd": 0.0007468,
+    "latency_ms": 8840.1,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:40:23Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "70edfd9a3fab495f7a29a90d",
+    "mode": "replay",
+    "input_tokens": 1093,
+    "output_tokens": 813,
+    "cost_usd": 0.0005158,
+    "provider_cost_usd": 0.00054305,
+    "latency_ms": 5818.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:40:28Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "b7c4f5624305d364e0cf5bd0",
+    "mode": "replay",
+    "input_tokens": 1104,
+    "output_tokens": 740,
+    "cost_usd": 0.0004804,
+    "provider_cost_usd": 0.000507925,
+    "latency_ms": 7556.4,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:40:36Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "aa1eaa9d8b076b62108e5f76",
+    "mode": "replay",
+    "input_tokens": 1104,
+    "output_tokens": 855,
+    "cost_usd": 0.0005379,
+    "provider_cost_usd": 0.000565425,
+    "latency_ms": 6608.6,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:40:43Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "b4748d240a4b23349ef325ef",
+    "mode": "replay",
+    "input_tokens": 1117,
+    "output_tokens": 1159,
+    "cost_usd": 0.0006912,
+    "provider_cost_usd": 0.00071905,
+    "latency_ms": 8232.5,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:40:51Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "ad7e0b6aadd81968dbf532ea",
+    "mode": "replay",
+    "input_tokens": 1101,
+    "output_tokens": 1141,
+    "cost_usd": 0.0006806,
+    "provider_cost_usd": 0.00070805,
+    "latency_ms": 8284.4,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:40:59Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "7d739b0c705b857a57124e40",
+    "mode": "replay",
+    "input_tokens": 1088,
+    "output_tokens": 859,
+    "cost_usd": 0.0005383,
+    "provider_cost_usd": 0.000565425,
+    "latency_ms": 6344.4,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:41:05Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "f9a2580a04ebd8d5bc8750f0",
+    "mode": "replay",
+    "input_tokens": 1107,
+    "output_tokens": 1126,
+    "cost_usd": 0.0006737,
+    "provider_cost_usd": 0.0007013,
+    "latency_ms": 7507.6,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:41:13Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "de4609c031f81c13f9f50feb",
+    "mode": "replay",
+    "input_tokens": 1101,
+    "output_tokens": 756,
+    "cost_usd": 0.0004881,
+    "provider_cost_usd": 0.00051555,
+    "latency_ms": 5411.7,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:41:18Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "c99bdd13283ca3232c6014ba",
+    "mode": "replay",
+    "input_tokens": 1103,
+    "output_tokens": 846,
+    "cost_usd": 0.0005333,
+    "provider_cost_usd": 0.0005608,
+    "latency_ms": 6057.9,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:41:24Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "c0dd127ba4b6566317c8e33e",
+    "mode": "replay",
+    "input_tokens": 1117,
+    "output_tokens": 906,
+    "cost_usd": 0.0005647,
+    "provider_cost_usd": 0.00059255,
+    "latency_ms": 7032.5,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:41:31Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "12d68a39844ac305f9e78ffa",
+    "mode": "replay",
+    "input_tokens": 1104,
+    "output_tokens": 865,
+    "cost_usd": 0.0005429,
+    "provider_cost_usd": 0.000570425,
+    "latency_ms": 5856.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:41:37Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "2a19c1339b2cd2d386f2c96c",
+    "mode": "replay",
+    "input_tokens": 1117,
+    "output_tokens": 954,
+    "cost_usd": 0.0005887,
+    "provider_cost_usd": 0.00061655,
+    "latency_ms": 7553.5,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:41:45Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "55f1c658dad0494093f8c831",
+    "mode": "replay",
+    "input_tokens": 1122,
+    "output_tokens": 759,
+    "cost_usd": 0.0004917,
+    "provider_cost_usd": 0.000519675,
+    "latency_ms": 5320.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:41:50Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "f4c178bb628d52898f692d23",
+    "mode": "replay",
+    "input_tokens": 1072,
+    "output_tokens": 914,
+    "cost_usd": 0.0005642,
+    "provider_cost_usd": 0.000590925,
+    "latency_ms": 6519.6,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:41:57Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "ece88960add45fb45d412fd5",
+    "mode": "replay",
+    "input_tokens": 1102,
+    "output_tokens": 1053,
+    "cost_usd": 0.0006367,
+    "provider_cost_usd": 0.000664175,
+    "latency_ms": 7410.6,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:42:04Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "ddb2cc51d92c6508e228dbb4",
+    "mode": "replay",
+    "input_tokens": 1095,
+    "output_tokens": 974,
+    "cost_usd": 0.0005965,
+    "provider_cost_usd": 0.0006238,
+    "latency_ms": 7068.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:42:11Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "547339d4646048cb778e3eac",
+    "mode": "replay",
+    "input_tokens": 1105,
+    "output_tokens": 832,
+    "cost_usd": 0.0005265,
+    "provider_cost_usd": 0.00055405,
+    "latency_ms": 6294.2,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:42:17Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "7e6ec32ba5336a4836236abd",
+    "mode": "replay",
+    "input_tokens": 1088,
+    "output_tokens": 880,
+    "cost_usd": 0.0005488,
+    "provider_cost_usd": 0.000575925,
+    "latency_ms": 6101.8,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:42:24Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "426ecd39d9682bfc54dcbd37",
+    "mode": "replay",
+    "input_tokens": 1093,
+    "output_tokens": 799,
+    "cost_usd": 0.0005088,
+    "provider_cost_usd": 0.00053605,
+    "latency_ms": 5776.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:42:29Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "913e075f36641f6c59b10cac",
+    "mode": "replay",
+    "input_tokens": 1092,
+    "output_tokens": 685,
+    "cost_usd": 0.0004517,
+    "provider_cost_usd": 0.000478925,
+    "latency_ms": 5164.7,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:42:35Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "4daec2b1c01f0f5302bb2462",
+    "mode": "replay",
+    "input_tokens": 1092,
+    "output_tokens": 954,
+    "cost_usd": 0.0005862,
+    "provider_cost_usd": 0.000613425,
+    "latency_ms": 6747.0,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:42:41Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "144571b04a89a7be71bba9df",
+    "mode": "replay",
+    "input_tokens": 1102,
+    "output_tokens": 952,
+    "cost_usd": 0.0005862,
+    "provider_cost_usd": 0.000613675,
+    "latency_ms": 6748.3,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:42:48Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "e9b2ba9b2ce7a163f4ef411b",
+    "mode": "replay",
+    "input_tokens": 1093,
+    "output_tokens": 813,
+    "cost_usd": 0.0005158,
+    "provider_cost_usd": 0.00054305,
+    "latency_ms": 5925.4,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:42:54Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "9b5fbe3c4cafaa38fd119fc9",
+    "mode": "replay",
+    "input_tokens": 1076,
+    "output_tokens": 1040,
+    "cost_usd": 0.0006276,
+    "provider_cost_usd": 0.000654425,
+    "latency_ms": 7565.5,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:43:02Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "13caf0d3d88c8dcebd06d3f4",
+    "mode": "replay",
+    "input_tokens": 1100,
+    "output_tokens": 930,
+    "cost_usd": 0.000575,
+    "provider_cost_usd": 0.000602425,
+    "latency_ms": 7047.4,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:43:09Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "ebb2cb16a6bc87b30b7f4eb9",
+    "mode": "replay",
+    "input_tokens": 1111,
+    "output_tokens": 931,
+    "cost_usd": 0.0005766,
+    "provider_cost_usd": 0.0006043,
+    "latency_ms": 6442.7,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:43:15Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "8117d6cf742b9121e1ca0803",
+    "mode": "replay",
+    "input_tokens": 1113,
+    "output_tokens": 1104,
+    "cost_usd": 0.0006633,
+    "provider_cost_usd": 0.00069105,
+    "latency_ms": 7657.9,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:43:23Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "1e926ab327415e977a137500",
+    "mode": "replay",
+    "input_tokens": 1085,
+    "output_tokens": 1043,
+    "cost_usd": 0.00063,
+    "provider_cost_usd": 0.00065705,
+    "latency_ms": 7565.4,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:43:30Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "5ab75a72dc576a8c52356681",
+    "mode": "replay",
+    "input_tokens": 1090,
+    "output_tokens": 841,
+    "cost_usd": 0.0005295,
+    "provider_cost_usd": 0.000556675,
+    "latency_ms": 6537.2,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:43:37Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "f2e2fa7a4aa94bcf4f555df7",
+    "mode": "replay",
+    "input_tokens": 1101,
+    "output_tokens": 731,
+    "cost_usd": 0.0004756,
+    "provider_cost_usd": 0.00050305,
+    "latency_ms": 5358.9,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:43:42Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "d09b899a239360dcae58b99f",
+    "mode": "replay",
+    "input_tokens": 1100,
+    "output_tokens": 1025,
+    "cost_usd": 0.0006225,
+    "provider_cost_usd": 0.000649925,
+    "latency_ms": 7366.1,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:43:50Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "f2c4d804c6fe17d48c52ffea",
+    "mode": "replay",
+    "input_tokens": 1092,
+    "output_tokens": 862,
+    "cost_usd": 0.0005402,
+    "provider_cost_usd": 0.000567425,
+    "latency_ms": 6324.6,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:43:56Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "3451ec0b267521e18f8b75cd",
+    "mode": "replay",
+    "input_tokens": 1087,
+    "output_tokens": 755,
+    "cost_usd": 0.0004862,
+    "provider_cost_usd": 0.0005133,
+    "latency_ms": 5459.5,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:44:01Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "3bbb6220287496f23c6bacae",
+    "mode": "replay",
+    "input_tokens": 1091,
+    "output_tokens": 716,
+    "cost_usd": 0.0004671,
+    "provider_cost_usd": 0.0004943,
+    "latency_ms": 5394.2,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:44:07Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "83d85b1b03f11a508327e984",
+    "mode": "replay",
+    "input_tokens": 1125,
+    "output_tokens": 1358,
+    "cost_usd": 0.0007915,
+    "provider_cost_usd": 0.00081955,
+    "latency_ms": 9378.6,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:44:16Z",
+    "error": null
+   },
+   {
+    "purpose": "summarize",
+    "model": "openai/gpt-6-luna",
+    "prompt": "summarize-1",
+    "key": "bbd445a60cc03fb1d30e30c5",
+    "mode": "replay",
+    "input_tokens": 236,
+    "output_tokens": 205,
+    "cost_usd": 0.0001261,
+    "provider_cost_usd": 0.0001261,
+    "latency_ms": 2097.5,
+    "latency": "recorded",
+    "recorded_at": "2026-11-20T20:44:18Z",
+    "error": null
+   }
+  ],
+  "framex": {},
+  "retrieval": {}
+ },
+ "questions": [
+  {
+   "question": "Where does Alice live?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Alice lives in Baden.",
+   "values": [
+    "Baden"
+   ],
+   "cites": [
+    "u4744"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "ea4c5bde90b5f7e96cff0474",
+     "mode": "replay",
+     "input_tokens": 79534,
+     "output_tokens": 243,
+     "cost_usd": 0.0080749,
+     "provider_cost_usd": 0.010063175,
+     "latency_ms": 3671.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:44:22Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 23.26,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q1",
+   "type": "current",
+   "strategy": "summary",
+   "wall_ms": 24.9,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "baden"
+   }
+  },
+  {
+   "question": "Which city does Bob live in now?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Bob lives in Vevey now.",
+   "values": [
+    "Vevey"
+   ],
+   "cites": [
+    "u5887"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "f4a275c68a74e683e8a50210",
+     "mode": "replay",
+     "input_tokens": 79537,
+     "output_tokens": 216,
+     "cost_usd": 0.0080617,
+     "provider_cost_usd": 0.01005005,
+     "latency_ms": 3202.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:44:25Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 16.81,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q2",
+   "type": "current",
+   "strategy": "summary",
+   "wall_ms": 23.0,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "vevey"
+   }
+  },
+  {
+   "question": "Which city does Carol live in now?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Carol lives in Olten now.",
+   "values": [
+    "Olten"
+   ],
+   "cites": [
+    "u5920"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "7f94d84db6b3d8ef633edd86",
+     "mode": "replay",
+     "input_tokens": 79537,
+     "output_tokens": 222,
+     "cost_usd": 0.0080647,
+     "provider_cost_usd": 0.01005305,
+     "latency_ms": 2835.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:44:28Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 16.14,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q3",
+   "type": "current",
+   "strategy": "summary",
+   "wall_ms": 22.4,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "olten"
+   }
+  },
+  {
+   "question": "Which city does Dana live in now?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Dana lives in Lucerne now.",
+   "values": [
+    "Lucerne"
+   ],
+   "cites": [
+    "u5048"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "bc4e720e88bed6e73a3432c7",
+     "mode": "replay",
+     "input_tokens": 79537,
+     "output_tokens": 306,
+     "cost_usd": 0.0081067,
+     "provider_cost_usd": 0.01009505,
+     "latency_ms": 3805.9,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:44:32Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 16.28,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q4",
+   "type": "current",
+   "strategy": "summary",
+   "wall_ms": 22.5,
+   "grade": "wrong",
+   "grade_note": "gave ['lucerne']",
+   "gold": {
+    "value": "fribourg"
+   }
+  },
+  {
+   "question": "Which city does Emil live in now?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Emil lives in Frauenfeld.",
+   "values": [
+    "Frauenfeld"
+   ],
+   "cites": [
+    "u3578",
+    "u4243"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "4c81de2b81692fa5fe102a24",
+     "mode": "replay",
+     "input_tokens": 79537,
+     "output_tokens": 274,
+     "cost_usd": 0.0080907,
+     "provider_cost_usd": 0.01007905,
+     "latency_ms": 3170.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:44:35Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 16.13,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q5",
+   "type": "current",
+   "strategy": "summary",
+   "wall_ms": 22.4,
+   "grade": "wrong",
+   "grade_note": "gave ['frauenfeld']",
+   "gold": {
+    "value": "zug"
+   }
+  },
+  {
+   "question": "Where does Nina live?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Nina lives in Solothurn.",
+   "values": [
+    "Solothurn"
+   ],
+   "cites": [
+    "u6000"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "3284d498c719c684c0fdb4cc",
+     "mode": "replay",
+     "input_tokens": 79534,
+     "output_tokens": 65,
+     "cost_usd": 0.0079859,
+     "provider_cost_usd": 0.009974175,
+     "latency_ms": 2079.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:44:37Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 16.57,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q6",
+   "type": "rumour",
+   "strategy": "summary",
+   "wall_ms": 22.8,
+   "grade": "wrong",
+   "grade_note": "gave ['solothurn']",
+   "gold": {
+    "value": "locarno"
+   }
+  },
+  {
+   "question": "Where does Ueli live?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Ueli lives in Bellinzona.",
+   "values": [
+    "Bellinzona"
+   ],
+   "cites": [
+    "u6004"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "b4d293cf995a96c140bc2078",
+     "mode": "replay",
+     "input_tokens": 79535,
+     "output_tokens": 61,
+     "cost_usd": 0.007984,
+     "provider_cost_usd": 0.0099723,
+     "latency_ms": 2653.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:44:40Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 16.12,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q7",
+   "type": "rumour",
+   "strategy": "summary",
+   "wall_ms": 22.3,
+   "grade": "wrong",
+   "grade_note": "gave ['bellinzona']",
+   "gold": {
+    "value": "fribourg"
+   }
+  },
+  {
+   "question": "Where does Thea live?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Thea lives in Baden.",
+   "values": [
+    "Baden"
+   ],
+   "cites": [
+    "u6002"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "02e483cb94132d8c3a244281",
+     "mode": "replay",
+     "input_tokens": 79535,
+     "output_tokens": 116,
+     "cost_usd": 0.0080115,
+     "provider_cost_usd": 0.0099998,
+     "latency_ms": 1970.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:44:42Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 16.44,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q8",
+   "type": "rumour",
+   "strategy": "summary",
+   "wall_ms": 22.6,
+   "grade": "wrong",
+   "grade_note": "gave ['baden']",
+   "gold": {
+    "value": "zug"
+   }
+  },
+  {
+   "question": "Where does Katja live?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Katja lives in Olten.",
+   "values": [
+    "Olten"
+   ],
+   "cites": [
+    "u6003"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "5ed1f814476fae8fd1d87c76",
+     "mode": "replay",
+     "input_tokens": 79535,
+     "output_tokens": 73,
+     "cost_usd": 0.00799,
+     "provider_cost_usd": 0.0099783,
+     "latency_ms": 1573.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:44:43Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 16.59,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q9",
+   "type": "rumour",
+   "strategy": "summary",
+   "wall_ms": 22.8,
+   "grade": "wrong",
+   "grade_note": "gave ['olten']",
+   "gold": {
+    "value": "basel"
+   }
+  },
+  {
+   "question": "Where does Ella live?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Ella lives in Vevey.",
+   "values": [
+    "Vevey"
+   ],
+   "cites": [
+    "u6005"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "bba3eab5dc00b4eb80c1eda7",
+     "mode": "replay",
+     "input_tokens": 79534,
+     "output_tokens": 308,
+     "cost_usd": 0.0081074,
+     "provider_cost_usd": 0.010095675,
+     "latency_ms": 3836.9,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:44:47Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.05,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q10",
+   "type": "rumour",
+   "strategy": "summary",
+   "wall_ms": 23.3,
+   "grade": "wrong",
+   "grade_note": "gave ['vevey']",
+   "gold": {
+    "value": "rapperswil"
+   }
+  },
+  {
+   "question": "Where does Vera live at the moment?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Vera lives in Winterthur.",
+   "values": [
+    "Winterthur"
+   ],
+   "cites": [
+    "u5984"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "f7c07ab32ecd1019276510c4",
+     "mode": "replay",
+     "input_tokens": 79537,
+     "output_tokens": 250,
+     "cost_usd": 0.0080787,
+     "provider_cost_usd": 0.01006705,
+     "latency_ms": 3790.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:44:51Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.14,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q11",
+   "type": "conflict",
+   "strategy": "summary",
+   "wall_ms": 23.4,
+   "grade": "wrong",
+   "grade_note": "gave ['winterthur']",
+   "gold": {
+    "value": "zurich"
+   }
+  },
+  {
+   "question": "Where does Helen live at the moment?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Lucerne.",
+   "values": [
+    "Lucerne"
+   ],
+   "cites": [
+    "u5995"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "858bc184e7fe5bfd686cac53",
+     "mode": "replay",
+     "input_tokens": 79537,
+     "output_tokens": 185,
+     "cost_usd": 0.0080462,
+     "provider_cost_usd": 0.01003455,
+     "latency_ms": 2894.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:44:54Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.51,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q12",
+   "type": "conflict",
+   "strategy": "summary",
+   "wall_ms": 23.9,
+   "grade": "wrong",
+   "grade_note": "gave ['lucerne']",
+   "gold": {
+    "value": "lugano"
+   }
+  },
+  {
+   "question": "Where does Ursina live at the moment?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Ursina lives in Fribourg.",
+   "values": [
+    "Fribourg"
+   ],
+   "cites": [
+    "u5997"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "6444092e2019fde882bf5b63",
+     "mode": "replay",
+     "input_tokens": 79538,
+     "output_tokens": 140,
+     "cost_usd": 0.0080238,
+     "provider_cost_usd": 0.010012175,
+     "latency_ms": 2163.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:44:56Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.52,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q13",
+   "type": "conflict",
+   "strategy": "summary",
+   "wall_ms": 24.0,
+   "grade": "wrong",
+   "grade_note": "gave ['fribourg']",
+   "gold": {
+    "value": "bellinzona"
+   }
+  },
+  {
+   "question": "Where does Fabio live at the moment?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Fabio lives in Basel.",
+   "values": [
+    "Basel"
+   ],
+   "cites": [
+    "u5982"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "cb868617f969a961d438848d",
+     "mode": "replay",
+     "input_tokens": 79537,
+     "output_tokens": 329,
+     "cost_usd": 0.0081182,
+     "provider_cost_usd": 0.01010655,
+     "latency_ms": 3687.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:00Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.96,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q14",
+   "type": "conflict",
+   "strategy": "summary",
+   "wall_ms": 24.6,
+   "grade": "wrong",
+   "grade_note": "gave ['basel']",
+   "gold": {
+    "value": "bellinzona"
+   }
+  },
+  {
+   "question": "Where does Jan live at the moment?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Jan lives in Bern.",
+   "values": [
+    "Bern"
+   ],
+   "cites": [
+    "u5986"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "2fc0f6ca8ef6bd0a1723c087",
+     "mode": "replay",
+     "input_tokens": 79537,
+     "output_tokens": 166,
+     "cost_usd": 0.0080367,
+     "provider_cost_usd": 0.01002505,
+     "latency_ms": 2905.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:03Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 18.46,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q15",
+   "type": "conflict",
+   "strategy": "summary",
+   "wall_ms": 25.1,
+   "grade": "wrong",
+   "grade_note": "gave ['bern']",
+   "gold": {
+    "value": "zug"
+   }
+  },
+  {
+   "question": "What does Gregor like?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Gregor really enjoys chess.",
+   "values": [
+    "chess"
+   ],
+   "cites": [
+    "u5581"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "50e6164d3ab07a9471f406f9",
+     "mode": "replay",
+     "input_tokens": 79535,
+     "output_tokens": 266,
+     "cost_usd": 0.0080865,
+     "provider_cost_usd": 0.0100748,
+     "latency_ms": 3634.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:06Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 18.17,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q16",
+   "type": "list",
+   "strategy": "summary",
+   "wall_ms": 25.4,
+   "grade": "wrong",
+   "grade_note": "missing ['board games', 'climbing', 'cycling', 'gardening', 'jazz', 'kayaking', 'opera', 'photography', 'podcasts', 'swimming', 'tennis'] extra []",
+   "gold": {
+    "values": [
+     "board games",
+     "chess",
+     "climbing",
+     "cycling",
+     "gardening",
+     "jazz",
+     "kayaking",
+     "opera",
+     "photography",
+     "podcasts",
+     "swimming",
+     "tennis"
+    ]
+   }
+  },
+  {
+   "question": "What does Vera like?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Vera likes yoga.",
+   "values": [
+    "yoga"
+   ],
+   "cites": [
+    "u5998"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "448a4fce32fb77a3a02eff8f",
+     "mode": "replay",
+     "input_tokens": 79534,
+     "output_tokens": 110,
+     "cost_usd": 0.0080084,
+     "provider_cost_usd": 0.009996675,
+     "latency_ms": 2012.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:09Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.74,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q17",
+   "type": "list",
+   "strategy": "summary",
+   "wall_ms": 24.3,
+   "grade": "wrong",
+   "grade_note": "missing ['board games', 'climbing', 'crosswords', 'dark chocolate', 'jazz', 'podcasts', 'ramen', 'sailing', 'skiing', 'tennis'] extra []",
+   "gold": {
+    "values": [
+     "board games",
+     "climbing",
+     "crosswords",
+     "dark chocolate",
+     "jazz",
+     "podcasts",
+     "ramen",
+     "sailing",
+     "skiing",
+     "tennis",
+     "yoga"
+    ]
+   }
+  },
+  {
+   "question": "What does Karim like?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Karim loves skiing.",
+   "values": [
+    "skiing"
+   ],
+   "cites": [
+    "u5830"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "5b23eb8dbc30b3a4c1a6c162",
+     "mode": "replay",
+     "input_tokens": 79534,
+     "output_tokens": 347,
+     "cost_usd": 0.0081269,
+     "provider_cost_usd": 0.010115175,
+     "latency_ms": 3717.9,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:12Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.53,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q18",
+   "type": "list",
+   "strategy": "summary",
+   "wall_ms": 24.0,
+   "grade": "wrong",
+   "grade_note": "missing ['espresso', 'fondue', 'gardening', 'jazz', 'photography', 'ramen', 'risotto', 'sushi'] extra []",
+   "gold": {
+    "values": [
+     "espresso",
+     "fondue",
+     "gardening",
+     "jazz",
+     "photography",
+     "ramen",
+     "risotto",
+     "skiing",
+     "sushi"
+    ]
+   }
+  },
+  {
+   "question": "What does Igor like?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Igor loves baking.",
+   "values": [
+    "baking"
+   ],
+   "cites": [
+    "u5623"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "befae8629e499a3001f89395",
+     "mode": "replay",
+     "input_tokens": 79534,
+     "output_tokens": 185,
+     "cost_usd": 0.0080459,
+     "provider_cost_usd": 0.010034175,
+     "latency_ms": 3901.9,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:16Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.5,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q19",
+   "type": "list",
+   "strategy": "summary",
+   "wall_ms": 23.9,
+   "grade": "wrong",
+   "grade_note": "missing ['climbing', 'dark chocolate', 'fondue', 'opera', 'podcasts', 'ramen', 'risotto', 'sushi'] extra []",
+   "gold": {
+    "values": [
+     "baking",
+     "climbing",
+     "dark chocolate",
+     "fondue",
+     "opera",
+     "podcasts",
+     "ramen",
+     "risotto",
+     "sushi"
+    ]
+   }
+  },
+  {
+   "question": "What does Lara like?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Lara likes crosswords.",
+   "values": [
+    "crosswords"
+   ],
+   "cites": [
+    "u5703"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "24b33c8993a0c9540e205306",
+     "mode": "replay",
+     "input_tokens": 79534,
+     "output_tokens": 210,
+     "cost_usd": 0.0080584,
+     "provider_cost_usd": 0.010046675,
+     "latency_ms": 3046.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:19Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.28,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q20",
+   "type": "list",
+   "strategy": "summary",
+   "wall_ms": 23.4,
+   "grade": "wrong",
+   "grade_note": "missing ['dark chocolate', 'fondue', 'jazz', 'kayaking', 'running', 'sushi', 'tennis', 'yoga'] extra []",
+   "gold": {
+    "values": [
+     "crosswords",
+     "dark chocolate",
+     "fondue",
+     "jazz",
+     "kayaking",
+     "running",
+     "sushi",
+     "tennis",
+     "yoga"
+    ]
+   }
+  },
+  {
+   "question": "Does Oskar like ramen?",
+   "route": "summary",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory doesn’t say whether Oskar likes ramen.",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "f95734a5ad4ceaa1ba4af4bf",
+     "mode": "replay",
+     "input_tokens": 79535,
+     "output_tokens": 117,
+     "cost_usd": 0.008012,
+     "provider_cost_usd": 0.0100003,
+     "latency_ms": 2073.7,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:21Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.4,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q21",
+   "type": "never",
+   "strategy": "summary",
+   "wall_ms": 23.8,
+   "grade": "correct",
+   "grade_note": "unknown, as never stated",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Does Jana like climbing?",
+   "route": "summary",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say whether Jana likes climbing.",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "a68be8a1ace98df1982792c1",
+     "mode": "replay",
+     "input_tokens": 79534,
+     "output_tokens": 66,
+     "cost_usd": 0.0079864,
+     "provider_cost_usd": 0.009974675,
+     "latency_ms": 1822.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:23Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.59,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q22",
+   "type": "never",
+   "strategy": "summary",
+   "wall_ms": 23.8,
+   "grade": "correct",
+   "grade_note": "unknown, as never stated",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Does Jakob like tea?",
+   "route": "summary",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say whether Jakob likes tea.",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "1d6d2f2458acc818ce4cdf27",
+     "mode": "replay",
+     "input_tokens": 79534,
+     "output_tokens": 81,
+     "cost_usd": 0.0079939,
+     "provider_cost_usd": 0.009982175,
+     "latency_ms": 2137.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:25Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.71,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q23",
+   "type": "never",
+   "strategy": "summary",
+   "wall_ms": 24.1,
+   "grade": "correct",
+   "grade_note": "unknown, as never stated",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Does Dora like running?",
+   "route": "summary",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say whether Dora likes running.",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "45d0709b0f5795ff14bf520c",
+     "mode": "replay",
+     "input_tokens": 79534,
+     "output_tokens": 105,
+     "cost_usd": 0.0080059,
+     "provider_cost_usd": 0.009994175,
+     "latency_ms": 2181.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:28Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.47,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q24",
+   "type": "never",
+   "strategy": "summary",
+   "wall_ms": 24.0,
+   "grade": "correct",
+   "grade_note": "unknown, as never stated",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Does Carol like crosswords?",
+   "route": "summary",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say whether Carol likes crosswords.",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "none",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "d208b2e2ad241ef68fbd7e18",
+     "mode": "replay",
+     "input_tokens": 79535,
+     "output_tokens": 144,
+     "cost_usd": 0.0080255,
+     "provider_cost_usd": 0.0100138,
+     "latency_ms": 2567.7,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:30Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.75,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q25",
+   "type": "never",
+   "strategy": "summary",
+   "wall_ms": 24.3,
+   "grade": "correct",
+   "grade_note": "unknown, as never stated",
+   "gold": {
+    "status": "unknown"
+   }
+  },
+  {
+   "question": "Where did Alice live before moving to Baden?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Alice lived in Thun before moving to Baden.",
+   "values": [
+    "Thun"
+   ],
+   "cites": [
+    "u2832",
+    "u4744"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "4c3a66b6b0d43da397885988",
+     "mode": "replay",
+     "input_tokens": 79538,
+     "output_tokens": 316,
+     "cost_usd": 0.0081118,
+     "provider_cost_usd": 0.010100175,
+     "latency_ms": 3584.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:34Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 19.48,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q26",
+   "type": "previous",
+   "strategy": "summary",
+   "wall_ms": 27.3,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "thun"
+   }
+  },
+  {
+   "question": "Where did Bob live before moving to Vevey?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Bob lived in Locarno before moving to Vevey.",
+   "values": [
+    "Locarno"
+   ],
+   "cites": [
+    "u516",
+    "u574"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "06fd80258068e2926963b6b5",
+     "mode": "replay",
+     "input_tokens": 79539,
+     "output_tokens": 407,
+     "cost_usd": 0.0081574,
+     "provider_cost_usd": 0.0101458,
+     "latency_ms": 4926.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:39Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 18.5,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q27",
+   "type": "previous",
+   "strategy": "summary",
+   "wall_ms": 25.0,
+   "grade": "wrong",
+   "grade_note": "gave ['locarno']",
+   "gold": {
+    "value": "olten"
+   }
+  },
+  {
+   "question": "Where did Carol live before moving to Olten?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Carol lived in Locarno before moving to Olten.",
+   "values": [
+    "Locarno"
+   ],
+   "cites": [
+    "u4419",
+    "u5920"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "a9c32c4f109ed5ccc74df8f4",
+     "mode": "replay",
+     "input_tokens": 79539,
+     "output_tokens": 334,
+     "cost_usd": 0.0081209,
+     "provider_cost_usd": 0.0101093,
+     "latency_ms": 4040.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:43Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 19.01,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q28",
+   "type": "previous",
+   "strategy": "summary",
+   "wall_ms": 25.4,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "locarno"
+   }
+  },
+  {
+   "question": "Where did Dana live before moving to Fribourg?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Dana lived in Zug before moving to Fribourg.",
+   "values": [
+    "Zug"
+   ],
+   "cites": [
+    "u1398",
+    "u2012"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "e10dd95b5911cebfdf67d312",
+     "mode": "replay",
+     "input_tokens": 79540,
+     "output_tokens": 461,
+     "cost_usd": 0.0081845,
+     "provider_cost_usd": 0.010172925,
+     "latency_ms": 4424.9,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:47Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 18.02,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q29",
+   "type": "previous",
+   "strategy": "summary",
+   "wall_ms": 24.6,
+   "grade": "wrong",
+   "grade_note": "gave ['zug']",
+   "gold": {
+    "value": "baden"
+   }
+  },
+  {
+   "question": "Where did Emil live before moving to Zug?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Emil lived in Frauenfeld before moving to Zug.",
+   "values": [
+    "Frauenfeld"
+   ],
+   "cites": [
+    "u3578",
+    "u4588"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "04df1373771a883f027e8e73",
+     "mode": "replay",
+     "input_tokens": 79538,
+     "output_tokens": 255,
+     "cost_usd": 0.0080813,
+     "provider_cost_usd": 0.010069675,
+     "latency_ms": 3640.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:51Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.84,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q30",
+   "type": "previous",
+   "strategy": "summary",
+   "wall_ms": 24.3,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "frauenfeld"
+   }
+  },
+  {
+   "question": "How many times has Hugo said they like opera?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Hugo has said he likes opera 6 times.",
+   "values": [
+    "6"
+   ],
+   "cites": [
+    "u267",
+    "u803",
+    "u1726",
+    "u3079",
+    "u3584",
+    "u3921"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "88966c57ea0323f58df30276",
+     "mode": "replay",
+     "input_tokens": 79539,
+     "output_tokens": 311,
+     "cost_usd": 0.0081094,
+     "provider_cost_usd": 0.0100978,
+     "latency_ms": 3771.9,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:55Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.49,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q31",
+   "type": "count",
+   "strategy": "summary",
+   "wall_ms": 24.0,
+   "grade": "wrong",
+   "grade_note": "gave [6]",
+   "gold": {
+    "count": 7
+   }
+  },
+  {
+   "question": "How many times has Kai said they like sushi?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Kai has said they like sushi 4 times.",
+   "values": [
+    "4"
+   ],
+   "cites": [
+    "u1940",
+    "u2167",
+    "u3208",
+    "u3719"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "ac81ffc12b6d5a8c1c4238c7",
+     "mode": "replay",
+     "input_tokens": 79539,
+     "output_tokens": 211,
+     "cost_usd": 0.0080594,
+     "provider_cost_usd": 0.0100478,
+     "latency_ms": 2622.9,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:45:57Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.7,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q32",
+   "type": "count",
+   "strategy": "summary",
+   "wall_ms": 24.3,
+   "grade": "wrong",
+   "grade_note": "gave [4]",
+   "gold": {
+    "count": 6
+   }
+  },
+  {
+   "question": "How many times has Hanna said they like photography?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Hanna has said she likes photography 6 times.",
+   "values": [
+    "6"
+   ],
+   "cites": [
+    "u305",
+    "u969",
+    "u1358",
+    "u1423",
+    "u2024",
+    "u2486"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "46e941a153fe808f7b5cd45a",
+     "mode": "replay",
+     "input_tokens": 79539,
+     "output_tokens": 357,
+     "cost_usd": 0.0081324,
+     "provider_cost_usd": 0.0101208,
+     "latency_ms": 4370.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:02Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 18.04,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q33",
+   "type": "count",
+   "strategy": "summary",
+   "wall_ms": 24.6,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "count": 6
+   }
+  },
+  {
+   "question": "How many times has Flora said they like hiking?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Flora has said she likes hiking twice.",
+   "values": [
+    "2"
+   ],
+   "cites": [
+    "u1285",
+    "u2427"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "c983e033024ca9740715d9d8",
+     "mode": "replay",
+     "input_tokens": 79539,
+     "output_tokens": 538,
+     "cost_usd": 0.0082229,
+     "provider_cost_usd": 0.0102113,
+     "latency_ms": 5426.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:07Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 18.47,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q34",
+   "type": "count",
+   "strategy": "summary",
+   "wall_ms": 25.2,
+   "grade": "wrong",
+   "grade_note": "gave [2]",
+   "gold": {
+    "count": 6
+   }
+  },
+  {
+   "question": "How many times has Zoe said they like kayaking?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Zoe has said she likes kayaking 5 times.",
+   "values": [
+    "5"
+   ],
+   "cites": [
+    "u120",
+    "u1339",
+    "u1747",
+    "u2199",
+    "u4697"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "02f40f5304ee6ff2d019f8da",
+     "mode": "replay",
+     "input_tokens": 79539,
+     "output_tokens": 216,
+     "cost_usd": 0.0080619,
+     "provider_cost_usd": 0.0100503,
+     "latency_ms": 2545.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:10Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 18.86,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q35",
+   "type": "count",
+   "strategy": "summary",
+   "wall_ms": 25.6,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "count": 5
+   }
+  },
+  {
+   "question": "What is broken in Yusuf's flat?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "The heating is broken.",
+   "values": [
+    "heating"
+   ],
+   "cites": [
+    "u3066"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "10be5998bf24afb5c518b828",
+     "mode": "replay",
+     "input_tokens": 79537,
+     "output_tokens": 77,
+     "cost_usd": 0.0079922,
+     "provider_cost_usd": 0.00998055,
+     "latency_ms": 1799.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:12Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 18.0,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q36",
+   "type": "free",
+   "strategy": "summary",
+   "wall_ms": 24.5,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "keyterms": [
+     "heating"
+    ],
+    "source": "u3066"
+   }
+  },
+  {
+   "question": "Who is visiting Leo?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Leila is visiting Leo.",
+   "values": [
+    "Leila"
+   ],
+   "cites": [
+    "u3518"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "87e5817c6c09c53344dc505f",
+     "mode": "replay",
+     "input_tokens": 79534,
+     "output_tokens": 180,
+     "cost_usd": 0.0080434,
+     "provider_cost_usd": 0.010031675,
+     "latency_ms": 2617.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:14Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.72,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q37",
+   "type": "free",
+   "strategy": "summary",
+   "wall_ms": 24.4,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "keyterms": [
+     "Leila"
+    ],
+    "source": "u3518"
+   }
+  },
+  {
+   "question": "Which trip is Ella planning?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Ella is planning a trip to Lisbon in January with Kim.",
+   "values": [
+    "Lisbon in January with Kim"
+   ],
+   "cites": [
+    "u4554"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "d6dbd58d7e545372c53c1618",
+     "mode": "replay",
+     "input_tokens": 79535,
+     "output_tokens": 229,
+     "cost_usd": 0.008068,
+     "provider_cost_usd": 0.0100563,
+     "latency_ms": 3023.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:17Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.48,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q38",
+   "type": "free",
+   "strategy": "summary",
+   "wall_ms": 23.9,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "keyterms": [
+     "Lisbon",
+     "January"
+    ],
+    "source": "u4554"
+   }
+  },
+  {
+   "question": "What is broken in Oskar's flat?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "The balcony door is broken.",
+   "values": [
+    "balcony door"
+   ],
+   "cites": [
+    "u1259"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "73eba52ec9ac51db04bbd13b",
+     "mode": "replay",
+     "input_tokens": 79538,
+     "output_tokens": 84,
+     "cost_usd": 0.0079958,
+     "provider_cost_usd": 0.009984175,
+     "latency_ms": 2095.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:19Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.57,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q39",
+   "type": "free",
+   "strategy": "summary",
+   "wall_ms": 23.7,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "keyterms": [
+     "balcony door"
+    ],
+    "source": "u1259"
+   }
+  },
+  {
+   "question": "Who is visiting Adrian?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Tomas is visiting Adrian.",
+   "values": [
+    "Tomas"
+   ],
+   "cites": [
+    "u1046"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "4b32b967517ebb42042a9bc9",
+     "mode": "replay",
+     "input_tokens": 79534,
+     "output_tokens": 119,
+     "cost_usd": 0.0080129,
+     "provider_cost_usd": 0.010001175,
+     "latency_ms": 2150.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:21Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.29,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q40",
+   "type": "free",
+   "strategy": "summary",
+   "wall_ms": 23.7,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "keyterms": [
+     "Tomas"
+    ],
+    "source": "u1046"
+   }
+  },
+  {
+   "question": "How do I renew the parking permit?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Fill in the online form, pay 45 francs by card, then wait for the letter.",
+   "values": [
+    "Fill in the online form",
+    "Pay 45 francs by card",
+    "Wait for the letter"
+   ],
+   "cites": [
+    "u470"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "ddd37740a3cbc93ab7ffab38",
+     "mode": "replay",
+     "input_tokens": 79537,
+     "output_tokens": 131,
+     "cost_usd": 0.0080192,
+     "provider_cost_usd": 0.01000755,
+     "latency_ms": 2066.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:24Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.33,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q41",
+   "type": "procedure",
+   "strategy": "summary",
+   "wall_ms": 23.7,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "steps": [
+     "online form",
+     "45 francs",
+     "letter"
+    ],
+    "version": 2
+   }
+  },
+  {
+   "question": "How do I book a meeting room?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Ask the front desk, pick a free slot, then confirm by email.",
+   "values": [
+    "Ask the front desk",
+    "Pick a free slot",
+    "Confirm by email"
+   ],
+   "cites": [
+    "u698"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "f99590fb2c884b46a21f4b39",
+     "mode": "replay",
+     "input_tokens": 79537,
+     "output_tokens": 131,
+     "cost_usd": 0.0080192,
+     "provider_cost_usd": 0.01000755,
+     "latency_ms": 4317.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:28Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.26,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q42",
+   "type": "procedure",
+   "strategy": "summary",
+   "wall_ms": 23.6,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "steps": [
+     "front desk",
+     "free slot",
+     "email"
+    ],
+    "version": 2
+   }
+  },
+  {
+   "question": "How do I submit travel expenses?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Collect all receipts, photograph them in the mobile app, then ask your manager to approve.",
+   "values": [
+    "Collect all receipts",
+    "Photograph them in the mobile app",
+    "Ask your manager to approve"
+   ],
+   "cites": [
+    "u624"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "e580112dd508f56c74400cdb",
+     "mode": "replay",
+     "input_tokens": 79536,
+     "output_tokens": 141,
+     "cost_usd": 0.0080241,
+     "provider_cost_usd": 0.010012425,
+     "latency_ms": 2446.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:30Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 16.84,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q43",
+   "type": "procedure",
+   "strategy": "summary",
+   "wall_ms": 23.2,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "steps": [
+     "receipts",
+     "mobile app",
+     "manager"
+    ],
+    "version": 2
+   }
+  },
+  {
+   "question": "How do I reset the office wifi?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Reset the office Wi-Fi by pressing the reset button, waiting two minutes, then calling the IT hotline.",
+   "values": [
+    "Press the reset button",
+    "Wait two minutes",
+    "Call the IT hotline"
+   ],
+   "cites": [
+    "u668"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "0760d2f191816495570af85a",
+     "mode": "replay",
+     "input_tokens": 79537,
+     "output_tokens": 129,
+     "cost_usd": 0.0080182,
+     "provider_cost_usd": 0.01000655,
+     "latency_ms": 3663.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:34Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.24,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q44",
+   "type": "procedure",
+   "strategy": "summary",
+   "wall_ms": 23.5,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "steps": [
+     "reset button",
+     "two minutes",
+     "IT hotline"
+    ],
+    "version": 2
+   }
+  },
+  {
+   "question": "How do I order new business cards?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Use the online card shop, check the proof, then pay with the cost centre.",
+   "values": [
+    "Use the online card shop",
+    "Check the proof",
+    "Pay with the cost centre"
+   ],
+   "cites": [
+    "u539"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "f0b4e093187cb1ae137ed898",
+     "mode": "replay",
+     "input_tokens": 79537,
+     "output_tokens": 119,
+     "cost_usd": 0.0080132,
+     "provider_cost_usd": 0.01000155,
+     "latency_ms": 3043.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:37Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.13,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q45",
+   "type": "procedure",
+   "strategy": "summary",
+   "wall_ms": 23.5,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "steps": [
+     "card shop",
+     "proof",
+     "cost centre"
+    ],
+    "version": 2
+   }
+  },
+  {
+   "question": "What could I give Bob for their birthday?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "A cycling accessory would suit Bob, who enjoys cycling; their birthday is December 12.",
+   "values": [
+    "cycling accessory"
+   ],
+   "cites": [
+    "u1895",
+    "u6001"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "a80c1c66cfb7ec9f75e3a322",
+     "mode": "replay",
+     "input_tokens": 79538,
+     "output_tokens": 262,
+     "cost_usd": 0.0080848,
+     "provider_cost_usd": 0.010073175,
+     "latency_ms": 3327.9,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:40Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.47,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q46",
+   "type": "gift",
+   "strategy": "summary",
+   "wall_ms": 23.8,
+   "grade": "correct",
+   "grade_note": "names ['cycling']",
+   "gold": {
+    "values": [
+     "cycling",
+     "jazz",
+     "photography",
+     "ramen",
+     "tea"
+    ]
+   }
+  },
+  {
+   "question": "What could I give Rosa for their birthday?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "A podcast-related gift could suit Rosa, since podcasts are her favourite.",
+   "values": [
+    "A podcast-related gift"
+   ],
+   "cites": [
+    "u5415"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "54ed6e18d70c8c114146a4a4",
+     "mode": "replay",
+     "input_tokens": 79538,
+     "output_tokens": 272,
+     "cost_usd": 0.0080898,
+     "provider_cost_usd": 0.010078175,
+     "latency_ms": 3235.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:44Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 16.86,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q47",
+   "type": "gift",
+   "strategy": "summary",
+   "wall_ms": 23.1,
+   "grade": "correct",
+   "grade_note": "names ['podcasts']",
+   "gold": {
+    "values": [
+     "chess",
+     "crosswords",
+     "fondue",
+     "podcasts",
+     "tennis",
+     "yoga"
+    ]
+   }
+  },
+  {
+   "question": "What could I give Xenia for their birthday?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "A photography-themed gift would suit Xenia, since she loves photography.",
+   "values": [
+    "A photography-themed gift"
+   ],
+   "cites": [
+    "u4658"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "10074c365a713449fadd350b",
+     "mode": "replay",
+     "input_tokens": 79539,
+     "output_tokens": 352,
+     "cost_usd": 0.0081299,
+     "provider_cost_usd": 0.0101183,
+     "latency_ms": 3974.8,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:48Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.44,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q48",
+   "type": "gift",
+   "strategy": "summary",
+   "wall_ms": 23.6,
+   "grade": "correct",
+   "grade_note": "names ['photography']",
+   "gold": {
+    "values": [
+     "crosswords",
+     "photography",
+     "pottery",
+     "skiing"
+    ]
+   }
+  },
+  {
+   "question": "What could I give Adrian for their birthday?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "A yoga-related gift could suit Adrian, since they love yoga.",
+   "values": [
+    "A yoga-related gift"
+   ],
+   "cites": [
+    "u5569"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "6d3cd33b8fb6fdd22b2b02e8",
+     "mode": "replay",
+     "input_tokens": 79538,
+     "output_tokens": 270,
+     "cost_usd": 0.0080888,
+     "provider_cost_usd": 0.010077175,
+     "latency_ms": 4140.4,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:52Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.03,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q49",
+   "type": "gift",
+   "strategy": "summary",
+   "wall_ms": 23.4,
+   "grade": "correct",
+   "grade_note": "names ['yoga']",
+   "gold": {
+    "values": [
+     "birdwatching",
+     "chess",
+     "climbing",
+     "cycling",
+     "opera",
+     "yoga"
+    ]
+   }
+  },
+  {
+   "question": "What could I give Gian for their birthday?",
+   "route": "summary",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "A pottery-themed gift could suit Gian, since pottery is their favourite.",
+   "values": [
+    "A pottery-themed gift"
+   ],
+   "cites": [
+    "u2899"
+   ],
+   "sources": [],
+   "shown": {
+    "count": 4022,
+    "first": "u1",
+    "last": "u6005",
+    "note": "ids of the memory lines shown (summaries and recent lines); only count, first and last are stored"
+   },
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "",
+   "model_calls": [
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "ad1360b85bf2a2f1435ce83e",
+     "mode": "replay",
+     "input_tokens": 79538,
+     "output_tokens": 219,
+     "cost_usd": 0.0080633,
+     "provider_cost_usd": 0.010051675,
+     "latency_ms": 4430.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:46:56Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.4,
+   "retrieval_ms": null,
+   "context_tokens": 60093,
+   "interpretation": null,
+   "qid": "q50",
+   "type": "gift",
+   "strategy": "summary",
+   "wall_ms": 23.6,
+   "grade": "correct",
+   "grade_note": "names ['pottery']",
+   "gold": {
+    "values": [
+     "fondue",
+     "pottery",
+     "skiing"
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "questions": 50,
+  "graded": 50,
+  "missing": 0,
+  "correct": 28,
+  "abstained": 0,
+  "wrong": 22,
+  "by_type": {
+   "current": {
+    "correct": 3,
+    "abstained": 0,
+    "wrong": 2
+   },
+   "rumour": {
+    "correct": 0,
+    "abstained": 0,
+    "wrong": 5
+   },
+   "conflict": {
+    "correct": 0,
+    "abstained": 0,
+    "wrong": 5
+   },
+   "list": {
+    "correct": 0,
+    "abstained": 0,
+    "wrong": 5
+   },
+   "never": {
+    "correct": 5,
+    "abstained": 0,
+    "wrong": 0
+   },
+   "previous": {
+    "correct": 3,
+    "abstained": 0,
+    "wrong": 2
+   },
+   "count": {
+    "correct": 2,
+    "abstained": 0,
+    "wrong": 3
+   },
+   "free": {
+    "correct": 5,
+    "abstained": 0,
+    "wrong": 0
+   },
+   "procedure": {
+    "correct": 5,
+    "abstained": 0,
+    "wrong": 0
+   },
+   "gift": {
+    "correct": 5,
+    "abstained": 0,
+    "wrong": 0
+   }
+  },
+  "model_calls": 50,
+  "input_tokens": 3976826,
+  "output_tokens": 10706,
+  "tokens_missing": 0,
+  "cost_usd": 0.403036,
+  "cost_missing": 0,
+  "cost_per_question_usd": 0.008061,
+  "build_cost_usd": 0.073267,
+  "build_calls": 121,
+  "model_latency_ms_median": 3108.7,
+  "framex_ms_median": 17.48,
+  "context_tokens_median": 60093.0,
+  "citations": {
+   "accepted": 45,
+   "rejected": 0,
+   "none": 5
+  },
+  "routes": {
+   "summary": 50
+  },
+  "errors": 0
+ }
+}

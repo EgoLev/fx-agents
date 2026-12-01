@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" class="i18n-pending">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FrameX-Agents · Lokaler Assistent</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/ui.css">
+  <script src="/i18n.js" defer></script>
+  <script src="/icons.js" defer></script>
+  <script src="/activity.js" defer></script>
+  <script src="/artifacts.js" defer></script>
+  <script src="/rules.js" defer></script>
+  <script src="/memory.js" defer></script>
+  <script src="/agents.js" defer></script>
+  <script src="/ui.js" defer></script>
+</head>
+<body>
+  <section id="offline" class="login-shell" aria-labelledby="offline-title">
+    <div class="login-poster" aria-hidden="true">
+      <div class="brand brand-large">FX</div>
+      <p class="poster-title">FrameX<br>Agents</p>
+      <p class="poster-line">Das Modell schlägt vor.<br>Die Regeln entscheiden.</p>
+      <p class="poster-foot">Lokaler Assistent</p>
+    </div>
+    <div class="login-card">
+      <div class="login-top"><span class="eyebrow">FrameX-Agents · Lokal</span><button type="button" class="lang-toggle quiet">English</button></div>
+      <h1 id="offline-title">Wird verbunden…</h1>
+      <p id="offline-notice" class="offline-notice" role="status"></p>
+      <div id="offline-help" class="offline-help" hidden>
+        <p>Starten Sie den lokalen Dienst im Repository:</p>
+        <pre data-no-i18n>sh bin/startagent.sh</pre>
+        <button id="reconnect" class="primary" type="button">Erneut verbinden</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="app" class="app" hidden>
+    <nav id="rail" class="rail" aria-label="Hauptnavigation">
+      <button id="chats-toggle" data-icon="chat" class="rail-item" title="Gespräche"><span>Chats</span></button>
+      <button id="agents-toggle" data-icon="agents" class="rail-item"><span>Agenten</span></button>
+      <button id="activity-toggle" data-icon="inbox" class="rail-item"><span>Zeitpläne</span></button>
+      <div class="rail-end">
+        <button id="settings-toggle" data-icon="settings" class="rail-item"><span>Einstellungen</span></button>
+      </div>
+    </nav>
+    <aside id="sidebar" class="sidebar" aria-label="Gesprächsverlauf">
+      <div class="sidebar-heading">
+        <h2>Gespräche</h2>
+        <button id="refresh-history" data-icon="refresh" class="quiet icon-only" title="Aktualisieren"><span class="sr-only">Aktualisieren</span></button>
+      </div>
+      <button id="new-conversation" data-icon="plus" class="primary new-chat">Neues Gespräch</button>
+      <nav id="conversations" aria-label="Gespeicherte Gespräche"></nav>
+      <button id="older-conversations" hidden>Ältere Gespräche</button>
+      <p id="history-notice" class="hint" role="status"></p>
+    </aside>
+    <main id="conversation-panel" class="conversation">
+      <div class="conversation-heading">
+        <button id="history-toggle" data-icon="menu" class="quiet icon-only mobile-only" aria-controls="sidebar" aria-expanded="false"><span class="sr-only">Verlauf & Aufträge</span></button>
+        <div><p class="eyebrow">Arbeitsordner <span id="workspace"></span></p><h1 id="conversation-title">Neues Gespräch</h1></div>
+        <span id="connection" class="connection" role="status">Verbunden</span>
+      </div>
+      <p id="demo-notice" class="demo-note" hidden>Vorbereitete Demonstration · Antworten folgen hinterlegten Beispielen.</p>
+      <div id="notice" class="notice app-notice" role="status" hidden></div>
+      <section id="transcript" class="transcript" aria-label="Nachrichten des Gesprächs" tabindex="0">
+        <button id="earlier-messages" hidden>Frühere Nachrichten laden</button>
+        <div id="messages" aria-live="polite" aria-relevant="additions text"></div>
+        <div id="empty" class="empty">
+          <span class="empty-mark" aria-hidden="true">FX</span>
+          <h2>Woran möchten Sie arbeiten?</h2>
+          <p>Projektnotizen lesen, einen Entwurf vorbereiten oder eine Frage recherchieren.<br>FrameX-Agents fragt nach, wenn Angaben fehlen.</p>
+        </div>
+      </section>
+      <form id="composer" class="composer" method="post">
+        <div class="composer-box">
+          <fieldset id="timing-fields" hidden disabled>
+            <legend class="sr-only">Begrenzter Zeitplan</legend>
+            <div class="option-fields">
+              <label>Erster Start (UTC)<input id="schedule-at" type="datetime-local" step="1" required></label>
+              <label>Anzahl Läufe<input id="schedule-count" type="number" min="1" max="32" value="1" required></label>
+              <label>Abstand (Minuten)<input id="schedule-interval" type="number" min="1" max="43200" value="60" required disabled></label>
+              <label>Startfenster (Sekunden)<input id="schedule-grace" type="number" min="1" max="86400" value="900" required></label>
+              <label>Meldungen im Eingang<select id="schedule-notify"><option value="changes">Erstes Ergebnis und Änderungen</option><option value="always">Jedes Ergebnis</option></select></label>
+            </div>
+            <p id="schedule-preview" class="hint" role="status"></p>
+            <p class="schedule-grant">Die gewählten Rechte gelten für jeden Lauf. Jeder Lauf startet ein eigenes Gespräch. Der lokale Dienst muss laufen.</p>
+            <p class="hint">„Änderungen“ vergleicht aufgezeichnete Ergebnisse und Beobachtungen, nicht ihre Bedeutung.</p>
+          </fieldset>
+          <label for="request" class="sr-only">Ihr Auftrag</label>
+          <textarea id="request" rows="3" maxlength="16000" required placeholder="Was soll FrameX-Agents für Sie erledigen?"></textarea>
+          <div class="composer-bar">
+            <label class="run-mode"><span class="sr-only">Auftrag ausführen</span><select id="run-mode" title="Auftrag ausführen"><option value="now">Jetzt</option><option value="schedule">Nach Zeitplan</option></select></label>
+            <details id="options">
+              <summary data-icon="key">Rechte <span id="selection-count">Nur Lesen</span></summary>
+              <fieldset id="permission-fields">
+                <legend class="sr-only">Ausdrückliche Auswahl für den nächsten Auftrag</legend>
+                <h3>Rechte für diesen Auftrag</h3>
+                <p class="hint">Lesen ist im Arbeitsordner dieses Kontos immer erlaubt. Weitere Rechte gelten nur für den nächsten angenommenen Auftrag.</p>
+                <div id="permission-choices" class="choices"></div>
+                <div class="option-columns">
+                  <div id="sources-group" hidden><h3>Pflichtquellen</h3><div id="source-choices" class="choices vertical"></div></div>
+                  <div id="skills-group" hidden><h3>Skills</h3><div id="skill-choices" class="choices vertical"></div></div>
+                  <div id="commands-group" hidden><h3>Werkzeuge (registrierte Befehle)</h3><div id="command-choices" class="choices vertical"></div></div>
+                </div>
+                <div class="option-fields">
+                  <label id="memory-group" hidden>Gedächtnisprofil<select id="memory-profile"><option value="">Keines</option></select></label>
+                  <label>Höchstzahl Schritte<input id="steps" type="number" min="3" max="32" value="12" required></label>
+                  <label>Token-Grenze (gemeldet)<input id="token-limit" type="number" min="1" max="1000000000" placeholder="Keine Grenze"></label>
+                </div>
+              </fieldset>
+            </details>
+            <label id="model-group" class="model-pick" hidden><span class="sr-only">Modell</span><select id="model-choice" title="Modell für diesen Auftrag"></select></label>
+            <button id="retry" data-icon="refresh" type="button" hidden>Denselben Auftrag erneut senden</button>
+            <button id="send" data-icon="send" class="primary" type="submit">Auftrag senden</button>
+          </div>
+        </div>
+        <div class="composer-footer"><span id="composer-hint" class="hint">Folgefragen werden eigene Aufträge. Enter zum Senden, Umschalt + Enter für eine neue Zeile.</span></div>
+      </form>
+    </main>
+    <main id="activity-panel" class="conversation" hidden>
+      <div class="conversation-heading activity-heading">
+        <div><p class="eyebrow">Lokale geplante Arbeit</p><h1 id="activity-title" data-icon="inbox" tabindex="-1">Zeitpläne & Eingang</h1></div>
+        <button id="new-schedule" data-icon="clock" class="primary">Auftrag planen</button>
+      </div>
+      <nav class="activity-toolbar" aria-label="Ansichten geplanter Arbeit">
+        <button id="schedules-tab" aria-pressed="true">Zeitpläne</button>
+        <button id="inbox-tab" aria-pressed="false">Eingang</button>
+        <label id="inbox-filter-label" hidden>Anzeigen<select id="inbox-filter"><option value="pending">Offen</option><option value="acknowledged">Bestätigt</option></select></label>
+        <button id="refresh-activity" data-icon="refresh" class="quiet">Aktualisieren</button>
+      </nav>
+      <p id="activity-notice" class="notice app-notice" role="status" hidden></p>
+      <section id="activity-body" class="activity-body" aria-labelledby="activity-title">
+        <div id="activity-content"></div>
+        <button id="older-activity" hidden>Ältere Einträge</button>
+      </section>
+    </main>
+    <main id="agents-panel" class="conversation" hidden>
+      <div class="conversation-heading activity-heading">
+        <div><p class="eyebrow">Spezifizierte Agenten</p><h1 data-icon="agents" tabindex="-1">Agenten</h1></div>
+      </div>
+      <p id="agents-notice" class="notice app-notice" role="status" hidden></p>
+      <section class="activity-body" aria-label="Agenten"><div id="agents-content"></div></section>
+    </main>
+    <main id="settings-panel" class="conversation settings-panel">
+      <div class="conversation-heading activity-heading">
+        <div><p class="eyebrow">Sprache, Regeln und Gedächtnis</p><h1 data-icon="settings" tabindex="-1">Einstellungen</h1></div>
+      </div>
+      <nav class="activity-toolbar settings-tabs" aria-label="Bereiche der Einstellungen">
+        <button id="general-toggle" type="button">Allgemein</button>
+        <button id="rules-toggle" type="button">Regeln</button>
+        <button id="memory-toggle" type="button">Gedächtnis</button>
+      </nav>
+      <section id="general-panel" class="settings-section" aria-label="Allgemein" hidden>
+        <div class="activity-body">
+          <section class="setting-group" aria-labelledby="language-title">
+            <div class="setting-label"><h2 id="language-title">Sprache</h2><p class="hint">Für diese Oberfläche in diesem Browser. Die Antworten des Agenten folgen der Sprache Ihres Auftrags.</p></div>
+            <div class="segmented" role="group" aria-labelledby="language-title">
+              <button type="button" class="lang-choice" data-lang="en" data-no-i18n lang="en">English</button>
+              <button type="button" class="lang-choice" data-lang="de" data-no-i18n lang="de">Deutsch</button>
+            </div>
+          </section>
+          <section class="setting-group" aria-labelledby="local-title">
+            <div class="setting-label"><h2 id="local-title">Dieser Computer</h2><p class="hint">FrameX-Agents läuft nur auf diesem Computer (127.0.0.1) und braucht keine Anmeldung. Andere Websites können ihn nicht steuern.</p></div>
+            <div class="setting-value">
+              <p class="eyebrow">Arbeitsordner</p>
+              <p id="settings-workspace" class="identity" data-no-i18n></p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="rules-panel" class="settings-section" aria-label="Regeldateien" hidden>
+        <p id="rules-notice" class="notice app-notice" role="status" hidden></p>
+        <div class="activity-body"><div id="rules-content"></div></div>
+      </section>
+      <section id="memory-panel" class="settings-section" aria-label="Gedächtnis" hidden>
+        <p id="memory-notice" class="notice app-notice" role="status" hidden></p>
+        <div class="activity-body"><div id="memory-content"></div></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="artifact-dialog" class="artifact-dialog" aria-labelledby="artifact-title">
+    <header class="artifact-heading"><div><p class="eyebrow">Aufgezeichnete Dateiversion</p><h2 id="artifact-title"></h2></div><button id="close-artifact" autofocus>Datei schliessen</button></header>
+    <section id="artifact-body" class="artifact-body" aria-label="Aufgezeichnete Datei" tabindex="0"></section>
+    <footer class="artifact-footer"><p class="hint">Text aus dem Protokoll. Öffnen oder Herunterladen ändert den Arbeitsordner nicht.</p><button id="download-artifact" class="primary" disabled>Aufgezeichneten Text herunterladen</button></footer>
+  </dialog>
+</body>
+</html>

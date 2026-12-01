@@ -1,0 +1,21 @@
+{
+ "size": "L",
+ "seed": 33,
+ "today": "2026-11-16",
+ "utterances": 6005,
+ "people": 115,
+ "questions": 50,
+ "hash": "aaf24e3f9e6f3c10",
+ "types": {
+  "conflict": 5,
+  "count": 5,
+  "current": 5,
+  "free": 5,
+  "gift": 5,
+  "list": 5,
+  "never": 5,
+  "previous": 5,
+  "procedure": 5,
+  "rumour": 5
+ }
+}
