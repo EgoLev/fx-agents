@@ -1,0 +1,1284 @@
+{
+ "schema": "dreamrag-run-1",
+ "started": "2026-12-01T16:32:42Z",
+ "dataset": {
+  "size": "M",
+  "seed": 22,
+  "today": "2026-11-16",
+  "utterances": 605,
+  "people": 24,
+  "questions": 50,
+  "hash": "5d1e0ebe83ba3612",
+  "types": {
+   "conflict": 5,
+   "count": 5,
+   "current": 5,
+   "free": 5,
+   "gift": 5,
+   "list": 5,
+   "never": 5,
+   "previous": 5,
+   "procedure": 5,
+   "rumour": 5
+  }
+ },
+ "config": {
+  "strategy": "hybrid",
+  "model": "openai/gpt-6-luna",
+  "interpret": "model",
+  "fallback": "strict",
+  "embedder": "hash",
+  "forgetting": null,
+  "extraction": "gold",
+  "noise": 0.15,
+  "max_matches": null,
+  "mode": "live",
+  "last_k": 20,
+  "pick": 8,
+  "candidates": 20,
+  "memory": "dreamrag.fx",
+  "rules": [],
+  "route": "dreamrag-route.fx",
+  "dream": null
+ },
+ "extractor": null,
+ "engine": {
+  "binary_hash": "b40bec0cb689c149",
+  "path": ".venv/bin/framex"
+ },
+ "prompts": {
+  "answer": "f79eb6c50cbe1b2e",
+  "interpret": "3fef602190abedc2",
+  "summarize": "11b68c5bd859580c",
+  "extract": "f0e5ac6543d60110",
+  "dream": "0065632f5f427ba6",
+  "select": "074ccbfc5340bd04"
+ },
+ "rules": {
+  "dreamrag.fx": "804dddbba0d4798d",
+  "dataset-profile.fx": "6d4c70a557bbceb3",
+  "dreamrag-route.fx": "40089237d3bcd656"
+ },
+ "build": {
+  "model_calls": [],
+  "framex": {
+   "max_matches": "default",
+   "journal_bytes": 188223,
+   "journal_hash": "b80fdb6623a984d3",
+   "journal_requests": 1,
+   "load_rules_ms": 12.6,
+   "load_journal_ms": 86.6
+  },
+  "retrieval": {
+   "embedder": "hash",
+   "index_ms": 20.8,
+   "embedding_usage": {
+    "prompt_tokens": 0,
+    "cost": 0.0,
+    "live_calls": 0
+   }
+  }
+ },
+ "questions": [
+  {
+   "question": "Where did Alice live before moving to Lucerne?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Alice lived in Winterthur before moving to Lucerne.",
+   "values": [
+    "Winterthur"
+   ],
+   "cites": [
+    "u14",
+    "u535"
+   ],
+   "sources": [
+    "u14",
+    "u535"
+   ],
+   "shown": [
+    "u14",
+    "u15",
+    "u129",
+    "u153",
+    "u265",
+    "u524",
+    "u535",
+    "u603"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "World assumption: open\nq26[dr#route -> \"search\"]\n  Derived by rule #6: ?Q[dr#route -> \"search\"] <- ?Q:dr#Question AND NOT ?Q[dr#hasPrimary -> true] AND dr#config[dr#episodic -> true].\n  Bindings: Q = q26\n  Condition: NOT q26[dr#hasPrimary -> true] [closed slot dr#hasPrimary; no matching fact]\n  Because:\n    q26:dr#Question\n      Asserted fact\n        Source: q26 | time: unspecified | weight: None | q26:1:1\n    dr#config[dr#episodic -> true]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n",
+   "model_calls": [
+    {
+     "purpose": "interpret",
+     "model": "openai/gpt-6-luna",
+     "prompt": "interpret-1",
+     "key": "c2a913b64a64ab04095967bb",
+     "mode": "replay",
+     "input_tokens": 268,
+     "output_tokens": 79,
+     "cost_usd": 6.63e-05,
+     "provider_cost_usd": 6.63e-05,
+     "latency_ms": 1914.9,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:19:31Z",
+     "error": null
+    },
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "05016515c245b384ddb15ecf",
+     "mode": "live",
+     "input_tokens": 471,
+     "output_tokens": 79,
+     "cost_usd": 8.66e-05,
+     "provider_cost_usd": null,
+     "latency_ms": 2626.9,
+     "latency": "measured",
+     "recorded_at": "2026-12-01T16:32:44Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 18.49,
+   "retrieval_ms": 7.45,
+   "context_tokens": 152,
+   "interpretation": {
+    "kind": "history",
+    "person": "alice",
+    "slot": "livesIn",
+    "value": "lucerne",
+    "procedure": "",
+    "source": "model"
+   },
+   "qid": "q26",
+   "type": "previous",
+   "strategy": "hybrid",
+   "retrieved": [
+    {
+     "uid": "u535",
+     "score": 0.4206
+    },
+    {
+     "uid": "u15",
+     "score": 0.1867
+    },
+    {
+     "uid": "u153",
+     "score": 0.2914
+    },
+    {
+     "uid": "u524",
+     "score": 0.2226
+    },
+    {
+     "uid": "u603",
+     "score": 0.2027
+    },
+    {
+     "uid": "u129",
+     "score": 0.3424
+    },
+    {
+     "uid": "u14",
+     "score": 0.3953
+    },
+    {
+     "uid": "u265",
+     "score": 0.4113
+    }
+   ],
+   "wall_ms": 2673.2,
+   "grade": "wrong",
+   "grade_note": "gave ['winterthur']",
+   "gold": {
+    "value": "biel"
+   }
+  },
+  {
+   "question": "Where did Bob live before moving to Olten?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say where Bob lived before moving to Olten.",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": [
+    "u21",
+    "u49",
+    "u63",
+    "u291",
+    "u308",
+    "u511",
+    "u552",
+    "u586"
+   ],
+   "citation": "none",
+   "uncited": [],
+   "proof": "World assumption: open\nq27[dr#route -> \"search\"]\n  Derived by rule #6: ?Q[dr#route -> \"search\"] <- ?Q:dr#Question AND NOT ?Q[dr#hasPrimary -> true] AND dr#config[dr#episodic -> true].\n  Bindings: Q = q27\n  Condition: NOT q27[dr#hasPrimary -> true] [closed slot dr#hasPrimary; no matching fact]\n  Because:\n    q27:dr#Question\n      Asserted fact\n        Source: q27 | time: unspecified | weight: None | q27:1:1\n    dr#config[dr#episodic -> true]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n",
+   "model_calls": [
+    {
+     "purpose": "interpret",
+     "model": "openai/gpt-6-luna",
+     "prompt": "interpret-1",
+     "key": "7db15fce44a1ac613ff86e0e",
+     "mode": "replay",
+     "input_tokens": 268,
+     "output_tokens": 62,
+     "cost_usd": 5.78e-05,
+     "provider_cost_usd": 5.78e-05,
+     "latency_ms": 1659.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:19:32Z",
+     "error": null
+    },
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "5804bdc8eb190055c7549f90",
+     "mode": "live",
+     "input_tokens": 467,
+     "output_tokens": 112,
+     "cost_usd": 0.0001027,
+     "provider_cost_usd": null,
+     "latency_ms": 5269.6,
+     "latency": "measured",
+     "recorded_at": "2026-12-01T16:32:50Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 21.99,
+   "retrieval_ms": 15.04,
+   "context_tokens": 137,
+   "interpretation": {
+    "kind": "history",
+    "person": "bob",
+    "slot": "livesIn",
+    "value": "olten",
+    "procedure": "",
+    "source": "model"
+   },
+   "qid": "q27",
+   "type": "previous",
+   "strategy": "hybrid",
+   "retrieved": [
+    {
+     "uid": "u586",
+     "score": 0.3902
+    },
+    {
+     "uid": "u291",
+     "score": 0.1936
+    },
+    {
+     "uid": "u63",
+     "score": 0.2
+    },
+    {
+     "uid": "u21",
+     "score": 0.2712
+    },
+    {
+     "uid": "u49",
+     "score": 0.2192
+    },
+    {
+     "uid": "u511",
+     "score": 0.2784
+    },
+    {
+     "uid": "u552",
+     "score": 0.2423
+    },
+    {
+     "uid": "u308",
+     "score": 0.1946
+    }
+   ],
+   "wall_ms": 5316.1,
+   "grade": "abstained",
+   "grade_note": "unknown",
+   "gold": {
+    "value": "chur"
+   }
+  },
+  {
+   "question": "Where did Fatima live before moving to Winterthur?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Fatima lived in Locarno before moving to Winterthur.",
+   "values": [
+    "Locarno"
+   ],
+   "cites": [
+    "u458",
+    "u501"
+   ],
+   "sources": [
+    "u458",
+    "u501"
+   ],
+   "shown": [
+    "u14",
+    "u31",
+    "u49",
+    "u141",
+    "u248",
+    "u344",
+    "u458",
+    "u501"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "World assumption: open\nq28[dr#route -> \"search\"]\n  Derived by rule #6: ?Q[dr#route -> \"search\"] <- ?Q:dr#Question AND NOT ?Q[dr#hasPrimary -> true] AND dr#config[dr#episodic -> true].\n  Bindings: Q = q28\n  Condition: NOT q28[dr#hasPrimary -> true] [closed slot dr#hasPrimary; no matching fact]\n  Because:\n    q28:dr#Question\n      Asserted fact\n        Source: q28 | time: unspecified | weight: None | q28:1:1\n    dr#config[dr#episodic -> true]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n",
+   "model_calls": [
+    {
+     "purpose": "interpret",
+     "model": "openai/gpt-6-luna",
+     "prompt": "interpret-1",
+     "key": "c246005fbfe832117782ff96",
+     "mode": "replay",
+     "input_tokens": 269,
+     "output_tokens": 87,
+     "cost_usd": 7.04e-05,
+     "provider_cost_usd": 7.04e-05,
+     "latency_ms": 2048.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:19:34Z",
+     "error": null
+    },
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "fbebdffd2cc3ddb5c92251ef",
+     "mode": "replay",
+     "input_tokens": 469,
+     "output_tokens": 126,
+     "cost_usd": 0.0001099,
+     "provider_cost_usd": 0.0001099,
+     "latency_ms": 1973.1,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:20:24Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 18.48,
+   "retrieval_ms": 13.23,
+   "context_tokens": 138,
+   "interpretation": {
+    "kind": "history",
+    "person": "fatima",
+    "slot": "livesIn",
+    "value": "winterthur",
+    "procedure": "",
+    "source": "model"
+   },
+   "qid": "q28",
+   "type": "previous",
+   "strategy": "hybrid",
+   "retrieved": [
+    {
+     "uid": "u501",
+     "score": 0.528
+    },
+    {
+     "uid": "u49",
+     "score": 0.4339
+    },
+    {
+     "uid": "u248",
+     "score": 0.2516
+    },
+    {
+     "uid": "u344",
+     "score": 0.2899
+    },
+    {
+     "uid": "u458",
+     "score": 0.3457
+    },
+    {
+     "uid": "u141",
+     "score": 0.2556
+    },
+    {
+     "uid": "u14",
+     "score": 0.4679
+    },
+    {
+     "uid": "u31",
+     "score": 0.2415
+    }
+   ],
+   "wall_ms": 39.6,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "value": "locarno"
+   }
+  },
+  {
+   "question": "Where did Hanna live before moving to Aarau?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say where Hanna lived before moving to Aarau.",
+   "values": [],
+   "cites": [
+    "u522"
+   ],
+   "sources": [
+    "u522"
+   ],
+   "shown": [
+    "u1",
+    "u31",
+    "u82",
+    "u132",
+    "u158",
+    "u450",
+    "u456",
+    "u522"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "World assumption: open\nq29[dr#route -> \"search\"]\n  Derived by rule #6: ?Q[dr#route -> \"search\"] <- ?Q:dr#Question AND NOT ?Q[dr#hasPrimary -> true] AND dr#config[dr#episodic -> true].\n  Bindings: Q = q29\n  Condition: NOT q29[dr#hasPrimary -> true] [closed slot dr#hasPrimary; no matching fact]\n  Because:\n    q29:dr#Question\n      Asserted fact\n        Source: q29 | time: unspecified | weight: None | q29:1:1\n    dr#config[dr#episodic -> true]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n",
+   "model_calls": [
+    {
+     "purpose": "interpret",
+     "model": "openai/gpt-6-luna",
+     "prompt": "interpret-1",
+     "key": "2e02a99c857b118ab215fc26",
+     "mode": "replay",
+     "input_tokens": 268,
+     "output_tokens": 82,
+     "cost_usd": 6.78e-05,
+     "provider_cost_usd": 6.78e-05,
+     "latency_ms": 2037.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:19:37Z",
+     "error": null
+    },
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "dfc74fac82ea178e39a070df",
+     "mode": "replay",
+     "input_tokens": 479,
+     "output_tokens": 69,
+     "cost_usd": 8.24e-05,
+     "provider_cost_usd": 8.24e-05,
+     "latency_ms": 1472.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:20:25Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 15.33,
+   "retrieval_ms": 8.45,
+   "context_tokens": 147,
+   "interpretation": {
+    "kind": "history",
+    "person": "hanna",
+    "slot": "livesIn",
+    "value": "aarau",
+    "procedure": "",
+    "source": "model"
+   },
+   "qid": "q29",
+   "type": "previous",
+   "strategy": "hybrid",
+   "retrieved": [
+    {
+     "uid": "u522",
+     "score": 0.3904
+    },
+    {
+     "uid": "u456",
+     "score": 0.2817
+    },
+    {
+     "uid": "u1",
+     "score": 0.2615
+    },
+    {
+     "uid": "u158",
+     "score": 0.2433
+    },
+    {
+     "uid": "u31",
+     "score": 0.2182
+    },
+    {
+     "uid": "u450",
+     "score": 0.3123
+    },
+    {
+     "uid": "u132",
+     "score": 0.2372
+    },
+    {
+     "uid": "u82",
+     "score": 0.3785
+    }
+   ],
+   "wall_ms": 29.7,
+   "grade": "abstained",
+   "grade_note": "unknown",
+   "gold": {
+    "value": "winterthur"
+   }
+  },
+  {
+   "question": "Where did Ivan live before moving to Lugano?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say where Ivan lived before moving to Lugano.",
+   "values": [],
+   "cites": [
+    "u415"
+   ],
+   "sources": [
+    "u415"
+   ],
+   "shown": [
+    "u6",
+    "u77",
+    "u265",
+    "u402",
+    "u415",
+    "u419",
+    "u462",
+    "u511"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "World assumption: open\nq30[dr#route -> \"search\"]\n  Derived by rule #6: ?Q[dr#route -> \"search\"] <- ?Q:dr#Question AND NOT ?Q[dr#hasPrimary -> true] AND dr#config[dr#episodic -> true].\n  Bindings: Q = q30\n  Condition: NOT q30[dr#hasPrimary -> true] [closed slot dr#hasPrimary; no matching fact]\n  Because:\n    q30:dr#Question\n      Asserted fact\n        Source: q30 | time: unspecified | weight: None | q30:1:1\n    dr#config[dr#episodic -> true]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n",
+   "model_calls": [
+    {
+     "purpose": "interpret",
+     "model": "openai/gpt-6-luna",
+     "prompt": "interpret-1",
+     "key": "62e618f125ccafed92258fcc",
+     "mode": "replay",
+     "input_tokens": 268,
+     "output_tokens": 96,
+     "cost_usd": 7.48e-05,
+     "provider_cost_usd": 7.48e-05,
+     "latency_ms": 2914.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:19:39Z",
+     "error": null
+    },
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "932037451761aff3e27db6af",
+     "mode": "live",
+     "input_tokens": 457,
+     "output_tokens": 110,
+     "cost_usd": 0.0001007,
+     "provider_cost_usd": null,
+     "latency_ms": 3054.5,
+     "latency": "measured",
+     "recorded_at": "2026-12-01T16:32:53Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 16.2,
+   "retrieval_ms": 7.13,
+   "context_tokens": 136,
+   "interpretation": {
+    "kind": "history",
+    "person": "ivan",
+    "slot": "livesIn",
+    "value": "lugano",
+    "procedure": "",
+    "source": "model"
+   },
+   "qid": "q30",
+   "type": "previous",
+   "strategy": "hybrid",
+   "retrieved": [
+    {
+     "uid": "u415",
+     "score": 0.4333
+    },
+    {
+     "uid": "u511",
+     "score": 0.3304
+    },
+    {
+     "uid": "u6",
+     "score": 0.1741
+    },
+    {
+     "uid": "u419",
+     "score": 0.1361
+    },
+    {
+     "uid": "u402",
+     "score": 0.1667
+    },
+    {
+     "uid": "u462",
+     "score": 0.4191
+    },
+    {
+     "uid": "u77",
+     "score": 0.1766
+    },
+    {
+     "uid": "u265",
+     "score": 0.2254
+    }
+   ],
+   "wall_ms": 3083.6,
+   "grade": "abstained",
+   "grade_note": "unknown",
+   "gold": {
+    "value": "lucerne"
+   }
+  },
+  {
+   "question": "What is broken in Karim's flat?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "The heating.",
+   "values": [
+    "heating"
+   ],
+   "cites": [
+    "u306"
+   ],
+   "sources": [
+    "u306"
+   ],
+   "shown": [
+    "u87",
+    "u102",
+    "u127",
+    "u186",
+    "u210",
+    "u231",
+    "u262",
+    "u306"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "World assumption: open\nq36[dr#route -> \"search\"]\n  Derived by rule #6: ?Q[dr#route -> \"search\"] <- ?Q:dr#Question AND NOT ?Q[dr#hasPrimary -> true] AND dr#config[dr#episodic -> true].\n  Bindings: Q = q36\n  Condition: NOT q36[dr#hasPrimary -> true] [closed slot dr#hasPrimary; no matching fact]\n  Because:\n    q36:dr#Question\n      Asserted fact\n        Source: q36 | time: unspecified | weight: None | q36:1:1\n    dr#config[dr#episodic -> true]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n",
+   "model_calls": [
+    {
+     "purpose": "interpret",
+     "model": "openai/gpt-6-luna",
+     "prompt": "interpret-1",
+     "key": "4271d8e8b1704bed8201e8ee",
+     "mode": "replay",
+     "input_tokens": 266,
+     "output_tokens": 82,
+     "cost_usd": 6.76e-05,
+     "provider_cost_usd": 6.76e-05,
+     "latency_ms": 1809.0,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:19:52Z",
+     "error": null
+    },
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "6d7670492c28ea29863a3cc5",
+     "mode": "replay",
+     "input_tokens": 491,
+     "output_tokens": 30,
+     "cost_usd": 6.41e-05,
+     "provider_cost_usd": 6.41e-05,
+     "latency_ms": 989.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:18:24Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.45,
+   "retrieval_ms": 11.12,
+   "context_tokens": 199,
+   "interpretation": {
+    "kind": "open",
+    "person": "karim",
+    "slot": "",
+    "value": "",
+    "procedure": "",
+    "source": "model"
+   },
+   "qid": "q36",
+   "type": "free",
+   "strategy": "hybrid",
+   "retrieved": [
+    {
+     "uid": "u306",
+     "score": 0.4431
+    },
+    {
+     "uid": "u186",
+     "score": 0.3805
+    },
+    {
+     "uid": "u262",
+     "score": 0.344
+    },
+    {
+     "uid": "u127",
+     "score": 0.3371
+    },
+    {
+     "uid": "u210",
+     "score": 0.3821
+    },
+    {
+     "uid": "u102",
+     "score": 0.3649
+    },
+    {
+     "uid": "u87",
+     "score": 0.3541
+    },
+    {
+     "uid": "u231",
+     "score": 0.1873
+    }
+   ],
+   "wall_ms": 35.7,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "keyterms": [
+     "heating"
+    ],
+    "source": "u306"
+   }
+  },
+  {
+   "question": "Which course did Karim sign up for?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Karim signed up for a first aid course on Monday evenings.",
+   "values": [
+    "First aid course on Monday evenings"
+   ],
+   "cites": [
+    "u84"
+   ],
+   "sources": [
+    "u84"
+   ],
+   "shown": [
+    "u7",
+    "u84",
+    "u177",
+    "u228",
+    "u231",
+    "u272",
+    "u369",
+    "u557"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "World assumption: open\nq37[dr#route -> \"search\"]\n  Derived by rule #6: ?Q[dr#route -> \"search\"] <- ?Q:dr#Question AND NOT ?Q[dr#hasPrimary -> true] AND dr#config[dr#episodic -> true].\n  Bindings: Q = q37\n  Condition: NOT q37[dr#hasPrimary -> true] [closed slot dr#hasPrimary; no matching fact]\n  Because:\n    q37:dr#Question\n      Asserted fact\n        Source: q37 | time: unspecified | weight: None | q37:1:1\n    dr#config[dr#episodic -> true]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n",
+   "model_calls": [
+    {
+     "purpose": "interpret",
+     "model": "openai/gpt-6-luna",
+     "prompt": "interpret-1",
+     "key": "2ee1c4671af160e3386d965d",
+     "mode": "replay",
+     "input_tokens": 266,
+     "output_tokens": 51,
+     "cost_usd": 5.21e-05,
+     "provider_cost_usd": 5.21e-05,
+     "latency_ms": 2031.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:19:54Z",
+     "error": null
+    },
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "d568e6e1fff4422d19987725",
+     "mode": "live",
+     "input_tokens": 441,
+     "output_tokens": 68,
+     "cost_usd": 7.81e-05,
+     "provider_cost_usd": null,
+     "latency_ms": 2718.0,
+     "latency": "measured",
+     "recorded_at": "2026-12-01T16:32:56Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 17.22,
+   "retrieval_ms": 8.06,
+   "context_tokens": 127,
+   "interpretation": {
+    "kind": "open",
+    "person": "karim",
+    "slot": "",
+    "value": "",
+    "procedure": "",
+    "source": "model"
+   },
+   "qid": "q37",
+   "type": "free",
+   "strategy": "hybrid",
+   "retrieved": [
+    {
+     "uid": "u84",
+     "score": 0.5039
+    },
+    {
+     "uid": "u7",
+     "score": 0.3154
+    },
+    {
+     "uid": "u177",
+     "score": 0.2985
+    },
+    {
+     "uid": "u272",
+     "score": 0.3112
+    },
+    {
+     "uid": "u369",
+     "score": 0.3331
+    },
+    {
+     "uid": "u231",
+     "score": 0.268
+    },
+    {
+     "uid": "u557",
+     "score": 0.2809
+    },
+    {
+     "uid": "u228",
+     "score": 0.3392
+    }
+   ],
+   "wall_ms": 2749.7,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "keyterms": [
+     "first aid"
+    ],
+    "source": "u84"
+   }
+  },
+  {
+   "question": "Who is visiting Julia?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Basil is visiting Julia.",
+   "values": [
+    "Basil"
+   ],
+   "cites": [
+    "u486"
+   ],
+   "sources": [
+    "u486"
+   ],
+   "shown": [
+    "u119",
+    "u169",
+    "u225",
+    "u480",
+    "u485",
+    "u486",
+    "u528",
+    "u540"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "World assumption: open\nq38[dr#route -> \"search\"]\n  Derived by rule #6: ?Q[dr#route -> \"search\"] <- ?Q:dr#Question AND NOT ?Q[dr#hasPrimary -> true] AND dr#config[dr#episodic -> true].\n  Bindings: Q = q38\n  Condition: NOT q38[dr#hasPrimary -> true] [closed slot dr#hasPrimary; no matching fact]\n  Because:\n    q38:dr#Question\n      Asserted fact\n        Source: q38 | time: unspecified | weight: None | q38:1:1\n    dr#config[dr#episodic -> true]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n",
+   "model_calls": [
+    {
+     "purpose": "interpret",
+     "model": "openai/gpt-6-luna",
+     "prompt": "interpret-1",
+     "key": "aba6ff124c87cbe1c1f96f1e",
+     "mode": "replay",
+     "input_tokens": 263,
+     "output_tokens": 68,
+     "cost_usd": 6.03e-05,
+     "provider_cost_usd": 6.03e-05,
+     "latency_ms": 3130.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:19:57Z",
+     "error": null
+    },
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "cee9700a00261a0ae958dd05",
+     "mode": "replay",
+     "input_tokens": 437,
+     "output_tokens": 63,
+     "cost_usd": 7.52e-05,
+     "provider_cost_usd": 7.52e-05,
+     "latency_ms": 1339.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:20:43Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 18.15,
+   "retrieval_ms": 13.0,
+   "context_tokens": 128,
+   "interpretation": {
+    "kind": "open",
+    "person": "julia",
+    "slot": "",
+    "value": "",
+    "procedure": "",
+    "source": "model"
+   },
+   "qid": "q38",
+   "type": "free",
+   "strategy": "hybrid",
+   "retrieved": [
+    {
+     "uid": "u486",
+     "score": 0.5098
+    },
+    {
+     "uid": "u485",
+     "score": 0.343
+    },
+    {
+     "uid": "u225",
+     "score": 0.3466
+    },
+    {
+     "uid": "u540",
+     "score": 0.354
+    },
+    {
+     "uid": "u169",
+     "score": 0.3409
+    },
+    {
+     "uid": "u480",
+     "score": 0.3859
+    },
+    {
+     "uid": "u119",
+     "score": 0.3267
+    },
+    {
+     "uid": "u528",
+     "score": 0.3542
+    }
+   ],
+   "wall_ms": 38.8,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "keyterms": [
+     "Basil"
+    ],
+    "source": "u486"
+   }
+  },
+  {
+   "question": "Which course did Quentin sign up for?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Quentin signed up for a Python course.",
+   "values": [
+    "Python course"
+   ],
+   "cites": [
+    "u113"
+   ],
+   "sources": [
+    "u113"
+   ],
+   "shown": [
+    "u33",
+    "u58",
+    "u113",
+    "u206",
+    "u208",
+    "u258",
+    "u409",
+    "u558"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "World assumption: open\nq39[dr#route -> \"search\"]\n  Derived by rule #6: ?Q[dr#route -> \"search\"] <- ?Q:dr#Question AND NOT ?Q[dr#hasPrimary -> true] AND dr#config[dr#episodic -> true].\n  Bindings: Q = q39\n  Condition: NOT q39[dr#hasPrimary -> true] [closed slot dr#hasPrimary; no matching fact]\n  Because:\n    q39:dr#Question\n      Asserted fact\n        Source: q39 | time: unspecified | weight: None | q39:1:1\n    dr#config[dr#episodic -> true]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n",
+   "model_calls": [
+    {
+     "purpose": "interpret",
+     "model": "openai/gpt-6-luna",
+     "prompt": "interpret-1",
+     "key": "ca7f8d36e8273371526a168a",
+     "mode": "replay",
+     "input_tokens": 266,
+     "output_tokens": 75,
+     "cost_usd": 6.41e-05,
+     "provider_cost_usd": 6.41e-05,
+     "latency_ms": 1955.2,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:19:59Z",
+     "error": null
+    },
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "112193859fe616f888377a3e",
+     "mode": "replay",
+     "input_tokens": 447,
+     "output_tokens": 36,
+     "cost_usd": 6.27e-05,
+     "provider_cost_usd": 6.27e-05,
+     "latency_ms": 1377.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:20:44Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 15.17,
+   "retrieval_ms": 8.32,
+   "context_tokens": 129,
+   "interpretation": {
+    "kind": "open",
+    "person": "quentin",
+    "slot": "",
+    "value": "",
+    "procedure": "",
+    "source": "model"
+   },
+   "qid": "q39",
+   "type": "free",
+   "strategy": "hybrid",
+   "retrieved": [
+    {
+     "uid": "u113",
+     "score": 0.5103
+    },
+    {
+     "uid": "u58",
+     "score": 0.3465
+    },
+    {
+     "uid": "u206",
+     "score": 0.3198
+    },
+    {
+     "uid": "u208",
+     "score": 0.3674
+    },
+    {
+     "uid": "u409",
+     "score": 0.375
+    },
+    {
+     "uid": "u33",
+     "score": 0.3536
+    },
+    {
+     "uid": "u558",
+     "score": 0.4014
+    },
+    {
+     "uid": "u258",
+     "score": 0.3851
+    }
+   ],
+   "wall_ms": 29.3,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "keyterms": [
+     "Python"
+    ],
+    "source": "u113"
+   }
+  },
+  {
+   "question": "Who is visiting Paula?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Mira is visiting Paula.",
+   "values": [
+    "Mira"
+   ],
+   "cites": [
+    "u133"
+   ],
+   "sources": [
+    "u133"
+   ],
+   "shown": [
+    "u92",
+    "u133",
+    "u293",
+    "u318",
+    "u336",
+    "u502",
+    "u547",
+    "u572"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "World assumption: open\nq40[dr#route -> \"search\"]\n  Derived by rule #6: ?Q[dr#route -> \"search\"] <- ?Q:dr#Question AND NOT ?Q[dr#hasPrimary -> true] AND dr#config[dr#episodic -> true].\n  Bindings: Q = q40\n  Condition: NOT q40[dr#hasPrimary -> true] [closed slot dr#hasPrimary; no matching fact]\n  Because:\n    q40:dr#Question\n      Asserted fact\n        Source: q40 | time: unspecified | weight: None | q40:1:1\n    dr#config[dr#episodic -> true]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n",
+   "model_calls": [
+    {
+     "purpose": "interpret",
+     "model": "openai/gpt-6-luna",
+     "prompt": "interpret-1",
+     "key": "3c8746dceb59b5cb17f526f7",
+     "mode": "replay",
+     "input_tokens": 263,
+     "output_tokens": 132,
+     "cost_usd": 9.23e-05,
+     "provider_cost_usd": 9.23e-05,
+     "latency_ms": 2233.3,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:20:02Z",
+     "error": null
+    },
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "8374270382300d71704d2148",
+     "mode": "replay",
+     "input_tokens": 437,
+     "output_tokens": 119,
+     "cost_usd": 0.0001032,
+     "provider_cost_usd": 0.0001032,
+     "latency_ms": 1913.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:20:46Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 14.34,
+   "retrieval_ms": 7.29,
+   "context_tokens": 128,
+   "interpretation": {
+    "kind": "open",
+    "person": "paula",
+    "slot": "",
+    "value": "",
+    "procedure": "",
+    "source": "model"
+   },
+   "qid": "q40",
+   "type": "free",
+   "strategy": "hybrid",
+   "retrieved": [
+    {
+     "uid": "u133",
+     "score": 0.5209
+    },
+    {
+     "uid": "u293",
+     "score": 0.3734
+    },
+    {
+     "uid": "u502",
+     "score": 0.3267
+    },
+    {
+     "uid": "u92",
+     "score": 0.3855
+    },
+    {
+     "uid": "u318",
+     "score": 0.3949
+    },
+    {
+     "uid": "u572",
+     "score": 0.354
+    },
+    {
+     "uid": "u547",
+     "score": 0.343
+    },
+    {
+     "uid": "u336",
+     "score": 0.3805
+    }
+   ],
+   "wall_ms": 27.0,
+   "grade": "correct",
+   "grade_note": "",
+   "gold": {
+    "keyterms": [
+     "Mira"
+    ],
+    "source": "u133"
+   }
+  }
+ ],
+ "summary": {
+  "questions": 10,
+  "graded": 10,
+  "missing": 0,
+  "correct": 6,
+  "abstained": 3,
+  "wrong": 1,
+  "by_type": {
+   "previous": {
+    "correct": 1,
+    "abstained": 3,
+    "wrong": 1
+   },
+   "free": {
+    "correct": 5,
+    "abstained": 0,
+    "wrong": 0
+   }
+  },
+  "model_calls": 20,
+  "input_tokens": 7261,
+  "output_tokens": 1626,
+  "tokens_missing": 0,
+  "cost_usd": 0.001539,
+  "cost_missing": 0,
+  "cost_per_question_usd": 0.000154,
+  "build_cost_usd": 0,
+  "build_calls": 0,
+  "model_latency_ms_median": 4308.5,
+  "framex_ms_median": 17.34,
+  "context_tokens_median": 136.5,
+  "citations": {
+   "accepted": 9,
+   "rejected": 0,
+   "none": 1
+  },
+  "routes": {
+   "search": 10
+  },
+  "errors": 0
+ }
+}

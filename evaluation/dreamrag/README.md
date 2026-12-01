@@ -155,7 +155,7 @@ such proposals with a visible reason (`bench.py explain … 'uN_k[dr#rejected ->
   and `tests/test_dreamrag_bench.py` (hand-written proposals now state `dr#valueInQuote`).
 - `evaluation/dreamrag/stream3_traps.py`: counts proposals from trap messages (tag `trap`) that become `dr#Memory`.
 
-**Before / after** (dataset M, hybrid, offline replay; correct/abstained/wrong; run files in `runs-stream3/`)
+**Before / after** (dataset M, hybrid; correct/abstained/wrong; run files in `runs-stream3/`)
 
 | type | gold before | gold after | Llama 8B before | Llama 8B after | noisy before | noisy after |
 |---|---|---|---|---|---|---|
@@ -164,26 +164,30 @@ such proposals with a visible reason (`bench.py explain … 'uN_k[dr#rejected ->
 | conflict | 0/5/0 | **3/2/0** | 0/5/0 | 2/3/0 | 0/4/1 | 2/2/1 |
 | list | 5/0/0 | 5/0/0 | 0/0/5 | 0/0/5 | 3/0/2 | 3/0/2 |
 | never | 5/0/0 | 5/0/0 | 5/0/0 | 5/0/0 | 5/0/0 | 5/0/0 |
-| previous | 1/3/1 | 1/1/0 (+3 missing) | 1/3/1 | 1/0/0 (+4 missing) | 1/3/1 | 1/2/1 (+1 missing) |
-| count | 0/0/5 | 0/0/5 | 0/0/5 | 0/0/4 (+1 missing) | 0/0/5 | 0/0/5 |
-| free | 5/0/0 | 4/0/0 (+1 missing) | 4/1/0 | 2/1/0 (+2 missing) | 5/0/0 | 4/0/0 (+1 missing) |
+| previous | 1/3/1 | 1/3/1 | 1/3/1 | 1/3/1 | 1/3/1 | 1/3/1 |
+| count | 0/0/5 | 0/0/5 | 0/0/5 | 0/0/5 | 0/0/5 | 0/0/5 |
+| free | 5/0/0 | 5/0/0 | 4/1/0 | 4/1/0 | 5/0/0 | 5/0/0 |
 | procedure | 5/0/0 | 5/0/0 | 4/0/1 | 4/0/1 | 3/0/2 | 3/0/2 |
 | gift | 5/0/0 | 5/0/0 | 5/0/0 | **0/5/0** | 2/3/0 | 2/3/0 |
-| **total** | 31/8/11 | 35/3/8 (+4 missing) | 23/10/17 | 19/9/15 (+7 missing) | 23/10/17 | 25/7/16 (+2 missing) |
+| **total** | 31/8/11 | **36/5/9** | 23/10/17 | 21/12/17 | 23/10/17 | **26/8/16** |
 | trap memories accepted | 0 (0 proposed) | 0 | 23 (of 31 proposed, 33 trap msgs) | **0** | 4 (of 4) | **0** |
 
-"missing" = a search-route answer whose prompt changed (different memory lines shown), so no recorded call exists.
-Missing: gold q26 q27 q30 q37; Llama q26 q27 q29 q30 q34 q37 q39; noisy q27 q37.
+The gate changes the memory lines a search-route answer sees, so 12 answer calls were new (gold q26 q27 q30 q37;
+Llama q26 q27 q29 q30 q34 q37 q39; noisy q37). They were made LIVE once (`openai/gpt-6-luna`, `--max-usd 0.50`,
+`--only` the affected types, output in `runs-stream3/after-LIVE/`) and recorded in `recorded/calls/`; the
+`after` runs above are then a full offline replay of all 50 questions.
 
 **Regressions.** Llama `gift` 5/0/0 → 0/5/0: Llama cuts quotes at the apostrophe ("Alice's birthday is on 1 August"
 → quote `Alice`) and invents birthdays (`2026-01-01`, quote `I`), so those birthdays are now rejected; the old
-correct gift answers rested on unverifiable facts. Llama `current` q: 1 abstained → wrong. Text ingest: an inferred
+correct gift answers rested on unverifiable facts. Llama `current`: one question abstained → wrong. Text ingest: an inferred
 label ("Partnerin" from "bin mit Sara zusammen") is now rejected. Hearsay ("I heard X moved to Y") is no longer a
 fact, which is what lifts rumour and conflict. `ReplayTests.test_bundled_runs_replay_to_their_recorded_numbers`
 fails: the bundled S runs in `runs/` record pre-gate grades and were not re-recorded.
 
-**Runs.** All runs are OFFLINE replay; no LIVE run was made (no API key in the environment), so the missing
-questions above are not yet filled. Engine built with `SDKROOT=…/MacOSX26.5.sdk` (the 27.0 SDK fails to link).
+**Runs.** `before` and `after`: OFFLINE replay. `after-LIVE`: LIVE (`openai/gpt-6-luna`, 12 new answer calls,
+5405 input + 1005 output tokens ≈ 0.0010 USD at prices.json), only for answers the gate made unrecorded. Engine built with
+`SDKROOT=…/MacOSX26.5.sdk` (the 27.0 SDK fails to link); live calls need `SSL_CERT_FILE=/etc/ssl/cert.pem` with
+uv's Python on this Mac (otherwise `CERTIFICATE_VERIFY_FAILED`).
 
 **Coding agent.** Claude Code (VS Code extension), model Claude Opus 5.5 (`claude-opus-5-5`); an earlier GitHub
 Copilot session left no changes in the repository.

@@ -1,6 +1,6 @@
 {
  "schema": "dreamrag-run-1",
- "started": "2026-12-01T16:26:01Z",
+ "started": "2026-12-01T16:34:02Z",
  "dataset": {
   "size": "M",
   "seed": 22,
@@ -66,12 +66,12 @@
    "journal_bytes": 185403,
    "journal_hash": "6eb9ebfe5ffc4ac2",
    "journal_requests": 1,
-   "load_rules_ms": 13.1,
-   "load_journal_ms": 81.7
+   "load_rules_ms": 12.7,
+   "load_journal_ms": 77.5
   },
   "retrieval": {
    "embedder": "hash",
-   "index_ms": 22.0,
+   "index_ms": 21.7,
    "embedding_usage": {
     "prompt_tokens": 0,
     "cost": 0.0,
@@ -118,7 +118,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.89,
+   "framex_ms": 5.03,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -132,7 +132,7 @@
    "qid": "q1",
    "type": "current",
    "strategy": "hybrid",
-   "wall_ms": 17.8,
+   "wall_ms": 18.1,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -177,7 +177,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.57,
+   "framex_ms": 4.46,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -191,7 +191,7 @@
    "qid": "q2",
    "type": "current",
    "strategy": "hybrid",
-   "wall_ms": 4.8,
+   "wall_ms": 4.7,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -236,7 +236,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.64,
+   "framex_ms": 4.47,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -250,7 +250,7 @@
    "qid": "q3",
    "type": "current",
    "strategy": "hybrid",
-   "wall_ms": 4.9,
+   "wall_ms": 4.7,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -295,7 +295,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.45,
+   "framex_ms": 4.6,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -309,7 +309,7 @@
    "qid": "q4",
    "type": "current",
    "strategy": "hybrid",
-   "wall_ms": 4.7,
+   "wall_ms": 4.8,
    "grade": "wrong",
    "grade_note": "gave ['winterthur']",
    "gold": {
@@ -354,7 +354,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.59,
+   "framex_ms": 4.34,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -368,7 +368,7 @@
    "qid": "q5",
    "type": "current",
    "strategy": "hybrid",
-   "wall_ms": 4.8,
+   "wall_ms": 4.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -413,7 +413,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.54,
+   "framex_ms": 4.38,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -427,7 +427,7 @@
    "qid": "q6",
    "type": "rumour",
    "strategy": "hybrid",
-   "wall_ms": 4.8,
+   "wall_ms": 4.6,
    "grade": "wrong",
    "grade_note": "gave ['fribourg']",
    "gold": {
@@ -472,7 +472,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.45,
+   "framex_ms": 4.34,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -486,7 +486,7 @@
    "qid": "q7",
    "type": "rumour",
    "strategy": "hybrid",
-   "wall_ms": 4.7,
+   "wall_ms": 4.6,
    "grade": "wrong",
    "grade_note": "gave ['sion']",
    "gold": {
@@ -531,7 +531,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.49,
+   "framex_ms": 4.33,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -545,7 +545,7 @@
    "qid": "q8",
    "type": "rumour",
    "strategy": "hybrid",
-   "wall_ms": 4.7,
+   "wall_ms": 4.6,
    "grade": "wrong",
    "grade_note": "gave ['solothurn']",
    "gold": {
@@ -590,7 +590,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.52,
+   "framex_ms": 4.27,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -604,7 +604,7 @@
    "qid": "q9",
    "type": "rumour",
    "strategy": "hybrid",
-   "wall_ms": 4.7,
+   "wall_ms": 4.5,
    "grade": "wrong",
    "grade_note": "gave ['frauenfeld']",
    "gold": {
@@ -649,7 +649,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.52,
+   "framex_ms": 4.24,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -663,7 +663,7 @@
    "qid": "q10",
    "type": "rumour",
    "strategy": "hybrid",
-   "wall_ms": 4.7,
+   "wall_ms": 4.5,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -703,7 +703,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.54,
+   "framex_ms": 4.5,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -757,7 +757,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.64,
+   "framex_ms": 4.46,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -771,7 +771,7 @@
    "qid": "q12",
    "type": "conflict",
    "strategy": "hybrid",
-   "wall_ms": 4.7,
+   "wall_ms": 4.5,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -816,7 +816,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.39,
+   "framex_ms": 4.45,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -830,7 +830,7 @@
    "qid": "q13",
    "type": "conflict",
    "strategy": "hybrid",
-   "wall_ms": 4.6,
+   "wall_ms": 4.7,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -875,7 +875,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.54,
+   "framex_ms": 4.23,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -889,7 +889,7 @@
    "qid": "q14",
    "type": "conflict",
    "strategy": "hybrid",
-   "wall_ms": 4.8,
+   "wall_ms": 4.4,
    "grade": "wrong",
    "grade_note": "gave ['bellinzona']",
    "gold": {
@@ -934,7 +934,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.48,
+   "framex_ms": 4.35,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -948,7 +948,7 @@
    "qid": "q15",
    "type": "conflict",
    "strategy": "hybrid",
-   "wall_ms": 4.7,
+   "wall_ms": 4.5,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1025,7 +1025,7 @@
      "error": null
     }
    ],
-   "framex_ms": 6.61,
+   "framex_ms": 6.1,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1039,7 +1039,7 @@
    "qid": "q16",
    "type": "list",
    "strategy": "hybrid",
-   "wall_ms": 8.1,
+   "wall_ms": 7.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1126,7 +1126,7 @@
      "error": null
     }
    ],
-   "framex_ms": 6.66,
+   "framex_ms": 6.2,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1140,7 +1140,7 @@
    "qid": "q17",
    "type": "list",
    "strategy": "hybrid",
-   "wall_ms": 8.3,
+   "wall_ms": 7.8,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1203,7 +1203,7 @@
      "error": null
     }
    ],
-   "framex_ms": 5.04,
+   "framex_ms": 4.83,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1217,7 +1217,7 @@
    "qid": "q18",
    "type": "list",
    "strategy": "hybrid",
-   "wall_ms": 5.7,
+   "wall_ms": 5.4,
    "grade": "wrong",
    "grade_note": "missing ['kayaking', 'pottery'] extra []",
    "gold": {
@@ -1284,7 +1284,7 @@
      "error": null
     }
    ],
-   "framex_ms": 5.34,
+   "framex_ms": 5.2,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1298,7 +1298,7 @@
    "qid": "q19",
    "type": "list",
    "strategy": "hybrid",
-   "wall_ms": 6.1,
+   "wall_ms": 5.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1363,7 +1363,7 @@
      "error": null
     }
    ],
-   "framex_ms": 5.34,
+   "framex_ms": 5.12,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1377,7 +1377,7 @@
    "qid": "q20",
    "type": "list",
    "strategy": "hybrid",
-   "wall_ms": 6.1,
+   "wall_ms": 5.8,
    "grade": "wrong",
    "grade_note": "missing ['jazz', 'running'] extra []",
    "gold": {
@@ -1420,7 +1420,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.23,
+   "framex_ms": 4.05,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1434,7 +1434,7 @@
    "qid": "q21",
    "type": "never",
    "strategy": "hybrid",
-   "wall_ms": 4.3,
+   "wall_ms": 4.1,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1471,7 +1471,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.16,
+   "framex_ms": 4.1,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1522,7 +1522,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.14,
+   "framex_ms": 3.95,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1536,7 +1536,7 @@
    "qid": "q23",
    "type": "never",
    "strategy": "hybrid",
-   "wall_ms": 4.2,
+   "wall_ms": 4.0,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1573,7 +1573,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.22,
+   "framex_ms": 4.11,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1587,7 +1587,7 @@
    "qid": "q24",
    "type": "never",
    "strategy": "hybrid",
-   "wall_ms": 4.3,
+   "wall_ms": 4.2,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1624,7 +1624,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.31,
+   "framex_ms": 3.98,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1638,7 +1638,7 @@
    "qid": "q25",
    "type": "never",
    "strategy": "hybrid",
-   "wall_ms": 4.4,
+   "wall_ms": 4.0,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1707,8 +1707,8 @@
      "error": null
     }
    ],
-   "framex_ms": 14.7,
-   "retrieval_ms": 7.72,
+   "framex_ms": 14.08,
+   "retrieval_ms": 7.47,
    "context_tokens": 133,
    "interpretation": {
     "kind": "history",
@@ -1755,7 +1755,7 @@
      "score": 0.4113
     }
    ],
-   "wall_ms": 28.1,
+   "wall_ms": 27.2,
    "grade": "wrong",
    "grade_note": "gave ['winterthur']",
    "gold": {
@@ -1763,15 +1763,110 @@
    }
   },
   {
+   "question": "Where did Bob live before moving to Olten?",
+   "route": "search",
+   "outcome": "unknown",
+   "status": "unknown",
+   "answer": "The memory does not say where Bob lived before moving to Olten.",
+   "values": [],
+   "cites": [],
+   "sources": [],
+   "shown": [
+    "u21",
+    "u49",
+    "u63",
+    "u291",
+    "u308",
+    "u511",
+    "u552",
+    "u586"
+   ],
+   "citation": "none",
+   "uncited": [],
+   "proof": "World assumption: open\nq27[dr#route -> \"search\"]\n  Derived by rule #6: ?Q[dr#route -> \"search\"] <- ?Q:dr#Question AND NOT ?Q[dr#hasPrimary -> true] AND dr#config[dr#episodic -> true].\n  Bindings: Q = q27\n  Condition: NOT q27[dr#hasPrimary -> true] [closed slot dr#hasPrimary; no matching fact]\n  Because:\n    q27:dr#Question\n      Asserted fact\n        Source: q27 | time: unspecified | weight: None | q27:1:1\n    dr#config[dr#episodic -> true]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n",
+   "model_calls": [
+    {
+     "purpose": "interpret",
+     "model": "openai/gpt-6-luna",
+     "prompt": "interpret-1",
+     "key": "7db15fce44a1ac613ff86e0e",
+     "mode": "replay",
+     "input_tokens": 268,
+     "output_tokens": 62,
+     "cost_usd": 5.78e-05,
+     "provider_cost_usd": 5.78e-05,
+     "latency_ms": 1659.5,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:19:32Z",
+     "error": null
+    },
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "d231daa13db1aa82b592336f",
+     "mode": "replay",
+     "input_tokens": 458,
+     "output_tokens": 119,
+     "cost_usd": 0.0001053,
+     "provider_cost_usd": null,
+     "latency_ms": 2993.9,
+     "latency": "recorded",
+     "recorded_at": "2026-12-01T16:33:08Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 14.09,
+   "retrieval_ms": 7.69,
+   "context_tokens": 130,
+   "interpretation": {
+    "kind": "history",
+    "person": "bob",
+    "slot": "livesIn",
+    "value": "olten",
+    "procedure": "",
+    "source": "model"
+   },
    "qid": "q27",
    "type": "previous",
-   "question": "Where did Bob live before moving to Olten?",
    "strategy": "hybrid",
-   "status": "not recorded",
-   "answer": "answer call for openai/gpt-6-luna is not recorded (key d231daa13db1aa82b592336f); use --live",
-   "model_calls": [],
-   "grade": "missing",
-   "grade_note": "",
+   "retrieved": [
+    {
+     "uid": "u586",
+     "score": 0.3902
+    },
+    {
+     "uid": "u291",
+     "score": 0.1936
+    },
+    {
+     "uid": "u63",
+     "score": 0.2
+    },
+    {
+     "uid": "u21",
+     "score": 0.2712
+    },
+    {
+     "uid": "u49",
+     "score": 0.2192
+    },
+    {
+     "uid": "u511",
+     "score": 0.2784
+    },
+    {
+     "uid": "u552",
+     "score": 0.2423
+    },
+    {
+     "uid": "u308",
+     "score": 0.1946
+    }
+   ],
+   "wall_ms": 27.4,
+   "grade": "abstained",
+   "grade_note": "unknown",
    "gold": {
     "value": "chur"
    }
@@ -1838,8 +1933,8 @@
      "error": null
     }
    ],
-   "framex_ms": 14.59,
-   "retrieval_ms": 7.69,
+   "framex_ms": 14.1,
+   "retrieval_ms": 7.73,
    "context_tokens": 124,
    "interpretation": {
     "kind": "history",
@@ -1886,7 +1981,7 @@
      "score": 0.2415
     }
    ],
-   "wall_ms": 27.8,
+   "wall_ms": 27.3,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1951,8 +2046,8 @@
      "error": null
     }
    ],
-   "framex_ms": 14.66,
-   "retrieval_ms": 7.7,
+   "framex_ms": 13.87,
+   "retrieval_ms": 7.74,
    "context_tokens": 141,
    "interpretation": {
     "kind": "history",
@@ -1999,7 +2094,7 @@
      "score": 0.3785
     }
    ],
-   "wall_ms": 27.9,
+   "wall_ms": 27.1,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2064,8 +2159,8 @@
      "error": null
     }
    ],
-   "framex_ms": 14.46,
-   "retrieval_ms": 7.55,
+   "framex_ms": 14.08,
+   "retrieval_ms": 7.65,
    "context_tokens": 111,
    "interpretation": {
     "kind": "history",
@@ -2112,7 +2207,7 @@
      "score": 0.2254
     }
    ],
-   "wall_ms": 27.5,
+   "wall_ms": 27.3,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2181,8 +2276,8 @@
      "error": null
     }
    ],
-   "framex_ms": 14.74,
-   "retrieval_ms": 7.54,
+   "framex_ms": 13.9,
+   "retrieval_ms": 7.62,
    "context_tokens": 114,
    "interpretation": {
     "kind": "count",
@@ -2229,7 +2324,7 @@
      "score": 0.3536
     }
    ],
-   "wall_ms": 27.8,
+   "wall_ms": 27.1,
    "grade": "wrong",
    "grade_note": "gave [2]",
    "gold": {
@@ -2298,8 +2393,8 @@
      "error": null
     }
    ],
-   "framex_ms": 14.67,
-   "retrieval_ms": 7.59,
+   "framex_ms": 13.89,
+   "retrieval_ms": 7.56,
    "context_tokens": 118,
    "interpretation": {
     "kind": "count",
@@ -2346,7 +2441,7 @@
      "score": 0.2132
     }
    ],
-   "wall_ms": 27.8,
+   "wall_ms": 27.1,
    "grade": "wrong",
    "grade_note": "gave [2]",
    "gold": {
@@ -2415,8 +2510,8 @@
      "error": null
     }
    ],
-   "framex_ms": 14.53,
-   "retrieval_ms": 7.7,
+   "framex_ms": 13.95,
+   "retrieval_ms": 7.54,
    "context_tokens": 123,
    "interpretation": {
     "kind": "count",
@@ -2463,7 +2558,7 @@
      "score": 0.3112
     }
    ],
-   "wall_ms": 27.7,
+   "wall_ms": 27.0,
    "grade": "wrong",
    "grade_note": "gave [2]",
    "gold": {
@@ -2530,8 +2625,8 @@
      "error": null
     }
    ],
-   "framex_ms": 14.4,
-   "retrieval_ms": 7.58,
+   "framex_ms": 14.15,
+   "retrieval_ms": 7.63,
    "context_tokens": 134,
    "interpretation": {
     "kind": "count",
@@ -2578,7 +2673,7 @@
      "score": 0.2062
     }
    ],
-   "wall_ms": 27.4,
+   "wall_ms": 27.3,
    "grade": "wrong",
    "grade_note": "gave [1]",
    "gold": {
@@ -2647,8 +2742,8 @@
      "error": null
     }
    ],
-   "framex_ms": 14.44,
-   "retrieval_ms": 7.66,
+   "framex_ms": 14.11,
+   "retrieval_ms": 7.59,
    "context_tokens": 117,
    "interpretation": {
     "kind": "count",
@@ -2695,7 +2790,7 @@
      "score": 0.241
     }
    ],
-   "wall_ms": 27.6,
+   "wall_ms": 27.2,
    "grade": "wrong",
    "grade_note": "gave [2]",
    "gold": {
@@ -2762,8 +2857,8 @@
      "error": null
     }
    ],
-   "framex_ms": 14.39,
-   "retrieval_ms": 7.65,
+   "framex_ms": 13.91,
+   "retrieval_ms": 7.58,
    "context_tokens": 199,
    "interpretation": {
     "kind": "open",
@@ -2810,7 +2905,7 @@
      "score": 0.1873
     }
    ],
-   "wall_ms": 27.5,
+   "wall_ms": 27.0,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2821,14 +2916,115 @@
    }
   },
   {
+   "question": "Which course did Karim sign up for?",
+   "route": "search",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "Karim signed up for a first aid course.",
+   "values": [
+    "first aid course"
+   ],
+   "cites": [
+    "u84"
+   ],
+   "sources": [
+    "u84"
+   ],
+   "shown": [
+    "u7",
+    "u84",
+    "u177",
+    "u228",
+    "u231",
+    "u272",
+    "u369",
+    "u557"
+   ],
+   "citation": "accepted",
+   "uncited": [],
+   "proof": "World assumption: open\nq37[dr#route -> \"search\"]\n  Derived by rule #6: ?Q[dr#route -> \"search\"] <- ?Q:dr#Question AND NOT ?Q[dr#hasPrimary -> true] AND dr#config[dr#episodic -> true].\n  Bindings: Q = q37\n  Condition: NOT q37[dr#hasPrimary -> true] [closed slot dr#hasPrimary; no matching fact]\n  Because:\n    q37:dr#Question\n      Asserted fact\n        Source: q37 | time: unspecified | weight: None | q37:1:1\n    dr#config[dr#episodic -> true]\n      Asserted fact\n        Source: <json-source> | time: unspecified | weight: None | <json-source>:94:1\n",
+   "model_calls": [
+    {
+     "purpose": "interpret",
+     "model": "openai/gpt-6-luna",
+     "prompt": "interpret-1",
+     "key": "2ee1c4671af160e3386d965d",
+     "mode": "replay",
+     "input_tokens": 266,
+     "output_tokens": 51,
+     "cost_usd": 5.21e-05,
+     "provider_cost_usd": 5.21e-05,
+     "latency_ms": 2031.6,
+     "latency": "recorded",
+     "recorded_at": "2026-11-20T20:19:54Z",
+     "error": null
+    },
+    {
+     "purpose": "answer",
+     "model": "openai/gpt-6-luna",
+     "prompt": "answer-1",
+     "key": "c3c009461bd6c9178761695c",
+     "mode": "replay",
+     "input_tokens": 432,
+     "output_tokens": 69,
+     "cost_usd": 7.77e-05,
+     "provider_cost_usd": null,
+     "latency_ms": 2647.3,
+     "latency": "recorded",
+     "recorded_at": "2026-12-01T16:33:54Z",
+     "error": null
+    }
+   ],
+   "framex_ms": 13.84,
+   "retrieval_ms": 7.72,
+   "context_tokens": 120,
+   "interpretation": {
+    "kind": "open",
+    "person": "karim",
+    "slot": "",
+    "value": "",
+    "procedure": "",
+    "source": "model"
+   },
    "qid": "q37",
    "type": "free",
-   "question": "Which course did Karim sign up for?",
    "strategy": "hybrid",
-   "status": "not recorded",
-   "answer": "answer call for openai/gpt-6-luna is not recorded (key c3c009461bd6c9178761695c); use --live",
-   "model_calls": [],
-   "grade": "missing",
+   "retrieved": [
+    {
+     "uid": "u84",
+     "score": 0.5039
+    },
+    {
+     "uid": "u7",
+     "score": 0.3154
+    },
+    {
+     "uid": "u177",
+     "score": 0.2985
+    },
+    {
+     "uid": "u272",
+     "score": 0.3112
+    },
+    {
+     "uid": "u369",
+     "score": 0.3331
+    },
+    {
+     "uid": "u231",
+     "score": 0.268
+    },
+    {
+     "uid": "u557",
+     "score": 0.2809
+    },
+    {
+     "uid": "u228",
+     "score": 0.3392
+    }
+   ],
+   "wall_ms": 27.0,
+   "grade": "correct",
    "grade_note": "",
    "gold": {
     "keyterms": [
@@ -2897,8 +3093,8 @@
      "error": null
     }
    ],
-   "framex_ms": 15.08,
-   "retrieval_ms": 7.62,
+   "framex_ms": 13.99,
+   "retrieval_ms": 7.56,
    "context_tokens": 128,
    "interpretation": {
     "kind": "open",
@@ -2945,7 +3141,7 @@
      "score": 0.3542
     }
    ],
-   "wall_ms": 28.2,
+   "wall_ms": 27.1,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3015,8 +3211,8 @@
      "error": null
     }
    ],
-   "framex_ms": 14.43,
-   "retrieval_ms": 7.67,
+   "framex_ms": 13.99,
+   "retrieval_ms": 7.65,
    "context_tokens": 116,
    "interpretation": {
     "kind": "open",
@@ -3063,7 +3259,7 @@
      "score": 0.3851
     }
    ],
-   "wall_ms": 27.7,
+   "wall_ms": 27.1,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3133,8 +3329,8 @@
      "error": null
     }
    ],
-   "framex_ms": 14.38,
-   "retrieval_ms": 7.76,
+   "framex_ms": 13.9,
+   "retrieval_ms": 7.72,
    "context_tokens": 128,
    "interpretation": {
     "kind": "open",
@@ -3181,7 +3377,7 @@
      "score": 0.3805
     }
    ],
-   "wall_ms": 27.7,
+   "wall_ms": 27.2,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3231,7 +3427,7 @@
      "error": null
     }
    ],
-   "framex_ms": 3.96,
+   "framex_ms": 3.86,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3245,7 +3441,7 @@
    "qid": "q41",
    "type": "procedure",
    "strategy": "hybrid",
-   "wall_ms": 4.0,
+   "wall_ms": 3.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3296,7 +3492,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.04,
+   "framex_ms": 3.86,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3310,7 +3506,7 @@
    "qid": "q42",
    "type": "procedure",
    "strategy": "hybrid",
-   "wall_ms": 4.1,
+   "wall_ms": 3.9,
    "grade": "wrong",
    "grade_note": "step 'free slot' missing or out of order",
    "gold": {
@@ -3361,7 +3557,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.03,
+   "framex_ms": 3.81,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3375,7 +3571,7 @@
    "qid": "q43",
    "type": "procedure",
    "strategy": "hybrid",
-   "wall_ms": 4.1,
+   "wall_ms": 3.9,
    "grade": "wrong",
    "grade_note": "step 'mobile app' missing or out of order",
    "gold": {
@@ -3427,7 +3623,7 @@
      "error": null
     }
    ],
-   "framex_ms": 3.94,
+   "framex_ms": 3.84,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3441,7 +3637,7 @@
    "qid": "q44",
    "type": "procedure",
    "strategy": "hybrid",
-   "wall_ms": 4.0,
+   "wall_ms": 3.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3493,7 +3689,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.03,
+   "framex_ms": 3.85,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3507,7 +3703,7 @@
    "qid": "q45",
    "type": "procedure",
    "strategy": "hybrid",
-   "wall_ms": 4.1,
+   "wall_ms": 3.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3549,7 +3745,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.3,
+   "framex_ms": 4.0,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3563,7 +3759,7 @@
    "qid": "q46",
    "type": "gift",
    "strategy": "hybrid",
-   "wall_ms": 4.4,
+   "wall_ms": 4.1,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -3622,7 +3818,7 @@
      "error": null
     }
    ],
-   "framex_ms": 6.85,
+   "framex_ms": 6.61,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3636,7 +3832,7 @@
    "qid": "q47",
    "type": "gift",
    "strategy": "hybrid",
-   "wall_ms": 8.9,
+   "wall_ms": 8.5,
    "grade": "correct",
    "grade_note": "names ['dark chocolate', 'tennis']",
    "gold": {
@@ -3676,7 +3872,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.19,
+   "framex_ms": 4.12,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3690,7 +3886,7 @@
    "qid": "q48",
    "type": "gift",
    "strategy": "hybrid",
-   "wall_ms": 4.3,
+   "wall_ms": 4.2,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -3733,7 +3929,7 @@
      "error": null
     }
    ],
-   "framex_ms": 4.27,
+   "framex_ms": 4.1,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3747,7 +3943,7 @@
    "qid": "q49",
    "type": "gift",
    "strategy": "hybrid",
-   "wall_ms": 4.3,
+   "wall_ms": 4.2,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -3816,7 +4012,7 @@
      "error": null
     }
    ],
-   "framex_ms": 9.48,
+   "framex_ms": 8.98,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3830,7 +4026,7 @@
    "qid": "q50",
    "type": "gift",
    "strategy": "hybrid",
-   "wall_ms": 13.9,
+   "wall_ms": 13.3,
    "grade": "correct",
    "grade_note": "names ['board games', 'running', 'sushi']",
    "gold": {
@@ -3844,10 +4040,10 @@
  ],
  "summary": {
   "questions": 50,
-  "graded": 48,
-  "missing": 2,
-  "correct": 25,
-  "abstained": 7,
+  "graded": 50,
+  "missing": 0,
+  "correct": 26,
+  "abstained": 8,
   "wrong": 16,
   "by_type": {
    "current": {
@@ -3877,7 +4073,7 @@
    },
    "previous": {
     "correct": 1,
-    "abstained": 2,
+    "abstained": 3,
     "wrong": 1
    },
    "count": {
@@ -3886,7 +4082,7 @@
     "wrong": 5
    },
    "free": {
-    "correct": 4,
+    "correct": 5,
     "abstained": 0,
     "wrong": 0
    },
@@ -3901,26 +4097,26 @@
     "wrong": 0
    }
   },
-  "model_calls": 61,
-  "input_tokens": 18529,
-  "output_tokens": 4313,
+  "model_calls": 65,
+  "input_tokens": 19953,
+  "output_tokens": 4614,
   "tokens_missing": 0,
-  "cost_usd": 0.004009,
+  "cost_usd": 0.004302,
   "cost_missing": 0,
-  "cost_per_question_usd": 8.4e-05,
+  "cost_per_question_usd": 8.6e-05,
   "build_cost_usd": 0,
   "build_calls": 0,
-  "model_latency_ms_median": 1896.6,
-  "framex_ms_median": 4.58,
+  "model_latency_ms_median": 1940.3,
+  "framex_ms_median": 4.48,
   "context_tokens_median": 124,
   "citations": {
-   "accepted": 38,
+   "accepted": 39,
    "rejected": 0,
-   "none": 10
+   "none": 11
   },
   "routes": {
    "exact": 30,
-   "search": 13,
+   "search": 15,
    "steps": 5
   },
   "errors": 0
