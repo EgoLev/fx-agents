@@ -1,6 +1,6 @@
 {
  "schema": "dreamrag-run-1",
- "started": "2026-12-01T16:33:43Z",
+ "started": "2026-12-01T16:35:56Z",
  "dataset": {
   "size": "L",
   "seed": 33,
@@ -66,8 +66,8 @@
    "journal_bytes": 1551476,
    "journal_hash": "efdb4fd660f59412",
    "journal_requests": 2,
-   "load_rules_ms": 73.6,
-   "load_journal_ms": 7911.3
+   "load_rules_ms": 75.8,
+   "load_journal_ms": 9962.0
   },
   "retrieval": {}
  },
@@ -110,7 +110,7 @@
      "error": null
     }
    ],
-   "framex_ms": 17.1,
+   "framex_ms": 17.97,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -124,7 +124,7 @@
    "qid": "q1",
    "type": "current",
    "strategy": "rules",
-   "wall_ms": 41.2,
+   "wall_ms": 48.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -169,7 +169,7 @@
      "error": null
     }
    ],
-   "framex_ms": 16.68,
+   "framex_ms": 17.52,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -183,7 +183,7 @@
    "qid": "q2",
    "type": "current",
    "strategy": "rules",
-   "wall_ms": 17.6,
+   "wall_ms": 18.4,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -228,7 +228,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.57,
+   "framex_ms": 18.92,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -242,7 +242,7 @@
    "qid": "q3",
    "type": "current",
    "strategy": "rules",
-   "wall_ms": 16.4,
+   "wall_ms": 19.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -287,7 +287,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.41,
+   "framex_ms": 19.01,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -301,7 +301,7 @@
    "qid": "q4",
    "type": "current",
    "strategy": "rules",
-   "wall_ms": 16.2,
+   "wall_ms": 20.4,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -346,7 +346,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.52,
+   "framex_ms": 16.68,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -360,7 +360,7 @@
    "qid": "q5",
    "type": "current",
    "strategy": "rules",
-   "wall_ms": 16.3,
+   "wall_ms": 17.8,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -405,7 +405,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.99,
+   "framex_ms": 15.79,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -419,7 +419,7 @@
    "qid": "q6",
    "type": "rumour",
    "strategy": "rules",
-   "wall_ms": 15.8,
+   "wall_ms": 16.7,
    "grade": "wrong",
    "grade_note": "gave ['solothurn']",
    "gold": {
@@ -464,7 +464,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.97,
+   "framex_ms": 15.68,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -478,7 +478,7 @@
    "qid": "q7",
    "type": "rumour",
    "strategy": "rules",
-   "wall_ms": 15.8,
+   "wall_ms": 16.6,
    "grade": "wrong",
    "grade_note": "gave ['bellinzona']",
    "gold": {
@@ -523,7 +523,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.11,
+   "framex_ms": 15.55,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -537,7 +537,7 @@
    "qid": "q8",
    "type": "rumour",
    "strategy": "rules",
-   "wall_ms": 15.9,
+   "wall_ms": 16.5,
    "grade": "wrong",
    "grade_note": "gave ['baden']",
    "gold": {
@@ -582,7 +582,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.04,
+   "framex_ms": 15.97,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -596,7 +596,7 @@
    "qid": "q9",
    "type": "rumour",
    "strategy": "rules",
-   "wall_ms": 15.8,
+   "wall_ms": 16.8,
    "grade": "wrong",
    "grade_note": "gave ['olten']",
    "gold": {
@@ -641,7 +641,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.4,
+   "framex_ms": 16.12,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -655,7 +655,7 @@
    "qid": "q10",
    "type": "rumour",
    "strategy": "rules",
-   "wall_ms": 16.2,
+   "wall_ms": 17.1,
    "grade": "wrong",
    "grade_note": "gave ['vevey']",
    "gold": {
@@ -695,7 +695,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.08,
+   "framex_ms": 11.52,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -709,7 +709,7 @@
    "qid": "q11",
    "type": "conflict",
    "strategy": "rules",
-   "wall_ms": 11.7,
+   "wall_ms": 12.2,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -749,7 +749,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.02,
+   "framex_ms": 12.38,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -763,7 +763,7 @@
    "qid": "q12",
    "type": "conflict",
    "strategy": "rules",
-   "wall_ms": 11.5,
+   "wall_ms": 13.0,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -803,7 +803,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.06,
+   "framex_ms": 11.7,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -817,7 +817,7 @@
    "qid": "q13",
    "type": "conflict",
    "strategy": "rules",
-   "wall_ms": 11.6,
+   "wall_ms": 12.2,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -857,7 +857,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.77,
+   "framex_ms": 31.12,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -871,7 +871,7 @@
    "qid": "q14",
    "type": "conflict",
    "strategy": "rules",
-   "wall_ms": 11.3,
+   "wall_ms": 31.7,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -911,7 +911,7 @@
      "error": null
     }
    ],
-   "framex_ms": 11.07,
+   "framex_ms": 11.23,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -925,7 +925,7 @@
    "qid": "q15",
    "type": "conflict",
    "strategy": "rules",
-   "wall_ms": 11.5,
+   "wall_ms": 11.7,
    "grade": "abstained",
    "grade_note": "conflict",
    "gold": {
@@ -1023,7 +1023,7 @@
      "error": null
     }
    ],
-   "framex_ms": 23.31,
+   "framex_ms": 24.79,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1037,7 +1037,7 @@
    "qid": "q16",
    "type": "list",
    "strategy": "rules",
-   "wall_ms": 28.9,
+   "wall_ms": 30.5,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1156,7 +1156,7 @@
      "error": null
     }
    ],
-   "framex_ms": 23.69,
+   "framex_ms": 26.51,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1170,7 +1170,7 @@
    "qid": "q17",
    "type": "list",
    "strategy": "rules",
-   "wall_ms": 30.3,
+   "wall_ms": 33.3,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1274,7 +1274,7 @@
      "error": null
     }
    ],
-   "framex_ms": 21.56,
+   "framex_ms": 22.86,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1288,7 +1288,7 @@
    "qid": "q18",
    "type": "list",
    "strategy": "rules",
-   "wall_ms": 26.7,
+   "wall_ms": 28.5,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1390,7 +1390,7 @@
      "error": null
     }
    ],
-   "framex_ms": 21.84,
+   "framex_ms": 22.45,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1404,7 +1404,7 @@
    "qid": "q19",
    "type": "list",
    "strategy": "rules",
-   "wall_ms": 27.0,
+   "wall_ms": 27.7,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1503,7 +1503,7 @@
      "error": null
     }
    ],
-   "framex_ms": 21.14,
+   "framex_ms": 22.0,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1517,7 +1517,7 @@
    "qid": "q20",
    "type": "list",
    "strategy": "rules",
-   "wall_ms": 26.0,
+   "wall_ms": 26.8,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1539,7 +1539,7 @@
    "route": "exact",
    "outcome": "unknown",
    "status": "unknown",
-   "answer": "The memory does not say.",
+   "answer": "The memory lists crosswords, dark chocolate, hiking, skiing, swimming, tea for Oskar's likes, but not ramen.",
    "values": [],
    "cites": [],
    "sources": [],
@@ -1564,7 +1564,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.11,
+   "framex_ms": 10.51,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1578,7 +1578,7 @@
    "qid": "q21",
    "type": "never",
    "strategy": "rules",
-   "wall_ms": 10.6,
+   "wall_ms": 11.1,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1590,7 +1590,7 @@
    "route": "exact",
    "outcome": "unknown",
    "status": "unknown",
-   "answer": "The memory does not say.",
+   "answer": "The memory lists baking, birdwatching, gardening, jazz, photography, swimming, tea, yoga for Jana's likes, but not climbing.",
    "values": [],
    "cites": [],
    "sources": [],
@@ -1615,7 +1615,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.09,
+   "framex_ms": 10.2,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1629,7 +1629,7 @@
    "qid": "q22",
    "type": "never",
    "strategy": "rules",
-   "wall_ms": 10.5,
+   "wall_ms": 10.7,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1641,7 +1641,7 @@
    "route": "exact",
    "outcome": "unknown",
    "status": "unknown",
-   "answer": "The memory does not say.",
+   "answer": "The memory lists board games, chess, espresso, hiking, opera, podcasts, pottery, risotto, tennis for Jakob's likes, but not tea.",
    "values": [],
    "cites": [],
    "sources": [],
@@ -1666,7 +1666,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.36,
+   "framex_ms": 10.56,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1680,7 +1680,7 @@
    "qid": "q23",
    "type": "never",
    "strategy": "rules",
-   "wall_ms": 10.8,
+   "wall_ms": 11.0,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1692,7 +1692,7 @@
    "route": "exact",
    "outcome": "unknown",
    "status": "unknown",
-   "answer": "The memory does not say.",
+   "answer": "The memory lists birdwatching, dark chocolate, fondue, ramen for Dora's likes, but not running.",
    "values": [],
    "cites": [],
    "sources": [],
@@ -1717,7 +1717,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.13,
+   "framex_ms": 11.06,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1731,7 +1731,7 @@
    "qid": "q24",
    "type": "never",
    "strategy": "rules",
-   "wall_ms": 10.5,
+   "wall_ms": 11.5,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1743,7 +1743,7 @@
    "route": "exact",
    "outcome": "unknown",
    "status": "unknown",
-   "answer": "The memory does not say.",
+   "answer": "The memory lists birdwatching, fondue, jazz, tea for Carol's likes, but not crosswords.",
    "values": [],
    "cites": [],
    "sources": [],
@@ -1768,7 +1768,7 @@
      "error": null
     }
    ],
-   "framex_ms": 10.38,
+   "framex_ms": 11.25,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1782,7 +1782,7 @@
    "qid": "q25",
    "type": "never",
    "strategy": "rules",
-   "wall_ms": 10.8,
+   "wall_ms": 11.8,
    "grade": "correct",
    "grade_note": "unknown, as never stated",
    "gold": {
@@ -1830,7 +1830,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.81,
+   "framex_ms": 24.21,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1844,7 +1844,7 @@
    "qid": "q26",
    "type": "previous",
    "strategy": "rules",
-   "wall_ms": 16.5,
+   "wall_ms": 25.4,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1892,7 +1892,7 @@
      "error": null
     }
    ],
-   "framex_ms": 16.2,
+   "framex_ms": 23.38,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1906,7 +1906,7 @@
    "qid": "q27",
    "type": "previous",
    "strategy": "rules",
-   "wall_ms": 16.9,
+   "wall_ms": 24.7,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -1954,7 +1954,7 @@
      "error": null
     }
    ],
-   "framex_ms": 16.07,
+   "framex_ms": 22.7,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -1968,7 +1968,7 @@
    "qid": "q28",
    "type": "previous",
    "strategy": "rules",
-   "wall_ms": 16.8,
+   "wall_ms": 23.9,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2016,7 +2016,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.87,
+   "framex_ms": 21.75,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2030,7 +2030,7 @@
    "qid": "q29",
    "type": "previous",
    "strategy": "rules",
-   "wall_ms": 16.5,
+   "wall_ms": 22.8,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2078,7 +2078,7 @@
      "error": null
     }
    ],
-   "framex_ms": 15.86,
+   "framex_ms": 22.56,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2092,7 +2092,7 @@
    "qid": "q30",
    "type": "previous",
    "strategy": "rules",
-   "wall_ms": 16.5,
+   "wall_ms": 23.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2155,7 +2155,7 @@
      "error": null
     }
    ],
-   "framex_ms": 16.04,
+   "framex_ms": 24.19,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2169,7 +2169,7 @@
    "qid": "q31",
    "type": "count",
    "strategy": "rules",
-   "wall_ms": 16.7,
+   "wall_ms": 25.5,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2229,7 +2229,7 @@
      "error": null
     }
    ],
-   "framex_ms": 16.12,
+   "framex_ms": 21.19,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2243,7 +2243,7 @@
    "qid": "q32",
    "type": "count",
    "strategy": "rules",
-   "wall_ms": 16.8,
+   "wall_ms": 22.3,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2303,7 +2303,7 @@
      "error": null
     }
    ],
-   "framex_ms": 16.03,
+   "framex_ms": 21.48,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2317,7 +2317,7 @@
    "qid": "q33",
    "type": "count",
    "strategy": "rules",
-   "wall_ms": 16.7,
+   "wall_ms": 22.5,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2377,7 +2377,7 @@
      "error": null
     }
    ],
-   "framex_ms": 16.14,
+   "framex_ms": 23.4,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2391,7 +2391,7 @@
    "qid": "q34",
    "type": "count",
    "strategy": "rules",
-   "wall_ms": 16.8,
+   "wall_ms": 24.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2448,7 +2448,7 @@
      "error": null
     }
    ],
-   "framex_ms": 16.21,
+   "framex_ms": 23.44,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2462,7 +2462,7 @@
    "qid": "q35",
    "type": "count",
    "strategy": "rules",
-   "wall_ms": 16.9,
+   "wall_ms": 24.6,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2474,7 +2474,7 @@
    "route": "none",
    "outcome": "unknown",
    "status": "unknown",
-   "answer": "The rules cannot answer this kind of question.",
+   "answer": "The rules do not cover this kind of question: they answer one person and one thing (where Alice lives, how many times she said something, what was before), or the steps of a procedure.",
    "values": [],
    "cites": [],
    "sources": [],
@@ -2499,7 +2499,7 @@
      "error": null
     }
    ],
-   "framex_ms": 5.83,
+   "framex_ms": 7.21,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2513,7 +2513,7 @@
    "qid": "q36",
    "type": "free",
    "strategy": "rules",
-   "wall_ms": 6.2,
+   "wall_ms": 7.8,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2528,7 +2528,7 @@
    "route": "none",
    "outcome": "unknown",
    "status": "unknown",
-   "answer": "The rules cannot answer this kind of question.",
+   "answer": "The rules do not cover this kind of question: they answer one person and one thing (where Alice lives, how many times she said something, what was before), or the steps of a procedure.",
    "values": [],
    "cites": [],
    "sources": [],
@@ -2553,7 +2553,7 @@
      "error": null
     }
    ],
-   "framex_ms": 5.58,
+   "framex_ms": 6.22,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2567,7 +2567,7 @@
    "qid": "q37",
    "type": "free",
    "strategy": "rules",
-   "wall_ms": 5.9,
+   "wall_ms": 6.6,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2582,7 +2582,7 @@
    "route": "none",
    "outcome": "unknown",
    "status": "unknown",
-   "answer": "The rules cannot answer this kind of question.",
+   "answer": "The rules do not cover this kind of question: they answer one person and one thing (where Alice lives, how many times she said something, what was before), or the steps of a procedure.",
    "values": [],
    "cites": [],
    "sources": [],
@@ -2607,7 +2607,7 @@
      "error": null
     }
    ],
-   "framex_ms": 5.76,
+   "framex_ms": 7.52,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2621,7 +2621,7 @@
    "qid": "q38",
    "type": "free",
    "strategy": "rules",
-   "wall_ms": 6.1,
+   "wall_ms": 8.2,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2637,7 +2637,7 @@
    "route": "none",
    "outcome": "unknown",
    "status": "unknown",
-   "answer": "The rules cannot answer this kind of question.",
+   "answer": "The rules do not cover this kind of question: they answer one person and one thing (where Alice lives, how many times she said something, what was before), or the steps of a procedure.",
    "values": [],
    "cites": [],
    "sources": [],
@@ -2662,7 +2662,7 @@
      "error": null
     }
    ],
-   "framex_ms": 5.94,
+   "framex_ms": 7.32,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2676,7 +2676,7 @@
    "qid": "q39",
    "type": "free",
    "strategy": "rules",
-   "wall_ms": 6.3,
+   "wall_ms": 8.0,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2691,7 +2691,7 @@
    "route": "none",
    "outcome": "unknown",
    "status": "unknown",
-   "answer": "The rules cannot answer this kind of question.",
+   "answer": "The rules do not cover this kind of question: they answer one person and one thing (where Alice lives, how many times she said something, what was before), or the steps of a procedure.",
    "values": [],
    "cites": [],
    "sources": [],
@@ -2716,7 +2716,7 @@
      "error": null
     }
    ],
-   "framex_ms": 5.67,
+   "framex_ms": 6.49,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2730,7 +2730,7 @@
    "qid": "q40",
    "type": "free",
    "strategy": "rules",
-   "wall_ms": 6.0,
+   "wall_ms": 7.3,
    "grade": "abstained",
    "grade_note": "unknown",
    "gold": {
@@ -2780,7 +2780,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.63,
+   "framex_ms": 19.47,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2794,7 +2794,7 @@
    "qid": "q41",
    "type": "procedure",
    "strategy": "rules",
-   "wall_ms": 15.1,
+   "wall_ms": 20.2,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2846,7 +2846,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.33,
+   "framex_ms": 17.55,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2860,7 +2860,7 @@
    "qid": "q42",
    "type": "procedure",
    "strategy": "rules",
-   "wall_ms": 14.8,
+   "wall_ms": 18.3,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2912,7 +2912,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.49,
+   "framex_ms": 18.82,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2926,7 +2926,7 @@
    "qid": "q43",
    "type": "procedure",
    "strategy": "rules",
-   "wall_ms": 14.9,
+   "wall_ms": 19.5,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -2978,7 +2978,7 @@
      "error": null
     }
    ],
-   "framex_ms": 14.48,
+   "framex_ms": 19.34,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -2992,7 +2992,7 @@
    "qid": "q44",
    "type": "procedure",
    "strategy": "rules",
-   "wall_ms": 15.0,
+   "wall_ms": 20.2,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3044,7 +3044,7 @@
      "error": null
     }
    ],
-   "framex_ms": 17.23,
+   "framex_ms": 19.55,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3058,7 +3058,7 @@
    "qid": "q45",
    "type": "procedure",
    "strategy": "rules",
-   "wall_ms": 17.7,
+   "wall_ms": 20.3,
    "grade": "correct",
    "grade_note": "",
    "gold": {
@@ -3130,7 +3130,7 @@
      "error": null
     }
    ],
-   "framex_ms": 32.76,
+   "framex_ms": 46.05,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3144,7 +3144,7 @@
    "qid": "q46",
    "type": "gift",
    "strategy": "rules",
-   "wall_ms": 53.7,
+   "wall_ms": 76.2,
    "grade": "correct",
    "grade_note": "names ['cycling', 'jazz', 'photography', 'ramen', 'tea']",
    "gold": {
@@ -3218,7 +3218,7 @@
      "error": null
     }
    ],
-   "framex_ms": 35.89,
+   "framex_ms": 55.92,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3232,7 +3232,7 @@
    "qid": "q47",
    "type": "gift",
    "strategy": "rules",
-   "wall_ms": 60.9,
+   "wall_ms": 90.5,
    "grade": "correct",
    "grade_note": "names ['chess', 'crosswords', 'fondue', 'podcasts', 'tennis', 'yoga']",
    "gold": {
@@ -3308,7 +3308,7 @@
      "error": null
     }
    ],
-   "framex_ms": 29.26,
+   "framex_ms": 40.83,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3322,7 +3322,7 @@
    "qid": "q48",
    "type": "gift",
    "strategy": "rules",
-   "wall_ms": 46.6,
+   "wall_ms": 66.2,
    "grade": "correct",
    "grade_note": "names ['crosswords', 'photography', 'pottery', 'skiing']",
    "gold": {
@@ -3395,7 +3395,7 @@
      "error": null
     }
    ],
-   "framex_ms": 36.66,
+   "framex_ms": 54.69,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3409,7 +3409,7 @@
    "qid": "q49",
    "type": "gift",
    "strategy": "rules",
-   "wall_ms": 61.9,
+   "wall_ms": 90.4,
    "grade": "correct",
    "grade_note": "names ['birdwatching', 'chess', 'climbing', 'cycling', 'opera', 'yoga']",
    "gold": {
@@ -3484,7 +3484,7 @@
      "error": null
     }
    ],
-   "framex_ms": 25.03,
+   "framex_ms": 37.37,
    "retrieval_ms": null,
    "context_tokens": null,
    "interpretation": {
@@ -3498,7 +3498,7 @@
    "qid": "q50",
    "type": "gift",
    "strategy": "rules",
-   "wall_ms": 37.1,
+   "wall_ms": 53.3,
    "grade": "correct",
    "grade_note": "names ['fondue', 'pottery', 'skiing']",
    "gold": {
@@ -3579,7 +3579,7 @@
   "build_cost_usd": 0,
   "build_calls": 0,
   "model_latency_ms_median": 1579.5,
-  "framex_ms_median": 15.46,
+  "framex_ms_median": 18.97,
   "context_tokens_median": null,
   "citations": {
    "accepted": 35,

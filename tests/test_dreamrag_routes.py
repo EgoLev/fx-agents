@@ -966,7 +966,34 @@ class NoAnswerTests(RecordMixin, unittest.TestCase):
         t.like("carol", day(1), "I like opera.", "opera")
         with Env(t.items) as env:
             record = env.ask("fact", "carol", "likes", "tea")
-        self.assertEqual((record["status"], record["outcome"], record["answer"]), ("unknown", "unknown", UNKNOWN_TEXT))
+        self.assertEqual((record["status"], record["outcome"]), ("unknown", "unknown"))  # the text is UX-2's
+
+
+class DistinctUnknownTests(RecordMixin, unittest.TestCase):
+    """Follow-up UX-2: unknown does not always read the same."""
+
+    def test_the_unknowns_read_differently(self):
+        t = Talk()
+        t.like("carol", day(1), "I like opera.", "opera")
+        t.lives("alice", day(2), "zurich")
+        with Env(t.items) as env:
+            never = env.ask("list", "bob", "likes")  # nothing said at all
+            other = env.ask("fact", "carol", "likes", "tea")  # something else is known
+            derived = env.ask("fact", "alice", "giftIdea")  # a derived slot without its ingredients
+        self.assertEqual(never["answer"], UNKNOWN_TEXT)
+        self.assertEqual(other["answer"], "The memory lists opera for Carol's likes, but not tea.")
+        self.assertEqual(derived["answer"], "The memory cannot work out Alice's gift idea from what it knows.")
+        for record in (never, other, derived):
+            self.assertEqual((record["status"], record["outcome"]), ("unknown", "unknown"))
+
+    def test_an_unsupported_question_and_a_procedure_without_steps(self):
+        with Env([{"uid": "u1", "date": day(1), "speaker": "alice", "text": "Ok.", "gold_rows": [], "tags": []}],
+                 episodic=False) as env:
+            unsupported = env.ask("open", "alice", "", text="Does Alice have pets?")
+            nothing = env.ask("procedure", "", "", procedure="book a meeting room")
+        self.assertIn("do not cover this kind of question", unsupported["answer"])
+        self.assertEqual(nothing["answer"], "The memory holds no steps for book a meeting room.")
+        self.assertEqual(nothing["status"], "unknown")
 
 
 if __name__ == "__main__":

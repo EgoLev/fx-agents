@@ -184,7 +184,9 @@ def answer_question(memory, router, question, it, call, *, today, derived=(), se
             search_and_answer(memory, question, call, search, today, record)
         else:
             record.update(outcome=_outcome(router, qid), status="unknown",
-                          answer="The rules cannot answer this kind of question.")
+                          answer="The rules do not cover this kind of question: they answer one person and one thing "
+                                 "(where Alice lives, how many times she said something, what was before), or the steps "
+                                 "of a procedure.")
         if record["outcome"] == "fallback":
             record["route"] = f"{route}, then search"
             search_and_answer(memory, question, call, search, today, record)
@@ -222,6 +224,7 @@ def _exact(memory, router, qid, it, derived, record, sensitive=()):
     person, slot, value = it["person"], it["slot"], it["value"].strip()
     raw = [b["V"] for b in memory.query(f"{person}[{slot} -> ?V]").get("bindings", [])]
     values = [str(decode(v)) for v in raw]
+    current = list(values)
     if value and it["kind"] == "fact" and slot not in derived:  # "Does Bob like tea?": does it hold?
         held = [r for r, v in zip(raw, values) if v.casefold() == value.casefold()]
         if held:
@@ -259,7 +262,15 @@ def _exact(memory, router, qid, it, derived, record, sensitive=()):
                       + ". Which one is right?")
         record.update(status="conflict", sources=sources, answer=answer)
     elif outcome == "unknown":
-        record.update(status="unknown", answer="The memory does not say.")
+        # Three different unknowns, and one that must stay the plain text: never said, and a sensitive slot of someone
+        # not in focus, read the same on purpose (the text must not tell that something is withheld).
+        if slot in derived:
+            text = f"The memory cannot work out {person.capitalize()}'s {_words(slot)} from what it knows."
+        elif value and current:
+            text = f"The memory lists {', '.join(current)} for {person.capitalize()}'s {_words(slot)}, but not {value}."
+        else:
+            text = WITHHELD
+        record.update(status="unknown", answer=text)
 
 
 # ---- Routes 4 and 5 · count and history: what the memory already knows about what was said ----
@@ -458,7 +469,8 @@ def _steps(memory, router, qid, it, record):
                       answer=f"To {it['procedure']}: " + ", then ".join(t for _, t, _ in steps) + ".",
                       cites=sorted({u for _, _, u in steps}, key=lambda u: int(u[1:])))
     else:
-        record.update(status=outcome, answer="The memory holds no clear version of this procedure.")
+        record.update(status=outcome, answer=(f"The memory holds conflicting descriptions of {it['procedure']}; tell me which one is right."
+                                              if unclear else f"The memory holds no steps for {it['procedure']}."))
     record["shown"] = record["cites"]
 
 
